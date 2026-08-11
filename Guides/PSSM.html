@@ -291,10 +291,28 @@
 
         .scroll-mt { scroll-margin-top: 6rem; }
 
+        /* Print : specificites de cette page.
+           Le theme papier vit dans le bloc @media print de css/styles.css. */
         @media print {
-            .navigation-bar { display: none !important; }
-            body { background: white !important; }
-            body::before { display: none !important; }
+            /* Sommaires de navigation interne. Le menu deroulant mobile est
+               le piege : la zone imprimable A4 vaut environ 688 px, donc
+               @media (max-width: 767px) ci-dessus s'applique aussi au papier
+               et fait apparaitre le <select> a l'impression. */
+            .mobile-nav,
+            .section-nav,
+            .tabs-nav,
+            .action-arrow { display: none !important; }
+
+            /* Plan d'action : accordeon dont la classe n'est pas couverte
+               par le depliage generique du CSS partage. */
+            .action-content {
+                display: block !important;
+                padding: 0 12pt 8pt 12pt !important;
+            }
+            .action-step, .checklist-result, .fiche-orientation {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>

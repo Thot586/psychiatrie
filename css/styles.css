@@ -15,6 +15,13 @@
     --color-primary-light: #38bdf8;
     --color-primary-glow: rgba(56, 189, 248, 0.15);
 
+    /* Marque : teal institutionnel, utilisé notamment comme accent papier
+       et comme repli quand la page ne définit pas de --cat-main */
+    --brand-teal: #0d7c72;
+    --brand-teal-2: #0d9488;
+    --brand-teal-dark: #065f56;
+    --brand-teal-light: #14b8a6;
+
     --color-bg-dark: #0f172a;
     --color-bg-dark-secondary: #1e293b;
     --color-bg-card: rgba(30, 41, 59, 0.9);
@@ -952,6 +959,18 @@ input:focus-visible {
     animation: fadeIn 0.5s ease;
 }
 
+/* Contrat d'affichage des blocs de résultats.
+   Plusieurs pages appellent classList.add('show') sur leur section de résultats
+   une fois le score calculé, mais cette classe n'était définie nulle part : la
+   section restait donc visible dès le chargement, avec un score de 0, à l'écran
+   comme à l'impression. La règle ci-dessous donne enfin un sens à ce marqueur.
+   Le !important est ici volontaire et sûr : il ne lève le masquage que lorsque
+   le JavaScript a posé .show, c'est-à-dire lorsque le score existe. */
+.results-section.show,
+.results-section.is-scored {
+    display: block !important;
+}
+
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -1706,131 +1725,6 @@ button:disabled,
     }
 }
 
-/* ========================================
-   Print Styles
-   ======================================== */
-@media print {
-    /* Reset background */
-    body {
-        background: white !important;
-        color: black !important;
-    }
-
-    body::before {
-        display: none !important;
-    }
-
-    /* Masquer les éléments non essentiels */
-    .navigation-bar,
-    .nav-buttons,
-    .control-buttons,
-    .consent-box,
-    .btn-print,
-    .btn-primary[onclick*="export"],
-    .export-buttons,
-    .skip-link,
-    .progress-container,
-    footer,
-    .warning-box,
-    .info-box {
-        display: none !important;
-    }
-
-    /* Design System v1 : type scale optimisée A4 */
-    body, p, li {
-        font-size: 11pt !important;
-        line-height: 1.4 !important;
-    }
-    h1 { font-size: 18pt !important; }
-    h2 { font-size: 15pt !important; }
-    h3 { font-size: 13pt !important; }
-    h4 { font-size: 12pt !important; }
-    .subtitle, .caption, small {
-        font-size: 9pt !important;
-    }
-
-    /* Afficher les résultats et détails */
-    .results-section {
-        display: block !important;
-        margin-top: 0 !important;
-    }
-
-    .details-content {
-        display: block !important;
-    }
-
-    /* Styles pour impression */
-    .glass-card,
-    .question-card,
-    .results-section,
-    .interpretation {
-        background: white !important;
-        border: 1px solid #ccc !important;
-        box-shadow: none !important;
-        color: black !important;
-    }
-
-    .question-card {
-        page-break-inside: avoid;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-        color: black !important;
-    }
-
-    p, li, span {
-        color: #333 !important;
-    }
-
-    .score-circle {
-        background: #0ea5e9 !important;
-        box-shadow: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .score-value, .score-number {
-        color: white !important;
-    }
-
-    .interpretation.low {
-        background: #dcfce7 !important;
-        border-color: #22c55e !important;
-    }
-
-    .interpretation.moderate {
-        background: #fef3c7 !important;
-        border-color: #f59e0b !important;
-    }
-
-    .interpretation.high,
-    .interpretation.critical {
-        background: #fee2e2 !important;
-        border-color: #ef4444 !important;
-    }
-
-    .interpretation h3 {
-        color: inherit !important;
-    }
-
-    /* Progress bars for print */
-    .progress-bar {
-        background: #e5e7eb !important;
-    }
-
-    .progress-fill {
-        background: #0ea5e9 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    /* Subscales */
-    .subscale-card {
-        background: #f9fafb !important;
-        border: 1px solid #e5e7eb !important;
-    }
-}
-
 /* Responsive pour boutons de navigation */
 @media (max-width: 768px) {
     .nav-buttons {
@@ -1882,4 +1776,644 @@ button:disabled,
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   IMPRESSION : thème papier
+   --------------------------------------------------------------------------
+   Principe : on ne surcharge pas composant par composant, on remappe les
+   tokens du design system. La mise en page, la hiérarchie et les accents de
+   marque sont conservés ; l'imprimé suit automatiquement l'évolution des
+   pages.
+   Ce bloc doit rester le DERNIER bloc du fichier : la zone imprimable A4
+   (environ 688 px) déclenche aussi @media (max-width: 768px), qui gagnerait
+   sinon les conflits de spécificité égale.
+   ========================================================================== */
+@media print {
+
+    /* ----------------------------------------------------------------------
+       A. Format de page
+       ---------------------------------------------------------------------- */
+    @page { size: A4 portrait; margin: 15mm 14mm 16mm 14mm; }
+    @page :first { margin-top: 12mm; }
+
+    /* ----------------------------------------------------------------------
+       B. Rendu des couleurs
+       Sans cette règle les navigateurs impriment en mode économie et
+       suppriment TOUS les fonds : le code couleur de sévérité, information
+       clinique centrale, sortirait en blanc uniforme.
+       La règle universelle est obligatoire : coches, badges et pseudo
+       éléments ne sont pas couverts par le seul héritage.
+       ---------------------------------------------------------------------- */
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    *, *::before, *::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        /* Jamais rendus sur papier, sources d'artefacts et de captures de
+           graphiques en cours d'animation */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        animation: none !important;
+        transition: none !important;
+        text-shadow: none !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       C. Remapping des tokens : le thème papier
+       La liste inclut html body.light-questionnaire pour passer devant
+       questionnaire-light.css (spécificité 0-1-2 contre 0-1-1), ce fichier
+       étant chargé après styles.css.
+       ---------------------------------------------------------------------- */
+    :root,
+    html body,
+    html body.light-questionnaire {
+        /* Accent papier : couleur de la catégorie de la page, repli teal marque */
+        --print-accent: var(--cat-main, var(--brand-teal));
+        --print-accent-readable: var(--cat-readable, var(--brand-teal));
+        --print-ink: #0f172a;
+        --print-rule: #cbd5e1;
+
+        /* Fonds */
+        --color-bg-dark: #ffffff;
+        --color-bg-dark-secondary: #ffffff;
+        --color-bg-card: #ffffff;
+        --color-bg-card-hover: #ffffff;
+        --surface-card: #ffffff;
+        --surface-card-solid: #ffffff;
+        --surface-input: #ffffff;
+        --surface-overlay: #f8fafc;
+        --surface-table: #ffffff;
+        --surface-table-header: #f1f5f9;
+        --surface-inset: #f8fafc;
+        --surface-section-a: #ffffff;
+        --surface-section-b: #ffffff;
+
+        /* Fonds sémantiques : aplats clairs, lisibles à l'encre */
+        --surface-amber:  #fffbeb;
+        --surface-red:    #fef2f2;
+        --surface-green:  #f0fdf4;
+        --surface-yellow: #fefce8;
+        --surface-orange: #fff7ed;
+
+        /* Accents de texte : versions foncées, AA sur blanc */
+        --accent-amber:  #b45309;
+        --accent-red:    #b91c1c;
+        --accent-green:  #15803d;
+        --accent-yellow: #a16207;
+        --accent-orange: #c2410c;
+        --accent-teal:   #0f766e;
+
+        /* Texte */
+        --color-text-primary:   #0f172a;
+        --color-text-secondary: #1f2937;
+        --color-text-muted:     #475569;
+        --color-text-dimmed:    #64748b;
+
+        /* Bordures */
+        --color-border:        #cbd5e1;
+        --color-border-hover:  #94a3b8;
+        --color-border-active: var(--print-accent);
+
+        /* Actions et retours : versions imprimables */
+        --color-primary:       #0369a1;
+        --color-primary-dark:  #075985;
+        --color-primary-light: #0369a1;
+        --color-primary-glow:  transparent;
+        --color-success: #15803d;
+        --color-warning: #b45309;
+        --color-danger:  #b91c1c;
+        --color-info:    #1d4ed8;
+
+        /* Ombres : neutralisées, la profondeur passe par les bordures */
+        --shadow-sm: none;
+        --shadow-md: none;
+        --shadow-lg: none;
+        --shadow-glow: none;
+        --shadow-glow-strong: none;
+
+        /* Néomorphisme : les ombres portées et inset rendent en aplats gris
+           sales sur papier, ou disparaissent purement et simplement */
+        --neo-bg: #ffffff;
+        --neo-bg-light: #ffffff;
+        --neo-shadow-dark: transparent;
+        --neo-shadow-light: transparent;
+        --neo-raised: none;
+        --neo-raised-lg: none;
+        --neo-pressed: none;
+        --neo-radius: 4pt;
+    }
+
+    /* ----------------------------------------------------------------------
+       D. Structure de page
+       .container fait 900 px, soit 23,8 cm pour une zone imprimable A4
+       d'environ 18 cm : shrink-to-fit sous Chrome, troncature ailleurs.
+       ---------------------------------------------------------------------- */
+    html, body {
+        background: #ffffff !important;
+        color: var(--print-ink) !important;
+    }
+
+    body, .container, .main-container, main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: auto !important;
+    }
+
+    /* Grille décorative en position fixed : se répéterait sur chaque page */
+    body::before { display: none !important; }
+
+    /* Bandeau d'en-tête : 4 rem de padding et un halo radial, soit une bande
+       vide ou un aplat bleu nuit selon le réglage du navigateur */
+    .header-glow {
+        background: none !important;
+        padding: 0 0 8pt !important;
+        border-bottom: 2pt solid var(--print-accent) !important;
+    }
+    .header-glow::before { display: none !important; }
+
+    /* En-têtes collants : figés en haut du flux, jamais masqués, ils portent
+       le <h1> sur plusieurs pages */
+    .sticky-header, .sticky-nav {
+        position: static !important;
+        box-shadow: none !important;
+        background: none !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       E. Cartouche d'en-tête imprimé
+       La majorité des pages n'a AUCUN <h1> : leur seul titre est le
+       .nav-title de la barre de navigation. On masque ses boutons, jamais
+       son titre ni son badge de catégorie.
+       ---------------------------------------------------------------------- */
+    .navigation-bar {
+        display: flex !important;
+        position: static !important;
+        background: none !important;
+        border-bottom: 2pt solid var(--print-accent) !important;
+        padding: 0 0 6pt !important;
+        margin: 0 0 10pt !important;
+        gap: 8pt;
+        align-items: baseline;
+    }
+
+    .navigation-bar h1,
+    .navigation-bar .nav-title {
+        color: var(--print-accent-readable) !important;
+        font-size: 16pt !important;
+        font-weight: 700 !important;
+    }
+
+    /* Badge de catégorie : aplat conservé, c'est le repère de famille du
+       document (rendu garanti par la règle B) */
+    .badge {
+        border: 0.5pt solid rgba(0, 0, 0, 0.15) !important;
+        padding: 1pt 5pt !important;
+        font-size: 8pt !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       F. Liste FERMÉE des éléments masqués
+       Contrôles d'interface, surcouches et décor uniquement.
+       Ne jamais y ajouter footer, .warning-box, .info-box, .navigation-bar,
+       .interpretation, .radar-section ni .interactive-quiz.
+       Les onglets et les flèches d'accordéon ne sont masqués QUE parce que
+       tous les panneaux sont dépliés en section M.
+       .btn-back n'a pas à y figurer : il est enfant de .nav-buttons.
+       Pas de .fab nu : c'est aussi la famille Brands de Font Awesome, le
+       masquer effacerait les logos de marque (voir fab fa-google dans
+       Ressources_Formation/Page_d_accueil.html). Les FAB du projet portent
+       tous un modificateur, listé ci-dessous.
+       Pas de .toolkit-section : « Ma Boîte à outils » (TCD.html) est du
+       contenu saisi par l'utilisateur, pas un contrôle. Seul son bouton
+       d'action, .toolkit-clear, est masqué.
+       ---------------------------------------------------------------------- */
+
+    /* Une carte dont tout le contenu est un groupe de contrôles sortirait en
+       cadre vide sur le papier. Vérifié sur Psychose/PANSS.html, où une
+       <section class="glass-card"> ne contient que .control-buttons et un
+       input masqué. Les moteurs sans :has() retombent sur le cadre vide,
+       défaut cosmétique et non bloquant. */
+    .glass-card:has(> .control-buttons):not(:has(> :is(p, h1, h2, h3, h4, ul, ol, table, .question-card, .interpretation, .results-section))) {
+        display: none !important;
+    }
+
+    .nav-buttons,
+    .control-buttons,
+    .consent-box,
+    .btn-print,
+    .btn-primary[onclick*="export"],
+    .export-buttons,
+    .skip-link,
+    .progress-container,
+    .modal-overlay,
+    .modal-container,
+    .modal,
+    .fab-container, .fab-btn, .fab-scroll, .fab-next,
+    .sticky-cta, .sticky-cta-inner, .sticky-cta-btn,
+    [role="tablist"],
+    .tab-btn, .tab-button,
+    .result-tabs, .framework-tab-button, .profile-tab,
+    .vignette-buttons,
+    .accordion-arrow,
+    .fav-btn,
+    .toolkit-clear,
+    .footer-logos {
+        display: none !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       G. Typographie : échelle absolue en points
+       Aucune règle de couleur ne cible span : ce sont les <span> qui portent
+       la quasi totalité des accents sémantiques inline des pages.
+       Les titres ne sont jamais forcés en noir : les couleurs de sévérité
+       sont déjà des teintes foncées conformes AA sur blanc.
+       ---------------------------------------------------------------------- */
+    body, p, li { font-size: 10.5pt; line-height: 1.4; }
+    p, li { color: #1f2937; }
+
+    h1 { font-size: 18pt;   color: var(--print-accent-readable); }
+    h2 { font-size: 15pt;   color: var(--print-accent-readable); }
+    h3 { font-size: 12.5pt; color: var(--print-ink); }
+    h4 { font-size: 11.5pt; color: var(--print-ink); }
+    h5, h6 { font-size: 10.5pt; color: var(--print-ink); }
+
+    .subtitle, .caption, small, .footer p { font-size: 8.5pt; color: #475569; }
+
+    /* ----------------------------------------------------------------------
+       H. Cartes : fonds et bordures de marque conservés, ombres
+       néomorphiques remplacées par un filet de la couleur de catégorie.
+       Les ombres ne portent plus aucune information sur papier : la
+       profondeur perdue est rendue par la bordure gauche épaisse.
+       ---------------------------------------------------------------------- */
+    .glass-card,
+    .question-card,
+    .results-section,
+    .subscale-card,
+    .accordion-item,
+    .accordion-card,
+    .case-card,
+    .guide-card,
+    .key-takeaway,
+    .glossary-item,
+    .efficacy-card {
+        background: #ffffff !important;
+        border: 0.5pt solid var(--print-rule) !important;
+        border-left: 3pt solid var(--print-accent) !important;
+        border-radius: 4pt !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 8pt !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       I. Encadrés d'avertissement
+       Clauses de non diagnostic, plan d'action, seuils d'interprétation.
+       La feuille imprimée circule sans le contexte du site : c'est le
+       support où l'avertissement est le plus nécessaire.
+       Aucune règle de display ici, uniquement l'habillage. Ces encadrés
+       sont visibles par défaut, il suffit de ne pas les masquer. Forcer
+       display imprimerait aussi ceux que le JS garde cachés, par exemple
+       #criticalAlert.danger-box de Trouble_de_la_personnalite/BSL-23.html,
+       et afficherait une alerte critique à qui ne l'a pas déclenchée.
+       ---------------------------------------------------------------------- */
+    .warning-box {
+        background: #fffbeb !important;
+        border: 0.5pt solid #f59e0b !important;
+        border-left: 3pt solid #b45309 !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+    .warning-box h3, .warning-box h4 { color: #92400e !important; }
+
+    .info-box {
+        background: #eff6ff !important;
+        border: 0.5pt solid #93c5fd !important;
+        border-left: 3pt solid #1d4ed8 !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+    .info-box h3, .info-box h4 { color: #1e40af !important; }
+
+    .danger-box {
+        background: #fef2f2 !important;
+        border: 0.5pt solid #fca5a5 !important;
+        border-left: 3pt solid #b91c1c !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+    .danger-box h3, .danger-box h4 { color: #991b1b !important; }
+
+    .warning-box p, .warning-box li,
+    .info-box p, .info-box li,
+    .danger-box p, .danger-box li { color: #1f2937 !important; }
+
+    /* ----------------------------------------------------------------------
+       J. Interprétation et codage de sévérité
+       Le sélecteur accentué est un filet transitoire : la classe canonique
+       est .interpretation, sans accent (migration en cours du markup).
+       La sévérité est doublée par une bordure gauche épaisse, pour rester
+       lisible si l'utilisateur imprime sans les fonds.
+       ---------------------------------------------------------------------- */
+    .interpretation, .interprétation {
+        background: #f8fafc !important;
+        border: 0.5pt solid var(--print-rule) !important;
+        border-left: 4pt solid #64748b !important;
+        border-radius: 4pt !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+
+    .interpretation.low, .interprétation.low {
+        background: #f0fdf4 !important;
+        border-color: #86efac !important;
+        border-left-color: #15803d !important;
+    }
+    .interpretation.low h3, .interprétation.low h3 { color: #15803d !important; }
+
+    .interpretation.moderate, .interprétation.moderate {
+        background: #fffbeb !important;
+        border-color: #fcd34d !important;
+        border-left-color: #b45309 !important;
+    }
+    .interpretation.moderate h3, .interprétation.moderate h3 { color: #b45309 !important; }
+
+    .interpretation.high, .interpretation.severe, .interpretation.critical,
+    .interprétation.high, .interprétation.severe, .interprétation.critical {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        border-left-color: #b91c1c !important;
+    }
+    .interpretation.high h3, .interpretation.severe h3, .interpretation.critical h3,
+    .interprétation.high h3, .interprétation.severe h3, .interprétation.critical h3 {
+        color: #b91c1c !important;
+    }
+
+    .interpretation p, .interpretation li,
+    .interprétation p, .interprétation li { color: #1f2937 !important; }
+
+    /* ----------------------------------------------------------------------
+       K. Score, jauges, sous échelles
+       Cercle en contour plutôt qu'en aplat : reste lisible même si
+       l'utilisateur décoche « Graphiques d'arrière-plan ».
+       ---------------------------------------------------------------------- */
+    .score-circle {
+        background: #ffffff !important;
+        border: 3pt solid var(--print-accent) !important;
+        box-shadow: none !important;
+    }
+    .score-circle .score-value,
+    .score-circle .score-number { color: var(--print-accent-readable) !important; }
+
+    /* Défaut sûr : .score-number existe aussi hors du cercle (sous échelles,
+       tableaux récapitulatifs), où du blanc serait invisible */
+    .score-value, .score-number { color: var(--print-ink) !important; }
+
+    /* La barre de progression globale reste volontairement masquée (F).
+       Ces règles ne concernent que les jauges de sous échelles. */
+    .subscale-card .progress-bar {
+        background: #e5e7eb !important;
+        border: 0.25pt solid var(--print-rule) !important;
+    }
+    .subscale-card .progress-fill { background: var(--print-accent) !important; }
+
+    /* ----------------------------------------------------------------------
+       L. Questionnaire : items et réponses
+       L'état « sélectionné » n'est signalé à l'écran que par une ombre inset,
+       jamais imprimée : sans ces règles on imprime un questionnaire dont on
+       ne peut pas lire les réponses. L'état est re-signifié par le fond,
+       la bordure et la graisse, donc lisible aussi en noir et blanc.
+       Le sélecteur est préfixé html body pour passer devant
+       questionnaire-light.css, qui pose un !important sur .question-number.
+       ---------------------------------------------------------------------- */
+    html body .question-number,
+    html body.light-questionnaire .question-number {
+        background: var(--print-accent) !important;
+        color: #ffffff !important;
+        border-radius: 50% !important;
+    }
+
+    .question-card.answered::after {
+        background: #15803d !important;
+        color: #ffffff !important;
+    }
+
+    .option-btn, .answer-btn {
+        background: #ffffff !important;
+        color: #475569 !important;
+        border: 0.5pt solid var(--print-rule) !important;
+        border-radius: 3pt !important;
+        box-shadow: none !important;
+        padding: 3pt 6pt !important;
+        font-size: 9.5pt !important;
+    }
+
+    .option-btn.selected, .answer-btn.selected {
+        background: #e0f2fe !important;
+        color: var(--print-ink) !important;
+        border: 1.5pt solid var(--print-accent) !important;
+        font-weight: 700 !important;
+    }
+
+    .binary-options .option-btn.yes.selected {
+        background: #f0fdf4 !important;
+        border-color: #15803d !important;
+    }
+    .binary-options .option-btn.no.selected {
+        background: #fef2f2 !important;
+        border-color: #b91c1c !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       M. Dépliage : aucun contenu ne reste derrière un pli
+       Rappel : un accordéon en max-height:0 ne se déplie PAS avec
+       display:block, et un <details> ne s'ouvre PAS avec display:block.
+       Le !important sur max-height est obligatoire : le JS d'accordéon
+       écrit style.maxHeight en inline.
+       ---------------------------------------------------------------------- */
+    .accordion-content,
+    .accordion-content-inner,
+    .accordion-inner,
+    .case-content,
+    .step-content,
+    .stage-content,
+    .chime-content,
+    .outil-content,
+    .risk-row-details,
+    .ysq-domain-body,
+    .details-content,
+    #detailsContent,
+    .top-profile-details-body,
+    .references-list,
+    .technique-detail,
+    [class*="accordion-content"],
+    [class*="collapsible"] {
+        display: block !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        padding-top: 4pt !important;
+        padding-bottom: 4pt !important;
+    }
+
+    /* <details> natif : display:block n'ouvre PAS un <details>.
+       Les moteurs récents replient le contenu via le pseudo élément
+       ::details-content en content-visibility: hidden, d'où la règle
+       dédiée ci-dessous. Sur les moteurs qui ignorent ce pseudo élément,
+       la règle est simplement écartée et c'est le gestionnaire beforeprint
+       de js/app.js qui pose l'attribut open. */
+    details { display: block !important; }
+    details > *:not(summary) { display: block !important; }
+    summary { list-style: none; cursor: auto; font-weight: 700; }
+
+    /* list-style ne suffit pas à retirer le triangle : WebKit passe par un
+       pseudo élément propriétaire, les moteurs récents par ::marker */
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+
+    details::details-content {
+        content-visibility: visible !important;
+        block-size: auto !important;
+    }
+
+    /* Onglets : tous les panneaux s'impriment à la suite.
+       La portée reste limitée aux panneaux nommément listés : jamais de
+       règle globale [hidden] { display: block }. */
+    [role="tabpanel"],
+    [role="tabpanel"][hidden],
+    .tab-panel,
+    .tab-panel[hidden],
+    .tab-content,
+    .tab-content[hidden],
+    .framework-tab-content,
+    .framework-tab-content[hidden],
+    .result-tab-content,
+    .result-tab-content[hidden],
+    .profile-content,
+    .profile-content[hidden] {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    /* Titre de panneau rendu uniquement si la page fournit l'attribut, sans
+       quoi les panneaux dépliés s'enchaînent en blocs anonymes. À ce jour
+       seul Guides/profil_pro.html le pose. */
+    [data-print-label]::before {
+        content: attr(data-print-label);
+        display: block;
+        font-weight: 700;
+        font-size: 11.5pt;
+        color: var(--print-accent-readable);
+        border-bottom: 0.5pt solid var(--print-rule);
+        margin: 8pt 0 4pt;
+    }
+
+    /* Cartes retournables (Mythes / Réalités) : les deux faces l'une sous
+       l'autre plutôt qu'une face cachée par transformation 3D */
+    .card-face, .card-back, .myth-card-face, .myth-card-back {
+        position: static !important;
+        transform: none !important;
+        backface-visibility: visible !important;
+        height: auto !important;
+    }
+
+    /* Pas de break-before ici : un saut forcé produirait une première page
+       vide sur les pages où les résultats ouvrent le document.
+
+       RÈGLE ABSOLUE : ne jamais forcer le display d'une section que le
+       JavaScript masque par style inline. 53 pages déclarent
+       <section id="results" style="display: none;"> et ne la révèlent
+       qu'une fois le score calculé. Forcer son affichage ferait sortir un
+       questionnaire vierge avec un score de 0, sur un document à usage
+       clinique. Ces sections sont déjà visibles quand elles ont du sens :
+       il suffit de ne pas les masquer. Même raisonnement que pour
+       .warning-box, .info-box et .danger-box. */
+    .results-section, #results {
+        margin-top: 0 !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       N. Tableaux : en-tête répété sur chaque page
+       Un tableau de posologie qui déborde perd sinon ses libellés de
+       colonne (Protocoles_sevrage.html en compte six).
+       ---------------------------------------------------------------------- */
+    table { width: 100% !important; border-collapse: collapse !important; page-break-inside: auto; }
+    thead { display: table-header-group; }
+    tfoot { display: table-footer-group; }
+    th, td {
+        border: 0.5pt solid #94a3b8 !important;
+        padding: 3pt 5pt !important;
+        font-size: 9.5pt !important;
+        color: #1f2937 !important;
+    }
+    th { background: #f1f5f9 !important; color: var(--print-ink) !important; font-weight: 700; }
+
+    /* ----------------------------------------------------------------------
+       O. Graphiques Chart.js
+       ---------------------------------------------------------------------- */
+    canvas { max-width: 100% !important; height: auto !important; }
+    .chart-container { height: 280px !important; max-width: 440px !important; }
+
+    /* ----------------------------------------------------------------------
+       P. Liens : la destination doit survivre au papier
+       Les liens de licence et de référence deviennent sinon du texte mort.
+       ---------------------------------------------------------------------- */
+    a { color: #0c4a6e !important; text-decoration: underline !important; }
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 8pt;
+        color: #64748b;
+        word-break: break-all;
+    }
+    /* Boutons d'icône nommément listés. Ne pas revenir à a[aria-label] :
+       ce sélecteur supprimerait aussi l'URL des liens de référence dont
+       l'intitulé est décrit pour les lecteurs d'écran. */
+    a[href^="#"]::after,
+    a[href^="javascript"]::after,
+    .btn-home::after,
+    .btn-back::after,
+    .fav-btn::after,
+    .footer-logo-link::after { content: "" !important; }
+
+    /* ----------------------------------------------------------------------
+       Q. Pied de page : paternité, date et licence
+       Un imprimé sans auteur ni licence est un document orphelin, non
+       citable et impossible à rattacher à sa source. Les en-têtes et pieds
+       système du navigateur n'étant pas pilotables en CSS, la traçabilité
+       repose entièrement sur ce <footer>.
+       ---------------------------------------------------------------------- */
+    footer, .footer {
+        display: block !important;
+        border-top: 0.5pt solid var(--print-rule) !important;
+        margin-top: 12pt !important;
+        padding: 6pt 0 0 !important;
+        text-align: left !important;
+        color: #475569 !important;
+    }
+    footer a, .footer a { color: #0c4a6e !important; }
+
+    /* ----------------------------------------------------------------------
+       R. Sauts de page
+       break-inside d'abord, page-break-inside en repli.
+       Ne JAMAIS appliquer avoid à <section> : une section plus haute qu'une
+       page produit des pages blanches. La cohésion des sections passe par
+       break-after: avoid sur les titres.
+       ---------------------------------------------------------------------- */
+    .glass-card, .question-card, .info-box, .warning-box, .danger-box,
+    .interpretation, .interprétation, .subscale-card, .accordion-item,
+    .accordion-card, .case-card, .guide-card, .safety-plan, .key-takeaway,
+    .glossary-item, .efficacy-card, .score-circle, .chart-container,
+    figure, blockquote, tr, img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    p, li, blockquote { orphans: 3; widows: 3; }
 }

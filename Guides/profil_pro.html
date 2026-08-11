@@ -311,6 +311,10 @@
         .quiz-pole-title {
             font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem;
             line-height: 1.3;
+            /* Hauteur commune sur deux lignes : sans elle, les six échelons des
+               deux pôles ne se font pas face quand un seul titre passe à la ligne */
+            min-height: 2.6em;
+            overflow-wrap: anywhere;
         }
         .quiz-pole-panel.pole-a .quiz-pole-title { color: var(--brand-teal-deep); }
         .quiz-pole-panel.pole-b .quiz-pole-title { color: #c2410c; }
@@ -405,7 +409,7 @@
         }
         .btn-quiz-submit {
             display: block; width: 100%; padding: 1.1rem; margin-top: 2rem;
-            background: linear-gradient(145deg, var(--brand-teal-2), var(--brand-teal-dark)); color: white;
+            background: linear-gradient(145deg, var(--brand-teal-mid), var(--brand-teal-dark)); color: white;
             border: none; border-radius: 14px; font-size: 1.05rem; font-weight: 700;
             cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 6px 6px 14px rgba(0,0,0,0.12), -4px -4px 10px rgba(255,255,255,0.8);
@@ -422,7 +426,7 @@
         .btn-quiz-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
         .profile-result { background: var(--surface-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; box-shadow: var(--neo-raised); text-align: center; }
         .profile-result .result-icon { font-size: 3rem; margin-bottom: 0.5rem; }
-        .profile-result .result-title { font-size: 1.5rem; color: var(--brand-teal); font-family: 'Lexend', sans-serif; margin: 0; }
+        .profile-result .result-title { font-size: 1.5rem; color: var(--brand-teal); font-family: 'Lexend', sans-serif; margin: 0; overflow-wrap: anywhere; }
         .profile-result .result-summary { color: var(--color-text-muted); font-style: italic; margin: 0.5rem 0; }
         .profile-result .result-match { font-size: 0.85rem; color: var(--color-text-dimmed); }
         .profile-result.complementary { border-top: 4px solid #fb923c; }
@@ -460,14 +464,18 @@
             align-items: center; justify-content: center; font-weight: 800;
             font-size: 1rem; flex-shrink: 0; font-family: 'Lexend', sans-serif;
         }
-        .top-profile-card[data-rank="1"] .rank-badge { background: linear-gradient(145deg, var(--brand-teal-2), var(--brand-teal-dark)); color: white; }
-        .top-profile-card[data-rank="2"] .rank-badge { background: linear-gradient(145deg, var(--brand-teal-light), var(--brand-teal-2)); color: white; }
+        .top-profile-card[data-rank="1"] .rank-badge { background: linear-gradient(145deg, var(--brand-teal-mid), var(--brand-teal-dark)); color: white; }
+        /* Rang 2 : aplat clair et texte foncé, le blanc sur teal clair ne passait pas AA */
+        .top-profile-card[data-rank="2"] .rank-badge { background: #ccfbf1; color: var(--brand-teal-dark); }
         .top-profile-card[data-rank="3"] .rank-badge { background: #e2e8f0; color: #475569; }
         .top-profile-icon { font-size: 2rem; flex-shrink: 0; }
         .top-profile-info { flex: 1; min-width: 0; }
         .top-profile-title {
             font-size: 1.15rem; font-weight: 700; color: var(--brand-teal);
             font-family: 'Lexend', sans-serif; margin: 0;
+            /* Les intitulés inclusifs (« Stabilisateur·rice ») sont insécables :
+               le point médian n'est pas une opportunité de coupure */
+            overflow-wrap: anywhere;
         }
         .top-profile-card[data-rank="1"] .top-profile-title { font-size: 1.3rem; }
         .concordance-row {
@@ -767,6 +775,7 @@
             font-size: 1.5rem;
             color: var(--color-text-primary);
             margin: 0.5rem 0;
+            overflow-wrap: anywhere;
         }
 
         .profile-summary {
@@ -824,7 +833,7 @@
         }
 
         .profile-tab.tab-active {
-            background: linear-gradient(145deg, var(--brand-teal-2), var(--brand-teal-mid));
+            background: linear-gradient(145deg, var(--brand-teal-mid), var(--brand-teal-dark));
             color: #ffffff;
             font-weight: 700;
             box-shadow: 2px 2px 6px rgba(13, 148, 136, 0.35), -1px -1px 3px rgba(255,255,255,0.3), inset 1px 1px 2px rgba(255,255,255,0.15);
@@ -989,11 +998,11 @@
         }
 
         .quiz-meta {
-            display: inline-flex; align-items: center; gap: 0.45rem;
+            display: flex; align-items: flex-start; gap: 0.45rem;
             font-size: 0.85rem; color: var(--color-text-dimmed); font-weight: 500;
-            margin: 0 0 0.5rem;
+            line-height: 1.5; margin: 0 0 0.5rem;
         }
-        .quiz-meta i { color: var(--brand-teal-2); }
+        .quiz-meta i { color: var(--brand-teal-2); margin-top: 0.2rem; flex-shrink: 0; }
 
         .quiz-progress { display: flex; align-items: center; gap: 0.85rem; margin: 0.5rem 0 1.75rem; }
         .quiz-progress-track {
@@ -1010,6 +1019,9 @@
             font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 0.82rem;
             color: var(--brand-teal-dark); white-space: nowrap; flex-shrink: 0;
         }
+        /* Échappatoire de l'étape complémentaire : en tête de section, avant les
+           situations, et non après douze écrans de défilement */
+        .stage2-skip { margin: 0 0 1.75rem; }
 
         .quiz-question-flash { animation: quizFlash 1.2s ease; }
         @keyframes quizFlash {
@@ -1055,8 +1067,9 @@
 
         /* Fond et flou hérités de .modal-overlay (styles.css + questionnaire-light.css) */
         .modal-overlay {
-            display: flex; align-items: center; justify-content: center;
+            display: flex; align-items: flex-start; justify-content: center;
             padding: 1.25rem;
+            overflow-y: auto;
         }
         .modal-overlay[hidden] { display: none; }
         .modal-card {
@@ -1064,6 +1077,12 @@
             width: 100%; max-width: 460px; text-align: center;
             box-shadow: 0 20px 50px rgba(0,0,0,0.28);
             animation: modalPop 0.28s cubic-bezier(0.34, 1.3, 0.64, 1);
+            /* margin auto : centrage vertical tant que la carte tient dans la hauteur
+               disponible, défilement au-delà (fenêtre basse, paysage, zoom 200 %) */
+            margin: auto;
+            max-height: calc(100vh - 2.5rem);
+            max-height: calc(100dvh - 2.5rem);
+            overflow-y: auto;
         }
         @keyframes modalPop {
             from { opacity: 0; transform: translateY(18px) scale(0.96); }
@@ -1143,26 +1162,143 @@
             background: rgba(13,124,114,0.10) !important;
         }
 
-        @media print {
-            .navigation-bar, .footer, .sticky-cta, .modal-overlay { display: none !important; }
-            body { background: white !important; }
-            body::before { display: none !important; }
-            .intro-card, .details-panel, .profile-card, .accordion-item,
-            .quiz-question, .top-profile-card, .result-tab-content, .quiz-pole-panel,
-            .axis-gauge-row, .profile-result {
-                background: white !important;
-                border: 1px solid #ccc !important;
-                color: black !important;
+        /* Indicateur de focus : #0369a1 (6,4:1 sur les fonds clairs de la page),
+           contre 2,4 à 2,8:1 pour le bleu par défaut de styles.css */
+        body.light-questionnaire button:focus-visible,
+        body.light-questionnaire a:focus-visible,
+        body.light-questionnaire summary:focus-visible,
+        body.light-questionnaire input:focus-visible,
+        body.light-questionnaire [role="button"]:focus-visible,
+        body.light-questionnaire [tabindex]:focus-visible {
+            outline: 2px solid #0369a1;
+            outline-offset: 2px;
+        }
+
+        /* « Professionnels » dépasse la boîte du titre sous 400 px et se fait
+           rogner par le bord de l'écran */
+        .navigation-bar .nav-title { overflow-wrap: anywhere; }
+
+        /* La barre de navigation est collante : sans cette réserve, scrollIntoView
+           cale les titres visés sous elle (158 px de haut à 360 px de large) */
+        #quiz, #quiz-stage2, #quiz-results, #explorer-details, #details,
+        .quiz-question, .details-panel {
+            scroll-margin-top: 6rem;
+        }
+        @media (max-width: 768px) {
+            #quiz, #quiz-stage2, #quiz-results, #explorer-details, #details,
+            .quiz-question, .details-panel {
+                scroll-margin-top: 10.5rem;
             }
-            h1, h2, h3 { color: var(--brand-teal-2) !important; }
-            p { color: #333 !important; }
-            .quiz-question, .top-profile-card, .result-tab-content, .quiz-pole-panel,
-            .axis-gauge-row, .profile-result, .tabs-container, .result-tabs,
-            .accordion-item, .intro-card, .details-panel, .profile-card { box-shadow: none !important; }
-            details > *:not(summary) { display: block !important; }
-            .top-profile-details-body, #science-details, #binome-detail,
-            .references-list { display: block !important; }
-            .profile-content[hidden] { display: block !important; }
+        }
+
+        /* ========================================
+           Impression : compléments propres à cette page.
+           Le format de page, les tokens papier, le masquage du chrome partagé,
+           le dépliage générique, les liens et le pied de page vivent dans le
+           bloc @media print de css/styles.css. Ne rien y dupliquer.
+           ======================================== */
+        @media print {
+            /* Ombres écrites en dur dans cette page : le remapping de tokens du
+               bloc partagé ne les atteint pas, et elles sortent en aplats gris */
+            *, *::before, *::after { box-shadow: none !important; }
+
+            body.has-sticky-cta { padding-bottom: 0 !important; }
+            .page-wrapper { min-height: 0 !important; }
+
+            /* Contrôles propres à la page : les contenus qu'ils déplient sont
+               déjà ouverts sur la feuille */
+            .quiz-progress,
+            .start-cta,
+            .result-actions,
+            .top-profile-details-toggle,
+            .explore-binomes,
+            .references-toggle,
+            .footer-logo,
+            .quiz-dual-separator,
+            .details-placeholder,
+            .stage2-skip,
+            .accordion-header .icon {
+                display: none !important;
+            }
+
+            /* Les notes méthodologiques sont dépliées par un bouton. Sans cette
+               règle, le style inline display:none les retirerait de la feuille. */
+            #science-details { display: block !important; }
+
+            /* Ce bouton est aussi le seul titre des notes qu'il ouvre : sans lui,
+               une dizaine d'encadrés arrivent sur le papier sans intitulé. On
+               retire l'affordance de clic, jamais le texte. */
+            .science-toggle-btn {
+                display: block !important;
+                width: auto !important;
+                cursor: auto !important;
+                background: none !important;
+                border: none !important;
+                border-bottom: 0.5pt solid var(--print-rule) !important;
+                border-radius: 0 !important;
+                padding: 0 0 3pt !important;
+                margin: 10pt 0 6pt !important;
+                color: var(--print-accent-readable) !important;
+                font-size: 12.5pt !important;
+                font-weight: 700 !important;
+            }
+            #science-toggle-icon { display: none !important; }
+
+            /* Résumés dépliables : sur papier ils ne commandent plus rien, mais
+               ils restent le seul titre des sections qu'ils ouvrent. On retire
+               l'affordance de clic et le fond de bouton, jamais le texte. */
+            #details-axes > summary,
+            #explorer-details > .explorer-summary {
+                cursor: auto !important;
+                background: none !important;
+                border: none !important;
+                border-bottom: 0.5pt solid var(--print-rule) !important;
+                border-radius: 0 !important;
+                padding: 0 0 3pt !important;
+                margin: 10pt 0 6pt !important;
+                color: var(--print-accent-readable) !important;
+                font-size: 12.5pt !important;
+            }
+
+            /* « Imprimer mon profil » imprime tout le document. Une fois les
+               résultats affichés, ni les 8 fiches de l'explorateur ni les notes
+               méthodologiques ne font partie du profil de la personne, et elles
+               occuperaient plusieurs pages AVANT lui. L'avertissement court
+               .start-caveat et le rappel #result-disclaimer restent, eux, sur la
+               feuille : une copie ne circule jamais sans ses réserves. */
+            body.results-shown #explorer-details,
+            body.results-shown #science-details,
+            body.results-shown .science-toggle-btn { display: none !important; }
+
+            .page-header { text-align: left; margin-bottom: 10pt; }
+            .footer-text p { font-size: 8.5pt; }
+            .details-panel { min-height: 0 !important; }
+
+            /* Panneaux d'onglets : tous imprimés à la suite, chacun sous son
+               libellé (data-print-label, mis en forme par le bloc partagé) */
+            .result-tab-content {
+                background: #ffffff !important;
+                border: 0.5pt solid #cbd5e1 !important;
+                border-radius: 4pt !important;
+                min-height: 0 !important;
+                padding: 6pt 8pt !important;
+            }
+
+            /* Cartes de profil et jauges d'axes : ni aplaties ni décolorées,
+               ce sont elles qui portent le résultat. Seul l'espacement est
+               resserré. */
+            .top-profile-card, .axis-gauge-row, .science-note, .profile-result {
+                padding: 8pt 10pt !important;
+                margin-bottom: 8pt !important;
+            }
+
+            /* Sauts de page : classes propres à cette page */
+            .top-profile-card, .profile-card, .axis-gauge-row, .result-tab-content,
+            .science-note, .quiz-question, .quiz-pole-panel, .profile-result,
+            .protoB-tendances, .axis-gauge-note {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
     </style>
     <style id="result-styles">
@@ -1178,6 +1314,24 @@
             font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 0.9rem;
             color: var(--brand-teal); min-width: auto; white-space: nowrap;
         }
+
+        /* Profils qu'on ne peut pas départager : le codage visuel doit dire la même
+           chose que le message d'avertissement, donc aucune hiérarchie entre eux */
+        .top-profile-card.is-tied,
+        .top-profile-card.is-tied[data-rank="1"],
+        .top-profile-card.is-tied[data-rank="2"],
+        .top-profile-card.is-tied[data-rank="3"] {
+            border-color: rgba(13, 148, 136, 0.4);
+            border-width: 2px;
+        }
+        .top-profile-card.is-tied .rank-badge { background: rgba(13, 148, 136, 0.15); color: var(--brand-teal-dark); font-size: 1.1rem; }
+        .top-profile-card.is-tied[data-rank="1"] .top-profile-title { font-size: 1.15rem; }
+        /* Aplat de marque plutôt que dégradé : l'absence de hiérarchie se lit dans
+           le rang identique et le libellé, pas dans une couleur dévaluée. Le gris
+           faisait passer pour secondaires des profils déclarés équivalents, et le
+           cas est fréquent puisque la mesure départage rarement. */
+        .top-profile-card.is-tied .concordance-fill { background: var(--brand-teal-2); }
+        .top-profile-card.is-tied[data-rank="1"] .concordance-pct { font-size: 1rem; color: var(--brand-teal); }
 
         .profiles-details { margin-top: 1.5rem; }
         .profiles-details > summary {
@@ -1217,7 +1371,7 @@
             display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.15s ease;
         }
         .binome-chip:hover { border-color: var(--brand-teal-2); color: var(--brand-teal); }
-        .binome-chip.chip-active { background: linear-gradient(145deg, var(--brand-teal-2), var(--brand-teal-mid)); color: #fff; border-color: transparent; }
+        .binome-chip.chip-active { background: linear-gradient(145deg, var(--brand-teal-mid), var(--brand-teal-dark)); color: #fff; border-color: transparent; }
         .axis-gauge-row {
             background: #f8fafc; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
             box-shadow: 6px 6px 14px rgba(0,0,0,0.06), -6px -6px 14px rgba(255,255,255,0.85);
@@ -1229,7 +1383,7 @@
             font-family: 'Lexend',sans-serif; font-weight: 800; font-size: 0.8rem;
             background: #e2e8f0; color: #475569;
         }
-        .axis-gauge-title { font-family: 'Lexend',sans-serif; font-weight: 700; font-size: 1rem; color: #334155; }
+        .axis-gauge-title { font-family: 'Lexend',sans-serif; font-weight: 700; font-size: 1rem; color: #334155; overflow-wrap: anywhere; }
         .axis-gauge-tag {
             margin-left: auto; font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 999px;
         }
@@ -1240,7 +1394,7 @@
         .axis-gauge-tag.band-eq { background: rgba(100,116,139,0.15); color: #475569; }
         .axis-gauge-tag.band-1  { background: rgba(13,148,136,0.12); color: var(--brand-teal-deep); }
         .axis-gauge-tag.band-2  { background: rgba(13,148,136,0.2);  color: var(--brand-teal-deep); }
-        .axis-gauge-tag.band-3  { background: linear-gradient(145deg,var(--brand-teal-2),var(--brand-teal-mid)); color: #fff; }
+        .axis-gauge-tag.band-3  { background: linear-gradient(145deg,var(--brand-teal-mid),var(--brand-teal-dark)); color: #fff; }
         .axis-gauge-scale { display: grid; grid-template-columns: minmax(90px,1fr) 2.4fr minmax(90px,1fr); align-items: center; gap: 0.75rem; }
         .axis-pole { font-size: 0.82rem; font-weight: 600; line-height: 1.2; }
         .axis-pole-a { color: var(--brand-teal-deep); text-align: right; }
@@ -1278,8 +1432,16 @@
         }
         .protoB-tendances strong { color: var(--brand-teal); }
         @media (max-width: 600px) {
-            .axis-gauge-scale { grid-template-columns: 1fr; gap: 0.4rem; }
-            .axis-pole-a, .axis-pole-b { text-align: center; }
+            /* La piste reste horizontale : les libellés restent donc alignés sur
+               l'extrémité de piste qu'ils désignent, plutôt qu'empilés au centre */
+            .axis-gauge-scale {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas: 'poleA poleB' 'track track';
+                gap: 0.4rem 0.75rem;
+            }
+            .axis-pole-a { grid-area: poleA; text-align: left; }
+            .axis-pole-b { grid-area: poleB; text-align: right; }
+            .axis-gauge-track { grid-area: track; }
             .axis-gauge-tag { margin-left: 0; }
         }
     </style>
@@ -1300,7 +1462,7 @@
         <span class="badge badge-guides">Guides</span>
     </nav>
 
-    <div class="main-container">
+    <main class="main-container">
 
         <header class="page-header">
             <h1>Explorateur des Profils Professionnels</h1>
@@ -1394,7 +1556,8 @@
             <h2 id="quiz-heading" tabindex="-1"><i class="fas fa-compass"></i> Découvrez votre profil</h2>
             <p class="quiz-meta"><i class="fas fa-plus-circle" aria-hidden="true"></i> Quelques situations de plus vous seront proposées à la fin, uniquement là où vos réponses n'auront pas permis de conclure</p>
             <div class="quiz-global-instruction">
-                <i class="fas fa-info-circle"></i> Pour chaque situation, notez <strong>les deux propositions séparément</strong> : elles ne s'opposent pas. Vous pouvez vous reconnaître fortement dans les deux, ou dans aucune. Les deux notes sont attendues pour que la situation soit comptée comme remplie.
+                <i class="fas fa-info-circle"></i>
+                <span>Pour chaque situation, notez <strong>les deux propositions séparément</strong> : elles ne s'opposent pas. Vous pouvez vous reconnaître fortement dans les deux, ou dans aucune. Les deux notes sont attendues pour que la situation soit comptée comme remplie.</span>
             </div>
             <div id="quiz-progress" class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-label="Progression du questionnaire">
                 <div class="quiz-progress-track"><div id="quiz-progress-fill" class="quiz-progress-fill"></div></div>
@@ -1411,19 +1574,24 @@
             <h2 id="stage2-heading" tabindex="-1"><i class="fas fa-plus-circle"></i> Quelques situations de plus</h2>
             <p id="stage2-intro" class="quiz-meta"></p>
             <div class="quiz-global-instruction">
-                <i class="fas fa-info-circle"></i> Même principe : notez les deux propositions séparément.
+                <i class="fas fa-info-circle"></i>
+                <span>Même principe : notez les deux propositions séparément.</span>
             </div>
+            <div id="stage2-progress" class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label="Progression des situations complémentaires">
+                <div class="quiz-progress-track"><div id="stage2-progress-fill" class="quiz-progress-fill"></div></div>
+                <span id="stage2-progress-label" class="quiz-progress-label">0 / 0 situations complètes</span>
+            </div>
+            <button type="button" class="btn-result-secondary stage2-skip" onclick="skipStage2()">
+                <i class="fas fa-forward" aria-hidden="true"></i> Ignorer ces situations et voir mes résultats
+            </button>
             <div id="stage2-questions"></div>
             <button class="btn-quiz-submit" id="stage2-submit" onclick="submitStage2()" disabled>
                 <i class="fas fa-star" aria-hidden="true"></i> Voir mes résultats
             </button>
             <p id="stage2-hint" style="text-align:center; font-size:0.85rem; color: var(--color-text-dimmed); margin-top:0.5rem;"></p>
-            <button type="button" class="btn-result-secondary" style="margin: 0.85rem auto 0; display: flex;" onclick="skipStage2()">
-                Passer et voir mes résultats tels quels
-            </button>
         </section>
 
-        <section id="quiz-results" class="intro-card" style="display: none;" aria-live="polite">
+        <section id="quiz-results" class="intro-card" style="display: none;">
             <h2 id="results-heading" tabindex="-1"><i class="fas fa-star" aria-hidden="true"></i> Votre profil cognitif</h2>
 
             <div id="result-headline" class="result-headline"></div>
@@ -1443,7 +1611,7 @@
                     <div class="chart-container" style="max-width: 450px; margin: 2rem auto 0;" role="img" aria-label="Graphique radar de vos affinités avec les 8 profils">
                         <canvas id="userChart" aria-hidden="true"></canvas>
                     </div>
-                    <div id="userChart-alt" class="sr-only" aria-live="polite"></div>
+                    <div id="userChart-alt" class="sr-only"></div>
                 </div>
             </details>
 
@@ -1452,6 +1620,9 @@
                     <i class="fas fa-download" aria-hidden="true"></i> Exporter / partager mon profil
                 </button>
                 <div class="result-actions-secondary">
+                    <button class="btn-result-secondary" onclick="printProfile()">
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer mon profil
+                    </button>
                     <button class="btn-result-secondary" onclick="openExplorer()">
                         <i class="fas fa-book-open" aria-hidden="true"></i> Voir les 8 profils
                     </button>
@@ -1472,9 +1643,9 @@
 
         <details id="explorer-details" class="explorer-details">
             <summary class="explorer-summary"><i class="fas fa-users-viewfinder" aria-hidden="true"></i> À quoi ressemblent les autres profils ?</summary>
-            <main class="main-grid">
+            <div class="main-grid">
                 <aside class="sidebar">
-                    <h2 class="sidebar-title">Les 8 profils, par paires opposées</h2>
+                    <h3 class="sidebar-title">Les 8 profils, par paires opposées</h3>
                     <p class="sidebar-hint">Chaque paire réunit deux façons de faire qui s'opposent. Choisissez-en une pour comparer.</p>
                     <div id="axes-accordion" class="accordion-container">
                     </div>
@@ -1488,10 +1659,10 @@
                     </div>
                     <div id="axis-details-container" class="axis-details-container"></div>
                 </section>
-            </main>
+            </div>
         </details>
 
-    </div>
+    </main>
 
     <div id="quiz-done-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="quiz-done-title" aria-describedby="quiz-done-text" hidden>
         <div class="modal-card">
@@ -1859,6 +2030,11 @@
             const complete = remaining <= 0;
             const plural = remaining > 1 ? 's' : '';
 
+            // Les axes indécis dépendent des réponses : les réévaluer ici, à
+            // chaque modification, garde le libellé du bouton et l'aiguillage
+            // d'accord avec l'état réel, y compris après une réponse changée.
+            if (complete) pendingAxes = inconclusiveAxes(computeScores().axisStats);
+
             const fill = document.getElementById('quiz-progress-fill');
             const progressLabel = document.getElementById('quiz-progress-label');
             const progress = document.getElementById('quiz-progress');
@@ -1866,13 +2042,24 @@
             if (progressLabel) progressLabel.textContent = `${n} / ${TOTAL_QUESTIONS} situations complètes`;
             if (progress) progress.setAttribute('aria-valuenow', String(n));
 
+            // Le bouton annonce ce qu'il fait réellement : quand des axes restent
+            // indécis, il mène à des situations supplémentaires, pas aux résultats.
+            const extra = complete && pendingAxes.length ? pendingAxes.length * 2 : 0;
+            const goLabel = extra ? `Continuer : ${extra} situations de plus` : 'Découvrir mon profil';
+            const goIcon = extra ? 'fa-plus-circle' : 'fa-star';
+
             const btn = document.getElementById('quiz-submit');
             const hint = document.getElementById('quiz-submit-hint');
             if (btn) {
                 btn.disabled = !complete;
                 btn.classList.toggle('is-ready-pulse', complete);
+                btn.innerHTML = `<i class="fas ${goIcon}" aria-hidden="true"></i> ${goLabel}`;
             }
-            if (hint) hint.textContent = complete ? '' : `Encore ${remaining} situation${plural} à compléter (les deux propositions doivent être notées).`;
+            if (hint) {
+                if (!complete) hint.textContent = `Encore ${remaining} situation${plural} à compléter (les deux propositions doivent être notées).`;
+                else if (extra) hint.textContent = `Sur ${pendingAxes.length} axe${pendingAxes.length > 1 ? 's' : ''}, vos réponses ne penchent ni d'un côté ni de l'autre : ${extra} situations de plus permettraient de trancher.`;
+                else hint.textContent = '';
+            }
 
             const stickyBtn = document.getElementById('quiz-submit-sticky');
             const stickyCount = document.getElementById('sticky-count');
@@ -1880,10 +2067,10 @@
             if (stickyBtn) {
                 stickyBtn.classList.toggle('is-ready', complete);
                 stickyBtn.innerHTML = complete
-                    ? '<i class="fas fa-star" aria-hidden="true"></i> Découvrir mon profil'
+                    ? `<i class="fas ${goIcon}" aria-hidden="true"></i> ${goLabel}`
                     : `Il reste ${remaining} situation${plural} <i class="fas fa-arrow-down" aria-hidden="true"></i>`;
                 stickyBtn.setAttribute('aria-label', complete
-                    ? 'Découvrir mon profil'
+                    ? goLabel
                     : `Il reste ${remaining} situation${plural} à renseigner, aller à la suivante`);
             }
 
@@ -1929,15 +2116,21 @@
             const show = stickyState.quizInView && !stickyState.resultsShown && (complete || !stickyState.btnInView);
             bar.classList.toggle('visible', show);
             document.body.classList.toggle('has-sticky-cta', show);
+            // La barre n'est que translatée hors écran : sans cela son bouton
+            // reste atteignable au clavier alors qu'il est invisible
+            bar.inert = !show;
+            bar.setAttribute('aria-hidden', String(!show));
         }
 
         function openDoneModal() {
             const modal = document.getElementById('quiz-done-modal');
             if (!modal || !modal.hidden || stickyState.resultsShown) return;
 
-            // Les axes non conclusifs sont repérés avant d'annoncer les résultats,
-            // pour ne pas promettre un résultat qu'on va devoir nuancer ensuite.
-            pendingAxes = inconclusiveAxes(computeScores().axisStats);
+            // Réévalue pendingAxes et remet à jour les boutons de validation :
+            // leur libellé suit l'aiguillage réel, il reste donc juste même si
+            // cette modale est fermée sans être relue.
+            updateSubmitState();
+
             const nQ = pendingAxes.length * 2;
             const plurAxe = pendingAxes.length > 1 ? 's' : '';
 
@@ -1947,7 +2140,7 @@
             const secondary = document.getElementById('quiz-done-secondary');
 
             if (pendingAxes.length) {
-                const noms = pendingAxes.map(i => `« ${profilsData.axes[i].title} »`).join(' et ');
+                const noms = listFr(pendingAxes.map(i => `« ${profilsData.axes[i].title} »`));
                 title.textContent = 'Presque terminé';
                 text.innerHTML = `Sur ${pendingAxes.length} axe${plurAxe} (${noms}), vos réponses ne penchent pour l'instant ni d'un côté ni de l'autre. <strong>${nQ} situations de plus</strong> permettraient de trancher.`;
                 primary.innerHTML = `<i class="fas fa-plus-circle" aria-hidden="true"></i> Répondre à ${nQ} situations de plus`;
@@ -1991,7 +2184,6 @@
         // résultats sinon.
         function goAfterCore() {
             if (countAnswered() < TOTAL_QUESTIONS) return;
-            if (!pendingAxes.length) pendingAxes = inconclusiveAxes(computeScores().axisStats);
             if (pendingAxes.length) showStage2();
             else submitQuiz();
         }
@@ -2035,7 +2227,7 @@
                 ${q.hint ? `<p class="quiz-hint"><i class="fas fa-lightbulb" aria-hidden="true"></i> ${q.hint}</p>` : ''}
                 <div class="quiz-dual-container">
                     ${renderPole('poleA', q.poleA, 'pole-a')}
-                    <div class="quiz-dual-separator">ET</div>
+                    <div class="quiz-dual-separator">ET aussi, pour la même situation</div>
                     ${renderPole('poleB', q.poleB, 'pole-b')}
                 </div>
             </fieldset>`;
@@ -2104,7 +2296,7 @@
             });
 
             const plurAxe = pendingAxes.length > 1 ? 's' : '';
-            const noms = pendingAxes.map(i => `« ${profilsData.axes[i].title} »`).join(' et ');
+            const noms = listFr(pendingAxes.map(i => `« ${profilsData.axes[i].title} »`));
             document.getElementById('stage2-intro').innerHTML =
                 `<i class="fas fa-info-circle" aria-hidden="true"></i> ${indexes.length} situations, environ 1 minute. Sur ${pendingAxes.length} axe${plurAxe} (${noms}), vos réponses ne penchent pour l'instant ni d'un côté ni de l'autre : ces situations supplémentaires servent à savoir s'il s'agit d'un réel équilibre ou d'un manque de précision de la mesure.`;
 
@@ -2140,6 +2332,17 @@
             if (hint) hint.textContent = remaining > 0
                 ? `Encore ${remaining} situation${remaining > 1 ? 's' : ''} à compléter.`
                 : '';
+
+            const fill = document.getElementById('stage2-progress-fill');
+            const label = document.getElementById('stage2-progress-label');
+            const progress = document.getElementById('stage2-progress');
+            const pct = indexes.length ? Math.round((done / indexes.length) * 100) : 0;
+            if (fill) fill.style.width = pct + '%';
+            if (label) label.textContent = `${done} / ${indexes.length} situations complètes`;
+            if (progress) {
+                progress.setAttribute('aria-valuemax', String(indexes.length));
+                progress.setAttribute('aria-valuenow', String(done));
+            }
         }
 
         function submitStage2() {
@@ -2151,7 +2354,13 @@
         function skipStage2() {
             // Les réponses partielles de l'étape complémentaire sont écartées :
             // on ne mélange pas des axes mesurés sur 5 situations et d'autres sur 6.
-            stage2Indexes().forEach(i => { reserveAnswers[i] = { poleA: null, poleB: null }; });
+            const indexes = stage2Indexes();
+            const done = indexes.filter(i => reserveAnswers[i].poleA !== null && reserveAnswers[i].poleB !== null).length;
+            if (done > 0 && !window.confirm(
+                `Vous avez renseigné ${done} situation${done > 1 ? 's' : ''} sur ${indexes.length}. Elles seront abandonnées et les résultats seront calculés sur les ${TOTAL_QUESTIONS} premières situations. Continuer ?`)) {
+                return;
+            }
+            indexes.forEach(i => { reserveAnswers[i] = { poleA: null, poleB: null }; });
             document.getElementById('quiz-stage2').style.display = 'none';
             submitQuiz();
         }
@@ -2437,6 +2646,8 @@
 
         const fr1 = (x) => x.toFixed(1).replace('.', ',');
         const fr2 = (x) => x.toFixed(2).replace('.', ',');
+        // Énumération française : virgules entre les premiers éléments, « et » devant le dernier
+        const listFr = (xs) => xs.length < 2 ? (xs[0] || '') : xs.slice(0, -1).join(', ') + ' et ' + xs[xs.length - 1];
 
         // Position d'un profil par rapport à sa propre moyenne, en points de l'échelle.
         // Les seuils suivent la précision réellement atteinte : un écart n'est qualifié
@@ -2456,8 +2667,7 @@
             currentScores = scores;
             currentTopRanked = ranked;
 
-            const profileOrder = ['plongeur', 'explorateur', 'architecte', 'navigateur', 'pilote', 'catalyseur', 'pionnier', 'stabilisateur'];
-            const userData = profileOrder.map(id => poleMeans[id]); // notes moyennes, 0 à 5
+            const userData = profileIds.map(id => poleMeans[id]); // notes moyennes, 0 à 5
 
             // On affiche les 3 premiers, en veillant à ne couper ni un groupe d'ex aequo
             // ni le groupe de tête : tout profil qu'on ne peut pas exclure de la première
@@ -2479,6 +2689,9 @@
             resultsEl.style.display = 'block';
             resultsEl.classList.add('fade-in');
             stickyState.resultsShown = true;
+            // Repère pour l'impression : la feuille porte alors le profil de la
+            // personne, pas le catalogue des 8 profils
+            document.body.classList.add('results-shown');
             refreshStickyVisibility();
 
             // Messages contextuels, appuyés sur les tests décrits dans la note méthodologique
@@ -2512,10 +2725,18 @@
                 const rank = entry.rank;
                 const band = relativeBand(entry.deviation, spread, scores);
                 const signedDev = (entry.deviation >= 0 ? '+' : '−') + fr2(Math.abs(entry.deviation));
+                // Un profil qu'on ne peut pas départager ne porte ni numéro de rang
+                // ni mise en avant : le visuel doit dire la même chose que le texte
+                const tied = !differentiated || (bestSubset.length > 1 && bestSubset.includes(entry.id));
+                // Un aria-label sur un span sans rôle n'est pas restitué : le signe
+                // est masqué et doublé d'un texte réservé aux lecteurs d'écran
+                const badge = tied
+                    ? '<span class="rank-badge"><span aria-hidden="true">=</span><span class="sr-only">À égalité</span></span>'
+                    : `<span class="rank-badge">${rank}</span>`;
                 topCardsHtml += `
-                <div class="top-profile-card" data-rank="${rank}">
+                <div class="top-profile-card${tied ? ' is-tied' : ''}" data-rank="${rank}">
                     <div class="top-profile-header">
-                        <span class="rank-badge">${rank}</span>
+                        ${badge}
                         <span class="top-profile-icon" aria-hidden="true">${profile.icon}</span>
                         <div class="top-profile-info">
                             <h3 class="top-profile-title" aria-label="${spokenTitle(profile.title)}">${profile.title}</h3>
@@ -2535,12 +2756,9 @@
                     </button>
                     <div class="top-profile-details-body">
                         <div class="result-tabs" role="tablist" aria-label="Détails de ${profile.title}">
-                            <button role="tab" id="rtab-${entry.id}-fonctionnement" aria-controls="result-tab-content-${entry.id}" class="profile-tab result-tab tab-active" data-profile-id="${entry.id}" data-result-tab="fonctionnement" aria-selected="true" tabindex="0">Fonctionnement</button>
-                            <button role="tab" id="rtab-${entry.id}-forces" aria-controls="result-tab-content-${entry.id}" class="profile-tab result-tab tab-inactive" data-profile-id="${entry.id}" data-result-tab="forces" aria-selected="false" tabindex="-1">Forces</button>
-                            <button role="tab" id="rtab-${entry.id}-limites" aria-controls="result-tab-content-${entry.id}" class="profile-tab result-tab tab-inactive" data-profile-id="${entry.id}" data-result-tab="limites" aria-selected="false" tabindex="-1">Limites</button>
-                            <button role="tab" id="rtab-${entry.id}-leviers" aria-controls="result-tab-content-${entry.id}" class="profile-tab result-tab tab-inactive" data-profile-id="${entry.id}" data-result-tab="leviers" aria-selected="false" tabindex="-1">Leviers</button>
+                            ${RESULT_TABS.map((t, i) => `<button role="tab" id="rtab-${entry.id}-${t.key}" aria-controls="result-panel-${entry.id}-${t.key}" class="profile-tab result-tab ${i === 0 ? 'tab-active' : 'tab-inactive'}" data-profile-id="${entry.id}" data-result-tab="${t.key}" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}">${t.label}</button>`).join('')}
                         </div>
-                        <div class="result-tab-content" id="result-tab-content-${entry.id}" role="tabpanel" aria-labelledby="rtab-${entry.id}-fonctionnement" tabindex="0">${profile.enriched.fonctionnement}</div>
+                        ${RESULT_TABS.map((t, i) => `<div class="result-tab-content" id="result-panel-${entry.id}-${t.key}" role="tabpanel" aria-labelledby="rtab-${entry.id}-${t.key}" data-result-tab="${t.key}" data-print-label="${t.label}" tabindex="0"${i === 0 ? '' : ' hidden'}>${profile.enriched[t.key]}</div>`).join('')}
                     </div>
                 </div>`;
             });
@@ -2657,15 +2875,17 @@
             btn.classList.remove('tab-inactive');
             btn.setAttribute('aria-selected', 'true');
             btn.setAttribute('tabindex', '0');
-            const profileId = btn.dataset.profileId;
+            // Tous les panneaux restent dans le DOM, l'inactif porte hidden :
+            // c'est ce qui permet de les imprimer tous à la suite
             const tabKey = btn.dataset.resultTab;
-            const content = profilsData.profiles[profileId].enriched[tabKey];
-            const el = card.querySelector('.result-tab-content');
-            el.innerHTML = content;
-            el.setAttribute('aria-labelledby', btn.id);
-            el.classList.remove('fade-in');
-            void el.offsetWidth;
-            el.classList.add('fade-in');
+            card.querySelectorAll('.result-tab-content').forEach(panel => {
+                const active = panel.dataset.resultTab === tabKey;
+                panel.hidden = !active;
+                if (!active) return;
+                panel.classList.remove('fade-in');
+                void panel.offsetWidth;
+                panel.classList.add('fade-in');
+            });
         }
 
         function resetQuiz() {
@@ -2681,6 +2901,7 @@
             document.getElementById('quiz-stage2').style.display = 'none';
             document.getElementById('quiz').style.display = 'block';
             stickyState.resultsShown = false;
+            document.body.classList.remove('results-shown');
             refreshStickyVisibility();
             renderQuiz();
             document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
@@ -2737,10 +2958,56 @@
             return y + lineHeight;
         }
 
-        function exportResults() {
-            if (!currentTopRanked || !userChartInstance) return;
+        // ===== Impression =====
+        // Le bloc @media print fait l'essentiel du travail et se désapplique seul.
+        // Ce qui suit ne traite que ce que le CSS ne peut pas faire : l'attribut
+        // open d'un <details>, et le redimensionnement du graphique, que Chart.js
+        // effectue de façon asynchrone alors que window.print() est synchrone.
+        // Les détails des cartes de profil sont dépliés par le bloc partagé.
+        const printState = { prepared: false, axesWasOpen: false };
+
+        function preparePrintProfile() {
+            if (printState.prepared) return;
+            printState.prepared = true;
+
             const axesDetails = document.getElementById('details-axes');
-            if (axesDetails && !axesDetails.open) { axesDetails.open = true; userChartInstance.resize(); }
+            printState.axesWasOpen = axesDetails ? axesDetails.open : true;
+            if (axesDetails) axesDetails.open = true;
+
+            // update('none') redessine sans animation, sans toucher aux options
+            if (userChartInstance) {
+                userChartInstance.resize();
+                userChartInstance.update('none');
+            }
+        }
+
+        function restorePrintProfile() {
+            if (!printState.prepared) return;
+            printState.prepared = false;
+            const axesDetails = document.getElementById('details-axes');
+            if (axesDetails && !printState.axesWasOpen) axesDetails.open = false;
+            if (userChartInstance) userChartInstance.resize();
+        }
+
+        window.addEventListener('beforeprint', preparePrintProfile);
+        window.addEventListener('afterprint', restorePrintProfile);
+
+        function printProfile() {
+            preparePrintProfile();
+            window.print();
+            // Tous les navigateurs n'émettent pas afterprint. La garde
+            // printState.prepared écarte la seconde restauration si l'événement
+            // arrive quand même.
+            restorePrintProfile();
+        }
+
+        function exportResults() {
+            if (!currentTopRanked) return;
+            const axesDetails = document.getElementById('details-axes');
+            if (axesDetails && !axesDetails.open) {
+                axesDetails.open = true;
+                if (userChartInstance) userChartInstance.resize();
+            }
             const top3 = currentTopRanked.slice(0, 3);
             const topProfile = profilsData.profiles[top3[0].id];
             const topAxis = profilsData.axes.find(a => a.profiles.includes(top3[0].id));
@@ -2769,11 +3036,13 @@
             ctx.textAlign = 'center';
             ctx.fillText('Mon Profil Cognitif Professionnel', 400, 45);
 
-            // Graphique radar
-            const chartCanvas = document.getElementById('userChart');
-            ctx.drawImage(chartCanvas, 125, 60, 550, 380);
-
-            let nextY = 470;
+            // Graphique radar : absent si le script vendorisé n'a pas pu être chargé.
+            // Le reste de l'image ne dépend pas de Chart.js, l'export reste utile.
+            let nextY = 100;
+            if (userChartInstance) {
+                ctx.drawImage(document.getElementById('userChart'), 125, 60, 550, 380);
+                nextY = 470;
+            }
 
             // Top 3 profiles
             ctx.textAlign = 'center';
@@ -2840,7 +3109,7 @@
             ctx.font = '13px sans-serif';
             ctx.textAlign = 'left';
             const labels = profileLabels;
-            const userData = userChartInstance.data.datasets[0].data;
+            const userData = profileIds.map(id => Math.round(currentScores.poleMeans[id] * 100) / 100);
             const col1X = 120, col2X = 450;
             for (let i = 0; i < 8; i++) {
                 const x = i < 4 ? col1X : col2X;
@@ -2887,6 +3156,14 @@
         let axisChartInstance = null;
         const chartLabels = ['Rigueur', 'Créativité', 'Planification', 'Agilité', 'Focus Tâche', 'Focus Relation', 'Adaptabilité', 'Stabilité'];
         const profileLabels = ['Plongeur', 'Explorateur', 'Architecte', 'Navigateur', 'Pilote', 'Catalyseur', 'Pionnier', 'Stabilisateur'];
+        // Même ordre que profileLabels : sert au radar, à l'export et au repli sans graphique
+        const profileIds = ['plongeur', 'explorateur', 'architecte', 'navigateur', 'pilote', 'catalyseur', 'pionnier', 'stabilisateur'];
+        const RESULT_TABS = [
+            { key: 'fonctionnement', label: 'Fonctionnement' },
+            { key: 'forces', label: 'Forces' },
+            { key: 'limites', label: 'Limites' },
+            { key: 'leviers', label: 'Leviers' }
+        ];
 
         function pairKey(a, b) { return [a, b].sort().join('|'); }
         function getComplementarity(a, b) { return complementarity[pairKey(a, b)] || null; }
@@ -3009,7 +3286,7 @@
             `;
 
             initializeChart(profile1, profile2);
-            setupTabListeners();
+            setupTabListeners(detailsContainer);
             hideDecorativeIcons(detailsContainer);
             if (window.innerWidth < 1024) {
                  document.getElementById('details').scrollIntoView({ behavior: 'smooth' });
@@ -3042,7 +3319,7 @@
                     </div>
                     <div class="profile-content-wrapper">
                         ${Object.entries(profile.details).map(([key, value], index) => `
-                            <div id="panel-${profileId}-${key}" role="tabpanel" aria-labelledby="tab-${profileId}-${key}" class="profile-content ${index === 0 ? 'active' : ''}" ${index !== 0 ? 'hidden' : ''}>
+                            <div id="panel-${profileId}-${key}" role="tabpanel" aria-labelledby="tab-${profileId}-${key}" class="profile-content ${index === 0 ? 'active' : ''}" data-print-label="${key.charAt(0).toUpperCase() + key.slice(1)}" ${index !== 0 ? 'hidden' : ''}>
                                 <p>${value}</p>
                             </div>
                         `).join('')}
@@ -3051,8 +3328,11 @@
             `;
         }
 
-        function setupTabListeners() {
-            document.querySelectorAll('.profile-tab').forEach(tab => {
+        // Portée limitée au conteneur qui vient d'être rendu : les onglets de
+        // l'écran de résultats portent aussi .profile-tab et n'ont pas de
+        // dataset.profile, ils recevaient donc un gestionnaire en erreur.
+        function setupTabListeners(root) {
+            root.querySelectorAll('.profile-tab').forEach(tab => {
                 tab.addEventListener('click', (e) => {
                     activateProfileTab(e.currentTarget);
                 });
@@ -3103,6 +3383,7 @@
                 content.setAttribute('hidden', '');
             });
             const panel = document.getElementById(`panel-${profileId}-${tabKey}`);
+            if (!panel) return;
             panel.classList.add('active');
             panel.removeAttribute('hidden');
         }
@@ -3256,14 +3537,20 @@
         }
 
         function updateBinomePanel() {
-            document.getElementById('binome-panel').innerHTML = binomeFieldValue(binomeTab);
+            BINOME_TABS.forEach(t => {
+                const panel = document.getElementById(`binome-panel-${t.key}`);
+                if (panel) panel.innerHTML = binomeFieldValue(t.key);
+            });
         }
 
         function renderBinomeShell(otherId) {
             binomeOther = otherId;
             binomeTab = 'pourquoi';
             const tabsHtml = BINOME_TABS.map((t, i) =>
-                `<button role="tab" id="btab-${t.key}" aria-controls="binome-panel" class="profile-tab result-tab ${i === 0 ? 'tab-active' : 'tab-inactive'}" data-binome-tab="${t.key}" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}">${t.label}</button>`
+                `<button role="tab" id="btab-${t.key}" aria-controls="binome-panel-${t.key}" class="profile-tab result-tab ${i === 0 ? 'tab-active' : 'tab-inactive'}" data-binome-tab="${t.key}" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}">${t.label}</button>`
+            ).join('');
+            const panelsHtml = BINOME_TABS.map((t, i) =>
+                `<div class="result-tab-content" id="binome-panel-${t.key}" role="tabpanel" aria-labelledby="btab-${t.key}" data-binome-tab="${t.key}" data-print-label="${t.label}" tabindex="0"${i === 0 ? '' : ' hidden'}></div>`
             ).join('');
             const chipsHtml = Object.keys(profilsData.profiles).filter(id => id !== binomeSelf).map(id =>
                 `<button type="button" class="binome-chip${id === otherId ? ' chip-active' : ''}" data-other="${id}" onclick="selectBinome('${id}')"><span aria-hidden="true">${profilsData.profiles[id].icon}</span> ${profilsData.profiles[id].title}</button>`
@@ -3275,7 +3562,7 @@
                 </button>
                 <div id="binome-detail" class="top-profile-details-body">
                     <div class="result-tabs" role="tablist" aria-label="Détails du binôme">${tabsHtml}</div>
-                    <div class="result-tab-content" id="binome-panel" role="tabpanel" aria-labelledby="btab-pourquoi" tabindex="0"></div>
+                    ${panelsHtml}
                 </div>
                 <details class="explore-binomes">
                     <summary>Comparer avec un autre profil</summary>
@@ -3300,7 +3587,9 @@
                 t.setAttribute('aria-selected', String(active));
                 t.setAttribute('tabindex', active ? '0' : '-1');
             });
-            document.getElementById('binome-panel').setAttribute('aria-labelledby', 'btab-pourquoi');
+            document.querySelectorAll('#binome-detail .result-tab-content').forEach(p => {
+                p.hidden = p.dataset.binomeTab !== 'pourquoi';
+            });
             document.querySelectorAll('.binome-chip').forEach(c => c.classList.toggle('chip-active', c.dataset.other === otherId));
             updateBinomeHead();
             updateBinomePanel();
@@ -3318,10 +3607,12 @@
             tab.classList.add('tab-active'); tab.classList.remove('tab-inactive');
             tab.setAttribute('aria-selected', 'true'); tab.setAttribute('tabindex', '0');
             binomeTab = tab.dataset.binomeTab;
-            const panel = document.getElementById('binome-panel');
-            panel.innerHTML = binomeFieldValue(binomeTab);
-            panel.setAttribute('aria-labelledby', tab.id);
-            panel.classList.remove('fade-in'); void panel.offsetWidth; panel.classList.add('fade-in');
+            document.querySelectorAll('#binome-detail .result-tab-content').forEach(panel => {
+                const active = panel.dataset.binomeTab === binomeTab;
+                panel.hidden = !active;
+                if (!active) return;
+                panel.classList.remove('fade-in'); void panel.offsetWidth; panel.classList.add('fade-in');
+            });
         }
 
         function binomeTabKeydown(e) {

@@ -111,7 +111,7 @@
         </div>
 
         <!-- Results -->
-        <div id="results" class="results-section" aria-live="polite">
+        <div id="results" class="results-section" aria-live="polite" style="display: none;">
             <h2 style="text-align: center; margin-bottom: 2rem;">
                 <i class="fas fa-chart-bar"></i> Tes résultats
             </h2>
@@ -465,11 +465,12 @@
         });
 
         function printResults() {
-            const resultsSection = document.getElementById('resultsSection');
-            if (resultsSection) {
-                resultsSection.style.display = 'block';
-            }
+            // Le CSS d'impression déplie tout le reste. Seul l'attribut open des
+            // <details> échappe au CSS, on le pose puis on le retire.
+            const ouverts = [];
+            document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; ouverts.push(d); });
             window.print();
+            ouverts.forEach(d => { d.open = false; });
         }
     </script>
 </body>

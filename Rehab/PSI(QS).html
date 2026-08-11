@@ -445,29 +445,56 @@
             display: none;
         }
 
-        /* Print styles */
+        /* Impression : le theme papier (couleurs, cartes, typographie, footer,
+           barre de navigation) vit dans le bloc @media print de css/styles.css.
+           Ne restent ici que les regles propres a cette page. */
         @media print {
-            .navigation-bar, .control-buttons, .consent-box, .btn-print, .footer {
-                display: none !important;
-            }
-            body {
-                background: white !important;
-                padding: 0 !important;
-            }
-            .glass-card, .results-section, .question-card {
-                box-shadow: none !important;
+            /* Carte d'export : le consentement, les boutons et le bouton
+               Imprimer sont deja masques par le CSS partage, il ne resterait
+               que le titre « Exporter la synthese » au-dessus d'un cadre vide */
+            .export-card { display: none !important; }
+
+            /* Plan d'action recommande : le jaune d'ecran (#f1c40f) tombe a
+               1,7:1 sur blanc et la ligne prioritaire (#ff6b6b) sous le seuil AA */
+            #actionPlan h3 { color: #92400e !important; }
+            #actionPlan li.priority { color: #b91c1c !important; }
+            #actionPlan {
                 break-inside: avoid;
-                background: white !important;
-                border: 1px solid #ddd !important;
+                page-break-inside: avoid;
             }
-            .question-text, .summary-item h4, .input-group label {
-                color: #333 !important;
+
+            /* Radar de satisfaction : pleine largeur a l'ecran, a brider sur A4 */
+            #radarChartContainer {
+                max-width: 440px;
+                margin-left: auto;
+                margin-right: auto;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
-            .summary-details div, .question-prompt {
-                color: #555 !important;
+
+            /* Une fiche de synthese par domaine, jamais coupee en deux pages */
+            .summary-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
-            .results-section {
-                display: block !important;
+
+            /* Commentaires libres : un textarea de 2 lignes tronque le texte
+               saisi a l'impression, le reste n'etant accessible qu'a l'ascenseur.
+
+               field-sizing dimensionne le champ sur sa saisie, mais aucun
+               moteur ne le garantit encore. Le repli ne depend d'aucune
+               propriete recente : hauteur libre plus un plancher de cinq lignes
+               environ, la ou l'attribut rows n'en donne que deux. */
+            .input-group textarea {
+                field-sizing: content;
+                height: auto !important;
+                min-height: 7rem;
+                overflow: visible !important;
+            }
+
+            .results-section.show::before {
+                content: none !important;
+                display: none !important;
             }
         }
 
@@ -1064,7 +1091,12 @@
         }
 
         function printResults() {
+            // Le CSS d'impression déplie tout le reste. Seul l'attribut open des
+            // <details> échappe au CSS, on le pose puis on le retire.
+            const ouverts = [];
+            document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; ouverts.push(d); });
             window.print();
+            ouverts.forEach(d => { d.open = false; });
         }
 
         document.addEventListener('DOMContentLoaded', function() {

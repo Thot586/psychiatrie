@@ -316,10 +316,45 @@
             color: #0f766e;
         }
 
+        /* Print : specificites de cette page.
+           Le theme papier vit dans le bloc @media print de css/styles.css. */
         @media print {
-            .navigation-bar { display: none !important; }
-            body { background: white !important; }
-            body::before { display: none !important; }
+            /* Bouton Imprimer propre a la page, pose dans la barre de
+               navigation (la barre elle-meme porte le titre : on garde). */
+            .navigation-bar .btn-secondary { display: none !important; }
+            .accordion-icon { display: none !important; }
+
+            /* La page est batie en sections plein ecran : 4 rem de padding
+               vertical font pres de 5 cm de blanc par section sur A4. */
+            .section { padding: 10pt 0 !important; }
+            .content-container { max-width: none !important; padding: 0 !important; }
+
+            /* Cartes Mythe / Realite : le CSS partage empile les deux faces,
+               encore faut-il liberer la hauteur fixe posee en inline par le
+               JS, sinon la reponse est tronquee. */
+            .card-flip, .card-flip-inner {
+                height: auto !important;
+                perspective: none !important;
+                transform: none !important;
+            }
+            /* La face « Realite » est un aplat teal a texte blanc : illisible
+               si l'utilisateur imprime sans les fonds. On l'eclaircit et on
+               force l'encre, le texte etant colore en inline. */
+            .myth-card-back {
+                background: #f0fdfa !important;
+                border: 0.5pt solid var(--print-rule) !important;
+                border-left: 3pt solid var(--print-accent) !important;
+            }
+            .myth-card-back p { color: #0f172a !important; }
+
+            /* Reservoir du detail des causes : hauteur minimale d'ecran */
+            .cause-details-box { min-height: 0 !important; }
+
+            .definition-card, .prévention-card, .tab-content-box,
+            .accordion-item, .card-flip {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>

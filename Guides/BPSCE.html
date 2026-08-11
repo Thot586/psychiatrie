@@ -360,15 +360,29 @@
             font-size: 0.95rem;
         }
 
-        /* ===== Print ===== */
+        /* ===== Print : specificites de cette page =====
+           Le theme papier (fond, cartes, depliage des accordeons, masquage
+           du chrome) vit dans le bloc @media print de css/styles.css. */
         @media print {
-            nav, .accordion-button, .radar-section { display: none !important; }
-            .accordion-content { display: block !important; }
-            body { background: white !important; }
-            .accordion-card, .accordion-content-inner {
-                background: white !important;
-                color: black !important;
-                border: 1px solid #ccc !important;
+            /* .accordion-button porte le titre de section : il ne peut pas
+               etre masque, sinon les 7 sections s'impriment sans intitule.
+               On le neutralise en intertitre et on retire le seul chevron. */
+            .accordion-button {
+                background: none !important;
+                color: var(--print-accent-readable) !important;
+                font-size: 12.5pt !important;
+                padding: 6pt 0 3pt !important;
+                border-bottom: 0.5pt solid var(--print-rule) !important;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+            .accordion-button .chevron { display: none !important; }
+
+            /* .radar-section contient les vignettes cliniques et leur
+               synthese : c'est du contenu, jamais un decor. */
+            .radar-section, .vignette-description, .radar-synthesis {
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>

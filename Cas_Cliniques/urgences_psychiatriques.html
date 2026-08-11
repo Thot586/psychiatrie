@@ -379,10 +379,54 @@
             .comparison-table th, .comparison-table td { padding: 0.5rem; }
         }
 
+        /* Impression : uniquement le specifique a cette page.
+           Format, couleurs, typographie, cartes, barre de navigation, footer
+           et depliage generique (.step-content, .case-content,
+           .accordion-content) viennent du bloc @media print de css/styles.css. */
         @media print {
-            .navigation-bar, footer, .step-nav, .nav-buttons-bottom { display: none !important; }
-            body { background: white !important; }
-            .step-content { display: block !important; }
+            /* Controles propres a la page : navigation par etapes, boutons de
+               parcours, selecteur de cas et reinitialisation de l'arbre.
+               Chaque panneau de cas porte deja son propre titre. */
+            .step-nav,
+            .nav-buttons-bottom,
+            .case-tabs,
+            .sticky-header .progress-bar,
+            button[onclick*="resetDecisionTree"] { display: none !important; }
+
+            /* L'en-tete collant ne contient ici que ces controles. On le vide
+               au lieu de le masquer, et on annule ses marges negatives qui
+               sortent de la zone imprimable. */
+            .sticky-header {
+                margin: 0 !important;
+                padding: 0 !important;
+                border-bottom: none !important;
+            }
+
+            /* Arbre decisionnel : les branches non explorees sont empilees en
+               position absolue et transparentes. Sans interaction possible sur
+               papier, toutes les branches s'impriment a la suite. */
+            .decision-node,
+            .decision-node.hidden {
+                position: static !important;
+                opacity: 1 !important;
+                transform: none !important;
+                pointer-events: auto !important;
+                margin-bottom: 8pt;
+            }
+            .decision-container { min-height: 0 !important; }
+
+            /* Cohesion des composants propres a la page.
+               .emergency-protocol porte la conduite a tenir en urgence :
+               elle ne doit jamais etre coupee entre deux pages. */
+            .result-box,
+            .quiz-item,
+            .key-points,
+            .feature-card,
+            .checklist-item,
+            .emergency-protocol { break-inside: avoid; page-break-inside: avoid; }
+
+            /* Saut metier : une etape du parcours = une unite pedagogique */
+            .step-content + .step-content { break-before: page; page-break-before: always; }
         }
         /* Contraste AA : texte de listes/paragraphes des encadrés légèrement assombri */
         body.light-questionnaire .accordion-content-inner li,

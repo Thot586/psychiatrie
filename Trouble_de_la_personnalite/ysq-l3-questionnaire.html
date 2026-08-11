@@ -410,16 +410,87 @@
             border-top: 1px solid rgba(0,0,0,0.06);
         }
 
-        /* ── Print ── */
+        /* ── Modale de résultats ──
+           #resultsModal part avec .hidden, que displayResults retire et que la
+           fermeture repose. Ni css/styles.css ni questionnaire-light.css ne
+           definissent cette classe : sans la regle ci-dessous, le voile et la
+           modale, tous deux en position fixed, couvrent la page des le
+           chargement, et l'impression sortirait la modale sur un questionnaire
+           jamais rempli. */
+        .hidden { display: none !important; }
+
+        /* ── Print ──
+           Le theme papier (couleurs, cartes, typographie, footer, barre de
+           navigation) et le depliage de .ysq-domain-body vivent dans le bloc
+           @media print de css/styles.css. Ne restent ici que les regles
+           propres a cette page. */
         @media print {
-            .ysq-domain-body.collapsed {
+            /* Les resultats vivent dans une modale, et le CSS partage masque
+               .modal-overlay / .modal-container, sinon une modale ouverte
+               sortirait en page noire. Sans les regles ci-dessous, imprimer
+               depuis la fenetre de resultats donnerait les 232 items et aucun
+               resultat. Modale ouverte (classe .hidden retiree par
+               displayResults) : c'est elle le document imprime. */
+            #resultsModal:not(.hidden) .modal-container {
+                display: block !important;
+                position: static !important;
+            }
+
+            #resultsModal:not(.hidden) .modal-content {
+                max-width: none !important;
                 max-height: none !important;
                 overflow: visible !important;
-                padding: 0.75rem 1.25rem !important;
+                background: none !important;
+                border: none !important;
+                padding: 0 !important;
             }
+
+            #resultsModal:not(.hidden) .modal-body {
+                max-height: none !important;
+                overflow: visible !important;
+                padding-right: 0 !important;
+            }
+
+            /* Voile sombre, fermeture et actions : hors papier */
+            #resultsModal .modal-overlay,
+            #resultsModal .modal-close,
+            #resultsModal .modal-footer {
+                display: none !important;
+            }
+
+            /* Resultats affiches : la synthese par domaine restitue deja les
+               232 items. */
+            body:has(#resultsModal:not(.hidden)) #questionsContainer {
+                display: none !important;
+            }
+
+            /* Progression et bouton de validation : chrome de passation */
+            .progress-stats,
+            .progress-bar-container,
+            #submitBtn,
+            #remainingText {
+                display: none !important;
+            }
+
+            /* Chevron d'ouverture des domaines : tout est deplie sur papier */
+            .ysq-domain-chevron { display: none !important; }
+
+            /* Schemas en zone normale : grises a l'ecran (opacity 0.6),
+               presque invisibles a l'encre */
             .result-card-normal { opacity: 1 !important; }
-            .ysq-domain-chevron { display: none; }
-            .ysq-radar-container { max-width: 400px; }
+
+            /* Radar : bride pour tenir dans la zone imprimable A4 */
+            .ysq-radar-container {
+                max-width: 400px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            /* Composants propres a la page : jamais coupes en deux pages */
+            .ysq-summary, .ysq-domain-section, .result-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
 
         /* ── Mobile résultats ── */

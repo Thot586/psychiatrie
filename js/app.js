@@ -253,32 +253,102 @@ function initTheme() {
 })();
 
 // ========================================
-// Print Results Function
+// Impression
 // ========================================
 
 /**
- * Print results with detailed content expanded
- * Unfolds the details section before printing
+ * Dépliage des <details> pendant l'impression.
+ *
+ * Le bloc @media print de css/styles.css déplie déjà les accordéons, les
+ * panneaux d'onglets et la section résultats, y compris quand un maxHeight
+ * inline est posé par le JS d'accordéon (max-height: none !important
+ * l'emporte sur un style inline sans !important). Il n'y a donc rien à
+ * écrire en inline ici.
+ *
+ * Un <details> natif fait exception : aucune règle CSS ne peut poser son
+ * attribut open. Les gestionnaires ci-dessous ouvrent les <details> fermés
+ * avant l'impression et referment exactement ceux-là après, de sorte que la
+ * page retrouve son état d'origine. Ils sont posés sur window : ils couvrent
+ * Ctrl+P et le menu du navigateur. Le bouton d'impression, lui, passe par
+ * printResults(), qui appelle ces mêmes fonctions sans dépendre d'un
+ * évènement.
+ */
+var printDetails = (function initPrintDetails() {
+    // <details> ouverts par nos soins, seuls à refermer ensuite
+    var openedForPrint = [];
+    var prepared = false;
+
+    function preparePrint() {
+        if (prepared) return;
+        prepared = true;
+
+        openedForPrint = [];
+        document.querySelectorAll('details:not([open])').forEach(function(el) {
+            openedForPrint.push(el);
+            el.open = true;
+        });
+    }
+
+    function restorePrint() {
+        if (!prepared) return;
+        prepared = false;
+
+        openedForPrint.forEach(function(el) {
+            el.open = false;
+        });
+        openedForPrint = [];
+    }
+
+    window.addEventListener('beforeprint', preparePrint);
+    window.addEventListener('afterprint', restorePrint);
+
+    // Complément pour les navigateurs qui n'émettent pas beforeprint ni
+    // afterprint : le basculement du média print sert alors de signal. Ce
+    // repli ne couvre pas tout, Safari n'émettant pas non plus de change
+    // fiable sur un MediaQueryList print autour de window.print(). Le seul
+    // chemin sûr reste l'appel explicite fait par printResults(). Les deux
+    // fonctions étant idempotentes, un navigateur qui émet plusieurs de ces
+    // signaux n'ouvre ni ne referme deux fois.
+    if (typeof window.matchMedia === 'function') {
+        var printQuery = window.matchMedia('print');
+        var onPrintMediaChange = function(e) {
+            if (e.matches) {
+                preparePrint();
+            } else {
+                restorePrint();
+            }
+        };
+
+        if (typeof printQuery.addEventListener === 'function') {
+            printQuery.addEventListener('change', onPrintMediaChange);
+        } else if (typeof printQuery.addListener === 'function') {
+            printQuery.addListener(onPrintMediaChange);
+        }
+    }
+
+    return { prepare: preparePrint, restore: restorePrint };
+})();
+
+/**
+ * Lance l'impression. Le dépliage est assuré par le CSS d'impression et par
+ * la préparation appelée ici : aucun style inline n'est écrit, la page reste
+ * donc dans l'état où l'utilisateur l'avait laissée.
+ *
+ * L'enchaînement préparation, window.print(), restauration est synchrone et
+ * ne suppose aucun évènement. Les gardes de preparePrint() et restorePrint()
+ * rendent inoffensifs beforeprint et afterprint s'ils arrivent aussi.
+ *
+ * Le try/finally garantit la restauration même si window.print() lève, par
+ * exemple quand une politique de sécurité ou une extension bloque l'appel :
+ * sans lui, les <details> ouverts pour l'impression resteraient dépliés.
  */
 function printResults() {
-    const detailsContent = document.getElementById('detailsContent');
-    if (detailsContent) {
-        detailsContent.style.display = 'block';
+    try {
+        printDetails.prepare();
+        window.print();
+    } finally {
+        printDetails.restore();
     }
-
-    // Déplier tous les accordéons éventuels
-    const accordions = document.querySelectorAll('.accordion-content, .details-section, [id*="details"]');
-    accordions.forEach(el => {
-        if (el) el.style.display = 'block';
-    });
-
-    // Afficher la section résultats si elle est cachée
-    const resultsSection = document.getElementById('results') || document.querySelector('.results-section');
-    if (resultsSection) {
-        resultsSection.style.display = 'block';
-    }
-
-    window.print();
 }
 
 // Export for ES modules if needed

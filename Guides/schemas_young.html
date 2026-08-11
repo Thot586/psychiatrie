@@ -275,10 +275,47 @@
             line-height: 1.6;
         }
 
+        /* Print : specificites de cette page.
+           Le theme papier vit dans le bloc @media print de css/styles.css.
+           La barre de navigation et l'en-tete collant portent le titre du
+           questionnaire et la legende de l'echelle : ils ne sont pas masques,
+           le CSS partage les fige simplement dans le flux. */
         @media print {
-            .navigation-bar, .sticky-header, .fab-container { display: none !important; }
-            body { background: white !important; padding-bottom: 0 !important; }
-            body::before { display: none !important; }
+            /* Les resultats sont restitues dans une fenetre modale en
+               position fixed : sans aplatissement, seul le premier ecran
+               s'imprime et les 18 schemas sont perdus. Le calque sombre
+               .modal-overlay, lui, est masque par le CSS partage. */
+            .results-modal.visible {
+                position: static !important;
+                overflow: visible !important;
+            }
+            .results-modal.visible > div:not(.modal-overlay) {
+                display: block !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+            }
+            .results-modal.visible .modal-card {
+                max-width: none !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+            }
+            .results-modal.visible .modal-header { position: static !important; }
+
+            /* Boutons Exporter / Copier : ils echappent au masquage partage,
+               qui ne cible que .btn-primary[onclick*="export"]. */
+            .modal-footer { display: none !important; }
+
+            /* Feuille de resultats : on imprime la synthese, pas les 232
+               items qui restent derriere la modale. */
+            body:has(.results-modal.visible) #questionsContainer {
+                display: none !important;
+            }
+
+            .result-item, .instructions-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>

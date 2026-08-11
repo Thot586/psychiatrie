@@ -506,20 +506,59 @@
             }
         }
 
-        /* Print styles */
+        /* Impression : le theme papier (couleurs, cartes, typographie, footer,
+           barre de navigation) vit dans le bloc @media print de css/styles.css.
+           Ne restent ici que les regles propres a cette page. */
         @media print {
-            .navigation-bar, .btn-print, footer, .sidebar-nav { display: none !important; }
-            body { background: white !important; color: black !important; }
-            body::before { display: none !important; }
-            main { margin-left: 0 !important; }
-            section { page-break-inside: avoid; background: white !important; }
-            .glass-card-main, .triptyque-content, .glossary-item, .efficacy-card, .key-takeaway, .définition-box {
-                background: white !important;
-                border: 1px solid #ccc !important;
-                color: black !important;
+            /* Chrome propre a la page : sommaire lateral, son bouton
+               d'ouverture, le bouton Imprimer loge dans la barre de navigation
+               (il ne porte pas la classe .btn-print), les champs de recherche
+               du glossaire et de la bibliographie, et le chevron d'ouverture
+               des lignes du tableau des risques */
+            .sidebar-nav,
+            .sidebar-toggle,
+            .navigation-bar .btn-secondary,
+            .search-input,
+            .arrow-icon {
+                display: none !important;
             }
-            h1, h2, h3, h4, h5, h6 { color: black !important; }
-            p, li, span { color: #333 !important; }
+
+            /* Le contenu est decale de 220 px par le sommaire lateral */
+            main { margin-left: 0 !important; }
+
+            /* Triptyque : les trois panneaux sont dans le DOM, seul l'actif est
+               visible (.hidden sur les autres). Sur papier ils s'impriment a la
+               suite ; chacun porte deja son propre titre, injecte par
+               createTriptyqueContent(). */
+            #content-disease,
+            #content-illness,
+            #content-sickness {
+                display: block !important;
+            }
+
+            #content-illness,
+            #content-sickness {
+                margin-top: 8pt;
+                padding-top: 8pt;
+                border-top: 0.5pt solid var(--print-rule);
+            }
+
+            /* Bibliographie : ascenseur de 24 rem a l'ecran (.max-h-96),
+               references tronquees sur papier */
+            #référence-list {
+                max-height: none !important;
+                overflow: visible !important;
+            }
+
+            /* Composants propres a la page : jamais coupes en deux pages.
+               Ni section ni .glass-card-main : plus hauts qu'une page, la
+               contrainte produirait des pages blanches. */
+            .définition-box, .intégrative-card, .triptyque-card,
+            .atout-box, .limite-box, .risque-box, .perspective-box,
+            .impasse-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
 
         /* Sidebar Navigation */

@@ -353,19 +353,65 @@
   html.clean .sketch { box-shadow: none; }
   html.clean .nav { background: #fafafa; }
 
-  /* PRINT */
-  @media print {
-    aside.nav { display: none; }
-    .shell { grid-template-columns: 1fr; }
-    main { padding: 20px; }
-    section.ds-section { page-break-inside: avoid; }
-  }
-
   @media (max-width: 900px) {
     .shell { grid-template-columns: 1fr; }
     aside.nav { position: static; height: auto; }
     main { padding: 24px; }
     .row-2, .row-3, .row-4 { grid-template-columns: 1fr; }
+  }
+
+  /* PRINT
+     Ecart assume au partage : cette page n'inclut pas css/styles.css, elle
+     embarque son propre theme. Le contrat d'impression du projet (format A4,
+     rendu des fonds, sauts de page) est donc applique ici localement.
+
+     A garder en dernier : la zone imprimable d'une A4 avec ses marges fait
+     environ 688px, la requete max-width 900px ci-dessus s'applique donc aussi
+     au papier. A specificite egale, c'est le dernier bloc declare qui gagne. */
+  @media print {
+    @page { size: A4 portrait; margin: 15mm 14mm 16mm 14mm; }
+    @page :first { margin-top: 12mm; }
+
+    /* Les pastilles de couleur et les apercus d'interface sont le contenu
+       meme de ce document : sans ce reglage ils sortiraient blancs. */
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Le grain de papier est un aplat beige plein cadre, repete sur chaque
+       feuille. Les cadres et pastilles gardent leur teinte, pas le fond. */
+    body { background: #ffffff !important; background-image: none !important; }
+
+    /* Chrome de la page : sommaire lateral et panneau de reglages flottant */
+    aside.nav,
+    #tweaks-mount { display: none !important; }
+
+    .shell { grid-template-columns: 1fr; min-height: 0; }
+    main { padding: 0; max-width: none; }
+
+    thead { display: table-header-group; }
+
+    /* Cohesion des composants. Jamais sur section.ds-section : une section
+       plus haute qu'une page produit des pages blanches. */
+    .sketch, .preview, .do, .dont, .type-spec, tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .ds-section-h, .ds-section-sub, .sketch-label {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p, li { orphans: 3; widows: 3; }
+
+    /* Saut metier : une section du design system par feuille */
+    section.ds-section + section.ds-section {
+      break-before: page;
+      page-break-before: always;
+    }
   }
 </style>
 </head>

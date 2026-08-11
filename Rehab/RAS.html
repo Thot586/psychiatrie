@@ -1110,7 +1110,12 @@
     }
 
     function printResults() {
+      // Le CSS d'impression déplie tout le reste. Seul l'attribut open des
+      // <details> échappe au CSS, on le pose puis on le retire.
+      const ouverts = [];
+      document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; ouverts.push(d); });
       window.print();
+      ouverts.forEach(d => { d.open = false; });
     }
 
     // Initialize

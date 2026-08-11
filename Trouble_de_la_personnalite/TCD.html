@@ -520,17 +520,45 @@
             font-size: 1.125rem;
         }
 
+        /* Impression : le theme papier (couleurs, cartes, typographie, footer,
+           barre de navigation) et le depliage des accordeons comme des
+           .technique-detail vivent dans le bloc @media print de css/styles.css.
+           Ne restent ici que les regles propres a cette page. */
         @media print {
-            .navigation-bar { display: none !important; }
-            body { background: white !important; }
-            body::before { display: none !important; }
-            .interactive-quiz { display: none !important; }
-            .accordion-content { display: block !important; }
-            .technique-detail { display: block !important; }
-            .toolkit-section { display: none !important; }
-            .fav-btn { display: none !important; }
-            .safety-plan { break-inside: avoid; border-color: #22c55e !important; }
-            .safety-field textarea { border: 1px solid #ccc !important; min-height: 2.5rem; }
+            /* Chrome propre a la page : chevrons d'accordeon, bouton
+               d'impression du plan de securite, vidage de la boite a outils */
+            .chevron-icon,
+            .safety-plan .btn-print-plan,
+            .toolkit-clear {
+                display: none !important;
+            }
+
+            /* Plan de securite : c'est le document que le patient emporte.
+               Les champs remplis doivent sortir en entier (un textarea tronque
+               son contenu a l'impression) et les champs vides rester
+               ecrivables a la main.
+
+               field-sizing dimensionne le champ sur sa saisie, mais aucun
+               moteur ne le garantit encore. Le repli ne depend d'aucune
+               propriete recente : hauteur libre plus un plancher de six lignes
+               environ, qui couvre les saisies courantes et laisse de quoi
+               ecrire quand le plan est imprime vierge. */
+            .safety-field textarea {
+                field-sizing: content;
+                height: auto !important;
+                min-height: 7rem;
+                overflow: visible !important;
+                border: 0.5pt solid #94a3b8 !important;
+                background: #ffffff !important;
+            }
+
+            /* Alerte de crise, numeros d'urgence et fiches d'outils :
+               jamais coupes en deux pages */
+            .crisis-alert, .crisis-contacts, .quiz-question,
+            .technique-item, .toolkit-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
 
         /* Contraste mode clair (AA) : accents lisibles sur fonds teintés clairs (badges, n° de crise) */

@@ -446,14 +446,6 @@
             }
         }
 
-        /* Print styles */
-        @media print {
-            nav { display: none !important; }
-            body { background: white !important; }
-            .content-section { display: block !important; }
-            .navigation-bar { display: none !important; }
-        }
-
         /* Main container */
         .main-container {
             max-width: 1280px;
@@ -788,10 +780,49 @@
             border-radius: var(--radius-sm);
         }
 
-        /* Print styles update */
+        /* Impression : le theme papier (couleurs, cartes, typographie, footer,
+           barre de navigation) vit dans le bloc @media print de css/styles.css.
+           Ne restent ici que les regles propres a cette page. */
         @media print {
-            .sidebar-nav, .sidebar-toggle { display: none !important; }
+            /* Chrome propre a la page : sommaire lateral, son bouton
+               d'ouverture, et le bouton Imprimer loge dans la barre de
+               navigation (il ne porte pas la classe .btn-print) */
+            .sidebar-nav,
+            .sidebar-toggle,
+            .navigation-bar .btn-secondary {
+                display: none !important;
+            }
+
+            /* Le contenu est decale de 220 px par le sommaire lateral */
             .main-container { margin-left: 0 !important; }
+
+            /* Listes a ascenseur : sur papier l'ascenseur n'existe pas et le
+               glossaire (60vh, style inline) comme la bibliographie (65vh)
+               sortiraient tronques. Le CSS partage deplie .references-list,
+               mais cette page ecrit la classe avec un accent. */
+            #glossary-list,
+            .références-list {
+                max-height: none !important;
+                overflow: visible !important;
+            }
+
+            /* Invite au clic des fiches culturelles : sans objet sur papier */
+            .culture-card .click-hint { display: none !important; }
+
+            /* Sections calees sur le defilement : 4 rem en haut et en bas font
+               2,8 cm de blanc a chaque changement de section sur A4 */
+            section {
+                padding-top: 12pt !important;
+                padding-bottom: 12pt !important;
+            }
+
+            /* Composants propres a la page : jamais coupes en deux pages */
+            .content-card, .chart-card, .culture-card, .glossary-entry,
+            .mechanism-text, .teal-highlight, .ethical-box,
+            .amber-box, .red-box, .green-box, .yellow-box, .orange-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
         }
 
         /* Contraste mode clair (AA) */

@@ -105,7 +105,7 @@
             <div id="questions"></div>
         </div>
 
-        <div id="results" class="results-section" aria-live="polite">
+        <div id="results" class="results-section" aria-live="polite" style="display: none;">
             <div class="glass-card">
                 <h2 style="text-align: center; margin-bottom: 30px; color: var(--color-text-primary);"><i class="fas fa-chart-bar"></i> Résultats de votre évaluation</h2>
 
@@ -546,11 +546,12 @@
         }
 
         function printResults() {
-            const details = document.getElementById('detailsContent');
-            if (details) {
-                details.classList.add('show');
-            }
+            // Le CSS d'impression déplie tout le reste. Seul l'attribut open des
+            // <details> échappe au CSS, on le pose puis on le retire.
+            const ouverts = [];
+            document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; ouverts.push(d); });
             window.print();
+            ouverts.forEach(d => { d.open = false; });
         }
 
         // Initialize on page load

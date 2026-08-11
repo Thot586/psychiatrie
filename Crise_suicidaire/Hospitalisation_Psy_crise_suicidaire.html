@@ -309,39 +309,49 @@
       gap: 1.5rem;
     }
 
-    /* Print styles */
+    /* Impression : uniquement le specifique a cette page.
+       Format, couleurs, typographie, cartes (.case-card), ouverture des
+       <details>, tableaux, liens et footer viennent du bloc @media print de
+       css/styles.css. */
     @media print {
-      header, footer, .navigation-bar, details > summary, .retour, #print-button, .sticky-header nav {
-        display: none !important;
+      /* Navigation d'ancres propre a la page. Le bouton d'impression est
+         deja masque par .btn-print dans le CSS partage. */
+      .retour { display: none !important; }
+
+      /* Le titre du document est ecrit en #f1f5f9 pour l'en-tete sombre :
+         sans cette regle il s'imprimerait blanc sur blanc. */
+      .sticky-header h1,
+      body.light-questionnaire .sticky-header h1 {
+        color: var(--print-accent-readable) !important;
       }
-      body {
-        font-size: 11pt;
-        color: #000;
-        background: white;
+      .sticky-header {
+        padding: 0 0 6pt !important;
+        border-bottom: 2pt solid var(--print-accent) !important;
       }
-      .case-card, details {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        background: white;
-        margin-bottom: 20px;
-        page-break-inside: avoid;
+
+      /* Le libelle de chaque entretien est pose en degrade bleu fonce sur
+         texte blanc par le theme clair (!important) : illisible a l'encre. */
+      details > summary,
+      body.light-questionnaire details[open] > summary {
+        background: #f1f5f9 !important;
+        color: var(--print-ink) !important;
+        border-bottom: 0.5pt solid var(--print-rule) !important;
       }
-      .talk-line, .débriefing p {
-        page-break-inside: avoid;
-        color: #000;
+
+      /* Une replique ne se coupe pas entre deux pages ; l'entretien complet,
+         lui, doit pouvoir s'etaler sur plusieurs pages. */
+      .talk-line { break-inside: avoid; page-break-inside: avoid; }
+
+      /* Ici <footer> porte lui-meme la classe .footer-logos : il contient la
+         paternite et la licence, pas un simple bandeau de logos. Sans cette
+         regle, la regle de masquage partagee le ferait disparaitre. */
+      footer.footer-logos {
+        display: block !important;
+        background: none !important;
+        border-top: 0.5pt solid var(--print-rule) !important;
+        padding: 6pt 0 0 !important;
       }
-      details[open] {
-        page-break-inside: avoid;
-      }
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-      .badge-risk, .badge-neutral, .badge-pro {
-        border: 1px solid #000;
-        background: transparent;
-        color: #000;
-      }
+      footer.footer-logos img { filter: none !important; }
     }
   </style>
 </head>
