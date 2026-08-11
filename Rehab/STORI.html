@@ -27,20 +27,25 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        /* .stage-card est passée de div cliquable à bouton : remise à plat des
+           valeurs par défaut du bouton, la classe n'ayant aucune autre règle. */
+        .stage-card { display: block; width: 100%; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">STORI - Évaluation du rétablissement</span>
         <span class="badge badge-cat-rehab">Rehab</span>
     </nav>
 
     <div class="container">
+      <main id="main-content" tabindex="-1">
         <div class="header">
             <h1>STORI</h1>
             <p>Stages Of Recovery Instrument</p>
@@ -55,7 +60,7 @@
             </p>
 
             <div class="warning-box">
-                <h3><i class="fas fa-exclamation-triangle"></i> Avertissement important</h3>
+                <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissement important</h3>
                 <p>
                     Si certaines questions vous dérangent ou vous mettent mal à l'aise, n'hesitez pas à faire une pause et a en parler a un ami ou a contacter votre équipe soignante.
                     Ce questionnaire n'est pas un diagnostic mais un outil d'évaluation du processus de rétablissement.
@@ -63,7 +68,7 @@
             </div>
 
             <div class="info-box">
-                <h3><i class="fas fa-info-circle"></i> Instructions importantes</h3>
+                <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Instructions importantes</h3>
                 <ul style="margin-left: 20px; margin-top: 10px;">
                     <li>Lisez d'abord les 5 questions de chaque groupe avant d'y répondre</li>
                     <li>Répondez en fonction de comment vous vous sentez <strong>actuellement</strong></li>
@@ -76,19 +81,19 @@
                 <h3 style="margin-bottom: 15px; color: var(--color-text-primary);">Ce que mesure le STORI</h3>
                 <div class="process-grid" style="margin-top: 20px;">
                     <div class="process-card">
-                        <div class="process-icon"><i class="fas fa-star"></i></div>
+                        <div class="process-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
                         <div class="process-title">Espoir</div>
                     </div>
                     <div class="process-card">
-                        <div class="process-icon"><i class="fas fa-search"></i></div>
+                        <div class="process-icon"><i class="fas fa-search" aria-hidden="true"></i></div>
                         <div class="process-title">Identite</div>
                     </div>
                     <div class="process-card">
-                        <div class="process-icon"><i class="fas fa-gem"></i></div>
+                        <div class="process-icon"><i class="fas fa-gem" aria-hidden="true"></i></div>
                         <div class="process-title">Sens</div>
                     </div>
                     <div class="process-card">
-                        <div class="process-icon"><i class="fas fa-bullseye"></i></div>
+                        <div class="process-icon"><i class="fas fa-bullseye" aria-hidden="true"></i></div>
                         <div class="process-title">Responsabilite</div>
                     </div>
                 </div>
@@ -96,7 +101,7 @@
 
             <div class="control-buttons" style="margin-top: 30px; justify-content: center;">
                 <button class="btn btn-primary" onclick="startQuestionnaire()">
-                    <i class="fas fa-play"></i> Commencer l'évaluation
+                    <i class="fas fa-play" aria-hidden="true"></i> Commencer l'évaluation
                 </button>
             </div>
         </div>
@@ -107,19 +112,19 @@
                 <span id="progressText">Progression</span>
                 <span id="progressPercent">0%</span>
             </div>
-            <div class="progress-bar">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progression du questionnaire">
                 <div class="progress-fill" id="progressFill" style="width: 0%"></div>
             </div>
             <div class="progress-text" id="progressGroupText">Groupe 0 / 10</div>
             <div class="control-buttons" style="margin-top: 15px;">
                 <button class="btn btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn btn-secondary" onclick="fillRandom()">
-                    <i class="fas fa-random"></i> Test aleatoire
+                    <i class="fas fa-random" aria-hidden="true"></i> Test aleatoire
                 </button>
                 <button class="btn btn-secondary" onclick="resetQuestionnaire()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
         </div>
@@ -138,21 +143,22 @@
 
             <div style="display: flex; justify-content: space-between; margin-top: 30px; gap: 15px;">
                 <button class="btn btn-secondary" id="prevBtn" onclick="previousGroup()" disabled>
-                    <i class="fas fa-arrow-left"></i> Groupe précédent
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Groupe précédent
                 </button>
                 <button class="btn btn-primary" id="nextBtn" onclick="nextGroup()">
-                    Groupe suivant <i class="fas fa-arrow-right"></i>
+                    Groupe suivant <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
                 <button class="btn btn-primary" id="calculateBtn" onclick="calculateResults()" style="display: none; width: 100%;">
-                    <i class="fas fa-chart-bar"></i> Voir mes résultats
+                    <i class="fas fa-chart-bar" aria-hidden="true"></i> Voir mes résultats
                 </button>
             </div>
         </div>
 
         <!-- Results Section -->
-        <div class="results-section" aria-live="polite" id="resultsSection">
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+        <div class="results-section" id="resultsSection">
             <div class="glass-card">
-                <h2 style="text-align: center; margin-bottom: 30px; color: var(--color-text-primary);">Vos Résultats</h2>
+                <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 30px; color: var(--color-text-primary);">Vos Résultats</h2>
 
                 <div class="current-stage" id="currentStageBox">
                     <h2 id="currentStageTitle">Votre étape actuelle</h2>
@@ -164,7 +170,7 @@
             </div>
 
             <div class="glass-card">
-                <h3 style="margin-bottom: 20px; color: var(--color-text-primary);"><i class="fas fa-chart-line"></i> Analyse par processus</h3>
+                <h3 style="margin-bottom: 20px; color: var(--color-text-primary);"><i class="fas fa-chart-line" aria-hidden="true"></i> Analyse par processus</h3>
                 <div class="chart-container">
                     <canvas id="processChart"></canvas>
                 </div>
@@ -175,49 +181,51 @@
             </div>
 
             <div class="glass-card">
-                <h3 style="margin-bottom: 20px; color: var(--color-text-primary);"><i class="fas fa-lightbulb"></i> Comprendre vos résultats</h3>
+                <h3 style="margin-bottom: 20px; color: var(--color-text-primary);"><i class="fas fa-lightbulb" aria-hidden="true"></i> Comprendre vos résultats</h3>
 
                 <div style="margin-bottom: 25px;">
                     <h4 style="color: var(--color-text-primary); margin-bottom: 15px;">Les 5 etapes du rétablissement :</h4>
 
-                    <div class="stage-card" style="border-left-color: #6c757d;" onclick="showStageDescription(0)">
+                    <button type="button" class="stage-card" style="border-left-color: #6c757d;" onclick="showStageDescription(0)">
                         <h5 style="color: var(--color-text-primary); margin-bottom: 10px;">1. Moratoire</h5>
                         <p style="color: var(--color-text-muted);">Une période caractérisée par le repli, le désespoir et la confusion concernant l'identité.</p>
-                    </div>
+                    </button>
 
-                    <div class="stage-card" style="border-left-color: #b45309;" onclick="showStageDescription(1)">
+                    <button type="button" class="stage-card" style="border-left-color: #b45309;" onclick="showStageDescription(1)">
                         <h5 style="color: var(--color-text-primary); margin-bottom: 10px;">2. Conscience</h5>
                         <p style="color: var(--color-text-muted);">La prise de conscience que le rétablissement est possible, souvent inspirée par d'autres.</p>
-                    </div>
+                    </button>
 
-                    <div class="stage-card" style="border-left-color: #9a3412;" onclick="showStageDescription(2)">
+                    <button type="button" class="stage-card" style="border-left-color: #9a3412;" onclick="showStageDescription(2)">
                         <h5 style="color: var(--color-text-primary); margin-bottom: 10px;">3. Preparation</h5>
                         <p style="color: var(--color-text-muted);">L'apprentissage actif sur la maladie et les stratégies de rétablissement.</p>
-                    </div>
+                    </button>
 
-                    <div class="stage-card" style="border-left-color: #06b6d4;" onclick="showStageDescription(3)">
+                    <button type="button" class="stage-card" style="border-left-color: #06b6d4;" onclick="showStageDescription(3)">
                         <h5 style="color: var(--color-text-primary); margin-bottom: 10px;">4. Reconstruction</h5>
                         <p style="color: var(--color-text-muted);">Le travail actif pour construire une identité positive et atteindre des objectifs significatifs.</p>
-                    </div>
+                    </button>
 
-                    <div class="stage-card" style="border-left-color: #10b981;" onclick="showStageDescription(4)">
+                    <button type="button" class="stage-card" style="border-left-color: #10b981;" onclick="showStageDescription(4)">
                         <h5 style="color: var(--color-text-primary); margin-bottom: 10px;">5. Croissance</h5>
                         <p style="color: var(--color-text-muted);">L'acceptation de la maladie comme partie de l'expérience de vie, avec un sentiment de bien-être et de résilience.</p>
-                    </div>
+                    </button>
                 </div>
             </div>
 
             <div class="glass-card">
                  <div class="control-buttons" style="justify-content: center; margin-bottom: 0;">
                     <button class="btn btn-secondary" onclick="exportData()">
-                        <i class="fas fa-download"></i> Exporter mes résultats
+                        <i class="fas fa-download" aria-hidden="true"></i> Exporter mes résultats
                     </button>
                     <button class="btn-print" onclick="window.print()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </div>
+
+      </main>
 
         <footer class="footer">
             <p><strong>STORI - Stages Of Recovery Instrument</strong></p>
@@ -246,6 +254,9 @@
     <input type="file" id="fileInput" accept=".json" style="display: none;">
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         // Questions data
         const questions = [
             // Groupe 1
@@ -361,7 +372,7 @@
             document.getElementById('questionsSection').style.display = 'block';
             renderGroup();
             updateProgress();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function renderGroup() {
@@ -382,17 +393,18 @@
 
                 html += `
                     <div class="question-item" id="question-item-${currentGroup}-${index}">
-                        <div class="question-text">
-                            <span class="question-number-badge">${questionNum}</span>
+                        <div class="question-text" id="question-text-${currentGroup}-${index}">
+                            <span class="question-number-badge" aria-hidden="true">${questionNum}</span>
                             ${question}
                         </div>
-                        <div class="question-choices">
+                        <div class="question-choices" role="radiogroup" aria-labelledby="question-text-${currentGroup}-${index}">
                 `;
 
                 choiceLabels.forEach(choice => {
                     const selected = value === choice.score ? 'active' : '';
                     html += `
-                        <button class="choice-btn ${selected}"
+                        <button type="button" class="choice-btn ${selected}"
+                                role="radio" aria-checked="${value === choice.score}"
                                 data-score="${choice.score}"
                                 onclick="selectAnswer(${currentGroup}, ${index}, ${choice.score})">
                             ${choice.text}
@@ -421,10 +433,14 @@
             const questionItem = document.getElementById(`question-item-${group}-${question}`);
             if(questionItem) {
                 const choiceButtons = questionItem.querySelectorAll('.choice-btn');
-                choiceButtons.forEach(btn => btn.classList.remove('active'));
+                choiceButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-checked', 'false');
+                });
                 const selectedBtn = questionItem.querySelector(`.choice-btn[data-score="${value}"]`);
                 if(selectedBtn) {
                     selectedBtn.classList.add('active');
+                    selectedBtn.setAttribute('aria-checked', 'true');
                 }
             }
             updateProgress();
@@ -436,7 +452,9 @@
             const completedGroups = answers.filter(group => group.every(a => a !== null)).length;
 
             document.getElementById('progressPercent').textContent = `${percentage}%`;
-            document.getElementById('progressFill').style.width = `${percentage}%`;
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = `${percentage}%`;
+            progressFill.parentElement.setAttribute('aria-valuenow', percentage);
             document.getElementById('progressGroupText').textContent = `Groupe ${completedGroups} / ${totalGroups}`;
         }
 
@@ -450,7 +468,7 @@
             if (currentGroup < totalGroups - 1) {
                 currentGroup++;
                 renderGroup();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: scrollBehavior() });
             }
         }
 
@@ -458,7 +476,7 @@
             if (currentGroup > 0) {
                 currentGroup--;
                 renderGroup();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: scrollBehavior() });
             }
         }
 
@@ -550,11 +568,11 @@
                 const isCurrentStage = index === currentStage;
 
                 stagesHtml += `
-                    <div class="stage-card" style="border-left-color: ${stageColors[index]}; ${isCurrentStage ? 'background: linear-gradient(145deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.1));' : ''}" onclick="showStageDescription(${index})">
+                    <button type="button" class="stage-card" style="border-left-color: ${stageColors[index]}; ${isCurrentStage ? 'background: linear-gradient(145deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.1));' : ''}" onclick="showStageDescription(${index})">
                         <div class="stage-header">
                             <span class="stage-title">
                                 ${stageNames[index]}
-                                ${isCurrentStage ? '<i class="fas fa-check-circle" style="color: #06b6d4;"></i>' : ''}
+                                ${isCurrentStage ? '<i class="fas fa-check-circle" style="color: #06b6d4;" aria-hidden="true"></i>' : ''}
                             </span>
                             <span class="stage-score" style="background: ${stageColors[index]};">
                                 ${score}
@@ -563,7 +581,7 @@
                         <div class="stage-bar">
                             <div class="stage-fill" style="width: ${percentage}%; background: ${stageColors[index]};"></div>
                         </div>
-                    </div>
+                    </button>
                 `;
             });
 
@@ -582,7 +600,7 @@
 
                 return `
                     <div class="process-card">
-                        <div class="process-icon"><i class="fas ${iconClass}"></i></div>
+                        <div class="process-icon"><i class="fas ${iconClass}" aria-hidden="true"></i></div>
                         <div class="process-title">${process}</div>
                         <div class="process-score">${score.toFixed(1)}/5</div>
                     </div>
@@ -593,7 +611,11 @@
 
             // Show results
             document.getElementById('resultsSection').classList.add('show');
-            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('resultSummary').textContent =
+                `Résultats disponibles. ${document.getElementById('currentStageTitle').textContent}`;
+            const resultsTitle = document.getElementById('resultsTitle');
+            resultsTitle.focus();
+            resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function getStageDescription(stageIndex) {

@@ -29,7 +29,7 @@
             margin-bottom: 30px;
         }
 
-        .header-section h2 {
+        .header-section h1 {
             color: var(--color-text-primary);
             font-size: 1.8em;
             margin-bottom: 10px;
@@ -71,7 +71,6 @@
 
         .input-group input:focus,
         .input-group textarea:focus {
-            outline: none;
             border-color: #06b6d4;
             box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
         }
@@ -518,24 +517,27 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <div class="container">
         <!-- Navigation Bar -->
         <nav class="navigation-bar">
             <div class="nav-buttons">
                 <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-                <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+                <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
             </div>
             <span class="nav-title">Questionnaire PSI</span>
             <span class="badge badge-rehab">Rehab</span>
         </nav>
 
+        <main id="main-content" tabindex="-1">
+
         <div class="header-section">
-            <h2><i class="fas fa-clipboard-check"></i> Questionnaire de Satisfaction</h2>
+            <h1><i class="fas fa-clipboard-check" aria-hidden="true"></i> Questionnaire de Satisfaction</h1>
             <p>Plan de Suivi Individualise (PSI)</p>
         </div>
 
         <div class="glass-card">
-            <h2><i class="fas fa-info-circle"></i> A propos de ce questionnaire</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h2>
             <p style="margin: 15px 0; line-height: 1.6; color: var(--color-text-muted);">
                 Cet outil a pour but de recueillir votre satisfaction concernant differents aspects de votre vie et de votre suivi.
                 Vos réponses nous aideront a mieux comprendre vos besoins, a definir ensemble vos objectifs de soins et a personnaliser votre accompagnement.
@@ -545,10 +547,10 @@
         <div class="glass-card">
             <div class="control-buttons">
                 <button class="btn btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer un questionnaire
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer un questionnaire
                 </button>
                 <button class="btn btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-sync-alt"></i> Réinitialiser
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -568,14 +570,14 @@
             <!-- Final Feedback Questions -->
             <div class="question-card">
                 <div class="question-header">
-                    <span class="question-number"><i class="fas fa-comment"></i></span>
-                    <h3 class="question-text">Comment vous êtes-vous senti pendant cet entretien ?</h3>
+                    <span class="question-number"><i class="fas fa-comment" aria-hidden="true"></i></span>
+                    <h3 class="question-text" id="senti_label">Comment vous êtes-vous senti pendant cet entretien ?</h3>
                 </div>
-                <div class="satisfaction-scale" id="senti_scale">
-                    <button class="satisfaction-btn" title="Pas bien du tout" onclick="selectEntretienSenti(1)">😞</button>
-                    <button class="satisfaction-btn" title="Moyen" onclick="selectEntretienSenti(2)">😐</button>
-                    <button class="satisfaction-btn" title="Bien" onclick="selectEntretienSenti(3)">🙂</button>
-                    <button class="satisfaction-btn" title="Très bien" onclick="selectEntretienSenti(4)">😁</button>
+                <div class="satisfaction-scale" id="senti_scale" role="radiogroup" aria-labelledby="senti_label">
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Pas bien du tout" title="Pas bien du tout" onclick="selectEntretienSenti(1)">😞</button>
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Moyen" title="Moyen" onclick="selectEntretienSenti(2)">😐</button>
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Bien" title="Bien" onclick="selectEntretienSenti(3)">🙂</button>
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Très bien" title="Très bien" onclick="selectEntretienSenti(4)">😁</button>
                 </div>
                 <div class="satisfaction-labels">
                     <span>Pas bien du tout</span>
@@ -589,14 +591,14 @@
 
             <div class="question-card">
                 <div class="question-header">
-                    <span class="question-number"><i class="fas fa-lightbulb"></i></span>
-                    <h3 class="question-text">Avez-vous trouve cet entretien utile pour definir vos objectifs de soins ?</h3>
+                    <span class="question-number"><i class="fas fa-lightbulb" aria-hidden="true"></i></span>
+                    <h3 class="question-text" id="utile_label">Avez-vous trouve cet entretien utile pour definir vos objectifs de soins ?</h3>
                 </div>
-                <div class="satisfaction-scale" id="utile_scale">
-                    <button class="satisfaction-btn" title="Pas du tout utile" onclick="selectEntretienUtile(1)">😞</button>
-                    <button class="satisfaction-btn" title="Peu utile" onclick="selectEntretienUtile(2)">😐</button>
-                    <button class="satisfaction-btn" title="Utile" onclick="selectEntretienUtile(3)">🙂</button>
-                    <button class="satisfaction-btn" title="Très utile" onclick="selectEntretienUtile(4)">😁</button>
+                <div class="satisfaction-scale" id="utile_scale" role="radiogroup" aria-labelledby="utile_label">
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Pas du tout utile" title="Pas du tout utile" onclick="selectEntretienUtile(1)">😞</button>
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Peu utile" title="Peu utile" onclick="selectEntretienUtile(2)">😐</button>
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Utile" title="Utile" onclick="selectEntretienUtile(3)">🙂</button>
+                    <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Très utile" title="Très utile" onclick="selectEntretienUtile(4)">😁</button>
                 </div>
                 <div class="satisfaction-labels">
                     <span>Pas du tout utile</span>
@@ -610,12 +612,12 @@
 
             <div id="validationMessage"></div>
             <button class="btn btn-primary btn-submit" onclick="showResults()">
-                <i class="fas fa-check"></i> Valider et voir la synthese
+                <i class="fas fa-check" aria-hidden="true"></i> Valider et voir la synthese
             </button>
         </div>
 
         <div id="results" class="results-section" aria-live="polite">
-            <h2><i class="fas fa-chart-pie"></i> Synthese de la satisfaction</h2>
+            <h2><i class="fas fa-chart-pie" aria-hidden="true"></i> Synthese de la satisfaction</h2>
 
             <div id="radarChartContainer">
                 <canvas id="satisfactionRadarChart"></canvas>
@@ -626,7 +628,7 @@
             <div id="summary" class="summary-grid"></div>
 
             <div class="export-card">
-                <h3><i class="fas fa-save"></i> Exporter la synthese</h3>
+                <h3><i class="fas fa-save" aria-hidden="true"></i> Exporter la synthese</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -635,14 +637,16 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn btn-primary" onclick="exportData()">
-                        <i class="fas fa-download"></i> Exporter en JSON
+                        <i class="fas fa-download" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </div>
+
+        </main>
 
         <footer class="footer">
              <p>
@@ -656,6 +660,11 @@
     </div>
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        function scrollBehavior() {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
         const satisfactionLevels = [
             { emoji: '😞', text: 'Pas du tout satisfait' },
             { emoji: '😐', text: 'Peu satisfait' },
@@ -713,7 +722,7 @@
                 questionDiv.className = 'question-card';
                 questionDiv.innerHTML = `
                     <div class="question-header">
-                        <span class="question-number">${index + 1}</span>
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
                         <h3 class="question-text">${q.title}</h3>
                     </div>
                     <p class="question-prompt">${q.prompt}</p>
@@ -778,6 +787,7 @@
             const buttons = document.querySelectorAll(`#senti_scale .satisfaction-btn`);
             buttons.forEach((btn, i) => {
                 btn.classList.toggle('selected', (i + 1) === value);
+                btn.setAttribute('aria-checked', (i + 1) === value ? 'true' : 'false');
             });
         }
 
@@ -786,6 +796,7 @@
             const buttons = document.querySelectorAll(`#utile_scale .satisfaction-btn`);
             buttons.forEach((btn, i) => {
                 btn.classList.toggle('selected', (i + 1) === value);
+                btn.setAttribute('aria-checked', (i + 1) === value ? 'true' : 'false');
             });
         }
 
@@ -828,7 +839,7 @@
                     validationMessage.textContent = "Veuillez répondre à toutes les questions en surbrillance avant de valider.";
                     validationMessage.style.display = 'block';
                     if (firstErrorElement) {
-                        firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstErrorElement.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
                     }
                     return;
                 }
@@ -886,7 +897,7 @@
             renderRadarChart();
 
             resultsSection.classList.add('show');
-            resultsSection.scrollIntoView({ behavior: 'smooth' });
+            resultsSection.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function renderActionPlan() {
@@ -896,15 +907,15 @@
                 .filter(ans => ans.aide === true);
 
             if (actionItems.length === 0) {
-                actionPlanContainer.innerHTML = "<h3><i class='fas fa-star'></i> Plan d'action</h3><p>Aucun besoin d'aide spécifique n'a été identifié. C'est une excellente nouvelle !</p>";
+                actionPlanContainer.innerHTML = "<h3><i class='fas fa-star' aria-hidden='true'></i> Plan d'action</h3><p>Aucun besoin d'aide spécifique n'a été identifié. C'est une excellente nouvelle !</p>";
                 return;
             }
 
             actionItems.sort((a, b) => (b.priorite - a.priorite));
 
-            let html = "<h3><i class='fas fa-bullseye'></i> Plan d'action : Axes a travailler</h3><ul>";
+            let html = "<h3><i class='fas fa-bullseye' aria-hidden='true'></i> Plan d'action : Axes a travailler</h3><ul>";
             actionItems.forEach(item => {
-                html += `<li class="${item.priorite ? 'priority' : ''}"><i class="fas fa-${item.priorite ? 'exclamation-triangle' : 'arrow-right'}"></i> ${item.title}</li>`;
+                html += `<li class="${item.priorite ? 'priority' : ''}"><i class="fas fa-${item.priorite ? 'exclamation-triangle' : 'arrow-right'}" aria-hidden="true"></i> ${item.title}</li>`;
             });
             html += '</ul>';
             actionPlanContainer.innerHTML = html;
@@ -999,7 +1010,7 @@
             document.getElementById('utileComment').value = '';
             document.getElementById('results').classList.remove('show');
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function exportData() {

@@ -30,10 +30,37 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Resume de resultat reserve aux lecteurs d'ecran (a11y). */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        #main-content:focus { outline: none; }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           La règle .warning-box h3 des feuilles partagées ne les atteint plus,
+           et les autres perdraient la taille de h3 : on la reporte ici. */
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        body.light-questionnaire .warning-box h2 { color: #92400e; }
+        .hetero-box h2,
+        .suicide-alert h2,
+        .instructions-title { font-size: var(--font-size-2xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -41,23 +68,23 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">BPRS</span>
         <span class="badge badge-cat-psychose">Psychose</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">Brief Psychiatric Rating Scale</h2>
-            <p>Échelle d'évaluation de la sévérité des symptômes psychiatriques - 18 items</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Brief Psychiatric Rating Scale</h1>
+            <p class="page-subtitle">Échelle d'évaluation de la sévérité des symptômes psychiatriques - 18 items</p>
         </header>
 
         <!-- Information hétéro-évaluation -->
         <section class="hetero-box">
-            <h3><i class="fas fa-user-md"></i> Hétéro-évaluation clinique</h3>
+            <h2><i class="fas fa-user-md" aria-hidden="true"></i> Hétéro-évaluation clinique</h2>
             <p>La BPRS est une échelle d'<strong>hétéro-évaluation</strong> complétée par le clinicien. Elle permet d'évaluer la sévérité des symptômes psychiatriques sur la base de l'entretien clinique et de l'observation du comportement du patient.</p>
             <ul style="margin: 0.75rem 0 0 1.5rem; padding: 0;">
                 <li>Période d'évaluation : les <strong>2-3 derniers jours</strong> ou depuis la dernière évaluation</li>
@@ -68,7 +95,7 @@
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Cette échelle nécessite une formation à son utilisation</li>
                 <li>L'évaluation doit être réalisée par un professionnel de santé qualifié</li>
@@ -81,10 +108,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -92,7 +119,7 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;">Évaluez chaque symptôme selon son intensité observée ou rapportée :</h3>
+            <h2 class="instructions-title" style="margin-bottom: 1rem;">Évaluez chaque symptôme selon son intensité observée ou rapportée :</h2>
 
             <!-- Questions générées par JS -->
             <div id="questions"></div>
@@ -100,43 +127,45 @@
 
         <!-- Alerte risque suicidaire (cachée par défaut) -->
         <section id="suicideAlert" class="suicide-alert" style="display: none;">
-            <h3><i class="fas fa-exclamation-circle"></i> Alerte - Risque suicidaire identifié</h3>
+            <h2><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Alerte - Risque suicidaire identifié</h2>
             <p><strong>Le patient présente un score élevé à l'item "Risque suicidaire".</strong></p>
             <p>Une évaluation approfondie du risque suicidaire est indispensable. Envisagez une consultation psychiatrique urgente si nécessaire.</p>
             <p style="margin-top: 0.75rem;"><strong>Numéro national de prévention du suicide : 3114</strong> (gratuit, 24h/7j)</p>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de l'évaluation
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de l'évaluation
             </h2>
+
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <div class="score-display">
                 <div class="score-circle psychose">
-                    <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" id="totalScore" aria-label="Score total">0</span>
                 </div>
                 <p class="score-label">sur 126 points (score total)</p>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <!-- Scores par dimension -->
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-layer-group"></i> Scores par dimension</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-layer-group" aria-hidden="true"></i> Scores par dimension</h3>
                 <div id="dimensionScores"></div>
             </div>
 
             <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir le détail des items
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list" aria-hidden="true"></i> Voir le détail des items
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -145,15 +174,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -170,6 +199,11 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         // Définition des 18 items BPRS
         const questions = [
             {
@@ -316,7 +350,7 @@
                 if (question.critical) {
                     criticalWarning = `
                         <div class="danger-box" style="margin-top: 1rem; margin-bottom: 0;">
-                            <h3><i class="fas fa-shield-alt"></i> Item sensible - Risque suicidaire</h3>
+                            <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Item sensible - Risque suicidaire</h3>
                             <p>Un score >= 4 nécessite une évaluation approfondie du risque suicidaire.</p>
                         </div>
                     `;
@@ -324,15 +358,15 @@
 
                 questionDiv.innerHTML = `
                     <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem;">
-                        <span class="question-number">${question.id}</span>
+                        <span class="question-number" aria-hidden="true">${question.id}</span>
                         <div>
-                            <span class="question-text" style="margin-bottom: 0; display: block;">${question.text}</span>
+                            <span class="question-text" id="q${index}-text" style="margin-bottom: 0; display: block;">${question.text}</span>
                             <p style="font-size: var(--font-size-sm); color: var(--color-text-dimmed); margin: 0.5rem 0 0 0;">${question.description}</p>
                         </div>
                     </div>
-                    <div class="scale-options">
+                    <div class="scale-options" role="radiogroup" aria-labelledby="q${index}-text">
                         ${options.map(opt => `
-                            <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                 <strong>${opt.value}</strong>
                                 ${opt.label}
                             </button>
@@ -352,6 +386,7 @@
             for (let i = 1; i <= 7; i++) {
                 const btn = document.getElementById(`q${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value);
             }
 
             // Marquer la carte comme repondue
@@ -361,7 +396,7 @@
             // Verifier l'alerte risque suicidaire (item 4, index 3)
             if (questionIndex === 3 && value >= 4) {
                 document.getElementById('suicideAlert').style.display = 'block';
-                document.getElementById('suicideAlert').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.getElementById('suicideAlert').scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
             } else if (questionIndex === 3 && value < 4) {
                 document.getElementById('suicideAlert').style.display = 'none';
             }
@@ -375,7 +410,9 @@
             if (allAnswered) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -426,19 +463,22 @@
 
         function updateResults() {
             const score = calculateScore();
-            const interprétation = getInterpretation(score);
+            const interpretation = getInterpretation(score);
             const dimScores = calculateDimensionScores();
 
             document.getElementById('totalScore').textContent = score;
 
             // Interprétation
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3>${interprétation.level}</h3>
-                <p><strong>Interprétation :</strong> ${interprétation.description}</p>
-                <p><strong>Recommandation :</strong> ${interprétation.action}</p>
+                <h3>${interpretation.level}</h3>
+                <p><strong>Interprétation :</strong> ${interpretation.description}</p>
+                <p><strong>Recommandation :</strong> ${interpretation.action}</p>
             `;
+
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${score} sur 126. ${interpretation.level}`;
 
             // Scores par dimension
             const dimContainer = document.getElementById('dimensionScores');
@@ -485,21 +525,25 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(18).fill(null);
 
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
 
             document.getElementById('suicideAlert').style.display = 'none';
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
+            document.getElementById('resultSummary').textContent = '';
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -538,7 +582,7 @@
             }
 
             const score = calculateScore();
-            const interprétation = getInterpretation(score);
+            const interpretation = getInterpretation(score);
             const dimScores = calculateDimensionScores();
 
             const data = {
@@ -555,7 +599,7 @@
                 })),
                 totalScore: score,
                 maxScore: 126,
-                interprétation: interprétation.level,
+                interpretation: interpretation.level,
                 dimensionScores: dimScores,
                 suicideRiskScore: answers[3],
                 suicideRiskAlert: answers[3] >= 4

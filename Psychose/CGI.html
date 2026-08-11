@@ -30,10 +30,14 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        /* Résumé annoncé aux lecteurs d'écran, en attendant .sr-only dans la feuille partagée. */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -41,26 +45,26 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">CGI</span>
         <span class="badge badge-cat-psychose">Psychose</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
         <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
             <span class="hetero-badge">
-                <i class="fas fa-user-md"></i> HÉTÉRO-ÉVALUATION
+                <i class="fas fa-user-md" aria-hidden="true"></i> HÉTÉRO-ÉVALUATION
             </span>
-            <h2 class="gradient-text" style="background: linear-gradient(135deg, #6d28d9, #9333ea); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Clinical Global Impression</h2>
+            <h1 class="gradient-text" style="background: linear-gradient(135deg, #6d28d9, #9333ea); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Clinical Global Impression</h1>
             <p>Évaluation globale du patient par le clinicien - 3 items</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-info-circle"></i> À propos de cette échelle</h3>
+            <h3><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de cette échelle</h3>
             <p>Le CGI (Clinical Global Impression) est une échelle d'<strong>hétéro-évaluation</strong> clinique rapide permettant au clinicien d'évaluer :</p>
             <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
                 <li><strong>CGI-S</strong> : La sévérité actuelle de la maladie</li>
@@ -72,7 +76,7 @@
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h3>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Cette échelle est destinée aux <strong>professionnels de santé</strong></li>
                 <li>L'évaluation repose sur le jugement clinique global</li>
@@ -85,10 +89,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -98,13 +102,13 @@
         <section class="glass-card">
             <div class="question-card">
                 <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                    <span class="question-number" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">1</span>
+                    <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">1</span>
                     <div>
                         <h3 style="margin: 0; color: #6d28d9;">CGI-S - Sévérité de la maladie</h3>
-                        <p class="question-text" style="margin-top: 0.5rem;">Compte tenu de votre expérience clinique totale avec ce type de patient, quel est le niveau de sévérité actuel de la maladie mentale du patient ?</p>
+                        <p class="question-text" id="cgiS-text" style="margin-top: 0.5rem;">Compte tenu de votre expérience clinique totale avec ce type de patient, quel est le niveau de sévérité actuel de la maladie mentale du patient ?</p>
                     </div>
                 </div>
-                <div class="options-grid" id="cgiSOptions"></div>
+                <div class="options-grid" id="cgiSOptions" role="radiogroup" aria-labelledby="cgiS-text"></div>
             </div>
         </section>
 
@@ -112,13 +116,13 @@
         <section class="glass-card">
             <div class="question-card">
                 <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                    <span class="question-number" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">2</span>
+                    <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">2</span>
                     <div>
                         <h3 style="margin: 0; color: #6d28d9;">CGI-I - Amélioration globale</h3>
-                        <p class="question-text" style="margin-top: 0.5rem;">Par rapport à l'état du patient au début du traitement, comment évaluez-vous le changement actuel ?</p>
+                        <p class="question-text" id="cgiI-text" style="margin-top: 0.5rem;">Par rapport à l'état du patient au début du traitement, comment évaluez-vous le changement actuel ?</p>
                     </div>
                 </div>
-                <div class="options-grid" id="cgiIOptions"></div>
+                <div class="options-grid" id="cgiIOptions" role="radiogroup" aria-labelledby="cgiI-text"></div>
             </div>
         </section>
 
@@ -126,7 +130,7 @@
         <section class="glass-card">
             <div class="question-card">
                 <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                    <span class="question-number" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">3</span>
+                    <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">3</span>
                     <div>
                         <h3 style="margin: 0; color: #6d28d9;">CGI-E - Index d'efficacité thérapeutique</h3>
                         <p class="question-text" style="margin-top: 0.5rem;">Comment évaluez-vous le rapport efficacité/effets indésirables du traitement ?</p>
@@ -152,41 +156,43 @@
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de l'évaluation
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de l'évaluation
             </h2>
 
             <div class="score-grid">
                 <div class="score-card">
-                    <h4>CGI-S</h4>
+                    <h3>CGI-S</h3>
                     <div class="score-value" id="scoreCGIS">-</div>
                     <div class="score-label">Sévérité</div>
                 </div>
                 <div class="score-card">
-                    <h4>CGI-I</h4>
+                    <h3>CGI-I</h3>
                     <div class="score-value" id="scoreCGII">-</div>
                     <div class="score-label">Amélioration</div>
                 </div>
                 <div class="score-card">
-                    <h4>CGI-E</h4>
+                    <h3>CGI-E</h3>
                     <div class="score-value" id="scoreCGIE">-</div>
                     <div class="score-label">Efficacité</div>
                 </div>
             </div>
 
-            <div class="interprétation-grid" id="interpretations"></div>
+            <div class="interpretation-grid" id="interpretations"></div>
 
-            <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem; background: linear-gradient(135deg, #6d28d9, #9333ea);">
-                <i class="fas fa-list"></i> Voir les détails d'interprétation
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" id="toggleDetailsBtn" class="btn-primary w-full" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" style="margin-top: 1.5rem; background: linear-gradient(135deg, #6d28d9, #9333ea);">
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les détails d'interprétation
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -195,15 +201,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -220,6 +226,13 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Déclaration sur window et non en const : js/app.js est chargé en defer
+        // et déclare le même nom, un const global provoquerait une redéclaration.
+        if (typeof scrollBehavior !== 'function') {
+            window.scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
         // Options CGI-S
         const cgiSOptions = [
             { value: 1, label: "Normal, pas du tout malade" },
@@ -267,7 +280,7 @@
         function initializeCGIS() {
             const container = document.getElementById('cgiSOptions');
             container.innerHTML = cgiSOptions.map(opt => `
-                <button class="option-btn psychose" onclick="selectCGIS(${opt.value})" id="cgis_${opt.value}">
+                <button type="button" class="option-btn psychose" role="radio" aria-checked="false" onclick="selectCGIS(${opt.value})" id="cgis_${opt.value}">
                     <strong>${opt.value}</strong> - ${opt.label}
                 </button>
             `).join('');
@@ -277,7 +290,7 @@
         function initializeCGII() {
             const container = document.getElementById('cgiIOptions');
             container.innerHTML = cgiIOptions.map(opt => `
-                <button class="option-btn psychose" onclick="selectCGII(${opt.value})" id="cgii_${opt.value}">
+                <button type="button" class="option-btn psychose" role="radio" aria-checked="false" onclick="selectCGII(${opt.value})" id="cgii_${opt.value}">
                     <strong>${opt.value}</strong> - ${opt.label}
                 </button>
             `).join('');
@@ -312,11 +325,15 @@
 
             // Reset tous les boutons
             cgiSOptions.forEach(opt => {
-                document.getElementById(`cgis_${opt.value}`).classList.remove('selected');
+                const btn = document.getElementById(`cgis_${opt.value}`);
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
             });
 
             // Selectionner le bon
-            document.getElementById(`cgis_${value}`).classList.add('selected');
+            const choisi = document.getElementById(`cgis_${value}`);
+            choisi.classList.add('selected');
+            choisi.setAttribute('aria-checked', 'true');
 
             checkCompletion();
         }
@@ -327,11 +344,15 @@
 
             // Reset tous les boutons
             cgiIOptions.forEach(opt => {
-                document.getElementById(`cgii_${opt.value}`).classList.remove('selected');
+                const btn = document.getElementById(`cgii_${opt.value}`);
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
             });
 
             // Selectionner le bon
-            document.getElementById(`cgii_${value}`).classList.add('selected');
+            const choisi = document.getElementById(`cgii_${value}`);
+            choisi.classList.add('selected');
+            choisi.setAttribute('aria-checked', 'true');
 
             checkCompletion();
         }
@@ -466,6 +487,12 @@
             }
 
             updateDetailsContent();
+
+            const resume = [];
+            if (cgiS !== null) resume.push(`CGI-S : ${cgiS} sur 7, ${interpretCGIS(cgiS).level}`);
+            if (cgiI !== null) resume.push(`CGI-I : ${cgiI === 0 ? 'non évalué' : cgiI}`);
+            if (cgiE !== null) resume.push(`CGI-E : ${cgiE.score} sur 16`);
+            document.getElementById('resultSummary').textContent = resume.join('. ');
         }
 
         function updateInterpretationDisplay(type, interp) {
@@ -473,8 +500,8 @@
             let existingItem = document.getElementById(`interp_${type}`);
 
             const html = `
-                <div class="interprétation-item" id="interp_${type}">
-                    <h4>CGI-${type}: ${interp.level}</h4>
+                <div class="interpretation-item" id="interp_${type}">
+                    <h3>CGI-${type}: ${interp.level}</h3>
                     <p>${interp.description}</p>
                 </div>
             `;
@@ -546,7 +573,8 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('toggleDetailsBtn').setAttribute('aria-expanded', !isVisible);
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -556,12 +584,16 @@
 
             // Reset boutons CGI-S
             cgiSOptions.forEach(opt => {
-                document.getElementById(`cgis_${opt.value}`).classList.remove('selected');
+                const btn = document.getElementById(`cgis_${opt.value}`);
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
             });
 
             // Reset boutons CGI-I
             cgiIOptions.forEach(opt => {
-                document.getElementById(`cgii_${opt.value}`).classList.remove('selected');
+                const btn = document.getElementById(`cgii_${opt.value}`);
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
             });
 
             // Reset matrice CGI-E
@@ -579,8 +611,9 @@
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
+            document.getElementById('resultSummary').textContent = '';
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {

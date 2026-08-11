@@ -72,10 +72,24 @@
             color: var(--color-text-muted);
             font-style: italic;
         }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           Les règles .info-box h3 / .warning-box h3 des feuilles partagées ne
+           les atteignent plus, et les autres perdraient la taille de h3. */
+        .info-box h2,
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        body.light-questionnaire .info-box h2 { color: #1d4ed8; }
+        body.light-questionnaire .warning-box h2 { color: #92400e; }
+        .clinical-note h2,
+        .instructions-title { font-size: var(--font-size-2xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -83,30 +97,30 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="goBack()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">PQ-16</span>
         <span class="badge badge-cat-psychose">Psychose</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">Prodromal Questionnaire-16</h2>
-            <p>Questionnaire de dépistage des états prodromiques de psychose - 16 items</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Prodromal Questionnaire-16</h1>
+            <p class="page-subtitle">Questionnaire de dépistage des états prodromiques de psychose - 16 items</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-info-circle"></i> À propos de ce questionnaire</h3>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de ce questionnaire</h2>
             <p>Le PQ-16 est un outil de dépistage validé pour identifier les personnes à risque de développer un trouble psychotique. Il évalue les <strong>expériences perceptuelles inhabituelles</strong>, les <strong>idées de référence</strong> et d'autres symptômes prodromiques.</p>
             <p style="margin-top: 0.5rem;">Pour chaque item, indiquez si vous avez vécu cette expérience (Vrai/Faux). Si "Vrai", précisez le niveau de détresse associé.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Ce questionnaire est un <strong>outil de dépistage</strong>, pas un diagnostic</li>
                 <li>Un résultat positif nécessite une évaluation clinique approfondie par un spécialiste</li>
@@ -117,7 +131,7 @@
 
         <!-- Note clinique -->
         <section class="clinical-note">
-            <h3><i class="fas fa-stethoscope"></i> Note clinique importante</h3>
+            <h2><i class="fas fa-stethoscope" aria-hidden="true"></i> Note clinique importante</h2>
             <p>Le PQ-16 est conçu pour le <strong>dépistage</strong> des états mentaux à risque (Ultra High Risk - UHR). Un dépistage positif ne signifie pas nécessairement qu'une personne développera une psychose.</p>
             <ul style="margin: 0.5rem 0 0; padding-left: 1.5rem;">
                 <li><strong>Population cible :</strong> validé pour les personnes âgées de <strong>14 à 35 ans</strong> (Ising et al., 2012). Son utilisation en dehors de cette tranche d'âge n'a pas été validée.</li>
@@ -131,10 +145,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -142,12 +156,12 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;">Veuillez indiquer si vous avez vécu les expériences suivantes. Si oui, précisez à quel point cela a été pénible pour vous.</h3>
+            <h2 class="instructions-title" style="margin-bottom: 1rem;">Veuillez indiquer si vous avez vécu les expériences suivantes. Si oui, précisez à quel point cela a été pénible pour vous.</h2>
 
             <!-- Barre de progression -->
             <div class="progress-tracker">
                 <span class="progress-tracker-text" id="progressText">0 / 16</span>
-                <div class="progress-tracker-bar">
+                <div class="progress-tracker-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-label="Items renseignés">
                     <div class="progress-tracker-fill" id="progressFill"></div>
                 </div>
             </div>
@@ -159,13 +173,13 @@
         <!-- Résultats -->
         <section id="results" aria-live="polite" class="results-section" style="display: none;">
             <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats du dépistage
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats du dépistage
             </h2>
 
             <div class="scores-container">
                 <div class="score-box">
                     <div class="score-circle">
-                        <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                        <span class="score-value" id="totalScore">0</span>
                     </div>
                     <p class="score-title">Score total (items positifs)</p>
                     <p class="score-max">sur 16 points</p>
@@ -179,18 +193,18 @@
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les détails et recommandations
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les détails et recommandations
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -199,15 +213,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -225,6 +239,11 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        function scrollBehavior() {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
         // --- BOUTON RETOUR AVEC FALLBACK ---
         function goBack() {
             if (window.history.length > 1) {
@@ -281,7 +300,7 @@
 
                 questionDiv.innerHTML = `
                     <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span class="question-number">${index + 1}</span>
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
                         <span class="question-text" id="qlabel-${index}" style="margin-bottom: 0;">${question}</span>
                     </div>
                     <div class="options-grid binary-options" role="group" aria-labelledby="qlabel-${index}">
@@ -296,7 +315,7 @@
                         `).join('')}
                     </div>
                     <div class="distress-section" id="distress-${index}" aria-hidden="true">
-                        <span class="distress-label"><i class="fas fa-heart-broken"></i> À quel point cette expérience a-t-elle été pénible pour vous ?</span>
+                        <span class="distress-label"><i class="fas fa-heart-broken" aria-hidden="true"></i> À quel point cette expérience a-t-elle été pénible pour vous ?</span>
                         <div class="distress-options" role="group" aria-label="Niveau de détresse pour l'item ${index + 1}">
                             ${distressOptions.map(opt => `
                                 <button class="distress-btn"
@@ -375,6 +394,7 @@
             }
             const pct = Math.round((answered / 16) * 100);
             document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('progressBar').setAttribute('aria-valuenow', answered);
             document.getElementById('progressText').textContent = answered + ' / 16';
         }
 
@@ -394,7 +414,7 @@
             if (allMainAnswered && allDistressAnswered) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('results').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -520,7 +540,7 @@
             document.getElementById('distressScore').textContent = distressTotal;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interprétation.className}`;
             let interpretationHTML = `
                 <h3>${interprétation.level}</h3>
                 <p><strong>Critère atteint :</strong> ${interprétation.criteria}</p>
@@ -530,7 +550,7 @@
             if (interprétation.className === 'critical') {
                 interpretationHTML += `
                     <div class="threshold-note">
-                        <i class="fas fa-info-circle"></i> Les seuils de dépistage « fortement positif » (≥ 10 items ou ≥ 20 détresse) sont une interprétation clinique ajoutée et ne sont pas issus de la validation originale d'Ising et al. (2012), qui définit un seuil binaire (positif / négatif).
+                        <i class="fas fa-info-circle" aria-hidden="true"></i> Les seuils de dépistage « fortement positif » (≥ 10 items ou ≥ 20 détresse) sont une interprétation clinique ajoutée et ne sont pas issus de la validation originale d'Ising et al. (2012), qui définit un seuil binaire (positif / négatif).
                     </div>
                 `;
             }
@@ -542,7 +562,7 @@
             // Items positifs
             if (positiveItems.length > 0) {
                 detailsHTML += `
-                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: #5b21b6;"></i> Items positifs (${positiveItems.length}/16)</h3>
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: #5b21b6;" aria-hidden="true"></i> Items positifs (${positiveItems.length}/16)</h3>
                     <div style="margin-bottom: 1.5rem;">
                         ${positiveItems.map(item => `
                             <div class="info-box" style="margin-bottom: 0.75rem; padding: 1rem;">
@@ -564,7 +584,7 @@
             // Recommandations
             if (recommendations.length > 0) {
                 detailsHTML += `
-                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" style="color: #5b21b6;"></i> Recommandations</h3>
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" style="color: #5b21b6;" aria-hidden="true"></i> Recommandations</h3>
                     ${recommendations.map(rec => `
                         <div class="info-box" style="margin-bottom: 0.75rem;">
                             <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">${rec.title}</h4>
@@ -577,7 +597,7 @@
             // Rappel important
             detailsHTML += `
                 <div class="warning-box" style="margin-top: 1.5rem; margin-bottom: 0;">
-                    <h3><i class="fas fa-info-circle"></i> Rappel important</h3>
+                    <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Rappel important</h3>
                     <p style="margin: 0;">Ce questionnaire est un outil de <strong>dépistage</strong>. Un résultat positif ne constitue pas un diagnostic et nécessite une évaluation clinique complète par un professionnel qualifié. De nombreuses personnes présentant des expériences positives au PQ-16 ne développeront jamais de trouble psychotique.</p>
                 </div>
             `;
@@ -591,7 +611,7 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -614,13 +634,14 @@
 
             // Réinitialiser la barre de progression
             document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressBar').setAttribute('aria-valuenow', 0);
             document.getElementById('progressText').textContent = '0 / 16';
 
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {

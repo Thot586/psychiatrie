@@ -26,33 +26,44 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        /* Intitulé des deux groupes de cotation d'un item : nomme un contrôle,
+           pas une section du document, donc pas de balise de titre. Reprend
+           exactement le rendu du h4 qu'il remplace. */
+        .scale-title {
+            color: var(--color-text-primary);
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 0 0 1rem 0;
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">LSAS</span>
         <span class="badge badge-cat-anxiété">Anxiété</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 2rem;">
-            <h2 class="gradient-text">Liebowitz Social Anxiety Scale</h2>
-            <p class="subtitle">Échelle d'Anxiété Sociale de Liebowitz - 24 situations</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 2rem;">
+            <h1 class="gradient-text page-title">Liebowitz Social Anxiety Scale</h1>
+            <p class="page-subtitle">Échelle d'Anxiété Sociale de Liebowitz - 24 situations</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-info-circle"></i> À propos de ce questionnaire</h3>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de ce questionnaire</h2>
             <p style="margin: 15px 0; line-height: 1.6;">
                 Le LSAS est un outil de référence pour évaluer la sévérité de l'anxiété sociale (phobie sociale).
                 Pour chaque situation, vous devez évaluer <strong>deux dimensions</strong> :
@@ -65,7 +76,7 @@
 
         <!-- Avertissements -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul>
                 <li>Ce questionnaire ne remplace pas une consultation médicale</li>
                 <li>Les résultats sont indicatifs et nécessitent une interprétation clinique</li>
@@ -78,10 +89,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -90,26 +101,27 @@
         <!-- Progression -->
         <section class="glass-card">
             <div class="progress-info">
-                <i class="fas fa-tasks"></i> Questions complétées : <span id="progressCount">0</span> / 24
+                <i class="fas fa-tasks" aria-hidden="true"></i> Questions complétées : <span id="progressCount">0</span> / 24
             </div>
 
-            <h3 style="margin-bottom: 1.5rem;">
-                <i class="fas fa-clipboard-list"></i> Évaluez chaque situation selon votre expérience habituelle
-            </h3>
+            <h2 style="margin-bottom: 1.5rem;">
+                <i class="fas fa-clipboard-list" aria-hidden="true"></i> Évaluez chaque situation selon votre expérience habituelle
+            </h2>
 
             <!-- Questions générées par JS -->
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-pie"></i> Résultats de votre évaluation
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats de votre évaluation
             </h2>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore">0</span>
                     <span class="score-label">sur 144</span>
                 </div>
             </div>
@@ -117,29 +129,29 @@
             <!-- Sous-scores -->
             <div class="subscores-grid">
                 <div class="subscore-card fear">
-                    <h4><i class="fas fa-heart-broken"></i> Score Peur</h4>
+                    <h3><i class="fas fa-heart-broken" aria-hidden="true"></i> Score Peur</h3>
                     <span class="subscore-value" id="fearScore">0</span>
                     <span class="subscore-max">/ 72</span>
                 </div>
                 <div class="subscore-card avoidance">
-                    <h4><i class="fas fa-running"></i> Score Évitement</h4>
+                    <h3><i class="fas fa-running" aria-hidden="true"></i> Score Évitement</h3>
                     <span class="subscore-value" id="avoidanceScore">0</span>
                     <span class="subscore-max">/ 72</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1.5rem;">
-                <i class="fas fa-list-ul"></i> Voir les détails et recommandations
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" id="detailsToggle" style="width: 100%; margin-top: 1.5rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les détails et recommandations
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -148,10 +160,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -169,6 +181,9 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         // Les 24 situations sociales/performance
         const situations = [
             "Téléphoner en public",
@@ -226,18 +241,18 @@
                 questionDiv.id = `question-${index}`;
 
                 questionDiv.innerHTML = `
-                    <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span class="question-number">${index + 1}</span>
-                        <span class="question-text" style="margin-bottom: 0;">${situation}</span>
+                    <div class="question-head" style="margin-bottom: 1rem;">
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
+                        <span class="question-text" id="situation-${index}" style="margin-bottom: 0;">${situation}</span>
                     </div>
 
                     <div class="dual-scale-container">
                         <!-- Échelle PEUR -->
                         <div class="scale-section fear">
-                            <h4><i class="fas fa-heart-broken"></i> Peur / Anxiété</h4>
-                            <div class="scale-options">
+                            <div class="scale-title" id="fear-label-${index}"><i class="fas fa-heart-broken" aria-hidden="true"></i> Peur / Anxiété</div>
+                            <div class="scale-options" role="radiogroup" aria-labelledby="situation-${index} fear-label-${index}">
                                 ${fearOptions.map(opt => `
-                                    <button class="option-btn" onclick="selectFear(${index}, ${opt.value})" id="fear${index}_opt${opt.value}">
+                                    <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectFear(${index}, ${opt.value})" id="fear${index}_opt${opt.value}">
                                         <span class="option-label">${opt.label}</span>
                                     </button>
                                 `).join('')}
@@ -246,10 +261,10 @@
 
                         <!-- Échelle ÉVITEMENT -->
                         <div class="scale-section avoidance">
-                            <h4><i class="fas fa-running"></i> Évitement</h4>
-                            <div class="scale-options">
+                            <div class="scale-title" id="avoid-label-${index}"><i class="fas fa-running" aria-hidden="true"></i> Évitement</div>
+                            <div class="scale-options" role="radiogroup" aria-labelledby="situation-${index} avoid-label-${index}">
                                 ${avoidanceOptions.map(opt => `
-                                    <button class="option-btn" onclick="selectAvoidance(${index}, ${opt.value})" id="avoid${index}_opt${opt.value}">
+                                    <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAvoidance(${index}, ${opt.value})" id="avoid${index}_opt${opt.value}">
                                         <span class="option-label">${opt.label}</span>
                                     </button>
                                 `).join('')}
@@ -269,6 +284,7 @@
             for (let i = 0; i < 4; i++) {
                 const btn = document.getElementById(`fear${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value);
             }
 
             updateQuestionState(questionIndex);
@@ -282,6 +298,7 @@
             for (let i = 0; i < 4; i++) {
                 const btn = document.getElementById(`avoid${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value);
             }
 
             updateQuestionState(questionIndex);
@@ -308,7 +325,9 @@
             if (completedCount === 24) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -400,7 +419,7 @@
 
         function updateResults() {
             const { totalScore, fearScore, avoidanceScore } = calculateScores();
-            const interprétation = getInterpretation(totalScore);
+            const interpretation = getInterpretation(totalScore);
             const recommendations = getRecommendations(totalScore);
 
             document.getElementById('totalScore').textContent = totalScore;
@@ -408,17 +427,19 @@
             document.getElementById('avoidanceScore').textContent = avoidanceScore;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3>Anxiété sociale ${interprétation.level}</h3>
-                <p><strong>Interprétation :</strong> ${interprétation.description}</p>
-                <p><strong>Recommandation :</strong> ${interprétation.action}</p>
+                <h3>Anxiété sociale ${interpretation.level}</h3>
+                <p><strong>Interprétation :</strong> ${interpretation.description}</p>
+                <p><strong>Recommandation :</strong> ${interpretation.action}</p>
             `;
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${totalScore} sur 144. Anxiété sociale ${interpretation.level}.`;
 
             const detailsContent = document.getElementById('detailsContent');
             detailsContent.innerHTML = `
                 <div class="glass-card" style="margin-top: 1rem;">
-                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar"></i> Analyse détaillée</h3>
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar" aria-hidden="true"></i> Analyse détaillée</h3>
 
                     <div class="info-box" style="margin-bottom: 1rem;">
                         <h4>Seuils cliniques importants</h4>
@@ -446,7 +467,7 @@
 
                     ${recommendations.map(rec => `
                         <div class="info-box" style="margin-bottom: 1rem;">
-                            <h4><i class="fas fa-lightbulb"></i> ${rec.title}</h4>
+                            <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> ${rec.title}</h4>
                             <ul style="margin: 0.5rem 0 0 1.5rem;">
                                 ${rec.items.map(item => `<li>${item}</li>`).join('')}
                             </ul>
@@ -462,7 +483,8 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', !isVisible);
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -478,7 +500,7 @@
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -530,7 +552,7 @@
             }
 
             const { totalScore, fearScore, avoidanceScore } = calculateScores();
-            const interprétation = getInterpretation(totalScore);
+            const interpretation = getInterpretation(totalScore);
 
             const data = {
                 questionnaire: "LSAS",
@@ -541,7 +563,7 @@
                     fear: fearScore,
                     avoidance: avoidanceScore
                 },
-                interprétation: interprétation.level
+                interprétation: interpretation.level
             };
 
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });

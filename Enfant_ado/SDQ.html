@@ -30,10 +30,23 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           Les règles .info-box h3 / .warning-box h3 des feuilles partagées ne
+           les atteignent plus, on reporte ici taille, marge et couleur. */
+        .info-box h2,
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        body.light-questionnaire .info-box h2 { color: #1d4ed8; }
+        body.light-questionnaire .warning-box h2 { color: #92400e; }
+        .instructions-title { font-size: var(--font-size-2xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -41,30 +54,30 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">SDQ</span>
         <span class="badge badge-cat-enfant">Enfant/Ado</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tete -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">Strengths and Difficulties Questionnaire</h2>
-            <p>Questionnaire des forces et difficultés - Version Parents (4-17 ans)</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Strengths and Difficulties Questionnaire</h1>
+            <p class="page-subtitle">Questionnaire des forces et difficultés - Version Parents (4-17 ans)</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-info-circle"></i> A propos de ce questionnaire</h3>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h2>
             <p>Le SDQ est un bref questionnaire de dépistage des troubles émotionnels et comportementaux chez l'enfant et l'adolescent. Cette <strong>version parents</strong> (hétéro-questionnaire) est destinée aux enfants et adolescents de <strong>4 a 17 ans</strong>.</p>
             <p style="margin-top: 0.5rem;">Il évalue 25 attributs, repartis en 5 échelles de 5 items : symptômes émotionnels, problèmes de comportement, hyperactivite/inattention, problèmes relationnels avec les pairs, et comportement prosocial.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Ce questionnaire est un outil de dépistage et ne remplace pas une évaluation clinique complete</li>
                 <li>Les résultats doivent etre interpretes par un professionnel de santé</li>
@@ -77,10 +90,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -88,7 +101,7 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;">Pour chaque affirmation, veuillez indiquer si elle est "Pas vraie", "Un peu vraie" ou "Très vraie" pour votre enfant. Répondez du mieux que vous pouvez, même si vous n'êtes pas absolument certain(e).</h3>
+            <h2 class="instructions-title" style="margin-bottom: 1rem;">Pour chaque affirmation, veuillez indiquer si elle est "Pas vraie", "Un peu vraie" ou "Très vraie" pour votre enfant. Répondez du mieux que vous pouvez, même si vous n'êtes pas absolument certain(e).</h2>
 
             <!-- Questions generees par JS -->
             <div id="questions"></div>
@@ -97,35 +110,35 @@
         <!-- Résultats -->
         <section id="results" aria-live="polite" class="results-section" style="display: none;">
             <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de l'évaluation
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de l'évaluation
             </h2>
 
             <!-- Score total de difficultés -->
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" id="totalScore">0</span>
                 </div>
                 <p class="score-label">Score total de difficultés (sur 40)</p>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <!-- Scores par sous-échelle -->
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-list-ul"></i> Scores par sous-échelle</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-list-ul" aria-hidden="true"></i> Scores par sous-échelle</h3>
                 <div id="subscaleScores"></div>
             </div>
 
             <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les details et interpretations par échelle
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les details et interpretations par échelle
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -134,15 +147,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -159,6 +172,11 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        function scrollBehavior() {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
         // Les 25 items du SDQ - Version Parents
         const questions = [
             { text: "Attentionne(e) envers les autres, tient compte de ce qu'ils ressentent", subscale: "prosocial", reversed: false },
@@ -226,9 +244,9 @@
 
                 questionDiv.innerHTML = `
                     <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span class="question-number">${index + 1}</span>
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
                         <div>
-                            <span class="question-text" style="margin-bottom: 0;">${question.text}</span>
+                            <span class="question-text" id="q${index}-text" style="margin-bottom: 0;">${question.text}</span>
                             <div style="margin-top: 0.25rem;">
                                 <span style="font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px; background: ${subscaleLabel.color}20; color: ${subscaleLabel.color};">
                                     ${subscaleLabel.name}
@@ -237,9 +255,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="options-grid">
+                    <div class="options-grid" role="radiogroup" aria-labelledby="q${index}-text">
                         ${options.map(opt => `
-                            <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                 <strong>${opt.value}</strong> - ${opt.label}
                             </button>
                         `).join('')}
@@ -256,6 +274,7 @@
             for (let i = 0; i < 3; i++) {
                 const btn = document.getElementById(`q${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value ? 'true' : 'false');
             }
 
             // Marquer la carte comme repondue
@@ -271,7 +290,7 @@
             if (allAnswered) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('results').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -349,7 +368,7 @@
             document.getElementById('totalScore').textContent = totalScore;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interprétation.className}`;
             interpretationBox.innerHTML = `
                 <h3>Score total : ${interprétation.level}</h3>
                 <p><strong>Interprétation :</strong> ${interprétation.description}</p>
@@ -423,7 +442,7 @@
             // Information supplementaire
             html += `
                 <div class="warning-box" style="margin-top: 1rem;">
-                    <h4><i class="fas fa-info-circle"></i> Note sur l'interprétation</h4>
+                    <h4><i class="fas fa-info-circle" aria-hidden="true"></i> Note sur l'interprétation</h4>
                     <p style="margin-bottom: 0.5rem;">Le <strong>score total de difficultés</strong> est la somme des échelles : Symptomes émotionnels + Problemes de comportement + Hyperactivite + Problemes avec les pairs.</p>
                     <p style="margin-bottom: 0;">L'échelle <strong>Comportement prosocial</strong> n'est <u>pas</u> incluse dans ce score total car elle mesure des forces et non des difficultés.</p>
                 </div>
@@ -438,7 +457,7 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -451,7 +470,7 @@
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {

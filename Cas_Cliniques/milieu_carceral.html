@@ -92,6 +92,7 @@
         .case-tab {
             flex: 1;
             min-width: 200px;
+            font: inherit;
             padding: 1rem 1.5rem;
             background: var(--color-bg-card);
             border: 2px solid var(--color-border);
@@ -114,8 +115,8 @@
             border-color: #b91c1c;
             color: var(--accent-red);
         }
-        .case-tab h4 { margin: 0 0 0.25rem 0; font-size: 1.1rem; }
-        .case-tab p { margin: 0; font-size: var(--font-size-sm); }
+        .case-tab .case-tab-title { display: block; margin: 0 0 0.25rem 0; font-size: 1.1rem; font-weight: 700; }
+        .case-tab .case-tab-desc { display: block; margin: 0; font-size: var(--font-size-sm); }
 
         /* Scenario Box */
         .scénario-box {
@@ -156,15 +157,15 @@
         .accordion-button.open .accordion-arrow { transform: rotate(180deg); }
         .accordion-arrow { transition: transform 0.3s ease; color: var(--color-text-muted); }
         .accordion-content {
-            max-height: 0;
+            display: none;
             overflow: hidden;
-            transition: max-height 0.5s ease-out, padding 0.5s ease;
             background: var(--color-bg-dark);
             border: 1px solid var(--color-border);
             border-top: none;
             border-radius: 0 0 var(--radius-md) var(--radius-md);
             margin-bottom: 0.5rem;
         }
+        .accordion-content.open { display: block; }
         .accordion-content-inner { padding: 1rem 1.25rem; }
         .accordion-content p, .accordion-content li { color: var(--color-text-muted); line-height: 1.7; }
 
@@ -181,6 +182,10 @@
             font-style: italic;
         }
         .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            font: inherit;
             padding: 1rem;
             background: var(--color-bg-card);
             border: 2px solid var(--color-border);
@@ -201,8 +206,10 @@
 
         /* Decision Tree */
         .decision-container { position: relative; min-height: 200px; }
-        .decision-node { transition: opacity 0.5s ease, transform 0.5s ease; }
-        .decision-node.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; }
+        .decision-node { transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0s; }
+        /* visibility retire la branche masquee du parcours clavier et des
+           lecteurs d'ecran, que l'opacite seule laissait accessibles. */
+        .decision-node.hidden { opacity: 0; transform: scale(0.95); visibility: hidden; pointer-events: none; position: absolute; top: 0; left: 0; right: 0; transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s; }
         .decision-option {
             width: 100%;
             text-align: left;
@@ -258,7 +265,7 @@
             cursor: pointer;
         }
         .checklist-item label { color: var(--color-text-secondary); font-size: var(--font-size-sm); cursor: pointer; flex: 1; }
-        .checklist-item.checked label { text-decoration: line-through; opacity: 0.6; }
+        .checklist-item.checked label { text-decoration: line-through; }
 
         /* Comparison Table */
         .comparison-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
@@ -409,6 +416,7 @@
             .decision-node.hidden {
                 position: static !important;
                 opacity: 1 !important;
+                visibility: visible !important;
                 transform: none !important;
                 pointer-events: auto !important;
                 margin-bottom: 8pt;
@@ -428,28 +436,30 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Santé Mentale en Milieu Pénitentiaire</span>
         <span class="badge badge-cat-clinique">Cas Cliniques</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
+            <h1 class="page-title">Santé Mentale en Milieu Pénitentiaire</h1>
             <p class="subtitle">Parcours pédagogique interactif pour le personnel pénitentiaire</p>
         </header>
 
         <div class="sticky-header">
-            <div class="progress-bar">
+            <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Progression du cas clinique">
                 <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
             </div>
 
             <nav class="step-nav">
-                <button class="step-btn active" data-step="1">
+                <button class="step-btn active" data-step="1" aria-current="step">
                     <span class="step-number">1</span>
                     <span>Contexte</span>
                 </button>
@@ -472,61 +482,61 @@
             </nav>
         </div>
 
-        <main>
+        <div class="steps">
             <!-- ÉTAPE 1: CONTEXTE -->
             <section id="step-1" class="step-content active">
                 <div class="glass-card">
-                    <h2><i class="fas fa-info-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Étape 1 : Contexte</h2>
+                    <h2 tabindex="-1"><i class="fas fa-info-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 1 : Contexte</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Découvrez les deux cas cliniques fictifs illustrant des troubles psychiatriques en milieu carcéral.</p>
 
-                    <div class="case-tabs">
-                        <div class="case-tab active-blue" data-case="koto">
-                            <h4><i class="fas fa-user-lock" style="margin-right: 0.5rem;"></i>Koto</h4>
-                            <p>Trouble intériorisé</p>
-                        </div>
-                        <div class="case-tab" data-case="fara">
-                            <h4><i class="fas fa-bolt" style="margin-right: 0.5rem;"></i>Fara</h4>
-                            <p>Trouble extériorisé</p>
-                        </div>
+                    <div class="case-tabs" role="tablist">
+                        <button type="button" class="case-tab active-blue" role="tab" aria-selected="true" aria-controls="case-koto" id="tab-case-koto" data-case="koto">
+                            <span class="case-tab-title"><i class="fas fa-user-lock" style="margin-right: 0.5rem;" aria-hidden="true"></i>Koto</span>
+                            <span class="case-tab-desc">Trouble intériorisé</span>
+                        </button>
+                        <button type="button" class="case-tab" role="tab" aria-selected="false" aria-controls="case-fara" id="tab-case-fara" data-case="fara">
+                            <span class="case-tab-title"><i class="fas fa-bolt" style="margin-right: 0.5rem;" aria-hidden="true"></i>Fara</span>
+                            <span class="case-tab-desc">Trouble extériorisé</span>
+                        </button>
                     </div>
 
-                    <div id="case-koto" class="case-content active">
+                    <div id="case-koto" class="case-content active" role="tabpanel" aria-labelledby="tab-case-koto">
                         <div class="scenario-box blue">
-                            <h3 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>Cas 1 : Le silence de Koto</h3>
+                            <h3 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;" aria-hidden="true"></i>Cas 1 : Le silence de Koto</h3>
                             <p><strong>Koto, 35 ans</strong>, est incarcéré depuis deux ans. Connu pour être habituellement calme et respectueux, son comportement a changé ces derniers mois. Il reste prostré sur sa natte toute la journée, refuse de participer aux promenades et aux activités. Il a beaucoup maigri et néglige son hygiène. Quand on lui parle, il répond à peine, le regard vide. Il a confié à un co-détenu que « tout est fini » pour lui et qu'il ne reverra jamais sa famille.</p>
                         </div>
                         <div class="feature-grid">
                             <div class="feature-card blue">
-                                <h4><i class="fas fa-calendar-alt" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Durée d'incarcération</h4>
+                                <h4><i class="fas fa-calendar-alt" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Durée d'incarcération</h4>
                                 <p>2 ans</p>
                             </div>
                             <div class="feature-card blue">
-                                <h4><i class="fas fa-exchange-alt" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Type de changement</h4>
+                                <h4><i class="fas fa-exchange-alt" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Type de changement</h4>
                                 <p>Progressif sur plusieurs mois</p>
                             </div>
                             <div class="feature-card blue">
-                                <h4><i class="fas fa-user-clock" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Profil antérieur</h4>
+                                <h4><i class="fas fa-user-clock" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Profil antérieur</h4>
                                 <p>Calme, respectueux, participatif</p>
                             </div>
                         </div>
                     </div>
 
-                    <div id="case-fara" class="case-content">
+                    <div id="case-fara" class="case-content" role="tabpanel" aria-labelledby="tab-case-fara">
                         <div class="scenario-box red">
-                            <h3 style="color: #b91c1c; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>Cas 2 : La colère de Fara</h3>
+                            <h3 style="color: #b91c1c; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;" aria-hidden="true"></i>Cas 2 : La colère de Fara</h3>
                             <p><strong>Fara, 28 ans</strong>, est détenue depuis six mois. Elle a toujours eu un caractère « difficile », mais son comportement est de plus en plus problématique. Pour des frustrations mineures (un objet déplacé, une remarque), elle entre dans des colères explosives et disproportionnées. Elle crie, insulte, et a déjà jeté son bol contre un mur. Ces crises sont intenses et soudaines. Après, elle semble parfois regretter, mais le cycle recommence rapidement, créant une tension permanente dans sa cellule.</p>
                         </div>
                         <div class="feature-grid">
                             <div class="feature-card red">
-                                <h4><i class="fas fa-calendar-alt" style="color: #b91c1c; margin-right: 0.5rem;"></i>Durée d'incarcération</h4>
+                                <h4><i class="fas fa-calendar-alt" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Durée d'incarcération</h4>
                                 <p>6 mois</p>
                             </div>
                             <div class="feature-card red">
-                                <h4><i class="fas fa-bolt" style="color: #b91c1c; margin-right: 0.5rem;"></i>Type de changement</h4>
+                                <h4><i class="fas fa-bolt" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Type de changement</h4>
                                 <p>Aggravation d'un trait préexistant</p>
                             </div>
                             <div class="feature-card red">
-                                <h4><i class="fas fa-user-clock" style="color: #b91c1c; margin-right: 0.5rem;"></i>Profil antérieur</h4>
+                                <h4><i class="fas fa-user-clock" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Profil antérieur</h4>
                                 <p>Caractère « difficile »</p>
                             </div>
                         </div>
@@ -535,7 +545,7 @@
                     <div class="nav-buttons-bottom">
                         <div></div>
                         <button class="btn-primary" onclick="goToStep(2)">
-                            Étape suivante : Observation <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Observation <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -544,27 +554,27 @@
             <!-- ÉTAPE 2: OBSERVATION -->
             <section id="step-2" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-eye" style="color: #c2410c; margin-right: 0.5rem;"></i>Étape 2 : Observation</h2>
+                    <h2 tabindex="-1"><i class="fas fa-eye" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 2 : Observation</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Identifiez les signes d'alerte et comprenez ce qu'ils peuvent signifier.</p>
 
-                    <div class="case-tabs">
-                        <div class="case-tab active-blue" data-case="koto">
-                            <h4>Koto</h4>
-                            <p>Signes intériorisés</p>
-                        </div>
-                        <div class="case-tab" data-case="fara">
-                            <h4>Fara</h4>
-                            <p>Signes extériorisés</p>
-                        </div>
+                    <div class="case-tabs" role="tablist">
+                        <button type="button" class="case-tab active-blue" role="tab" aria-selected="true" aria-controls="obs-koto" id="tab-obs-koto" data-case="koto">
+                            <span class="case-tab-title">Koto</span>
+                            <span class="case-tab-desc">Signes intériorisés</span>
+                        </button>
+                        <button type="button" class="case-tab" role="tab" aria-selected="false" aria-controls="obs-fara" id="tab-obs-fara" data-case="fara">
+                            <span class="case-tab-title">Fara</span>
+                            <span class="case-tab-desc">Signes extériorisés</span>
+                        </button>
                     </div>
 
-                    <div id="obs-koto" class="case-content active">
-                        <h3 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>Signes d'alerte chez Koto</h3>
+                    <div id="obs-koto" class="case-content active" role="tabpanel" aria-labelledby="tab-obs-koto">
+                        <h3 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Signes d'alerte chez Koto</h3>
 
                         <div class="accordion-container">
-                            <button type="button" class="accordion-button" data-target="acc-koto-1">
-                                <span><i class="fas fa-user-slash" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Isolement social</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-koto-1" aria-expanded="false" aria-controls="acc-koto-1">
+                                <span><i class="fas fa-user-slash" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Isolement social</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-koto-1" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -573,9 +583,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-koto-2">
-                                <span><i class="fas fa-weight" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Perte de poids et négligence</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-koto-2" aria-expanded="false" aria-controls="acc-koto-2">
+                                <span><i class="fas fa-weight" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Perte de poids et négligence</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-koto-2" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -584,9 +594,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-koto-3">
-                                <span><i class="fas fa-comment-slash" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Communication réduite</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-koto-3" aria-expanded="false" aria-controls="acc-koto-3">
+                                <span><i class="fas fa-comment-slash" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Communication réduite</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-koto-3" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -595,9 +605,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-koto-4">
-                                <span style="color: #b91c1c;"><i class="fas fa-skull" style="margin-right: 0.5rem;"></i>Verbalisation d'idées noires</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-koto-4" aria-expanded="false" aria-controls="acc-koto-4">
+                                <span style="color: #b91c1c;"><i class="fas fa-skull" style="margin-right: 0.5rem;" aria-hidden="true"></i>Verbalisation d'idées noires</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-koto-4" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -608,27 +618,27 @@
                         </div>
 
                         <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Quiz : Testez votre compréhension</h3>
+                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz : Testez votre compréhension</h3>
                             <div class="quiz-item">
                                 <h4>Parmi ces signes, lequel est le PLUS préoccupant chez Koto ?</h4>
                                 <div class="quiz-options" data-quiz="koto-q1" data-answer="B">
-                                    <div class="quiz-option" data-option="A">A) Il reste sur sa natte toute la journée</div>
-                                    <div class="quiz-option" data-option="B">B) Il a confié que « tout est fini » pour lui</div>
-                                    <div class="quiz-option" data-option="C">C) Il refuse les promenades</div>
-                                    <div class="quiz-option" data-option="D">D) Il néglige son hygiène</div>
+                                    <button type="button" class="quiz-option" data-option="A">A) Il reste sur sa natte toute la journée</button>
+                                    <button type="button" class="quiz-option" data-option="B">B) Il a confié que « tout est fini » pour lui</button>
+                                    <button type="button" class="quiz-option" data-option="C">C) Il refuse les promenades</button>
+                                    <button type="button" class="quiz-option" data-option="D">D) Il néglige son hygiène</button>
                                 </div>
-                                <div class="feedback-box" id="feedback-koto-q1"></div>
+                                <div class="feedback-box" id="feedback-koto-q1" role="status"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div id="obs-fara" class="case-content">
-                        <h3 style="color: #b91c1c; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>Signes d'alerte chez Fara</h3>
+                    <div id="obs-fara" class="case-content" role="tabpanel" aria-labelledby="tab-obs-fara">
+                        <h3 style="color: #b91c1c; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Signes d'alerte chez Fara</h3>
 
                         <div class="accordion-container">
-                            <button type="button" class="accordion-button" data-target="acc-fara-1">
-                                <span><i class="fas fa-angry" style="color: #b91c1c; margin-right: 0.5rem;"></i>Irritabilité constante</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-fara-1" aria-expanded="false" aria-controls="acc-fara-1">
+                                <span><i class="fas fa-angry" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Irritabilité constante</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-fara-1" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -637,9 +647,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-fara-2">
-                                <span><i class="fas fa-bomb" style="color: #b91c1c; margin-right: 0.5rem;"></i>Colères explosives</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-fara-2" aria-expanded="false" aria-controls="acc-fara-2">
+                                <span><i class="fas fa-bomb" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Colères explosives</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-fara-2" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -648,9 +658,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-fara-3">
-                                <span><i class="fas fa-hand-rock" style="color: #b91c1c; margin-right: 0.5rem;"></i>Agressivité verbale et physique</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-fara-3" aria-expanded="false" aria-controls="acc-fara-3">
+                                <span><i class="fas fa-hand-rock" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Agressivité verbale et physique</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-fara-3" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -659,9 +669,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-fara-4">
-                                <span><i class="fas fa-sync-alt" style="color: #b91c1c; margin-right: 0.5rem;"></i>Répétition du schéma</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-fara-4" aria-expanded="false" aria-controls="acc-fara-4">
+                                <span><i class="fas fa-sync-alt" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Répétition du schéma</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-fara-4" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -672,22 +682,22 @@
                         </div>
 
                         <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Quiz : Testez votre compréhension</h3>
+                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz : Testez votre compréhension</h3>
                             <div class="quiz-item">
                                 <h4>Comment distinguer ce comportement d'une simple provocation ou d'un « mauvais caractère » ?</h4>
                                 <div class="quiz-options" data-quiz="fara-q1" data-answer="A">
-                                    <div class="quiz-option" data-option="A">A) La répétition du schéma de crises et les regrets après</div>
-                                    <div class="quiz-option" data-option="B">B) Elle crie fort et insulte</div>
-                                    <div class="quiz-option" data-option="C">C) Elle jette des objets</div>
-                                    <div class="quiz-option" data-option="D">D) Elle a toujours eu un caractère difficile</div>
+                                    <button type="button" class="quiz-option" data-option="A">A) La répétition du schéma de crises et les regrets après</button>
+                                    <button type="button" class="quiz-option" data-option="B">B) Elle crie fort et insulte</button>
+                                    <button type="button" class="quiz-option" data-option="C">C) Elle jette des objets</button>
+                                    <button type="button" class="quiz-option" data-option="D">D) Elle a toujours eu un caractère difficile</button>
                                 </div>
-                                <div class="feedback-box" id="feedback-fara-q1"></div>
+                                <div class="feedback-box" id="feedback-fara-q1" role="status"></div>
                             </div>
                         </div>
                     </div>
 
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-columns" style="color: #c2410c; margin-right: 0.5rem;"></i>Comparaison : Troubles intériorisés vs extériorisés</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-columns" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Comparaison : Troubles intériorisés vs extériorisés</h3>
                         <div style="overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
                             <table class="comparison-table">
                                 <thead>
@@ -730,10 +740,10 @@
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(1)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(3)">
-                            Étape suivante : Réflexion <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Réflexion <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -742,38 +752,38 @@
             <!-- ÉTAPE 3: RÉFLEXION -->
             <section id="step-3" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-brain" style="color: #c2410c; margin-right: 0.5rem;"></i>Étape 3 : Réflexion clinique</h2>
+                    <h2 tabindex="-1"><i class="fas fa-brain" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 3 : Réflexion clinique</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Développez votre raisonnement clinique avec cet arbre décisionnel interactif.</p>
 
-                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-sitemap" style="color: #c2410c; margin-right: 0.5rem;"></i>Arbre décisionnel : Comment interpréter la situation ?</h3>
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-sitemap" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Arbre décisionnel : Comment interpréter la situation ?</h3>
 
                     <div class="decision-container" id="decision-tree">
                         <div id="node-start" class="decision-node">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Vous observez un changement de comportement chez un détenu. Comment le caractérisez-vous ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Vous observez un changement de comportement chez un détenu. Comment le caractérisez-vous ?</p>
                             <div>
-                                <button onclick="showDecisionNode('node-repli')" class="decision-option"><i class="fas fa-user-minus" style="margin-right: 0.5rem; color: #1d4ed8;"></i>Repli sur soi, tristesse, isolement (type Koto)</button>
-                                <button onclick="showDecisionNode('node-agitation')" class="decision-option"><i class="fas fa-bolt" style="margin-right: 0.5rem; color: #b91c1c;"></i>Agitation, colères, agressivité (type Fara)</button>
+                                <button onclick="showDecisionNode('node-repli')" class="decision-option"><i class="fas fa-user-minus" style="margin-right: 0.5rem; color: #1d4ed8;" aria-hidden="true"></i>Repli sur soi, tristesse, isolement (type Koto)</button>
+                                <button onclick="showDecisionNode('node-agitation')" class="decision-option"><i class="fas fa-bolt" style="margin-right: 0.5rem; color: #b91c1c;" aria-hidden="true"></i>Agitation, colères, agressivité (type Fara)</button>
                             </div>
                         </div>
 
                         <div id="node-repli" class="decision-node hidden">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #1d4ed8; margin-right: 0.5rem;"></i>Le détenu a-t-il verbalisé des idées de désespoir ou de mort ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #1d4ed8; margin-right: 0.5rem;" aria-hidden="true"></i>Le détenu a-t-il verbalisé des idées de désespoir ou de mort ?</p>
                             <div>
-                                <button onclick="showDecisionResult('result-suicide')" class="decision-option"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem; color: #b91c1c;"></i>Oui : « tout est fini », « à quoi bon », mention de la mort</button>
-                                <button onclick="showDecisionResult('result-dépression')" class="decision-option"><i class="fas fa-cloud-rain" style="margin-right: 0.5rem; color: #1d4ed8;"></i>Non, mais tristesse profonde et retrait persistant</button>
+                                <button onclick="showDecisionResult('result-suicide')" class="decision-option"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem; color: #b91c1c;" aria-hidden="true"></i>Oui : « tout est fini », « à quoi bon », mention de la mort</button>
+                                <button onclick="showDecisionResult('result-dépression')" class="decision-option"><i class="fas fa-cloud-rain" style="margin-right: 0.5rem; color: #1d4ed8;" aria-hidden="true"></i>Non, mais tristesse profonde et retrait persistant</button>
                             </div>
                         </div>
 
                         <div id="node-agitation" class="decision-node hidden">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #b91c1c; margin-right: 0.5rem;"></i>Y a-t-il un risque immédiat pour la sécurité (de la personne ou des autres) ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Y a-t-il un risque immédiat pour la sécurité (de la personne ou des autres) ?</p>
                             <div>
-                                <button onclick="showDecisionResult('result-urgence')" class="decision-option"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem; color: #b91c1c;"></i>Oui : crise en cours, menaces, jets d'objets</button>
-                                <button onclick="showDecisionResult('result-suivi')" class="decision-option"><i class="fas fa-clipboard-list" style="margin-right: 0.5rem; color: #ea580c;"></i>Non : entre les crises, mais le pattern se répète</button>
+                                <button onclick="showDecisionResult('result-urgence')" class="decision-option"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem; color: #b91c1c;" aria-hidden="true"></i>Oui : crise en cours, menaces, jets d'objets</button>
+                                <button onclick="showDecisionResult('result-suivi')" class="decision-option"><i class="fas fa-clipboard-list" style="margin-right: 0.5rem; color: #ea580c;" aria-hidden="true"></i>Non : entre les crises, mais le pattern se répète</button>
                             </div>
                         </div>
 
                         <div id="result-suicide" class="decision-node hidden result-box danger">
-                            <h3><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem;"></i>URGENCE : Risque suicidaire</h3>
+                            <h3><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>URGENCE : Risque suicidaire</h3>
                             <p>La verbalisation d'idées de mort ou de désespoir nécessite une <strong>action immédiate</strong> :</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li>Ne laissez pas la personne seule</li>
@@ -784,7 +794,7 @@
                         </div>
 
                         <div id="result-dépression" class="decision-node hidden result-box warning">
-                            <h3><i class="fas fa-cloud-rain" style="margin-right: 0.5rem;"></i>Suspicion de dépression sévère</h3>
+                            <h3><i class="fas fa-cloud-rain" style="margin-right: 0.5rem;" aria-hidden="true"></i>Suspicion de dépression sévère</h3>
                             <p>Même sans verbalisation explicite d'idées suicidaires, ce tableau clinique nécessite une <strong>évaluation médicale rapide</strong> :</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li>Signalez au personnel médical dans les 24-48h</li>
@@ -795,7 +805,7 @@
                         </div>
 
                         <div id="result-urgence" class="decision-node hidden result-box danger">
-                            <h3><i class="fas fa-shield-alt" style="margin-right: 0.5rem;"></i>URGENCE : Sécurité prioritaire</h3>
+                            <h3><i class="fas fa-shield-alt" style="margin-right: 0.5rem;" aria-hidden="true"></i>URGENCE : Sécurité prioritaire</h3>
                             <p>En cas de crise active avec risque de violence :</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li><strong>Sécurité d'abord</strong> : la vôtre, celle des autres détenus</li>
@@ -807,7 +817,7 @@
                         </div>
 
                         <div id="result-suivi" class="decision-node hidden result-box warning">
-                            <h3><i class="fas fa-clipboard-check" style="margin-right: 0.5rem;"></i>Suivi et signalement systématique</h3>
+                            <h3><i class="fas fa-clipboard-check" style="margin-right: 0.5rem;" aria-hidden="true"></i>Suivi et signalement systématique</h3>
                             <p>Le pattern répétitif de crises nécessite une <strong>évaluation psychiatrique</strong> :</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li>Documentez chaque incident (date, déclencheur, intensité)</li>
@@ -818,28 +828,28 @@
                         </div>
                     </div>
 
-                    <button onclick="resetDecisionTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer</button>
+                    <button onclick="resetDecisionTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer</button>
 
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Quiz : Réflexion clinique</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz : Réflexion clinique</h3>
                         <div class="quiz-item">
                             <h4>Un collègue vous dit : « Koto fait juste sa tête, il veut qu'on s'occupe de lui ». Que répondez-vous ?</h4>
                             <div class="quiz-options" data-quiz="reflexion-q1" data-answer="C">
-                                <div class="quiz-option" data-option="A">A) C'est vrai, il faut le laisser tranquille</div>
-                                <div class="quiz-option" data-option="B">B) On verra bien comment ça évolue</div>
-                                <div class="quiz-option" data-option="C">C) Les propos « tout est fini » sont préoccupants, on doit signaler</div>
-                                <div class="quiz-option" data-option="D">D) C'est normal en prison, tout le monde déprime</div>
+                                <button type="button" class="quiz-option" data-option="A">A) C'est vrai, il faut le laisser tranquille</button>
+                                <button type="button" class="quiz-option" data-option="B">B) On verra bien comment ça évolue</button>
+                                <button type="button" class="quiz-option" data-option="C">C) Les propos « tout est fini » sont préoccupants, on doit signaler</button>
+                                <button type="button" class="quiz-option" data-option="D">D) C'est normal en prison, tout le monde déprime</button>
                             </div>
-                            <div class="feedback-box" id="feedback-reflexion-q1"></div>
+                            <div class="feedback-box" id="feedback-reflexion-q1" role="status"></div>
                         </div>
                     </div>
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(2)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(4)">
-                            Étape suivante : Action <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Action <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -848,22 +858,22 @@
             <!-- ÉTAPE 4: ACTION -->
             <section id="step-4" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-hand-paper" style="color: #c2410c; margin-right: 0.5rem;"></i>Étape 4 : Conduite à tenir</h2>
+                    <h2 tabindex="-1"><i class="fas fa-hand-paper" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 4 : Conduite à tenir</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Apprenez les actions concrètes à mettre en œuvre face à ces situations.</p>
 
-                    <div class="case-tabs">
-                        <div class="case-tab active-blue" data-case="koto">
-                            <h4>Koto</h4>
-                            <p>Actions pour trouble intériorisé</p>
-                        </div>
-                        <div class="case-tab" data-case="fara">
-                            <h4>Fara</h4>
-                            <p>Actions pour trouble extériorisé</p>
-                        </div>
+                    <div class="case-tabs" role="tablist">
+                        <button type="button" class="case-tab active-blue" role="tab" aria-selected="true" aria-controls="action-koto" id="tab-action-koto" data-case="koto">
+                            <span class="case-tab-title">Koto</span>
+                            <span class="case-tab-desc">Actions pour trouble intériorisé</span>
+                        </button>
+                        <button type="button" class="case-tab" role="tab" aria-selected="false" aria-controls="action-fara" id="tab-action-fara" data-case="fara">
+                            <span class="case-tab-title">Fara</span>
+                            <span class="case-tab-desc">Actions pour trouble extériorisé</span>
+                        </button>
                     </div>
 
-                    <div id="action-koto" class="case-content active">
-                        <h3 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Conduite à tenir avec Koto</h3>
+                    <div id="action-koto" class="case-content active" role="tabpanel" aria-labelledby="tab-action-koto">
+                        <h3 style="color: #1d4ed8; margin-bottom: 1rem;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Conduite à tenir avec Koto</h3>
 
                         <ul class="action-list">
                             <li><strong>Approche calme et sans jugement :</strong> « Koto, j'ai remarqué que tu n'allais pas bien ces temps-ci. Est-ce que tu veux en parler ? »</li>
@@ -875,7 +885,7 @@
                         </ul>
 
                         <div class="alert alert-warning" style="margin-top: 1.5rem;">
-                            <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="alert-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
                             <div class="alert-content">
                                 <h4>Ce qu'il ne faut PAS faire</h4>
                                 <ul style="margin: 0; padding-left: 1.25rem;">
@@ -888,8 +898,8 @@
                         </div>
                     </div>
 
-                    <div id="action-fara" class="case-content">
-                        <h3 style="color: #b91c1c; margin-bottom: 1rem;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Conduite à tenir avec Fara</h3>
+                    <div id="action-fara" class="case-content" role="tabpanel" aria-labelledby="tab-action-fara">
+                        <h3 style="color: #b91c1c; margin-bottom: 1rem;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Conduite à tenir avec Fara</h3>
 
                         <h4 style="margin-bottom: 1rem; color: var(--color-text-primary);">Pendant la crise</h4>
                         <ul class="action-list">
@@ -908,7 +918,7 @@
                         </ul>
 
                         <div class="alert alert-warning" style="margin-top: 1.5rem;">
-                            <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="alert-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
                             <div class="alert-content">
                                 <h4>Ce qu'il ne faut PAS faire</h4>
                                 <ul style="margin: 0; padding-left: 1.25rem;">
@@ -922,25 +932,25 @@
                     </div>
 
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Quiz : Mise en pratique</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz : Mise en pratique</h3>
                         <div class="quiz-item">
                             <h4>Fara est en pleine crise, elle crie et a jeté une chaise. Quelle est votre PREMIÈRE action ?</h4>
                             <div class="quiz-options" data-quiz="action-q1" data-answer="B">
-                                <div class="quiz-option" data-option="A">A) Lui expliquer calmement pourquoi son comportement est inacceptable</div>
-                                <div class="quiz-option" data-option="B">B) Assurer la sécurité (la mienne et celle des autres), garder mon calme</div>
-                                <div class="quiz-option" data-option="C">C) Appeler immédiatement le médecin</div>
-                                <div class="quiz-option" data-option="D">D) La maîtriser physiquement pour la calmer</div>
+                                <button type="button" class="quiz-option" data-option="A">A) Lui expliquer calmement pourquoi son comportement est inacceptable</button>
+                                <button type="button" class="quiz-option" data-option="B">B) Assurer la sécurité (la mienne et celle des autres), garder mon calme</button>
+                                <button type="button" class="quiz-option" data-option="C">C) Appeler immédiatement le médecin</button>
+                                <button type="button" class="quiz-option" data-option="D">D) La maîtriser physiquement pour la calmer</button>
                             </div>
-                            <div class="feedback-box" id="feedback-action-q1"></div>
+                            <div class="feedback-box" id="feedback-action-q1" role="status"></div>
                         </div>
                     </div>
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(3)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(5)">
-                            Étape suivante : Synthèse <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Synthèse <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -949,11 +959,11 @@
             <!-- ÉTAPE 5: SYNTHÈSE -->
             <section id="step-5" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-flag-checkered" style="color: #c2410c; margin-right: 0.5rem;"></i>Étape 5 : Synthèse</h2>
+                    <h2 tabindex="-1"><i class="fas fa-flag-checkered" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 5 : Synthèse</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Récapitulatif des points essentiels et auto-évaluation de vos acquis.</p>
 
                     <div class="key-points">
-                        <h3><i class="fas fa-star" style="margin-right: 0.5rem;"></i>Points clés à retenir</h3>
+                        <h3><i class="fas fa-star" style="margin-right: 0.5rem;" aria-hidden="true"></i>Points clés à retenir</h3>
                         <ul>
                             <li><strong>Troubles intériorisés (Koto) :</strong> Difficiles à détecter mais tout aussi urgents. Les propos de désespoir = signalement immédiat.</li>
                             <li><strong>Troubles extériorisés (Fara) :</strong> Visibles mais pas « juste un mauvais caractère ». Le pattern répétitif indique un trouble possible.</li>
@@ -964,7 +974,7 @@
                     </div>
 
                     <div style="margin-top: 2rem;">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: #166534; margin-right: 0.5rem;"></i>Checklist d'auto-évaluation</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: #166534; margin-right: 0.5rem;" aria-hidden="true"></i>Checklist d'auto-évaluation</h3>
                         <p style="color: var(--color-text-muted); margin-bottom: 1rem;">Cochez les éléments que vous vous sentez capable de faire :</p>
 
                         <div class="checklist-item">
@@ -1001,26 +1011,26 @@
                         </div>
 
                         <div id="checklist-result" style="margin-top: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); display: none;">
-                            <p style="color: #166534; margin: 0;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i><span id="checklist-count">0</span>/8 compétences validées</p>
+                            <p style="color: #166534; margin: 0;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i><span id="checklist-count">0</span>/8 compétences validées</p>
                         </div>
                     </div>
 
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-book-open" style="color: #c2410c; margin-right: 0.5rem;"></i>Pour aller plus loin</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-book-open" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Pour aller plus loin</h3>
                         <div class="feature-grid">
                             <div class="feature-card">
-                                <h4><i class="fas fa-phone" style="color: #b91c1c; margin-right: 0.5rem;"></i>Numéros utiles</h4>
+                                <h4><i class="fas fa-phone" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Numéros utiles</h4>
                                 <p>En cas de crise suicidaire : 3114 (numéro national de prévention du suicide)</p>
                             </div>
                             <div class="feature-card">
-                                <h4><i class="fas fa-graduation-cap" style="color: #3b82f6; margin-right: 0.5rem;"></i>Formations</h4>
+                                <h4><i class="fas fa-graduation-cap" style="color: #3b82f6; margin-right: 0.5rem;" aria-hidden="true"></i>Formations</h4>
                                 <p>PSSM (Premiers Secours en Santé Mentale) - formations disponibles pour le personnel pénitentiaire</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="alert alert-success" style="margin-top: 2rem;">
-                        <div class="alert-icon"><i class="fas fa-medal"></i></div>
+                        <div class="alert-icon"><i class="fas fa-medal" aria-hidden="true"></i></div>
                         <div class="alert-content">
                             <h4>Félicitations !</h4>
                             <p>Vous avez terminé ce parcours de sensibilisation. N'hésitez pas à revenir sur les différentes étapes pour consolider vos acquis.</p>
@@ -1029,16 +1039,16 @@
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(4)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(1)">
-                            <i class="fas fa-redo" style="margin-right: 0.5rem;"></i> Recommencer le parcours
+                            <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i> Recommencer le parcours
                         </button>
                     </div>
                 </div>
             </section>
-        </main>
-    </div>
+        </div>
+    </main>
 
     <footer class="footer">
         <div class="footer-logos">
@@ -1061,6 +1071,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function() {
     // Quiz data
     const quizAnswers = {
@@ -1092,21 +1105,32 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressFill = document.getElementById('progressFill');
 
     window.goToStep = function(stepNum) {
+        let activeContent = null;
         stepBtns.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.step == stepNum);
+            const isCurrent = btn.dataset.step == stepNum;
+            btn.classList.toggle('active', isCurrent);
+            if (isCurrent) {
+                btn.setAttribute('aria-current', 'step');
+            } else {
+                btn.removeAttribute('aria-current');
+            }
         });
         stepContents.forEach(content => {
             const isActive = content.id === `step-${stepNum}`;
             content.classList.toggle('active', isActive);
             if (isActive) {
+                activeContent = content;
                 content.classList.remove('fade-in');
                 void content.offsetWidth;
                 content.classList.add('fade-in');
             }
         });
         progressFill.style.width = (stepNum * 20) + '%';
+        document.getElementById('progressBar').setAttribute('aria-valuenow', stepNum);
         updateCaseDisplay();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        const stepTitle = activeContent && activeContent.querySelector('h2');
+        if (stepTitle) stepTitle.focus();
     };
 
     stepBtns.forEach(btn => {
@@ -1119,9 +1143,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateCaseTabs(caseName) {
         document.querySelectorAll('.case-tab').forEach(t => {
             t.classList.remove('active-blue', 'active-red');
-            if (t.dataset.case === caseName) {
+            const isCurrent = t.dataset.case === caseName;
+            if (isCurrent) {
                 t.classList.add(caseName === 'koto' ? 'active-blue' : 'active-red');
             }
+            t.setAttribute('aria-selected', isCurrent);
         });
     }
 
@@ -1149,11 +1175,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const content = document.getElementById(targetId);
             const isOpen = button.classList.toggle('open');
 
-            if (isOpen) {
-                content.style.maxHeight = content.scrollHeight + "px";
-            } else {
-                content.style.maxHeight = null;
-            }
+            content.classList.toggle('open', isOpen);
+            button.setAttribute('aria-expanded', isOpen);
         });
     });
 
@@ -1191,25 +1214,20 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Decision Tree
-    window.showDecisionNode = function(nodeId) {
+    function revealDecisionNode(nodeId) {
         document.querySelectorAll('.decision-node').forEach(node => {
             node.classList.add('hidden');
         });
-        document.getElementById(nodeId).classList.remove('hidden');
-    };
+        const node = document.getElementById(nodeId);
+        node.classList.remove('hidden');
+        node.setAttribute('tabindex', '-1');
+        node.focus();
+    }
 
-    window.showDecisionResult = function(resultId) {
-        document.querySelectorAll('.decision-node').forEach(node => {
-            node.classList.add('hidden');
-        });
-        document.getElementById(resultId).classList.remove('hidden');
-    };
-
+    window.showDecisionNode = revealDecisionNode;
+    window.showDecisionResult = revealDecisionNode;
     window.resetDecisionTree = function() {
-        document.querySelectorAll('.decision-node').forEach(node => {
-            node.classList.add('hidden');
-        });
-        document.getElementById('node-start').classList.remove('hidden');
+        revealDecisionNode('node-start');
     };
 
     // Checklist

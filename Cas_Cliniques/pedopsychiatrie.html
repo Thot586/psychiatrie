@@ -151,6 +151,8 @@
             cursor: pointer;
             transition: all var(--transition-normal);
             text-align: center;
+            font: inherit;
+            display: block;
         }
 
         .case-tab:hover {
@@ -163,12 +165,18 @@
             background: var(--cat-light-bg);
         }
 
-        .case-tab h4 {
+        /* L'onglet est un bouton : son intitulé ne peut plus être un <h4>, et un
+           <p> serait un contenu de flux interdit dans un bouton. */
+        .case-tab-title {
+            display: block;
             color: var(--color-text-primary);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
             margin-bottom: 0.25rem;
         }
 
-        .case-tab p {
+        .case-tab-sub {
+            display: block;
             color: var(--color-text-muted);
             font-size: 0.85rem;
             margin: 0;
@@ -219,15 +227,16 @@
             transform: rotate(180deg);
         }
 
+        /* display: none plutôt que max-height: 0 : un panneau replié en max-height
+           laisse son contenu dans l'ordre de tabulation et dans l'arbre
+           d'accessibilité. */
         .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
+            display: none;
             background: var(--color-bg-dark);
         }
 
         .accordion-content.show {
-            max-height: 2000px;
+            display: block;
         }
 
         .accordion-inner {
@@ -304,6 +313,10 @@
         }
 
         .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            font: inherit;
             padding: 1rem 1.25rem;
             background: rgba(255, 255, 255, 0.03);
             border: 2px solid var(--color-border);
@@ -330,9 +343,10 @@
             color: #b91c1c;
         }
 
+        /* Pas d'opacité sur du texte : elle ferait tomber le contraste des libellés
+           sous le seuil AA une fois le quiz verrouillé. */
         .quiz-option.disabled {
             cursor: not-allowed;
-            opacity: 0.7;
         }
 
         .feedback-box {
@@ -396,6 +410,7 @@
             flex: 1;
             min-width: 150px;
             max-width: 250px;
+            font: inherit;
             padding: 1rem;
             background: rgba(20, 184, 166, 0.1);
             border: 2px solid var(--cat-border);
@@ -501,8 +516,14 @@
             display: flex;
             align-items: flex-start;
             gap: 0.75rem;
+            width: 100%;
             padding: 0.75rem 0;
+            background: none;
+            border: 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+            font: inherit;
+            text-align: left;
             cursor: pointer;
             transition: all var(--transition-normal);
         }
@@ -769,17 +790,19 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Pédopsychiatrie</span>
         <span class="badge badge-cat-clinique">Cas Cliniques</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
+            <h1 class="page-title">Pédopsychiatrie</h1>
             <p class="page-subtitle">
                 Cas cliniques interactifs en psychiatrie de l'enfant et de l'adolescent : troubles anxieux et dépression.
             </p>
@@ -787,14 +810,14 @@
 
         <div class="sticky-header">
             <div class="progress-container">
-                <div class="progress-bar">
+                <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Progression du cas clinique">
                     <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
                 </div>
                 <p class="progress-text">Étape <span id="currentStep">1</span> sur 5</p>
             </div>
 
             <nav class="step-nav">
-                <button class="step-btn active" data-step="1" onclick="goToStep(1)">
+                <button class="step-btn active" data-step="1" aria-current="step" onclick="goToStep(1)">
                     <span class="step-number">1</span>
                     <span>Contexte</span>
                 </button>
@@ -817,28 +840,28 @@
             </nav>
         </div>
 
-        <div class="case-tabs">
-            <div class="case-tab active" data-case="mirana" onclick="selectCase('mirana')">
-                <h4><i class="fas fa-child"></i> Cas 1 : Mirana</h4>
-                <p>Anxiété de l'enfant • 9 ans</p>
-            </div>
-            <div class="case-tab" data-case="tahiry" onclick="selectCase('tahiry')">
-                <h4><i class="fas fa-brain"></i> Cas 2 : Tahiry</h4>
-                <p>Dépression de l'adolescent • 15 ans</p>
-            </div>
+        <div class="case-tabs" role="tablist" aria-label="Choix du cas clinique">
+            <button type="button" class="case-tab active" role="tab" aria-selected="true" data-case="mirana" onclick="selectCase('mirana')">
+                <span class="case-tab-title"><i class="fas fa-child" aria-hidden="true"></i> Cas 1 : Mirana</span>
+                <span class="case-tab-sub">Anxiété de l'enfant • 9 ans</span>
+            </button>
+            <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="tahiry" onclick="selectCase('tahiry')">
+                <span class="case-tab-title"><i class="fas fa-brain" aria-hidden="true"></i> Cas 2 : Tahiry</span>
+                <span class="case-tab-sub">Dépression de l'adolescent • 15 ans</span>
+            </button>
         </div>
 
         <!-- ==================== ÉTAPE 1 : CONTEXTE ==================== -->
         <section class="step-content active" id="step-1">
-            <h2 style="color: var(--cat-main); margin-bottom: 1.5rem;">
-                <i class="fas fa-book-open"></i> Étape 1 : Contexte
+            <h2 tabindex="-1" style="color: var(--cat-main); margin-bottom: 1.5rem;">
+                <i class="fas fa-book-open" aria-hidden="true"></i> Étape 1 : Contexte
             </h2>
 
             <div class="case-content active" id="case-mirana-1">
                 <div class="scenario-card">
                     <div class="scenario-header">
                         <div class="scenario-icon">
-                            <i class="fas fa-child"></i>
+                            <i class="fas fa-child" aria-hidden="true"></i>
                         </div>
                         <div class="scenario-title">
                             <h3>Mirana, 9 ans</h3>
@@ -857,7 +880,7 @@
                 </div>
 
                 <div class="info-box teal">
-                    <div class="info-box-title"><i class="fas fa-lightbulb"></i> Éléments clés à repérer</div>
+                    <div class="info-box-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> Éléments clés à repérer</div>
                     <ul style="margin: 0; padding-left: 1.5rem; color: var(--color-text-secondary);">
                         <li>Changement récent de comportement (refus scolaire soudain)</li>
                         <li>Événement de vie potentiellement traumatisant (hospitalisation de la grand-mère)</li>
@@ -871,7 +894,7 @@
                 <div class="scenario-card">
                     <div class="scenario-header">
                         <div class="scenario-icon">
-                            <i class="fas fa-user"></i>
+                            <i class="fas fa-user" aria-hidden="true"></i>
                         </div>
                         <div class="scenario-title">
                             <h3>Tahiry, 15 ans</h3>
@@ -892,7 +915,7 @@
                 </div>
 
                 <div class="info-box red">
-                    <div class="info-box-title"><i class="fas fa-exclamation-triangle"></i> Points de vigilance immédiats</div>
+                    <div class="info-box-title"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Points de vigilance immédiats</div>
                     <ul style="margin: 0; padding-left: 1.5rem; color: var(--color-text-secondary);">
                         <li>Automutilations = signal de détresse majeur</li>
                         <li>Nécessité d'évaluer le risque suicidaire</li>
@@ -905,26 +928,26 @@
             <div class="step-navigation">
                 <div></div>
                 <button class="btn-step btn-next" onclick="goToStep(2)">
-                    Observation <i class="fas fa-arrow-right"></i>
+                    Observation <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
 
         <!-- ==================== ÉTAPE 2 : OBSERVATION ==================== -->
         <section class="step-content" id="step-2">
-            <h2 style="color: var(--cat-main); margin-bottom: 1.5rem;">
-                <i class="fas fa-eye"></i> Étape 2 : Observation
+            <h2 tabindex="-1" style="color: var(--cat-main); margin-bottom: 1.5rem;">
+                <i class="fas fa-eye" aria-hidden="true"></i> Étape 2 : Observation
             </h2>
 
             <div class="case-content active" id="case-mirana-2">
                 <h3 style="color: var(--color-text-primary); margin-bottom: 1rem;">Signes observés chez Mirana</h3>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-child" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Comportement à la maison</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-1">
+                        <span><i class="fas fa-child" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Comportement à la maison</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-1">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Pleurs et crises de colère chaque matin avant l'école</li>
@@ -939,11 +962,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-school" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Comportement à l'école</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-2">
+                        <span><i class="fas fa-school" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Comportement à l'école</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-2">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>S'accroche à sa mère au portail, refuse de la lâcher</li>
@@ -957,11 +980,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-heartbeat" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Plaintes somatiques</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-3">
+                        <span><i class="fas fa-heartbeat" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Plaintes somatiques</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-3">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Maux de ventre quotidiens le matin (disparaissent le week-end)</li>
@@ -975,11 +998,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-comments" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Verbalisations de Mirana</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-4">
+                        <span><i class="fas fa-comments" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Verbalisations de Mirana</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-4">
                         <div class="accordion-inner">
                             <div style="font-style: italic; color: var(--color-text-secondary); padding: 1rem; background: rgba(15,118,110,0.08); border-radius: var(--radius-md);">
                                 <p>« J'ai peur qu'il t'arrive quelque chose comme à mamie. »</p>
@@ -994,24 +1017,24 @@
                 <!-- Quiz Mirana -->
                 <div class="quiz-container">
                     <p class="quiz-question">
-                        <i class="fas fa-question-circle" style="color: var(--cat-main);"></i>
+                        <i class="fas fa-question-circle" style="color: var(--cat-main);" aria-hidden="true"></i>
                         Quiz : Quel type de trouble anxieux est le plus probable chez Mirana ?
                     </p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-quiz="mirana-q1" data-answer="A">
+                        <button type="button" class="quiz-option" data-quiz="mirana-q1" data-answer="A">
                             A) Phobie sociale
-                        </div>
-                        <div class="quiz-option" data-quiz="mirana-q1" data-answer="B">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="mirana-q1" data-answer="B">
                             B) Trouble anxieux de séparation
-                        </div>
-                        <div class="quiz-option" data-quiz="mirana-q1" data-answer="C">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="mirana-q1" data-answer="C">
                             C) Trouble obsessionnel-compulsif
-                        </div>
-                        <div class="quiz-option" data-quiz="mirana-q1" data-answer="D">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="mirana-q1" data-answer="D">
                             D) Trouble panique
-                        </div>
+                        </button>
                     </div>
-                    <div class="feedback-box" id="feedback-mirana-q1"></div>
+                    <div class="feedback-box" id="feedback-mirana-q1" role="status"></div>
                 </div>
             </div>
 
@@ -1019,11 +1042,11 @@
                 <h3 style="color: var(--color-text-primary); margin-bottom: 1rem;">Signes observés chez Tahiry</h3>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-cut" style="margin-right: 0.5rem; color: #b91c1c;"></i> Automutilations</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-5">
+                        <span><i class="fas fa-cut" style="margin-right: 0.5rem; color: #b91c1c;" aria-hidden="true"></i> Automutilations</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-5">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Scarifications superficielles sur les deux avant-bras</li>
@@ -1038,11 +1061,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-brain" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Symptômes thymiques</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-6">
+                        <span><i class="fas fa-brain" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Symptômes thymiques</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-6">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Tristesse persistante depuis plusieurs mois</li>
@@ -1058,11 +1081,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-users" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Fonctionnement social</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-7">
+                        <span><i class="fas fa-users" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Fonctionnement social</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-7">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Ne voit plus ses amies depuis 2 mois</li>
@@ -1077,11 +1100,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-quote-left" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Verbalisations de Tahiry</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-8">
+                        <span><i class="fas fa-quote-left" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Verbalisations de Tahiry</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-8">
                         <div class="accordion-inner">
                             <div style="font-style: italic; color: var(--color-text-secondary); padding: 1rem; background: rgba(15,118,110,0.08); border-radius: var(--radius-md);">
                                 <p>« Je me coupe parce que sinon j'explose de l'intérieur. »</p>
@@ -1097,41 +1120,41 @@
                 <!-- Quiz Tahiry -->
                 <div class="quiz-container">
                     <p class="quiz-question">
-                        <i class="fas fa-question-circle" style="color: var(--cat-main);"></i>
+                        <i class="fas fa-question-circle" style="color: var(--cat-main);" aria-hidden="true"></i>
                         Quiz : Quelle est la priorité IMMÉDIATE dans l'évaluation de Tahiry ?
                     </p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-quiz="tahiry-q1" data-answer="A">
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q1" data-answer="A">
                             A) Évaluer le risque suicidaire
-                        </div>
-                        <div class="quiz-option" data-quiz="tahiry-q1" data-answer="B">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q1" data-answer="B">
                             B) Rechercher un trouble de la personnalité
-                        </div>
-                        <div class="quiz-option" data-quiz="tahiry-q1" data-answer="C">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q1" data-answer="C">
                             C) Demander un bilan neuropsychologique
-                        </div>
-                        <div class="quiz-option" data-quiz="tahiry-q1" data-answer="D">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q1" data-answer="D">
                             D) Prescrire un antidépresseur
-                        </div>
+                        </button>
                     </div>
-                    <div class="feedback-box" id="feedback-tahiry-q1"></div>
+                    <div class="feedback-box" id="feedback-tahiry-q1" role="status"></div>
                 </div>
             </div>
 
             <div class="step-navigation">
                 <button class="btn-step btn-prev" onclick="goToStep(1)">
-                    <i class="fas fa-arrow-left"></i> Contexte
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Contexte
                 </button>
                 <button class="btn-step btn-next" onclick="goToStep(3)">
-                    Réflexion <i class="fas fa-arrow-right"></i>
+                    Réflexion <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
 
         <!-- ==================== ÉTAPE 3 : RÉFLEXION CLINIQUE ==================== -->
         <section class="step-content" id="step-3">
-            <h2 style="color: var(--cat-main); margin-bottom: 1.5rem;">
-                <i class="fas fa-lightbulb"></i> Étape 3 : Réflexion clinique
+            <h2 tabindex="-1" style="color: var(--cat-main); margin-bottom: 1.5rem;">
+                <i class="fas fa-lightbulb" aria-hidden="true"></i> Étape 3 : Réflexion clinique
             </h2>
 
             <div class="case-content active" id="case-mirana-3">
@@ -1141,69 +1164,69 @@
                     <div class="decision-node active" id="mirana-node-1">
                         <p class="decision-question">L'anxiété est-elle centrée sur la séparation d'avec les figures d'attachement ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showMiranaNode('node-2')">
-                                <i class="fas fa-check"></i> Oui
-                            </div>
-                            <div class="decision-option" onclick="showMiranaNode('node-3')">
-                                <i class="fas fa-times"></i> Non
-                            </div>
+                            <button type="button" class="decision-option" onclick="showMiranaNode('node-2')">
+                                <i class="fas fa-check" aria-hidden="true"></i> Oui
+                            </button>
+                            <button type="button" class="decision-option" onclick="showMiranaNode('node-3')">
+                                <i class="fas fa-times" aria-hidden="true"></i> Non
+                            </button>
                         </div>
                     </div>
 
                     <div class="decision-node" id="mirana-node-2">
                         <p class="decision-question">Y a-t-il des évitements sociaux généralisés (pas seulement liés à la séparation) ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showMiranaResult('result-mixte')">
-                                <i class="fas fa-check"></i> Oui, évitements multiples
-                            </div>
-                            <div class="decision-option" onclick="showMiranaResult('result-séparation')">
-                                <i class="fas fa-times"></i> Non, uniquement liés à la séparation
-                            </div>
+                            <button type="button" class="decision-option" onclick="showMiranaResult('result-mixte')">
+                                <i class="fas fa-check" aria-hidden="true"></i> Oui, évitements multiples
+                            </button>
+                            <button type="button" class="decision-option" onclick="showMiranaResult('result-séparation')">
+                                <i class="fas fa-times" aria-hidden="true"></i> Non, uniquement liés à la séparation
+                            </button>
                         </div>
                     </div>
 
                     <div class="decision-node" id="mirana-node-3">
                         <p class="decision-question">L'anxiété est-elle centrée sur quel domaine ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showMiranaResult('result-sociale')">
+                            <button type="button" class="decision-option" onclick="showMiranaResult('result-sociale')">
                                 Situations sociales / Regard d'autrui
-                            </div>
-                            <div class="decision-option" onclick="showMiranaResult('result-generalisee')">
+                            </button>
+                            <button type="button" class="decision-option" onclick="showMiranaResult('result-generalisee')">
                                 Inquiétudes multiples et diffuses
-                            </div>
-                            <div class="decision-option" onclick="showMiranaResult('result-spécifique')">
+                            </button>
+                            <button type="button" class="decision-option" onclick="showMiranaResult('result-spécifique')">
                                 Objet ou situation spécifique
-                            </div>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="decision-result success" id="mirana-result-séparation">
-                        <h4 style="color: #047857;"><i class="fas fa-check-circle"></i> Trouble anxieux de séparation (F93.0)</h4>
+                    <div class="decision-result success" id="mirana-result-séparation" role="status">
+                        <h4 style="color: #047857;"><i class="fas fa-check-circle" aria-hidden="true"></i> Trouble anxieux de séparation (F93.0)</h4>
                         <p style="color: var(--color-text-secondary);">Le tableau clinique de Mirana est caractéristique : anxiété excessive lors de la séparation, soucis irréalistes concernant les proches, refus scolaire, plaintes somatiques, cauchemars de séparation.</p>
                         <p style="color: var(--color-text-secondary); margin-top: 0.5rem;"><strong>Facteur déclenchant probable :</strong> L'hospitalisation de la grand-mère a réactivé des angoisses de perte, dans un contexte déjà fragilisé par la séparation parentale.</p>
                         <button class="btn-restart" onclick="restartMiranaTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result warning" id="mirana-result-mixte">
-                        <h4 style="color: #9a3412;"><i class="fas fa-exclamation-circle"></i> Comorbidité possible</h4>
+                    <div class="decision-result warning" id="mirana-result-mixte" role="status">
+                        <h4 style="color: #9a3412;"><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Comorbidité possible</h4>
                         <p style="color: var(--color-text-secondary);">Un trouble anxieux de séparation peut coexister avec une phobie sociale ou une anxiété généralisée. L'évaluation doit explorer l'ensemble des domaines anxieux.</p>
                         <button class="btn-restart" onclick="restartMiranaTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result warning" id="mirana-result-sociale">
-                        <h4 style="color: #9a3412;"><i class="fas fa-info-circle"></i> Phobie sociale à évoquer</h4>
+                    <div class="decision-result warning" id="mirana-result-sociale" role="status">
+                        <h4 style="color: #9a3412;"><i class="fas fa-info-circle" aria-hidden="true"></i> Phobie sociale à évoquer</h4>
                         <p style="color: var(--color-text-secondary);">Si l'évitement scolaire est lié à la peur du jugement des autres plutôt qu'à la séparation, envisager une anxiété sociale.</p>
                         <button class="btn-restart" onclick="restartMiranaTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result warning" id="mirana-result-generalisee">
-                        <h4 style="color: #9a3412;"><i class="fas fa-info-circle"></i> Anxiété généralisée à évoquer</h4>
+                    <div class="decision-result warning" id="mirana-result-generalisee" role="status">
+                        <h4 style="color: #9a3412;"><i class="fas fa-info-circle" aria-hidden="true"></i> Anxiété généralisée à évoquer</h4>
                         <p style="color: var(--color-text-secondary);">Si les inquiétudes sont multiples et concernent de nombreux domaines (santé, performance, avenir...), évoquer un TAG.</p>
                         <button class="btn-restart" onclick="restartMiranaTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result" id="mirana-result-spécifique">
-                        <h4><i class="fas fa-info-circle"></i> Phobie spécifique à évoquer</h4>
+                    <div class="decision-result" id="mirana-result-spécifique" role="status">
+                        <h4><i class="fas fa-info-circle" aria-hidden="true"></i> Phobie spécifique à évoquer</h4>
                         <p style="color: var(--color-text-secondary);">Si l'anxiété est focalisée sur un objet ou une situation précise (école elle-même, trajet, etc.), évoquer une phobie spécifique.</p>
                         <button class="btn-restart" onclick="restartMiranaTree()">Recommencer</button>
                     </div>
@@ -1211,6 +1234,7 @@
 
                 <h3 style="color: var(--color-text-primary); margin: 2rem 0 1rem;">Critères du Trouble Anxieux de Séparation (DSM-5)</h3>
 
+                <div class="table-scroll" role="region" tabindex="0" aria-label="Critères du trouble anxieux de séparation">
                 <table class="comparison-table">
                     <thead>
                         <tr>
@@ -1262,6 +1286,7 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
 
             <div class="case-content" id="case-tahiry-3">
@@ -1271,77 +1296,77 @@
                     <div class="decision-node active" id="tahiry-node-1">
                         <p class="decision-question">Tahiry a-t-elle des idées suicidaires actuelles ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showTahiryNode('node-2')">
-                                <i class="fas fa-check"></i> Oui, idées présentes
-                            </div>
-                            <div class="decision-option" onclick="showTahiryNode('node-4')">
-                                <i class="fas fa-times"></i> Non, pas d'idées actuelles
-                            </div>
+                            <button type="button" class="decision-option" onclick="showTahiryNode('node-2')">
+                                <i class="fas fa-check" aria-hidden="true"></i> Oui, idées présentes
+                            </button>
+                            <button type="button" class="decision-option" onclick="showTahiryNode('node-4')">
+                                <i class="fas fa-times" aria-hidden="true"></i> Non, pas d'idées actuelles
+                            </button>
                         </div>
                     </div>
 
                     <div class="decision-node" id="tahiry-node-2">
                         <p class="decision-question">Existe-t-il un plan suicidaire élaboré ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showTahiryResult('result-urgent')">
-                                <i class="fas fa-exclamation-triangle"></i> Oui, plan précis
-                            </div>
-                            <div class="decision-option" onclick="showTahiryNode('node-3')">
-                                <i class="fas fa-minus"></i> Idées vagues, pas de plan
-                            </div>
+                            <button type="button" class="decision-option" onclick="showTahiryResult('result-urgent')">
+                                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Oui, plan précis
+                            </button>
+                            <button type="button" class="decision-option" onclick="showTahiryNode('node-3')">
+                                <i class="fas fa-minus" aria-hidden="true"></i> Idées vagues, pas de plan
+                            </button>
                         </div>
                     </div>
 
                     <div class="decision-node" id="tahiry-node-3">
                         <p class="decision-question">Quels facteurs de protection sont présents ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showTahiryResult('result-modere')">
+                            <button type="button" class="decision-option" onclick="showTahiryResult('result-modere')">
                                 Peu de facteurs de protection
-                            </div>
-                            <div class="decision-option" onclick="showTahiryResult('result-surveille')">
+                            </button>
+                            <button type="button" class="decision-option" onclick="showTahiryResult('result-surveille')">
                                 Facteurs de protection présents
-                            </div>
+                            </button>
                         </div>
                     </div>
 
                     <div class="decision-node" id="tahiry-node-4">
                         <p class="decision-question">Les automutilations sont-elles en lien avec une fonction de régulation émotionnelle ?</p>
                         <div class="decision-options">
-                            <div class="decision-option" onclick="showTahiryResult('result-regulation')">
-                                <i class="fas fa-check"></i> Oui, soulagement émotionnel
-                            </div>
-                            <div class="decision-option" onclick="showTahiryResult('result-complexe')">
-                                <i class="fas fa-question"></i> Autre fonction (punition, etc.)
-                            </div>
+                            <button type="button" class="decision-option" onclick="showTahiryResult('result-regulation')">
+                                <i class="fas fa-check" aria-hidden="true"></i> Oui, soulagement émotionnel
+                            </button>
+                            <button type="button" class="decision-option" onclick="showTahiryResult('result-complexe')">
+                                <i class="fas fa-question" aria-hidden="true"></i> Autre fonction (punition, etc.)
+                            </button>
                         </div>
                     </div>
 
-                    <div class="decision-result danger" id="tahiry-result-urgent">
-                        <h4 style="color: #b91c1c;"><i class="fas fa-exclamation-circle"></i> RISQUE SUICIDAIRE ÉLEVÉ</h4>
+                    <div class="decision-result danger" id="tahiry-result-urgent" role="status">
+                        <h4 style="color: #b91c1c;"><i class="fas fa-exclamation-circle" aria-hidden="true"></i> RISQUE SUICIDAIRE ÉLEVÉ</h4>
                         <p style="color: var(--color-text-secondary);">Hospitalisation en pédopsychiatrie à envisager. Surveillance rapprochée. Retirer l'accès aux moyens létaux. Informer les parents de la gravité.</p>
                         <button class="btn-restart" onclick="restartTahiryTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result warning" id="tahiry-result-modere">
-                        <h4 style="color: #9a3412;"><i class="fas fa-exclamation-triangle"></i> RISQUE MODÉRÉ - Vigilance renforcée</h4>
+                    <div class="decision-result warning" id="tahiry-result-modere" role="status">
+                        <h4 style="color: #9a3412;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> RISQUE MODÉRÉ - Vigilance renforcée</h4>
                         <p style="color: var(--color-text-secondary);">Suivi ambulatoire rapproché possible si entourage fiable et engagement de la patiente. Contrat de non-passage à l'acte. Rendez-vous rapide en CMP.</p>
                         <button class="btn-restart" onclick="restartTahiryTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result success" id="tahiry-result-surveille">
-                        <h4 style="color: #047857;"><i class="fas fa-shield-alt"></i> RISQUE PRÉSENT - Facteurs protecteurs</h4>
+                    <div class="decision-result success" id="tahiry-result-surveille" role="status">
+                        <h4 style="color: #047857;"><i class="fas fa-shield-alt" aria-hidden="true"></i> RISQUE PRÉSENT - Facteurs protecteurs</h4>
                         <p style="color: var(--color-text-secondary);">Tahiry indique ne pas vouloir mourir. Les automutilations sont une stratégie de régulation, non un équivalent suicidaire. Suivi ambulatoire avec surveillance des facteurs de risque.</p>
                         <button class="btn-restart" onclick="restartTahiryTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result success" id="tahiry-result-regulation">
-                        <h4 style="color: #047857;"><i class="fas fa-info-circle"></i> Automutilation = régulation émotionnelle</h4>
+                    <div class="decision-result success" id="tahiry-result-regulation" role="status">
+                        <h4 style="color: #047857;"><i class="fas fa-info-circle" aria-hidden="true"></i> Automutilation = régulation émotionnelle</h4>
                         <p style="color: var(--color-text-secondary);">Les scarifications de Tahiry semblent avoir une fonction de soulagement émotionnel (« ça soulage »). Ce n'est pas équivalent à une intention suicidaire, mais c'est un signal de souffrance majeure nécessitant une prise en charge.</p>
                         <button class="btn-restart" onclick="restartTahiryTree()">Recommencer</button>
                     </div>
 
-                    <div class="decision-result" id="tahiry-result-complexe">
-                        <h4><i class="fas fa-question-circle"></i> Exploration approfondie nécessaire</h4>
+                    <div class="decision-result" id="tahiry-result-complexe" role="status">
+                        <h4><i class="fas fa-question-circle" aria-hidden="true"></i> Exploration approfondie nécessaire</h4>
                         <p style="color: var(--color-text-secondary);">Si la fonction des automutilations n'est pas claire (autopunition, dissociation, etc.), une évaluation plus approfondie est nécessaire pour adapter la prise en charge.</p>
                         <button class="btn-restart" onclick="restartTahiryTree()">Recommencer</button>
                     </div>
@@ -1349,6 +1374,7 @@
 
                 <h3 style="color: var(--color-text-primary); margin: 2rem 0 1rem;">Dépression de l'adolescent : Spécificités</h3>
 
+                <div class="table-scroll" role="region" tabindex="0" aria-label="Spécificités de la dépression de l'adolescent">
                 <table class="comparison-table">
                     <thead>
                         <tr>
@@ -1395,52 +1421,53 @@
                         </tr>
                     </tbody>
                 </table>
+                </div>
 
                 <!-- Quiz réflexion Tahiry -->
                 <div class="quiz-container">
                     <p class="quiz-question">
-                        <i class="fas fa-question-circle" style="color: var(--cat-main);"></i>
+                        <i class="fas fa-question-circle" style="color: var(--cat-main);" aria-hidden="true"></i>
                         Quiz : Quel diagnostic principal évoquer chez Tahiry ?
                     </p>
                     <div class="quiz-options">
-                        <div class="quiz-option" data-quiz="tahiry-q2" data-answer="A">
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q2" data-answer="A">
                             A) Trouble de personnalité borderline
-                        </div>
-                        <div class="quiz-option" data-quiz="tahiry-q2" data-answer="B">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q2" data-answer="B">
                             B) Épisode dépressif caractérisé
-                        </div>
-                        <div class="quiz-option" data-quiz="tahiry-q2" data-answer="C">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q2" data-answer="C">
                             C) Trouble de l'adaptation
-                        </div>
-                        <div class="quiz-option" data-quiz="tahiry-q2" data-answer="D">
+                        </button>
+                        <button type="button" class="quiz-option" data-quiz="tahiry-q2" data-answer="D">
                             D) Schizophrénie débutante
-                        </div>
+                        </button>
                     </div>
-                    <div class="feedback-box" id="feedback-tahiry-q2"></div>
+                    <div class="feedback-box" id="feedback-tahiry-q2" role="status"></div>
                 </div>
             </div>
 
             <div class="step-navigation">
                 <button class="btn-step btn-prev" onclick="goToStep(2)">
-                    <i class="fas fa-arrow-left"></i> Observation
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Observation
                 </button>
                 <button class="btn-step btn-next" onclick="goToStep(4)">
-                    Action <i class="fas fa-arrow-right"></i>
+                    Action <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
 
         <!-- ==================== ÉTAPE 4 : CONDUITE À TENIR ==================== -->
         <section class="step-content" id="step-4">
-            <h2 style="color: var(--cat-main); margin-bottom: 1.5rem;">
-                <i class="fas fa-hand-holding-médical"></i> Étape 4 : Conduite à tenir
+            <h2 tabindex="-1" style="color: var(--cat-main); margin-bottom: 1.5rem;">
+                <i class="fas fa-hand-holding-medical" aria-hidden="true"></i> Étape 4 : Conduite à tenir
             </h2>
 
             <div class="case-content active" id="case-mirana-4">
                 <h3 style="color: var(--color-text-primary); margin-bottom: 1rem;">Prise en charge du trouble anxieux de séparation</h3>
 
                 <div class="info-box teal">
-                    <div class="info-box-title"><i class="fas fa-bullseye"></i> Objectifs thérapeutiques</div>
+                    <div class="info-box-title"><i class="fas fa-bullseye" aria-hidden="true"></i> Objectifs thérapeutiques</div>
                     <ul style="margin: 0; padding-left: 1.5rem; color: var(--color-text-secondary);">
                         <li>Réduire l'anxiété liée à la séparation</li>
                         <li>Permettre un retour progressif à l'école</li>
@@ -1450,11 +1477,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-users" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Guidance parentale</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-9">
+                        <span><i class="fas fa-users" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Guidance parentale</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-9">
                         <div class="accordion-inner">
                             <h4 style="color: var(--color-text-primary); margin-bottom: 0.5rem;">Ce qu'il faut faire :</h4>
                             <ul style="color: var(--color-text-secondary); margin-bottom: 1rem;">
@@ -1478,11 +1505,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-child" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Thérapie avec l'enfant (TCC)</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-10">
+                        <span><i class="fas fa-child" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Thérapie avec l'enfant (TCC)</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-10">
                         <div class="accordion-inner">
                             <h4 style="color: var(--color-text-primary); margin-bottom: 0.5rem;">Composantes clés :</h4>
                             <ul style="color: var(--color-text-secondary);">
@@ -1507,11 +1534,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-school" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Coordination avec l'école</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-11">
+                        <span><i class="fas fa-school" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Coordination avec l'école</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-11">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Informer l'enseignant du trouble et du plan de réintégration</li>
@@ -1525,11 +1552,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-pills" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Traitement médicamenteux ?</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-12">
+                        <span><i class="fas fa-pills" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Traitement médicamenteux ?</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-12">
                         <div class="accordion-inner">
                             <div class="info-box amber">
                                 <p style="color: var(--color-text-secondary);"><strong>En première intention :</strong> La TCC est le traitement de choix. Les médicaments ne sont pas indiqués en première ligne pour le trouble anxieux de séparation chez l'enfant.</p>
@@ -1549,7 +1576,7 @@
                 <h3 style="color: var(--color-text-primary); margin-bottom: 1rem;">Prise en charge de la dépression de l'adolescent</h3>
 
                 <div class="info-box red">
-                    <div class="info-box-title"><i class="fas fa-exclamation-triangle"></i> Priorités immédiates</div>
+                    <div class="info-box-title"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Priorités immédiates</div>
                     <ol style="margin: 0; padding-left: 1.5rem; color: var(--color-text-secondary);">
                         <li>Évaluer et surveiller le risque suicidaire</li>
                         <li>Sécuriser l'environnement (retirer moyens létaux)</li>
@@ -1559,11 +1586,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-comments" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Aborder les automutilations</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-13">
+                        <span><i class="fas fa-comments" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Aborder les automutilations</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-13">
                         <div class="accordion-inner">
                             <h4 style="color: var(--color-text-primary); margin-bottom: 0.5rem;">Attitude à adopter :</h4>
                             <ul style="color: var(--color-text-secondary);">
@@ -1582,11 +1609,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-user-md" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Alliance thérapeutique</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-14">
+                        <span><i class="fas fa-user-md" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Alliance thérapeutique</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-14">
                         <div class="accordion-inner">
                             <h4 style="color: var(--color-text-primary); margin-bottom: 0.5rem;">Clés avec l'adolescent :</h4>
                             <ul style="color: var(--color-text-secondary);">
@@ -1608,27 +1635,27 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-brain" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Psychothérapie</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-15">
+                        <span><i class="fas fa-brain" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Psychothérapie</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-15">
                         <div class="accordion-inner">
                             <div class="key-points">
                                 <div class="key-point">
-                                    <h4><i class="fas fa-check"></i> TCC</h4>
+                                    <h4><i class="fas fa-check" aria-hidden="true"></i> TCC</h4>
                                     <p>Activation comportementale, restructuration cognitive, gestion des émotions</p>
                                 </div>
                                 <div class="key-point">
-                                    <h4><i class="fas fa-check"></i> IPT-A</h4>
+                                    <h4><i class="fas fa-check" aria-hidden="true"></i> IPT-A</h4>
                                     <p>Thérapie interpersonnelle adaptée aux ados : travail sur les relations</p>
                                 </div>
                                 <div class="key-point">
-                                    <h4><i class="fas fa-check"></i> TCD-A</h4>
+                                    <h4><i class="fas fa-check" aria-hidden="true"></i> TCD-A</h4>
                                     <p>Dialectique adaptée ados : régulation émotionnelle, tolérance à la détresse</p>
                                 </div>
                                 <div class="key-point">
-                                    <h4><i class="fas fa-check"></i> Familiale</h4>
+                                    <h4><i class="fas fa-check" aria-hidden="true"></i> Familiale</h4>
                                     <p>Si dysfonctionnements familiaux importants</p>
                                 </div>
                             </div>
@@ -1637,16 +1664,17 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-pills" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Traitement médicamenteux</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-16">
+                        <span><i class="fas fa-pills" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Traitement médicamenteux</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-16">
                         <div class="accordion-inner">
                             <div class="info-box blue">
                                 <p style="color: var(--color-text-secondary);"><strong>Indication :</strong> Dépression modérée à sévère, ou échec de la psychothérapie seule après 4-6 semaines.</p>
                             </div>
                             <h4 style="color: var(--color-text-primary); margin: 1rem 0 0.5rem;">ISRS recommandés chez l'adolescent :</h4>
+                            <div class="table-scroll" role="region" tabindex="0" aria-label="ISRS recommandés chez l'adolescent">
                             <table class="comparison-table">
                                 <thead>
                                     <tr>
@@ -1673,8 +1701,9 @@
                                     </tr>
                                 </tbody>
                             </table>
+                            </div>
                             <div class="info-box amber" style="margin-top: 1rem;">
-                                <div class="info-box-title"><i class="fas fa-exclamation-triangle"></i> Surveillance renforcée</div>
+                                <div class="info-box-title"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Surveillance renforcée</div>
                                 <ul style="margin: 0; padding-left: 1.5rem; color: var(--color-text-secondary);">
                                     <li>Risque d'activation et de majoration des idées suicidaires en début de traitement</li>
                                     <li>Surveillance hebdomadaire les 4 premières semaines</li>
@@ -1686,11 +1715,11 @@
                 </div>
 
                 <div class="accordion">
-                    <button class="accordion-button">
-                        <span><i class="fas fa-hospital" style="margin-right: 0.5rem; color: #b91c1c;"></i> Indications d'hospitalisation</span>
-                        <i class="fas fa-chevron-down"></i>
+                    <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-17">
+                        <span><i class="fas fa-hospital" style="margin-right: 0.5rem; color: #b91c1c;" aria-hidden="true"></i> Indications d'hospitalisation</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="acc-panel-17">
                         <div class="accordion-inner">
                             <ul style="color: var(--color-text-secondary);">
                                 <li>Risque suicidaire élevé (idées suicidaires avec plan)</li>
@@ -1707,18 +1736,18 @@
 
             <div class="step-navigation">
                 <button class="btn-step btn-prev" onclick="goToStep(3)">
-                    <i class="fas fa-arrow-left"></i> Réflexion
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Réflexion
                 </button>
                 <button class="btn-step btn-next" onclick="goToStep(5)">
-                    Synthèse <i class="fas fa-arrow-right"></i>
+                    Synthèse <i class="fas fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
 
         <!-- ==================== ÉTAPE 5 : SYNTHÈSE ==================== -->
         <section class="step-content" id="step-5">
-            <h2 style="color: var(--cat-main); margin-bottom: 1.5rem;">
-                <i class="fas fa-clipboard-check"></i> Étape 5 : Synthèse
+            <h2 tabindex="-1" style="color: var(--cat-main); margin-bottom: 1.5rem;">
+                <i class="fas fa-clipboard-check" aria-hidden="true"></i> Étape 5 : Synthèse
             </h2>
 
             <div class="case-content active" id="case-mirana-5">
@@ -1726,19 +1755,19 @@
 
                 <div class="key-points">
                     <div class="key-point">
-                        <h4><i class="fas fa-search"></i> Reconnaître</h4>
+                        <h4><i class="fas fa-search" aria-hidden="true"></i> Reconnaître</h4>
                         <p>Détresse à la séparation, refus scolaire, plaintes somatiques, cauchemars de perte</p>
                     </div>
                     <div class="key-point">
-                        <h4><i class="fas fa-lightbulb"></i> Comprendre</h4>
+                        <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Comprendre</h4>
                         <p>Souvent déclenché par un événement (deuil, maladie, séparation parentale)</p>
                     </div>
                     <div class="key-point">
-                        <h4><i class="fas fa-users"></i> Impliquer</h4>
+                        <h4><i class="fas fa-users" aria-hidden="true"></i> Impliquer</h4>
                         <p>La guidance parentale est essentielle : attitude ni rassurante à l'excès, ni punitive</p>
                     </div>
                     <div class="key-point">
-                        <h4><i class="fas fa-chart-line"></i> Progresser</h4>
+                        <h4><i class="fas fa-chart-line" aria-hidden="true"></i> Progresser</h4>
                         <p>Exposition graduée avec retour progressif à l'école</p>
                     </div>
                 </div>
@@ -1774,40 +1803,32 @@
                 </div>
 
                 <div class="checklist">
-                    <h4 class="checklist-title"><i class="fas fa-tasks"></i> Checklist d'évaluation - Mirana</h4>
+                    <h4 class="checklist-title"><i class="fas fa-tasks" aria-hidden="true"></i> Checklist d'évaluation - Mirana</h4>
 
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Explorer le contexte familial et les événements déclenchants</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Évaluer la sévérité de l'anxiété et son impact fonctionnel</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Éliminer les autres troubles anxieux (phobie sociale, TAG)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Évaluer l'anxiété parentale (transmission intergénérationnelle)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Proposer une guidance parentale</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Mettre en place une TCC avec exposition graduée</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Coordonner avec l'école (équipe éducative)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Planifier le suivi et évaluer la progression</span>
-                    </div>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Explorer le contexte familial et les événements déclenchants</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Évaluer la sévérité de l'anxiété et son impact fonctionnel</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Éliminer les autres troubles anxieux (phobie sociale, TAG)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Évaluer l'anxiété parentale (transmission intergénérationnelle)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Proposer une guidance parentale</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Mettre en place une TCC avec exposition graduée</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Coordonner avec l'école (équipe éducative)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Planifier le suivi et évaluer la progression</span></button>
 
                     <div class="checklist-counter">
                         <span id="mirana-checked">0</span> / 8 éléments validés
@@ -1820,19 +1841,19 @@
 
                 <div class="key-points">
                     <div class="key-point">
-                        <h4><i class="fas fa-mask"></i> Repérer</h4>
+                        <h4><i class="fas fa-mask" aria-hidden="true"></i> Repérer</h4>
                         <p>Irritabilité > tristesse, retrait social, chute scolaire, automutilations</p>
                     </div>
                     <div class="key-point">
-                        <h4><i class="fas fa-shield-alt"></i> Sécuriser</h4>
+                        <h4><i class="fas fa-shield-alt" aria-hidden="true"></i> Sécuriser</h4>
                         <p>Toujours évaluer le risque suicidaire, même en l'absence de verbalisation</p>
                     </div>
                     <div class="key-point">
-                        <h4><i class="fas fa-handshake"></i> Allier</h4>
+                        <h4><i class="fas fa-handshake" aria-hidden="true"></i> Allier</h4>
                         <p>L'alliance thérapeutique est la clé : confidentialité, non-jugement</p>
                     </div>
                     <div class="key-point">
-                        <h4><i class="fas fa-layer-group"></i> Combiner</h4>
+                        <h4><i class="fas fa-layer-group" aria-hidden="true"></i> Combiner</h4>
                         <p>Psychothérapie ± ISRS si sévérité modérée à importante</p>
                     </div>
                 </div>
@@ -1872,44 +1893,35 @@
                 </div>
 
                 <div class="checklist">
-                    <h4 class="checklist-title"><i class="fas fa-tasks"></i> Checklist d'évaluation - Tahiry</h4>
+                    <h4 class="checklist-title"><i class="fas fa-tasks" aria-hidden="true"></i> Checklist d'évaluation - Tahiry</h4>
 
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Évaluer le risque suicidaire (RUD : Risque-Urgence-Dangerosité)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Explorer la fonction des automutilations</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Caractériser l'épisode dépressif (durée, sévérité)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Rechercher des comorbidités (anxiété, TCA, substances)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Évaluer le fonctionnement familial</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Informer les parents de la gravité</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Proposer un plan de soins (psychothérapie ± médicament)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Organiser un suivi rapproché (hebdomadaire au début)</span>
-                    </div>
-                    <div class="checklist-item" onclick="toggleCheck(this)">
-                        <div class="checklist-checkbox"><i class="fas fa-check"></i></div>
-                        <span class="checklist-text">Évaluer l'indication d'hospitalisation</span>
-                    </div>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Évaluer le risque suicidaire (RUD : Risque-Urgence-Dangerosité)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Explorer la fonction des automutilations</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Caractériser l'épisode dépressif (durée, sévérité)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Rechercher des comorbidités (anxiété, TCA, substances)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Évaluer le fonctionnement familial</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Informer les parents de la gravité</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Proposer un plan de soins (psychothérapie ± médicament)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Organiser un suivi rapproché (hebdomadaire au début)</span></button>
+                    <button type="button" class="checklist-item" aria-pressed="false" onclick="toggleCheck(this)">
+                        <span class="checklist-checkbox"><i class="fas fa-check" aria-hidden="true"></i></span>
+                        <span class="checklist-text">Évaluer l'indication d'hospitalisation</span></button>
 
                     <div class="checklist-counter">
                         <span id="tahiry-checked">0</span> / 9 éléments validés
@@ -1917,7 +1929,7 @@
                 </div>
 
                 <div class="info-box red">
-                    <div class="info-box-title"><i class="fas fa-phone-alt"></i> Numéros d'urgence</div>
+                    <div class="info-box-title"><i class="fas fa-phone-alt" aria-hidden="true"></i> Numéros d'urgence</div>
                     <ul style="margin: 0; padding-left: 1.5rem; color: var(--color-text-secondary);">
                         <li><strong>3114</strong> - Numéro national de prévention du suicide (24h/24)</li>
                         <li><strong>Fil Santé Jeunes</strong> - 0 800 235 236 (anonyme et gratuit)</li>
@@ -1928,11 +1940,11 @@
 
             <!-- Références -->
             <div class="accordion" style="margin-top: 2rem;">
-                <button class="accordion-button">
-                    <span><i class="fas fa-book" style="margin-right: 0.5rem; color: var(--cat-main);"></i> Références</span>
-                    <i class="fas fa-chevron-down"></i>
+                <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-panel-18">
+                    <span><i class="fas fa-book" style="margin-right: 0.5rem; color: var(--cat-main);" aria-hidden="true"></i> Références</span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                 </button>
-                <div class="accordion-content">
+                <div class="accordion-content" id="acc-panel-18">
                     <div class="accordion-inner">
                         <ul style="color: var(--color-text-secondary);">
                             <li>HAS (2014). Manifestations dépressives à l'adolescence : repérage, diagnostic et prise en charge en soins de premier recours.</li>
@@ -1947,7 +1959,7 @@
 
             <div class="step-navigation">
                 <button class="btn-step btn-prev" onclick="goToStep(4)">
-                    <i class="fas fa-arrow-left"></i> Action
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Action
                 </button>
                 <a href="Page_d_accueil.html" class="btn-step btn-next" style="text-decoration: none;">
                     Retour aux cas <i class="fas fa-home" aria-hidden="true"></i>
@@ -1955,7 +1967,7 @@
             </div>
         </section>
 
-    </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -1964,6 +1976,14 @@
     </footer>
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Publié sur window plutôt que déclaré en const : cette page charge aussi
+        // js/app.js, et deux déclarations lexicales du même nom dans deux scripts
+        // classiques feraient échouer le second au chargement.
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         // ==================== NAVIGATION ====================
         const stepBtns = document.querySelectorAll('.step-btn');
         const stepContents = document.querySelectorAll('.step-content');
@@ -1971,10 +1991,19 @@
         const currentStepSpan = document.getElementById('currentStep');
         let currentCase = 'mirana';
 
+        const progressBar = document.querySelector('.sticky-header .progress-bar');
+
         window.goToStep = function(stepNum) {
             stepBtns.forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.step == stepNum);
+                const isCurrent = btn.dataset.step == stepNum;
+                btn.classList.toggle('active', isCurrent);
+                if (isCurrent) {
+                    btn.setAttribute('aria-current', 'step');
+                } else {
+                    btn.removeAttribute('aria-current');
+                }
             });
+            let heading = null;
             stepContents.forEach(content => {
                 const isActive = content.id === `step-${stepNum}`;
                 content.classList.toggle('active', isActive);
@@ -1982,15 +2011,24 @@
                     content.classList.remove('fade-in');
                     void content.offsetWidth;
                     content.classList.add('fade-in');
+                    heading = content.querySelector('h2');
                 }
             });
             progressFill.style.width = (stepNum * 20) + '%';
             currentStepSpan.textContent = stepNum;
+            if (progressBar) progressBar.setAttribute('aria-valuenow', stepNum);
 
             // Mettre à jour l'affichage du cas actuel dans la nouvelle étape
             updateCaseDisplay();
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Déplacer le focus sur le titre de l'étape affichée, un simple
+            // défilement laisserait le lecteur d'écran sur l'étape précédente.
+            if (heading) {
+                heading.focus();
+                heading.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: scrollBehavior() });
+            }
         };
 
         // ==================== SÉLECTION DES CAS ====================
@@ -1999,7 +2037,9 @@
         window.selectCase = function(caseName) {
             currentCase = caseName;
             caseTabs.forEach(tab => {
-                tab.classList.toggle('active', tab.dataset.case === caseName);
+                const isActive = tab.dataset.case === caseName;
+                tab.classList.toggle('active', isActive);
+                tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
             });
             updateCaseDisplay();
         };
@@ -2023,9 +2063,10 @@
         // ==================== ACCORDÉONS ====================
         document.querySelectorAll('.accordion-button').forEach(button => {
             button.addEventListener('click', () => {
-                button.classList.toggle('active');
+                const isOpen = button.classList.toggle('active');
                 const content = button.nextElementSibling;
-                content.classList.toggle('show');
+                content.classList.toggle('show', isOpen);
+                button.setAttribute('aria-expanded', isOpen);
             });
         });
 
@@ -2137,7 +2178,8 @@
 
         // ==================== CHECKLISTS ====================
         window.toggleCheck = function(item) {
-            item.classList.toggle('checked');
+            const isChecked = item.classList.toggle('checked');
+            item.setAttribute('aria-pressed', isChecked);
             updateChecklistCounters();
         };
 

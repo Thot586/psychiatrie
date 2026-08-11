@@ -30,21 +30,22 @@
 
 </head>
 <body class="light-questionnaire">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
   <nav class="navigation-bar">
     <div class="nav-buttons">
       <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
     </div>
     <span class="nav-title">ZAN-BPD</span>
     <span class="badge badge-cat-perso">Personnalité</span>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <div class="header-section">
-      <h2>Échelle de Zanarini pour le Trouble de la Personnalité Borderline</h2>
+      <h1 class="page-title">Échelle de Zanarini pour le Trouble de la Personnalité Borderline</h1>
       <p class="subtitle">Mesure de la sévérité des symptômes</p>
       <div class="toolbar">
-        <label class="btn" for="file-import"><i class="fas fa-file-import"></i> Importer un résultat</label>
+        <label class="btn" for="file-import"><i class="fas fa-file-import" aria-hidden="true"></i> Importer un résultat</label>
         <input type="file" id="file-import" accept=".json" style="display:none"/>
       </div>
     </div>
@@ -63,17 +64,17 @@
       <div id="qwrap"></div>
 
       <div class="actions">
-        <button type="submit" class="btn-primary"><i class="fas fa-calculator"></i> Calculer les résultats</button>
+        <button type="submit" class="btn-primary"><i class="fas fa-calculator" aria-hidden="true"></i> Calculer les résultats</button>
       </div>
-      <p id="valmsg" class="validation">Veuillez répondre à toutes les questions.</p>
+      <p id="valmsg" class="validation" role="status" style="display: none;">Veuillez répondre à toutes les questions.</p>
 
       <div id="results" class="results-section" aria-live="polite" style="display: none;">
         <div class="grid">
           <div class="panel">
-            <h3>Score de sévérité</h3>
+            <h2>Score de sévérité</h2>
             <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
               <div class="bigscore">
-                <span id="totalscore" role="status" aria-label="Score total">0</span>
+                <span id="totalscore" aria-label="Score total">0</span>
                 <small>/ 36</small>
               </div>
               <div id="severity-badge"></div>
@@ -226,21 +227,21 @@
           </details>
 
           <div class="panel">
-            <h3>Exporter votre résultat</h3>
+            <h2>Exporter votre résultat</h2>
             <p style="font-size: 0.9rem; color: var(--color-text-muted);">Aucun stockage local n'est effectué. Pour exporter, cochez la case de consentement puis cliquez sur "Exporter".</p>
             <label class="consent">
               <input type="checkbox" id="consent"/>
               <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je les conserverai de façon sécurisée.</strong> Aucune donnée n'est transmise à un serveur.</span>
             </label>
             <div class="export-buttons">
-              <button type="button" id="btn-export" class="btn-primary" disabled><i class="fas fa-download"></i> Exporter</button>
-              <button type="button" class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+              <button type="button" id="btn-export" class="btn-primary" disabled><i class="fas fa-download" aria-hidden="true"></i> Exporter</button>
+              <button type="button" class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
             </div>
           </div>
         </div>
       </div>
     </form>
-  </div>
+  </main>
 
   <footer class="footer">
     <p><strong>&copy; Mary C. Zanarini, PhD - McLean Hospital, Harvard Medical School</strong></p>
@@ -252,6 +253,11 @@
   <script src="../js/app.js" defer></script>
 
   <script>
+    // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+    function scrollBehavior() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    }
+
     // Definition des critères (9 critères DSM-5)
     const criteria = [
       {
@@ -341,12 +347,12 @@
       `).join('');
 
       div.innerHTML = `
-        <div class="question-text">
-          <span class="question-number">${crit.num}</span>${crit.name}
+        <div class="question-text" id="q${crit.num}-text">
+          <span class="question-number" aria-hidden="true">${crit.num}</span>${crit.name}
         </div>
-        <div class="question-details">${crit.question}</div>
+        <div class="question-details" id="q${crit.num}-details">${crit.question}</div>
         <div class="question-examples">${crit.examples}</div>
-        <div class="scale-container">${scaleHTML}</div>
+        <div class="scale-container" role="radiogroup" aria-labelledby="q${crit.num}-text q${crit.num}-details">${scaleHTML}</div>
       `;
       qwrap.appendChild(div);
 
@@ -524,7 +530,7 @@
 
       // Afficher les résultats
       results.style.display = 'block';
-      results.scrollIntoView({ behavior: 'smooth' });
+      results.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 
       // Activer le bouton d'export
       document.getElementById('btn-export').disabled = !document.getElementById('consent').checked;

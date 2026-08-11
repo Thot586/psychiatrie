@@ -128,9 +128,10 @@
             font-size: 0.85rem;
             color: var(--color-text-muted);
         }
+        /* Pas d'opacité sur du texte : var(--cat-readable) à 0.8 tombe sous
+           4,5:1 sur fond blanc. Le jeton atténué du système fait le même office. */
         .psp-option-btn.selected .opt-text span {
-            color: var(--cat-readable);
-            opacity: 0.8;
+            color: var(--color-text-dimmed);
         }
 
         /* Domain result bars */
@@ -193,10 +194,24 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           .hetero-box h3 (ci-dessus) et .warning-box h3 (feuille partagée)
+           ne les atteignent plus, on reporte ici leur mise en forme. */
+        .hetero-box h2 {
+            color: #065f46;
+            font-size: var(--font-size-lg);
+            margin: 0 0 0.75rem 0;
+        }
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -204,29 +219,29 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">PSP</span>
         <span class="badge badge-cat-rehab">REHAB</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tete -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">PSP - Échelle de Performance Personnelle et Sociale</h2>
-            <p>Personal and Social Performance Scale (Morosini et al., 2000)</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">PSP - Échelle de Performance Personnelle et Sociale</h1>
+            <p class="page-subtitle">Personal and Social Performance Scale (Morosini et al., 2000)</p>
         </header>
 
         <!-- Information hetero-évaluation -->
         <section class="hetero-box">
-            <h3><i class="fas fa-user-md"></i> Hétéro-questionnaire clinicien</h3>
+            <h2><i class="fas fa-user-md" aria-hidden="true"></i> Hétéro-questionnaire clinicien</h2>
             <p>Le PSP est une échelle d'évaluation du fonctionnement personnel et social validée pour les patients presentant des troubles psychiatriques sévères. Cet outil est un <strong>hétéro-questionnaire</strong> : il doit etre rempli par un clinicien sur la base d'un entretien avec le patient et de l'observation clinique. Il évalue 4 domaines de fonctionnement sur les <strong>30 derniers jours</strong>.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Cette échelle nécessité une formation a son utilisation</li>
                 <li>L'évaluation doit etre réalisée par un professionnel de santé qualifie</li>
@@ -239,10 +254,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -250,7 +265,7 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list"></i> Instructions</h3>
+            <h2 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Instructions</h2>
             <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">
                 Evaluez le fonctionnement du patient dans les 4 domaines suivants sur les <strong>30 derniers jours</strong>.
             </p>
@@ -258,11 +273,11 @@
             <!-- Domaine A -->
             <div class="glass-card question-card" id="card-a" style="margin-bottom: 1.5rem;">
                 <div class="domain-header">
-                    <div class="domain-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="domain-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="question-number" style="font-size: 0.85rem; padding: 0.25rem 0.6rem;">A</span>
-                            <strong style="font-size: 1.1rem;">Activites socialement utiles</strong>
+                            <strong id="domain-a-label" style="font-size: 1.1rem;">Activites socialement utiles</strong>
                         </div>
                         <div class="domain-subtitle">Inclut le travail, les études, le benevolat et toute activite socialement utile ou constructive.</div>
                     </div>
@@ -273,11 +288,11 @@
             <!-- Domaine B -->
             <div class="glass-card question-card" id="card-b" style="margin-bottom: 1.5rem;">
                 <div class="domain-header">
-                    <div class="domain-icon"><i class="fas fa-users"></i></div>
+                    <div class="domain-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="question-number" style="font-size: 0.85rem; padding: 0.25rem 0.6rem;">B</span>
-                            <strong style="font-size: 1.1rem;">Relations personnelles et sociales</strong>
+                            <strong id="domain-b-label" style="font-size: 1.1rem;">Relations personnelles et sociales</strong>
                         </div>
                         <div class="domain-subtitle">Inclut les relations avec la famille, les amis, les collegues et les contacts sociaux en général.</div>
                     </div>
@@ -288,11 +303,11 @@
             <!-- Domaine C -->
             <div class="glass-card question-card" id="card-c" style="margin-bottom: 1.5rem;">
                 <div class="domain-header">
-                    <div class="domain-icon"><i class="fas fa-shower"></i></div>
+                    <div class="domain-icon"><i class="fas fa-shower" aria-hidden="true"></i></div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="question-number" style="font-size: 0.85rem; padding: 0.25rem 0.6rem;">C</span>
-                            <strong style="font-size: 1.1rem;">Soins personnels</strong>
+                            <strong id="domain-c-label" style="font-size: 1.1rem;">Soins personnels</strong>
                         </div>
                         <div class="domain-subtitle">Inclut l'hygiene corporelle, la tenue vestimentaire, l'alimentation et les soins de base.</div>
                     </div>
@@ -303,11 +318,11 @@
             <!-- Domaine D -->
             <div class="glass-card question-card" id="card-d" style="margin-bottom: 1.5rem;">
                 <div class="domain-header">
-                    <div class="domain-icon"><i class="fas fa-fist-raised"></i></div>
+                    <div class="domain-icon"><i class="fas fa-fist-raised" aria-hidden="true"></i></div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <span class="question-number" style="font-size: 0.85rem; padding: 0.25rem 0.6rem;">D</span>
-                            <strong style="font-size: 1.1rem;">Comportements perturbateurs et agressifs</strong>
+                            <strong id="domain-d-label" style="font-size: 1.1rem;">Comportements perturbateurs et agressifs</strong>
                         </div>
                         <div class="domain-subtitle">Inclut les comportements verbalement ou physiquement agressifs, les comportements socialement inacceptables et les mises en danger de soi ou d'autrui.</div>
                     </div>
@@ -317,39 +332,40 @@
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de l'évaluation
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de l'évaluation
             </h2>
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <!-- Score global -->
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" id="totalScore">0</span>
                 </div>
                 <p class="score-label">sur 100 points (Score PSP global)</p>
             </div>
 
             <!-- Interprétation -->
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <!-- Barres par domaine -->
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-th-list"></i> Détail par domaine</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-th-list" aria-hidden="true"></i> Détail par domaine</h3>
                 <div class="domain-bars" id="domainBars"></div>
             </div>
 
             <!-- Details -->
             <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les details de l'évaluation
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les details de l'évaluation
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -358,15 +374,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -383,6 +399,14 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Publié sur window plutôt que déclaré en const : cette page charge aussi
+        // js/app.js, et deux déclarations lexicales du même nom dans deux scripts
+        // classiques feraient échouer le second au chargement.
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         // Configuration des 4 domaines PSP
         const domains = {
             a: {
@@ -437,8 +461,10 @@
         function initializeOptions() {
             Object.keys(domains).forEach(domainKey => {
                 const container = document.getElementById(`options-${domainKey}`);
+                container.setAttribute('role', 'radiogroup');
+                container.setAttribute('aria-labelledby', `domain-${domainKey}-label`);
                 container.innerHTML = options.map(opt => `
-                    <button class="psp-option-btn" onclick="selectDomain('${domainKey}', ${opt.value})" id="${domainKey}_opt${opt.value}">
+                    <button type="button" class="psp-option-btn" role="radio" aria-checked="false" onclick="selectDomain('${domainKey}', ${opt.value})" id="${domainKey}_opt${opt.value}">
                         <span class="opt-number">${opt.value}</span>
                         <div class="opt-text">
                             <strong>${opt.label}</strong>
@@ -455,7 +481,9 @@
             // Mettre a jour les styles des boutons
             options.forEach(opt => {
                 const btn = document.getElementById(`${domain}_opt${opt.value}`);
-                btn.classList.toggle('selected', opt.value === value);
+                const isSelected = opt.value === value;
+                btn.classList.toggle('selected', isSelected);
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
             });
 
             // Marquer la carte comme repondue
@@ -470,7 +498,9 @@
             if (allAnswered) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -615,7 +645,7 @@
 
             // Interprétation
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interprétation.className}`;
             interpretationBox.innerHTML = `
                 <h3>${interprétation.level} (Score : ${score}/100)</h3>
                 <p><strong>Interprétation :</strong> ${interprétation.description}</p>
@@ -631,7 +661,7 @@
                     <div class="domain-bar-item">
                         <div class="domain-bar-header">
                             <span class="domain-bar-label">
-                                <i class="fas ${domain.icon}" style="color: var(--cat-readable); margin-right: 0.4rem;"></i>
+                                <i class="fas ${domain.icon}" style="color: var(--cat-readable); margin-right: 0.4rem;" aria-hidden="true"></i>
                                 ${key.toUpperCase()} - ${domain.label}
                             </span>
                             <span class="domain-bar-value sev-label-${val}">${severityLabels[val]}</span>
@@ -643,6 +673,9 @@
                 `;
             }).join('');
 
+            document.getElementById('resultSummary').textContent =
+                `Score PSP : ${score} sur 100. ${interprétation.level}.`;
+
             // Details
             updateDetails(score, interprétation, recommendations);
         }
@@ -651,13 +684,14 @@
             const detailsContent = document.getElementById('detailsContent');
 
             let html = `
-                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-clipboard-check"></i> Details de l'évaluation PSP</h3>
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Details de l'évaluation PSP</h3>
             `;
 
             // Tableau recapitulatif
             html += `
                 <div class="info-box" style="margin-bottom: 1.5rem;">
-                    <h4 style="color: var(--cat-readable); margin-bottom: 1rem;"><i class="fas fa-table"></i> Recapitulatif par domaine</h4>
+                    <h4 style="color: var(--cat-readable); margin-bottom: 1rem;"><i class="fas fa-table" aria-hidden="true"></i> Recapitulatif par domaine</h4>
+                    <div class="table-scroll" role="region" tabindex="0" aria-label="Recapitulatif par domaine">
                     <table style="width: 100%; border-collapse: collapse;">
                         <thead>
                             <tr style="border-bottom: 2px solid rgba(0,0,0,0.1);">
@@ -673,7 +707,7 @@
                                 const domain = domains[key];
                                 return `
                                     <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
-                                        <td style="padding: 0.5rem;"><i class="fas ${domain.icon}" style="color: var(--cat-readable); margin-right: 0.5rem;"></i>${key.toUpperCase()} - ${domain.label}</td>
+                                        <td style="padding: 0.5rem;"><i class="fas ${domain.icon}" style="color: var(--cat-readable); margin-right: 0.5rem;" aria-hidden="true"></i>${key.toUpperCase()} - ${domain.label}</td>
                                         <td style="text-align: center; padding: 0.5rem; font-weight: 600;">${val}</td>
                                         <td style="text-align: center; padding: 0.5rem;">${severityLabels[val]}</td>
                                         <td style="text-align: center; padding: 0.5rem; color: #ef4444;">-${deductions[val]}</td>
@@ -688,6 +722,7 @@
                             </tr>
                         </tfoot>
                     </table>
+                    </div>
                 </div>
             `;
 
@@ -718,7 +753,7 @@
             // Guide d'interprétation
             html += `
                 <div class="info-box" style="margin-top: 1.5rem;">
-                    <h4 style="color: var(--cat-readable); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> Guide d'interprétation du score PSP</h4>
+                    <h4 style="color: var(--cat-readable); margin-bottom: 1rem;"><i class="fas fa-info-circle" aria-hidden="true"></i> Guide d'interprétation du score PSP</h4>
                     <ul style="margin: 0; padding-left: 1.5rem; line-height: 2;">
                         <li><strong>71-100 :</strong> Fonctionnement bon a excellent - Difficultes mineures a absentes</li>
                         <li><strong>51-70 :</strong> Fonctionnement avec difficultés manifestes - Difficultes notables dans un ou plusieurs domaines</li>
@@ -737,7 +772,7 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -755,7 +790,7 @@
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {

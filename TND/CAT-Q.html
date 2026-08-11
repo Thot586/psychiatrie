@@ -30,33 +30,34 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">CAT-Q</span>
         <span class="badge badge-cat-tnd">TND</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-theater-masks"></i> Questionnaire CAT-Q</h1>
+            <h1><i class="fas fa-theater-masks" aria-hidden="true"></i> Questionnaire CAT-Q</h1>
             <p class="subtitle">Camouflaging Autistic Traits Questionnaire (25 questions)</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le CAT-Q (Hull et al., 2018) mesure les stratégies de <strong>camouflage social</strong> utilisées pour masquer ou compenser les traits autistiques. Il évalue trois dimensions : <strong>Compensation</strong>, <strong>Dissimulation</strong> et <strong>Assimilation</strong>.</p>
             <p style="margin-top: 0.5rem;"><strong>Seuil suggéré :</strong> Un score ≥ 100 indique un niveau de camouflage élevé, associé à un risque accru d'épuisement et de problèmes de santé mentale.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire mesure le camouflage, <strong>pas l'autisme</strong></li>
                 <li>Un camouflage élevé est associé à l'anxiété, la dépression et l'épuisement</li>
@@ -67,51 +68,53 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-clipboard-list"></i> Questions</h2>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions</h2>
             <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Indiquez dans quelle mesure vous êtes d'accord avec chaque affirmation (1 = Pas du tout d'accord, 7 = Complètement d'accord).</p>
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
+
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
                     <span class="score-label">sur 175</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <div class="subscale-grid" style="margin-top: 2rem;">
                 <div class="subscale-card">
-                    <h4><i class="fas fa-book"></i> Compensation</h4>
+                    <h3><i class="fas fa-book" aria-hidden="true"></i> Compensation</h3>
                     <div class="subscale-score"><span id="score-comp">0</span> / 63</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-comp"></div></div>
                     <p class="subscale-interp" id="interp-comp"></p>
                     <small style="color: var(--color-text-muted);">Stratégies apprises (imiter, scripts)</small>
                 </div>
                 <div class="subscale-card">
-                    <h4><i class="fas fa-mask"></i> Dissimulation</h4>
+                    <h3><i class="fas fa-mask" aria-hidden="true"></i> Dissimulation</h3>
                     <div class="subscale-score"><span id="score-mask">0</span> / 56</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-mask"></div></div>
                     <p class="subscale-interp" id="interp-mask"></p>
                     <small style="color: var(--color-text-muted);">Cacher les traits autistiques</small>
                 </div>
                 <div class="subscale-card">
-                    <h4><i class="fas fa-users"></i> Assimilation</h4>
+                    <h3><i class="fas fa-users" aria-hidden="true"></i> Assimilation</h3>
                     <div class="subscale-score"><span id="score-assim">0</span> / 56</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-assim"></div></div>
                     <p class="subscale-interp" id="interp-assim"></p>
@@ -120,13 +123,13 @@
             </div>
 
             <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1.5rem;">
-                <i class="fas fa-list-ul"></i> Voir l'interprétation détaillée
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir l'interprétation détaillée
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -135,10 +138,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -154,6 +157,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const questions = [
             "Quand j'interagis avec quelqu'un, je copie délibérément son langage corporel ou ses expressions faciales.",
             "Je contrôle mon langage corporel ou mes expressions faciales afin d'apparaître détendu(e).",
@@ -196,20 +204,22 @@
             container.innerHTML = '';
             questions.forEach((q, index) => {
                 const opts = [1,2,3,4,5,6,7].map(v => `
-                    <button type="button" class="option-btn scale-btn" onclick="selectAnswer(${index}, ${v})" id="q${index}_opt${v}">
+                    <button type="button" class="option-btn scale-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${v})" id="q${index}_opt${v}">
                         ${v}
                     </button>
                 `).join('');
 
                 container.innerHTML += `
                     <div class="question-card" id="q-container-${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q}</div>
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}-text">${q}</div>
+                        </div>
                         <div class="scale-labels">
                             <span>Pas du tout d'accord</span>
                             <span>Complètement d'accord</span>
                         </div>
-                        <div class="options-scale">${opts}</div>
+                        <div class="options-scale" role="radiogroup" aria-labelledby="q${index}-text">${opts}</div>
                     </div>
                 `;
             });
@@ -219,14 +229,25 @@
             answers[index] = value;
             for (let v = 1; v <= 7; v++) {
                 const btn = document.getElementById(`q${index}_opt${v}`);
-                if (btn) btn.classList.toggle('selected', v === value);
+                if (btn) {
+                    btn.classList.toggle('selected', v === value);
+                    btn.setAttribute('aria-checked', v === value);
+                }
             }
             document.getElementById(`q-container-${index}`).classList.remove('missing');
 
             if (answers.every(a => a !== null)) {
+                const results = document.getElementById('results');
+                // Le renvoi du focus ne vaut qu'au premier affichage : recorriger une
+                // réponse ensuite ne doit pas arracher le focus de la question.
+                const wasHidden = results.style.display !== 'block';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (wasHidden) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -263,8 +284,11 @@
             document.getElementById('totalScore').textContent = total;
             const interp = getInterpretation(total);
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interp.className}`;
+            interpretationBox.className = `interpretation ${interp.className}`;
             interpretationBox.innerHTML = `<h3>${interp.level}</h3><p>${interp.desc}</p>`;
+
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${total} sur 175. ${interp.level}`;
 
             document.getElementById('score-comp').textContent = scores.compensation;
             document.getElementById('fill-comp').style.width = `${(scores.compensation / SUBSCALES.compensation.max) * 100}%`;
@@ -289,7 +313,7 @@
                     </ul>
                 </div>
                 <div class="warning-box" style="margin-top: 1rem;">
-                    <h4><i class="fas fa-heart"></i> Impact sur la santé mentale</h4>
+                    <h4><i class="fas fa-heart" aria-hidden="true"></i> Impact sur la santé mentale</h4>
                     <p>La recherche (Hull et al., 2021) montre que le camouflage élevé est associé à :</p>
                     <ul>
                         <li>Épuisement (burnout autistique)</li>
@@ -306,17 +330,20 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(25).fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('missing'));
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }
@@ -360,7 +387,7 @@
                 answers: answers,
                 totalScore: total,
                 subscores: scores,
-                interprétation: getInterpretation(total).level
+                interpretation: getInterpretation(total).level
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);

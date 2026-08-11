@@ -30,39 +30,41 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Y-BOCS</span>
         <span class="badge badge-cat-anxiété">Anxiété</span>
     </nav>
 
-    <div class="container">
-        <div class="glass-card" style="text-align: center; margin-bottom: 2rem;">
-            <h2 style="margin-bottom: 0.5rem;">Questionnaire Y-BOCS</h2>
-            <p style="margin: 0;">Échelle d'obsessions-compulsions de Yale-Brown (auto-évaluation)</p>
-        </div>
+    <main id="main-content" class="container" tabindex="-1">
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 2rem;">
+            <h1 class="page-title" style="margin-bottom: 0.5rem;">Questionnaire Y-BOCS</h1>
+            <p class="page-subtitle" style="margin: 0;">Échelle d'obsessions-compulsions de Yale-Brown (auto-évaluation)</p>
+        </header>
 
         <div class="glass-card">
-            <h3><i class="fas fa-info-circle"></i> A propos de ce questionnaire</h3>
+            <h3><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h3>
             <p style="line-height: 1.6;">
                 L'échelle Y-BOCS (Goodman et al., 1989) est l'un des outils de référence pour évaluer la sévérité des symptômes du Trouble Obsessionnel-Compulsif (TOC). Elle mesure l'impact des obsessions (pensées envahissantes) et des compulsions (comportements repetitifs) sur votre vie au cours de la <strong>semaine écoulée</strong>.
             </p>
 
             <div class="control-buttons" style="margin-top: 1.5rem;">
                 <button class="btn btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer un questionnaire
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer un questionnaire
                 </button>
                 <button class="btn btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
 
             <div class="warning-box" style="margin-top: 1.5rem;">
-                <h3><i class="fas fa-exclamation-triangle"></i> Avertissement important</h3>
+                <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissement important</h3>
                 <ul>
                     <li>Cet auto-questionnaire est un outil d'information et de sensibilisation, <strong>il ne constitue pas un diagnostic</strong>.</li>
                     <li>Seul un professionnel de santé qualifie (médecin, psychiatre, psychologue) peut poser un diagnostic.</li>
@@ -73,7 +75,7 @@
         </div>
 
         <div class="glass-card">
-            <h3><i class="fas fa-lightbulb"></i> Pour vous aider a identifier vos symptômes</h3>
+            <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> Pour vous aider a identifier vos symptômes</h3>
             <p style="margin-bottom: 1rem;">Le TOC peut se manifester de nombreuses facons. Voici des exemples courants d'obsessions et de compulsions pour vous aider a réfléchir a vos propres experiences avant de répondre.</p>
             <details>
                 <summary>Exemples d'obsessions (pensées)</summary>
@@ -104,12 +106,14 @@
             <div id="questions"></div>
         </div>
 
-        <div id="results" aria-live="polite" class="results-section glass-card" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-bar"></i> Vos Résultats</h2>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <div id="results" class="results-section glass-card" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-bar" aria-hidden="true"></i> Vos Résultats</h2>
 
             <div class="score-display" style="text-align: center;">
                 <div class="score-circle">
-                    <span id="totalScore" class="score-number" role="status" aria-label="Score total">0</span>
+                    <span id="totalScore" class="score-number">0</span>
                     <span class="score-label">sur 40</span>
                 </div>
                 <div class="sub-scores-display">
@@ -124,10 +128,10 @@
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <div style="margin-top: 2rem;">
-                <h3><i class="fas fa-save"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-save" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -136,27 +140,33 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn btn-primary" onclick="exportData()">
-                        <i class="fas fa-download"></i> Exporter en JSON
+                        <i class="fas fa-download" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </div>
 
-        <footer class="footer">
-            <p><strong>Y-BOCS - Yale-Brown Obsessive Compulsive Scale</strong></p>
-            <p><strong>Auteurs originaux :</strong> Goodman, W.K., Price, L.H., Rasmussen, S.A., et al. (1989).</p>
-            <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
-            <small>&copy; 2025 - Tous droits reserves</small>
-        </footer>
-    </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Y-BOCS - Yale-Brown Obsessive Compulsive Scale</strong></p>
+        <p><strong>Auteurs originaux :</strong> Goodman, W.K., Price, L.H., Rasmussen, S.A., et al. (1989).</p>
+        <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
+        <small>&copy; 2025 - Tous droits reserves</small>
+    </footer>
 
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const questions = [
             // Obsessions
             { type: 'obsession', text: "Combien de temps vos pensées obsédantes occupent-elles votre esprit ? (Combien de temps gagneriez-vous si vous n'aviez pas ces pensées ?)" },
@@ -211,8 +221,8 @@
             const container = document.getElementById('questions');
             container.innerHTML = '';
 
-            let obsessionHeader = `<h3 class="section-header"><i class="fas fa-brain"></i> Partie 1 : Vos Obsessions (Pensees)</h3>`;
-            let compulsionHeader = `<h3 class="section-header compulsion"><i class="fas fa-sync-alt"></i> Partie 2 : Vos Compulsions (Comportements)</h3>`;
+            let obsessionHeader = `<h3 class="section-header"><i class="fas fa-brain" aria-hidden="true"></i> Partie 1 : Vos Obsessions (Pensees)</h3>`;
+            let compulsionHeader = `<h3 class="section-header compulsion"><i class="fas fa-sync-alt" aria-hidden="true"></i> Partie 2 : Vos Compulsions (Comportements)</h3>`;
 
             questions.forEach((q, index) => {
                 if (index === 0) container.innerHTML += obsessionHeader;
@@ -224,10 +234,10 @@
                 const currentOptions = getOptionsForQuestion(index);
 
                 qDiv.innerHTML = `
-                    <div class="question-text"><span class="question-number">${index + 1}</span> ${q.text}</div>
-                    <div class="options-grid" style="flex-direction: column;">
+                    <div class="question-text" id="q${index}_text"><span class="question-number" aria-hidden="true">${index + 1}</span> ${q.text}</div>
+                    <div class="options-grid" role="radiogroup" aria-labelledby="q${index}_text" style="flex-direction: column;">
                         ${currentOptions.map(opt => `
-                            <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                 ${opt.label}
                             </button>
                         `).join('')}
@@ -246,8 +256,10 @@
                 const btn = document.getElementById(`q${qIndex}_opt${opt.value}`);
                 if (opt.value === value) {
                     btn.classList.add('selected');
+                    btn.setAttribute('aria-checked', 'true');
                 } else {
                     btn.classList.remove('selected');
+                    btn.setAttribute('aria-checked', 'false');
                 }
             });
 
@@ -261,13 +273,15 @@
         function checkCompletion() {
             const allAnswered = answers.every(a => a !== null);
             if (allAnswered) {
-                updateResults();
-                document.getElementById('results').classList.add('show');
-                // Scroll to results, but check if user is already there to avoid jarring scroll on import
                 const resultsSection = document.getElementById('results');
-                const resultsRect = resultsSection.getBoundingClientRect();
-                if (resultsRect.top < 0 || resultsRect.bottom > window.innerHeight) {
-                    window.scrollTo({ top: resultsSection.offsetTop, behavior: 'smooth' });
+                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
+                const firstReveal = !resultsSection.classList.contains('show');
+                updateResults();
+                resultsSection.classList.add('show');
+                if (firstReveal) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                 }
             }
         }
@@ -304,29 +318,35 @@
 
         function updateResults() {
             const { totalScore, obsessionScore, compulsionScore } = calculateScores();
-            const interprétation = getInterpretation(totalScore);
+            const interpretation = getInterpretation(totalScore);
 
             document.getElementById('totalScore').textContent = totalScore;
             document.getElementById('obsessionScore').innerHTML = `${obsessionScore} <span>/ 20</span>`;
             document.getElementById('compulsionScore').innerHTML = `${compulsionScore} <span>/ 20</span>`;
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${totalScore} sur 40. Sévérité du TOC : ${interpretation.level}.`;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3 style="margin-bottom: 0.75rem;">Sévérité du TOC : ${interprétation.level}</h3>
-                <p style="margin-bottom: 1rem;">${interprétation.description}</p>
+                <h3 style="margin-bottom: 0.75rem;">Sévérité du TOC : ${interpretation.level}</h3>
+                <p style="margin-bottom: 1rem;">${interpretation.description}</p>
                 <p style="font-weight: bold;">Il est fortement recommandé de discuter de ces résultats avec un professionnel de santé pour une évaluation complete.</p>
             `;
         }
 
         function resetForm() {
             answers.fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
             document.getElementById('results').classList.remove('show');
+            document.getElementById('resultSummary').textContent = '';
             document.getElementById('exportConsent').checked = false;
             document.getElementById('fileInput').value = ''; // Reset file input
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -373,7 +393,7 @@
             }
 
             const { totalScore, obsessionScore, compulsionScore } = calculateScores();
-            const interprétation = getInterpretation(totalScore);
+            const interpretation = getInterpretation(totalScore);
 
             const dataToExport = {
                 questionnaire: "Y-BOCS",
@@ -384,9 +404,9 @@
                     obsessions: obsessionScore,
                     compulsions: compulsionScore
                 },
-                interprétation: {
-                    level: interprétation.level,
-                    description: interprétation.description
+                interpretation: {
+                    level: interpretation.level,
+                    description: interpretation.description
                 }
             };
 

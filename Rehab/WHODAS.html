@@ -33,10 +33,25 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Resume de resultat reserve aux lecteurs d'ecran (a11y). */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        #main-content:focus { outline: none; }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -44,30 +59,30 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">WHODAS 2.0</span>
         <span class="badge badge-cat-rehab">REHAB</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tete -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">WHO Disability Assessment Schedule 2.0</h2>
-            <p>Évaluation du fonctionnement et du handicap - Version courte (12 items)</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">WHO Disability Assessment Schedule 2.0</h1>
+            <p class="page-subtitle">Évaluation du fonctionnement et du handicap - Version courte (12 items)</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-info-circle"></i> A propos de ce questionnaire</h3>
+            <h3><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h3>
             <p>Le WHODAS 2.0 (World Health Organization Disability Assessment Schedule) est un outil d'évaluation standardise developpe par l'OMS. Il mesure le fonctionnement et le handicap dans <strong>6 domaines de la vie</strong> au cours des <strong>30 derniers jours</strong>.</p>
             <p style="margin-top: 0.75rem;">Cet outil est base sur la Classification Internationale du Fonctionnement, du handicap et de la santé (CIF) et permet une évaluation transversale applicable a toutes les conditions de santé.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h3>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Ce questionnaire ne remplace pas une évaluation clinique complete</li>
                 <li>Les résultats sont indicatifs et nécessitent une interprétation professionnelle</li>
@@ -80,10 +95,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -91,7 +106,7 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list"></i> Instructions</h3>
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Instructions</h3>
             <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">
                 Au cours des <strong>30 derniers jours</strong>, a quel point avez-vous eu des difficultés pour réaliser les activités suivantes ?
                 Tenez compte de la facon dont vous faites habituellement l'activite, en incluant l'utilisation d'aides techniques ou l'aide d'une personne.
@@ -101,7 +116,7 @@
             <div class="domain-section" id="domain1">
                 <div class="domain-header">
                     <div class="domain-icon">
-                        <i class="fas fa-brain"></i>
+                        <i class="fas fa-brain" aria-hidden="true"></i>
                     </div>
                     <div class="domain-title">
                         <h3>Domaine 1 - Cognition</h3>
@@ -116,7 +131,7 @@
             <div class="domain-section" id="domain2">
                 <div class="domain-header">
                     <div class="domain-icon">
-                        <i class="fas fa-walking"></i>
+                        <i class="fas fa-walking" aria-hidden="true"></i>
                     </div>
                     <div class="domain-title">
                         <h3>Domaine 2 - Mobilite</h3>
@@ -131,7 +146,7 @@
             <div class="domain-section" id="domain3">
                 <div class="domain-header">
                     <div class="domain-icon">
-                        <i class="fas fa-hand-holding-heart"></i>
+                        <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
                     </div>
                     <div class="domain-title">
                         <h3>Domaine 3 - Soins personnels</h3>
@@ -146,7 +161,7 @@
             <div class="domain-section" id="domain4">
                 <div class="domain-header">
                     <div class="domain-icon">
-                        <i class="fas fa-users"></i>
+                        <i class="fas fa-users" aria-hidden="true"></i>
                     </div>
                     <div class="domain-title">
                         <h3>Domaine 4 - Relations</h3>
@@ -176,7 +191,7 @@
             <div class="domain-section" id="domain6">
                 <div class="domain-header">
                     <div class="domain-icon">
-                        <i class="fas fa-hands-helping"></i>
+                        <i class="fas fa-hands-helping" aria-hidden="true"></i>
                     </div>
                     <div class="domain-title">
                         <h3>Domaine 6 - Participation</h3>
@@ -189,16 +204,18 @@
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de votre évaluation
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de votre évaluation
             </h2>
+
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <!-- Mode de cotation -->
             <div class="glass-card" style="margin-bottom: 1.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <div>
-                        <h4 style="margin: 0 0 0.25rem 0;">Mode de cotation</h4>
+                        <h3 style="margin: 0 0 0.25rem 0;">Mode de cotation</h3>
                         <p style="margin: 0; font-size: var(--font-size-sm);">Choisissez le type de score a afficher</p>
                     </div>
                     <div class="scoring-toggle">
@@ -215,16 +232,16 @@
             <!-- Score total -->
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" id="totalScore" aria-label="Score total">0</span>
                 </div>
                 <p class="score-label" id="scoreLabel">sur 48 points</p>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <!-- Graphique radar -->
             <div class="glass-card">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-pie"></i> Profil par domaine</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Profil par domaine</h3>
                 <div class="chart-container">
                     <canvas id="radarChart"></canvas>
                 </div>
@@ -232,51 +249,51 @@
 
             <!-- Scores par domaine -->
             <div class="glass-card">
-                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-layer-group"></i> Scores détaillés par domaine</h3>
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-layer-group" aria-hidden="true"></i> Scores détaillés par domaine</h3>
                 <div id="domainResults"></div>
             </div>
 
             <!-- Interprétation des niveaux -->
             <div class="glass-card">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> Guide d'interprétation</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-info-circle" aria-hidden="true"></i> Guide d'interprétation</h3>
                 <p style="color: var(--color-text-muted); margin-bottom: 1rem;">
                     Les seuils ci-dessous sont indicatifs et bases sur le score simple (0-48).
                 </p>
-                <div class="interprétation-grid" id="interpretationGrid">
-                    <div class="interprétation-card" data-level="none">
-                        <div class="interprétation-range">0 - 4</div>
-                        <div class="interprétation-label">Aucun handicap</div>
+                <div class="interpretation-grid" id="interpretationGrid">
+                    <div class="interpretation-card" data-level="none">
+                        <div class="interpretation-range">0 - 4</div>
+                        <div class="interpretation-label">Aucun handicap</div>
                     </div>
-                    <div class="interprétation-card" data-level="mild">
-                        <div class="interprétation-range">5 - 9</div>
-                        <div class="interprétation-label">Handicap leger</div>
+                    <div class="interpretation-card" data-level="mild">
+                        <div class="interpretation-range">5 - 9</div>
+                        <div class="interpretation-label">Handicap leger</div>
                     </div>
-                    <div class="interprétation-card" data-level="moderate">
-                        <div class="interprétation-range">10 - 14</div>
-                        <div class="interprétation-label">Handicap modere</div>
+                    <div class="interpretation-card" data-level="moderate">
+                        <div class="interpretation-range">10 - 14</div>
+                        <div class="interpretation-label">Handicap modere</div>
                     </div>
-                    <div class="interprétation-card" data-level="sévère">
-                        <div class="interprétation-range">15 - 19</div>
-                        <div class="interprétation-label">Handicap sévère</div>
+                    <div class="interpretation-card" data-level="sévère">
+                        <div class="interpretation-range">15 - 19</div>
+                        <div class="interpretation-label">Handicap sévère</div>
                     </div>
-                    <div class="interprétation-card" data-level="extrême">
-                        <div class="interprétation-range">20+</div>
-                        <div class="interprétation-label">Handicap extrême</div>
+                    <div class="interpretation-card" data-level="extrême">
+                        <div class="interpretation-range">20+</div>
+                        <div class="interpretation-label">Handicap extrême</div>
                     </div>
                 </div>
             </div>
 
             <!-- Details supplementaires -->
             <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les recommandations detaillees
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les recommandations detaillees
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -285,15 +302,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -311,6 +328,11 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         // Configuration des questions WHODAS 2.0 (12 items)
         const domains = [
             {
@@ -395,13 +417,13 @@
                 domain.questions.forEach((question, idx) => {
                     html += `
                         <div class="question-card" id="question${question.id}">
-                            <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                                <span class="question-number">${question.id}</span>
-                                <span class="question-text" style="margin-bottom: 0;">${question.text}</span>
+                            <div class="question-head" style="margin-bottom: 1rem;">
+                                <span class="question-number" aria-hidden="true">${question.id}</span>
+                                <span class="question-text" id="q${question.id - 1}-text" style="margin-bottom: 0;">${question.text}</span>
                             </div>
-                            <div class="options-grid">
+                            <div class="options-grid" role="radiogroup" aria-labelledby="q${question.id - 1}-text">
                                 ${options.map(opt => `
-                                    <button class="option-btn" onclick="selectAnswer(${question.id - 1}, ${opt.value})" id="q${question.id - 1}_opt${opt.value}">
+                                    <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${question.id - 1}, ${opt.value})" id="q${question.id - 1}_opt${opt.value}">
                                         <strong>${opt.value}</strong> - ${opt.label}
                                     </button>
                                 `).join('')}
@@ -421,6 +443,7 @@
                 const btn = document.getElementById(`q${questionIndex}_opt${i}`);
                 if (btn) {
                     btn.classList.toggle('selected', i === value);
+                    btn.setAttribute('aria-checked', i === value);
                 }
             }
 
@@ -456,9 +479,17 @@
             const allAnswered = answers.every(a => a !== null);
 
             if (allAnswered) {
+                const results = document.getElementById('results');
+                // Le renvoi du focus ne vaut qu'au premier affichage : recorriger une
+                // réponse ensuite ne doit pas arracher le focus de la question.
+                const wasHidden = results.style.display !== 'block';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (wasHidden) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -535,7 +566,7 @@
 
         function updateResults() {
             const scores = calculateScores();
-            const interprétation = getInterpretation(scores.total.simple);
+            const interpretationData = getInterpretation(scores.total.simple);
 
             // Update total score display
             if (scoringMode === 'simple') {
@@ -546,17 +577,20 @@
                 document.getElementById('scoreLabel').textContent = 'de handicap';
             }
 
-            // Update interprétation
+            // Update interpretation
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretationData.className}`;
             interpretationBox.innerHTML = `
-                <h3>${interprétation.level}</h3>
-                <p><strong>Interprétation :</strong> ${interprétation.description}</p>
-                <p><strong>Recommandation :</strong> ${interprétation.action}</p>
+                <h3>${interpretationData.level}</h3>
+                <p><strong>Interprétation :</strong> ${interpretationData.description}</p>
+                <p><strong>Recommandation :</strong> ${interpretationData.action}</p>
             `;
 
-            // Update interprétation grid
-            const cards = document.querySelectorAll('.interprétation-card');
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${scores.total.simple} sur 48. ${interpretationData.level}`;
+
+            // Update interpretation grid
+            const cards = document.querySelectorAll('.interpretation-card');
             cards.forEach(card => card.classList.remove('active'));
 
             let activeLevel;
@@ -566,7 +600,7 @@
             else if (scores.total.simple <= 19) activeLevel = 'sévère';
             else activeLevel = 'extrême';
 
-            const activeCard = document.querySelector(`.interprétation-card[data-level="${activeLevel}"]`);
+            const activeCard = document.querySelector(`.interpretation-card[data-level="${activeLevel}"]`);
             if (activeCard) activeCard.classList.add('active');
 
             // Update domain results
@@ -580,7 +614,7 @@
                     <div class="domain-result-card">
                         <div class="domain-result-header">
                             <div class="domain-result-name">
-                                <i class="fas ${domain.icon}"></i>
+                                <i class="fas ${domain.icon}" aria-hidden="true"></i>
                                 <span>${domain.name}</span>
                             </div>
                             <div class="domain-result-score">${score}${scoringMode === 'complex' ? '%' : '/' + max}</div>
@@ -598,7 +632,7 @@
             updateRadarChart(scores.domains);
 
             // Update detailed recommendations
-            updateDetailedRecommendations(scores, interprétation);
+            updateDetailedRecommendations(scores, interpretationData);
         }
 
         function updateRadarChart(domainScores) {
@@ -679,7 +713,7 @@
             });
         }
 
-        function updateDetailedRecommendations(scores, interprétation) {
+        function updateDetailedRecommendations(scores, interpretationData) {
             const detailsContent = document.getElementById('detailsContent');
 
             // Find problematic domains (score > 4 for simple, > 50% for complex)
@@ -693,7 +727,7 @@
                 recommendationsHtml += `
                     <div class="warning-box" style="margin-bottom: 1.5rem;">
                         <h4 style="color: #b45309; margin-bottom: 0.5rem;">
-                            <i class="fas fa-exclamation-circle"></i> Domaines nécessitant une attention particuliere
+                            <i class="fas fa-exclamation-circle" aria-hidden="true"></i> Domaines nécessitant une attention particuliere
                         </h4>
                         <ul style="margin: 0; padding-left: 1.5rem;">
                             ${problematicDomains.map(d => `<li>${d.name} (score: ${d.simple}/8)</li>`).join('')}
@@ -767,7 +801,7 @@
                     recommendationsHtml += `
                         <div class="info-box" style="margin-bottom: 1rem;">
                             <h4 style="color: var(--color-primary-light); margin-bottom: 0.75rem;">
-                                <i class="fas ${domain.icon}"></i> ${recs.title}
+                                <i class="fas ${domain.icon}" aria-hidden="true"></i> ${recs.title}
                             </h4>
                             <ul style="margin: 0; padding-left: 1.5rem;">
                                 ${recs.tips.map(tip => `<li style="margin-bottom: 0.25rem;">${tip}</li>`).join('')}
@@ -781,7 +815,7 @@
             recommendationsHtml += `
                 <div class="glass-card" style="margin-top: 1.5rem; background: var(--color-bg-card);">
                     <h4 style="color: var(--color-text-primary); margin-bottom: 1rem;">
-                        <i class="fas fa-info-circle"></i> Comprendre les scores WHODAS 2.0
+                        <i class="fas fa-info-circle" aria-hidden="true"></i> Comprendre les scores WHODAS 2.0
                     </h4>
                     <p style="color: var(--color-text-muted); line-height: 1.8; margin-bottom: 1rem;">
                         <strong>Score simple (0-48) :</strong> Somme directe des réponses. Plus le score est élevé, plus le handicap est important.<br>
@@ -819,13 +853,16 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(12).fill(null);
 
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
             document.querySelectorAll('.domain-score-badge').forEach(badge => {
                 badge.classList.remove('visible');
@@ -841,7 +878,7 @@
                 chartInstance = null;
             }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -887,7 +924,7 @@
             }
 
             const scores = calculateScores();
-            const interprétation = getInterpretation(scores.total.simple);
+            const interpretationData = getInterpretation(scores.total.simple);
 
             const data = {
                 questionnaire: "WHODAS 2.0",
@@ -904,7 +941,7 @@
                         complex: d.complex
                     }))
                 },
-                interprétation: interprétation.level
+                interpretation: interpretationData.level
             };
 
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });

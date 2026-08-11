@@ -229,6 +229,10 @@
             background: #fff;
         }
         .ysq-domain-header {
+            width: 100%;
+            border: 0;
+            font: inherit;
+            text-align: left;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -310,9 +314,7 @@
         }
         .result-card-normal {
             border-left: 4px solid #e2e8f0;
-            opacity: 0.6;
         }
-        .result-card-normal:hover { opacity: 1; }
         .result-card-header {
             display: flex;
             justify-content: space-between;
@@ -402,7 +404,7 @@
         .bar-red { background: linear-gradient(90deg, #ef4444, #f87171); }
 
         /* ── Interprétation ── */
-        .ysq-interprétation {
+        .ysq-interpretation {
             font-size: 0.8rem;
             color: #64748b;
             margin-top: 1.5rem;
@@ -501,16 +503,25 @@
             .ysq-domain-header { padding: 0.85rem 1rem; }
             .ysq-domain-body { padding: 0.5rem 0.75rem; }
         }
+
+        /* La compensation partagée body .sticky-header (css/styles.css) suppose
+           un parent .container qui porte 1rem de padding sous 768 px. Ici le
+           bandeau est un enfant direct de body : la marge négative le sortait
+           du viewport et créait 16 px de défilement horizontal. */
+        @media screen and (max-width: 768px) {
+            body .sticky-header { margin: 0; }
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">YSQ-L3</span>
         <span class="badge badge-cat-perso">Personnalité</span>
@@ -521,7 +532,7 @@
         <div style="max-width: 900px; margin: 0 auto;">
             <!-- Titre et progression -->
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
-                <h2 style="color: var(--color-text-primary); font-weight: 700; font-size: var(--font-size-lg);">Questionnaire des Schemas de Young</h2>
+                <h1 style="color: var(--color-text-primary); font-weight: 700; font-size: var(--font-size-lg);">Questionnaire des Schemas de Young</h1>
                 <div class="progress-stats" role="status" aria-live="polite" aria-atomic="true">
                     <span id="progressText" class="progress-count">0 / 232</span>
                     <span id="progressPercent" class="progress-percent">0%</span>
@@ -567,11 +578,11 @@
     </header>
 
     <!-- Contenu principal -->
-    <main class="container" style="max-width: 900px; padding-top: 1.5rem; padding-bottom: 6rem;">
+    <main id="main-content" class="container" tabindex="-1" style="max-width: 900px; padding-top: 1.5rem; padding-bottom: 6rem;">
 
         <!-- Instructions -->
         <div class="instructions-box">
-            <h2><i class="fas fa-info-circle"></i> Instructions</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> Instructions</h2>
             <p>
                 Lisez chaque affirmation et évaluez dans quelle mesure elle vous décrit.
                 <strong>Basez votre réponse sur ce que vous ressentez émotionnellement</strong>,
@@ -596,22 +607,22 @@
     <!-- Floating navigation -->
     <div class="fab-container">
         <button id="scrollTopBtn" class="fab-btn fab-btn-secondary" title="Remonter">
-            <i class="fas fa-chevron-up"></i>
+            <i class="fas fa-chevron-up" aria-hidden="true"></i>
         </button>
         <button id="nextUnansweredBtn" class="fab-btn fab-btn-primary" title="Question suivante non repondue">
-            <i class="fas fa-arrow-down"></i>
+            <i class="fas fa-arrow-down" aria-hidden="true"></i>
         </button>
     </div>
 
     <!-- Modal des résultats -->
     <div id="resultsModal" class="hidden">
         <div class="modal-overlay"></div>
-        <div class="modal-container">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2><i class="fas fa-chart-bar"></i> Résultats YSQ-L3</h2>
-                    <button id="closeModalBtn" class="modal-close">
-                        <i class="fas fa-times"></i>
+                    <h2 id="resultsModalTitle" tabindex="-1"><i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats YSQ-L3</h2>
+                    <button type="button" id="closeModalBtn" class="modal-close" aria-label="Fermer les résultats">
+                        <i class="fas fa-times" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div id="resultsContent" class="modal-body">
@@ -619,13 +630,13 @@
                 </div>
                 <div class="modal-footer">
                     <button id="exportResultsBtn" style="background: linear-gradient(135deg, #b45309, #92400e); color: white;">
-                        <i class="fas fa-download"></i> Exporter (JSON)
+                        <i class="fas fa-download" aria-hidden="true"></i> Exporter (JSON)
                     </button>
                     <button onclick="window.print()" style="background: rgba(100, 116, 139, 0.3); color: var(--color-text-secondary);">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                     <button id="copyResultsBtn" style="background: rgba(255, 255, 255, 0.1); color: var(--color-text-secondary);">
-                        <i class="fas fa-copy"></i> Copier
+                        <i class="fas fa-copy" aria-hidden="true"></i> Copier
                     </button>
                 </div>
             </div>
@@ -633,6 +644,9 @@
     </div>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -1015,11 +1029,11 @@ document.addEventListener('DOMContentLoaded', () => {
             html += `
                 <div id="question-${q.id}" class="question-card" data-question="${q.id}">
                     <div style="display: flex; gap: 1rem;">
-                        <span class="question-number">${q.id}</span>
+                        <span class="question-number" aria-hidden="true">${q.id}</span>
                         <div style="flex: 1;">
-                            <p class="question-text">${q.text}</p>
+                            <p class="question-text" id="question-${q.id}-text">${q.text}</p>
                             <div class="scale-button-group" role="radiogroup"
-                                 aria-label="Cotation pour la question ${q.id}"
+                                 aria-labelledby="question-${q.id}-text"
                                  aria-required="true">
                                 ${[1,2,3,4,5,6].map(score => `
                                     <button type="button"
@@ -1150,7 +1164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function scrollToQuestion(id) {
         const el = document.getElementById(`question-${id}`);
         if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
             el.classList.add('current');
             setTimeout(() => el.classList.remove('current'), 2000);
         }
@@ -1247,9 +1261,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const domainList = activeDomains.map(d => domainNames[d]).join(', ');
         return `
             <div class="ysq-summary">
-                <div class="ysq-summary-title"><i class="fas fa-chart-line"></i> Synthese du profil</div>
+                <div class="ysq-summary-title"><i class="fas fa-chart-line" aria-hidden="true"></i> Synthese du profil</div>
                 ${significantSchemas.length === 0 ? `
-                    <div class="ysq-summary-ok"><i class="fas fa-check-circle"></i> Aucun schéma significatif détecte</div>
+                    <div class="ysq-summary-ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Aucun schéma significatif détecte</div>
                 ` : `
                     <div class="ysq-summary-stats">
                         <div class="ysq-summary-stat">
@@ -1311,7 +1325,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `
             <div class="ysq-domain-section">
-                <div class="ysq-domain-header ${collapsed ? 'collapsed' : ''}">
+                <button type="button" class="ysq-domain-header ${collapsed ? 'collapsed' : ''}" aria-expanded="${!collapsed}" aria-controls="ysq-domain-body-${domainCode}">
                     <div class="ysq-domain-header-left">
                         <span class="ysq-domain-label">Domaine ${domainCode} — ${domainNames[domainCode]}</span>
                         <span class="ysq-domain-avg ${sevClass}">Moyenne : ${domainAvg.toFixed(2).replace('.', ',')} / 6</span>
@@ -1319,9 +1333,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="ysq-domain-bar-fill ${getBarColorClass(domainAvg)}" style="width: ${barWidth}%;"></div>
                         </div>
                     </div>
-                    <i class="fas fa-chevron-down ysq-domain-chevron"></i>
-                </div>
-                <div class="ysq-domain-body ${collapsed ? 'collapsed' : ''}">
+                    <i class="fas fa-chevron-down ysq-domain-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="ysq-domain-body ${collapsed ? 'collapsed' : ''}" id="ysq-domain-body-${domainCode}">
                     ${sortedSchemas.map(s => buildSchemaCard(s.code, s)).join('')}
                 </div>
             </div>
@@ -1455,7 +1469,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // 4. Note d'interprétation
-        html += `<div class="ysq-interprétation">
+        html += `<div class="ysq-interpretation">
             <strong>Interprétation :</strong> Une moyenne ≥ 4 est cliniquement significative (badge <span class="result-badge result-badge-red">≥4</span>).
             Un pourcentage ≥ 50% d'items côtés 5-6 suggere un schéma actif (badge <span class="result-badge result-badge-purple">5-6≥50%</span>).
             Les domaines actives sont ouverts par défaut.
@@ -1471,10 +1485,12 @@ document.addEventListener('DOMContentLoaded', () => {
             header.addEventListener('click', () => {
                 header.classList.toggle('collapsed');
                 header.nextElementSibling.classList.toggle('collapsed');
+                header.setAttribute('aria-expanded', !header.classList.contains('collapsed'));
             });
         });
 
         resultsModal.classList.remove('hidden');
+        document.getElementById('resultsModalTitle').focus();
     }
 
     function exportResults() {
@@ -1544,7 +1560,7 @@ document.addEventListener('DOMContentLoaded', () => {
     copyResultsBtn.addEventListener('click', copyResults);
 
     scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
     });
 
     nextUnansweredBtn.addEventListener('click', () => {

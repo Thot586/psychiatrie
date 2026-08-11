@@ -30,28 +30,29 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">HCL-32</span>
         <span class="badge badge-cat-humeur">Humeur</span>
     </nav>
 
-    <div class="container">
-        <div class="glass-card" style="text-align: center; margin-bottom: 2rem;">
-            <h2 style="margin-bottom: 0.5rem;">Questionnaire HCL-32</h2>
-            <p style="margin: 0;">Dépistage des symptômes d'hypomanie</p>
+    <main id="main-content" class="container" tabindex="-1">
+        <div class="glass-card page-header" style="text-align: center; margin-bottom: 2rem;">
+            <h1 class="page-title" style="margin-bottom: 0.5rem;">Questionnaire HCL-32</h1>
+            <p class="page-subtitle" style="margin: 0;">Dépistage des symptômes d'hypomanie</p>
         </div>
 
         <div class="glass-card">
-            <h3><i class="fas fa-info-circle"></i> A propos de ce questionnaire</h3>
+            <h3><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h3>
             <p style="line-height: 1.6;">
                 L'échelle HCL-32 (Hypomania Checklist-32) est un outil de dépistage conçu pour aider a identifier les personnes qui ont pu connaître des épisodes d'hypomanie, un symptôme cle des troubles du spectre bipolaire. Répondez aux questions en pensant aux périodes ou vous vous sentiez "au top", plein(e) d'énergie.
             </p>
             <div class="warning-box" style="margin-top: 1.5rem;">
-                <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+                <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h3>
                 <ul>
                     <li>Cet auto-questionnaire est un outil de dépistage et <strong>ne constitue pas un diagnostic</strong>.</li>
                     <li>Il ne remplace en aucun cas une évaluation par un professionnel de santé qualifie (médecin, psychiatre).</li>
@@ -63,48 +64,50 @@
 
         <div class="glass-card">
             <div class="control-buttons">
-                <button class="btn btn-primary" onclick="importData()"><i class="fas fa-file-import"></i> Importer un questionnaire</button>
-                <button class="btn btn-secondary" onclick="resetForm()"><i class="fas fa-redo"></i> Réinitialiser</button>
+                <button class="btn btn-primary" onclick="importData()"><i class="fas fa-file-import" aria-hidden="true"></i> Importer un questionnaire</button>
+                <button class="btn btn-secondary" onclick="resetForm()"><i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser</button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </div>
 
         <!-- Part 1 -->
         <div class="glass-card">
-            <h3 class="part-title"><i class="fas fa-clipboard-list"></i> Partie 1 : Symptomes</h3>
+            <h3 class="part-title"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Partie 1 : Symptomes</h3>
             <p style="margin-bottom: 1.5rem;">Les questions suivantes concernent les périodes ou vous etiez "au top", plein(e) d'énergie. Cochez "Oui" si l'affirmation s'applique a vous pendant ces périodes.</p>
             <div id="part1-questions"></div>
         </div>
 
         <!-- Part 2 -->
         <div class="glass-card">
-            <h3 class="part-title"><i class="fas fa-chart-line"></i> Partie 2 : Impact et consequences</h3>
+            <h3 class="part-title"><i class="fas fa-chart-line" aria-hidden="true"></i> Partie 2 : Impact et consequences</h3>
             <p style="margin-bottom: 1.5rem;">Ces questions portent sur l'impact global de ces périodes "au top" sur votre vie.</p>
             <div id="part2-questions"></div>
         </div>
 
         <!-- Results -->
-        <div id="results" aria-live="polite" class="results-section glass-card" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-bar"></i> Résultats de votre évaluation</h2>
+        <div id="results" class="results-section glass-card" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de votre évaluation</h2>
+
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <div class="score-display" style="text-align: center;">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
                     <span class="score-label">sur 32</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
             <div id="part2Summary" class="details-content show" style="margin-top: 1.5rem;"></div>
 
             <button class="details-toggle" onclick="toggleDetails()">
-                <i class="fas fa-clipboard-list"></i> Voir les pistes diagnostiques differentielles <span id="toggleIcon">&#9660;</span>
+                <i class="fas fa-clipboard-list" aria-hidden="true"></i> Voir les pistes diagnostiques differentielles <span id="toggleIcon">&#9660;</span>
             </button>
 
             <div id="detailsContent" class="details-content"></div>
 
             <div style="margin-top: 2rem;">
-                <h3><i class="fas fa-save"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-save" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -112,11 +115,13 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn btn-primary" onclick="exportData()"><i class="fas fa-download"></i> Exporter en JSON</button>
-                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+                    <button class="btn btn-primary" onclick="exportData()"><i class="fas fa-download" aria-hidden="true"></i> Exporter en JSON</button>
+                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
                 </div>
             </div>
         </div>
+
+    </main>
 
         <footer class="footer">
             <p><strong>HCL-32 - Hypomania Checklist-32</strong></p>
@@ -124,9 +129,13 @@
             <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
             <small>&copy; 2025 - Tous droits reserves</small>
         </footer>
-    </div>
 
 <script>
+    // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+    window.scrollBehavior = window.scrollBehavior || function () {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    };
+
     const part1Questions = [
         "Je dors moins.",
         "J'ai plus d'énergie et je suis plus actif(ve).",
@@ -194,10 +203,10 @@
         part1Questions.forEach((q, i) => {
             containerP1.innerHTML += `
                 <div class="question-card question-card-binary" id="question-card-p1-${i}">
-                    <div class="question-text"><span class="question-number">${i + 1}</span> ${q}</div>
-                    <div class="options-group">
-                        <button class="option-btn" id="q${i}_opt1" onclick="selectAnswerPart1(${i}, 1)">Oui</button>
-                        <button class="option-btn" id="q${i}_opt0" onclick="selectAnswerPart1(${i}, 0)">Non</button>
+                    <div class="question-text" id="q${i}-text"><span class="question-number" aria-hidden="true">${i + 1}</span> ${q}</div>
+                    <div class="options-group" role="radiogroup" aria-labelledby="q${i}-text">
+                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q${i}_opt1" onclick="selectAnswerPart1(${i}, 1)">Oui</button>
+                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q${i}_opt0" onclick="selectAnswerPart1(${i}, 0)">Non</button>
                     </div>
                 </div>
             `;
@@ -208,10 +217,10 @@
         part2Questions.forEach(q => {
             containerP2.innerHTML += `
                 <div class="question-card" id="question-card-p2-${q.id}">
-                    <div class="question-text">${q.text}</div>
-                    <div class="options-grid" id="options_${q.id}">
+                    <div class="question-text" id="q2-${q.id}-text">${q.text}</div>
+                    <div class="options-grid" id="options_${q.id}" role="radiogroup" aria-labelledby="q2-${q.id}-text">
                         ${q.options.map((opt, i) => `
-                            <button class="option-btn" id="q2_${q.id}_opt${i}" onclick="selectAnswerPart2('${q.id}', ${i}, ${q.options.length})">${opt}</button>
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q2_${q.id}_opt${i}" onclick="selectAnswerPart2('${q.id}', ${i}, ${q.options.length})">${opt}</button>
                         `).join('')}
                     </div>
                 </div>
@@ -221,8 +230,11 @@
 
     function selectAnswerPart1(index, value) {
         answersPart1[index] = value;
-        document.getElementById(`q${index}_opt1`).classList.toggle('selected', value === 1);
-        document.getElementById(`q${index}_opt0`).classList.toggle('selected', value === 0);
+        [1, 0].forEach(v => {
+            const btn = document.getElementById(`q${index}_opt${v}`);
+            btn.classList.toggle('selected', value === v);
+            btn.setAttribute('aria-checked', value === v);
+        });
 
         const card = document.getElementById(`question-card-p1-${index}`);
         if (card) card.classList.add('answered');
@@ -233,7 +245,9 @@
     function selectAnswerPart2(id, value, numOptions) {
         answersPart2[id] = part2Questions.find(q => q.id === id).options[value];
         for(let i=0; i < numOptions; i++) {
-            document.getElementById(`q2_${id}_opt${i}`).classList.toggle('selected', i === value);
+            const btn = document.getElementById(`q2_${id}_opt${i}`);
+            btn.classList.toggle('selected', i === value);
+            btn.setAttribute('aria-checked', i === value);
         }
 
         const card = document.getElementById(`question-card-p2-${id}`);
@@ -247,10 +261,17 @@
         const part2Complete = Object.keys(answersPart2).length === part2Questions.length;
 
         if (part1Complete && part2Complete) {
-            document.getElementById('results').classList.add('show');
+            const results = document.getElementById('results');
+            // Le renvoi du focus ne vaut qu'au premier affichage : recorriger une
+            // réponse ensuite ne doit pas arracher le focus de la question.
+            const wasHidden = !results.classList.contains('show');
+            results.classList.add('show');
             updateResults();
-            // Scroll to results
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            if (wasHidden) {
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+            }
         }
     }
 
@@ -287,17 +308,20 @@
 
     function updateResults() {
         const score = calculateScore();
-        const interprétation = getInterpretation(score);
+        const interpretation = getInterpretation(score);
         const differentials = getDifferentials(score);
 
         document.getElementById('totalScore').textContent = score;
 
         const interpretationBox = document.getElementById('interpretationBox');
-        interpretationBox.className = `interprétation ${interprétation.className}`;
+        interpretationBox.className = `interpretation ${interpretation.className}`;
         interpretationBox.innerHTML = `
-            <h3 style="margin-bottom: 0.75rem;">Dépistage ${interprétation.level}</h3>
-            <p>${interprétation.description}</p>
+            <h3 style="margin-bottom: 0.75rem;">Dépistage ${interpretation.level}</h3>
+            <p>${interpretation.description}</p>
         `;
+
+        document.getElementById('resultSummary').textContent =
+            `Score total : ${score} sur 32. Dépistage ${interpretation.level}`;
 
         const summaryContainer = document.getElementById('part2Summary');
         summaryContainer.innerHTML = `<h3 style="margin-bottom: 1rem; text-align: center;">Resume de l'impact</h3>`;
@@ -338,12 +362,15 @@
         answersPart1.fill(null);
         answersPart2 = {};
 
-        document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.classList.remove('selected');
+            btn.setAttribute('aria-checked', 'false');
+        });
         document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
         document.getElementById('results').classList.remove('show');
         document.getElementById('detailsContent').classList.remove('show');
         document.getElementById('exportConsent').checked = false;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
     }
 
     function importData() {
@@ -392,7 +419,7 @@
         }
 
         const score = calculateScore();
-        const interprétation = getInterpretation(score);
+        const interpretation = getInterpretation(score);
 
         const data = {
             questionnaire: "HCL-32",
@@ -400,7 +427,7 @@
             answersPart1: answersPart1,
             answersPart2: answersPart2,
             score: score,
-            interprétation: interprétation.level
+            interpretation: interpretation.level
         };
 
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });

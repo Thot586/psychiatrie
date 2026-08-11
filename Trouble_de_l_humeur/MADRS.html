@@ -34,6 +34,7 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -41,30 +42,30 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">MADRS</span>
         <span class="badge badge-cat-humeur">Humeur</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">Montgomery-Asberg Depression Rating Scale</h2>
-            <p>Échelle d'évaluation de la dépression - 10 items</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Montgomery-Asberg Depression Rating Scale</h1>
+            <p class="page-subtitle">Échelle d'évaluation de la dépression - 10 items</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-user-md"></i> Hétéro-évaluation clinique</h3>
+            <h3><i class="fas fa-user-md" aria-hidden="true"></i> Hétéro-évaluation clinique</h3>
             <p>La MADRS est une échelle d'<strong>hétéro-évaluation</strong> cotée par le clinicien lors d'un entretien semi-structuré. Elle évalue la sévérité des symptômes dépressifs au cours des <strong>7 derniers jours</strong>.</p>
             <p style="margin-top: 0.75rem;"><strong>Instructions :</strong> Évaluez chaque item en vous basant sur l'observation clinique et les réponses du patient. Chaque item est coté de 0 à 6, avec des points d'ancrage à 0, 2, 4 et 6. Les scores intermédiaires (1, 3, 5) peuvent être utilisés.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h3>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Cette échelle doit être administrée par un professionnel de santé formé</li>
                 <li>L'item 10 (idées suicidaires) nécessite une évaluation approfondie du risque</li>
@@ -77,10 +78,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -95,30 +96,32 @@
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de l'évaluation
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de l'évaluation
             </h2>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" id="totalScore">0</span>
                 </div>
                 <p class="score-label">sur 60 points</p>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
-            <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les détails et recommandations
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" id="toggleDetailsBtn" class="btn-primary w-full" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" style="margin-top: 1.5rem;">
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les détails et recommandations
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -127,15 +130,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -152,6 +155,13 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Déclaration sur window et non en const : js/app.js est chargé en defer
+        // et déclare le même nom, un const global provoquerait une redéclaration.
+        if (typeof scrollBehavior !== 'function') {
+            window.scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
         const questions = [
             {
                 title: "Tristesse apparente",
@@ -273,30 +283,30 @@
                 if (question.isCritical) {
                     criticalWarning = `
                         <div class="danger-box" style="margin-top: 1rem; margin-bottom: 1rem;">
-                            <h3><i class="fas fa-shield-alt"></i> Item critique - Risque suicidaire</h3>
+                            <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Item critique - Risque suicidaire</h3>
                             <p>Cet item nécessite une évaluation approfondie. En cas de réponse positive (score >= 2), une évaluation du risque suicidaire complète est indispensable. Numéro national de prévention du suicide : <strong>3114</strong></p>
                         </div>
                     `;
                 }
 
                 questionDiv.innerHTML = `
-                    <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span class="question-number">${index + 1}</span>
+                    <div class="question-head" style="margin-bottom: 1rem;">
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
                         <div>
-                            <span class="question-text" style="margin-bottom: 0; font-weight: 600;">${question.title}</span>
+                            <span class="question-text" id="q${index}_text" style="margin-bottom: 0; font-weight: 600;">${question.title}</span>
                             <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-top: 0.5rem; margin-bottom: 0;">${question.description}</p>
                         </div>
                     </div>
                     ${criticalWarning}
                     <div class="info-box" style="margin-bottom: 1rem; padding: 1rem;">
-                        <h4 style="margin-bottom: 0.5rem; font-size: var(--font-size-sm);"><i class="fas fa-anchor"></i> Points d'ancrage :</h4>
+                        <h4 style="margin-bottom: 0.5rem; font-size: var(--font-size-sm);"><i class="fas fa-anchor" aria-hidden="true"></i> Points d'ancrage :</h4>
                         <ul style="margin: 0; padding-left: 1rem; font-size: var(--font-size-xs);">
                             ${question.anchors.map(anchor => `<li style="margin-bottom: 0.25rem;">${anchor}</li>`).join('')}
                         </ul>
                     </div>
-                    <div class="options-grid" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <div class="options-grid" role="radiogroup" aria-labelledby="q${index}_text" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                         ${optionLabels.map((label, optIndex) => `
-                            <button class="option-btn" onclick="selectAnswer(${index}, ${optIndex})" id="q${index}_opt${optIndex}" style="min-width: 50px; flex: 0 0 auto;">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${optIndex})" id="q${index}_opt${optIndex}" style="min-width: 50px; flex: 0 0 auto;">
                                 <strong>${label}</strong>
                             </button>
                         `).join('')}
@@ -313,6 +323,7 @@
             for (let i = 0; i <= 6; i++) {
                 const btn = document.getElementById(`q${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value);
             }
 
             // Marquer la carte comme répondue
@@ -328,7 +339,9 @@
             if (allAnswered) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -440,17 +453,19 @@
 
         function updateResults() {
             const score = calculateScore();
-            const interprétation = getInterpretation(score);
+            const interpretation = getInterpretation(score);
             const recommendations = getRecommendations(score);
 
             document.getElementById('totalScore').textContent = score;
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${score} sur 60. ${interpretation.level}`;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3>${interprétation.level}</h3>
-                <p><strong>Interprétation :</strong> ${interprétation.description}</p>
-                <p><strong>Recommandation :</strong> ${interprétation.action}</p>
+                <h3>${interpretation.level}</h3>
+                <p><strong>Interprétation :</strong> ${interpretation.description}</p>
+                <p><strong>Recommandation :</strong> ${interpretation.action}</p>
             `;
 
             const detailsContent = document.getElementById('detailsContent');
@@ -501,20 +516,26 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('toggleDetailsBtn').setAttribute('aria-expanded', !isVisible);
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(10).fill(null);
 
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
 
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
+            document.getElementById('toggleDetailsBtn').setAttribute('aria-expanded', 'false');
             document.getElementById('exportConsent').checked = false;
+            document.getElementById('resultSummary').textContent = '';
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -553,7 +574,7 @@
             }
 
             const score = calculateScore();
-            const interprétation = getInterpretation(score);
+            const interpretation = getInterpretation(score);
 
             const data = {
                 questionnaire: "MADRS",
@@ -567,8 +588,8 @@
                 })),
                 totalScore: score,
                 maxScore: 60,
-                interprétation: interprétation.level,
-                severity: interprétation.className
+                interpretation: interpretation.level,
+                severity: interpretation.className
             };
 
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });

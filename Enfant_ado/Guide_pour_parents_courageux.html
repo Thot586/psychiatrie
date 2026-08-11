@@ -381,12 +381,13 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Guide pour Parents Courageux</span>
         <span class="badge badge-success">Enfant/Ado</span>
@@ -399,7 +400,7 @@
         </header>
 
         <nav class="spa-nav">
-            <button data-target="intro" class="nav-btn active">Introduction</button>
+            <button data-target="intro" class="nav-btn active" aria-current="true">Introduction</button>
             <button data-target="comprendre" class="nav-btn">Comprendre</button>
             <button data-target="parent" class="nav-btn">Moi, Parent</button>
             <button data-target="cadre" class="nav-btn">Le Cadre</button>
@@ -407,7 +408,7 @@
             <button data-target="alliance" class="nav-btn">Alliance</button>
         </nav>
 
-        <main id="main-content" class="main-content">
+        <main id="main-content" class="main-content" tabindex="-1">
 
             <section id="intro" class="content-section active">
                 <div class="dedication-box">
@@ -433,8 +434,8 @@
 
                 <div class="guide-card">
                     <h3>L'Iceberg des Comportements : Que se cache-t-il dessous ?</h3>
-                    <p style="margin-bottom: 1rem;">Choisissez un comportement pour voir ce qu'il peut cacher.</p>
-                    <select id="iceberg-selector" class="iceberg-selector">
+                    <p style="margin-bottom: 1rem;" id="iceberg-selector-label">Choisissez un comportement pour voir ce qu'il peut cacher.</p>
+                    <select id="iceberg-selector" class="iceberg-selector" aria-labelledby="iceberg-selector-label">
                         <option value="insolence">Insolence / Agressivité</option>
                         <option value="repli">Repli sur soi / Isolement</option>
                         <option value="transgression">Transgression des règles</option>
@@ -518,12 +519,12 @@
                 <h2 class="section-title teal">Boîte à Outils : Gérer les Conflits Majeurs</h2>
                 <p style="color: var(--color-text-muted); margin-bottom: 2rem; line-height: 1.6;">Appliquons les principes vus précédemment à des situations concrètes. Voici des stratégies pour transformer les champs de bataille habituels en terrains de collaboration.</p>
 
-                <nav class="outil-tabs">
-                    <button class="outil-tab active" data-target="outil-ecrans">Gestion des Écrans</button>
-                    <button class="outil-tab" data-target="outil-sorties">Sorties & Permissions</button>
-                </nav>
+                <div class="outil-tabs" role="tablist" aria-label="Boîte à outils">
+                    <button type="button" class="outil-tab active" role="tab" aria-selected="true" id="tab-outil-ecrans" aria-controls="outil-ecrans" data-target="outil-ecrans">Gestion des Écrans</button>
+                    <button type="button" class="outil-tab" role="tab" aria-selected="false" id="tab-outil-sorties" aria-controls="outil-sorties" data-target="outil-sorties">Sorties & Permissions</button>
+                </div>
 
-                <div id="outil-ecrans" class="outil-content active">
+                <div id="outil-ecrans" class="outil-content active" role="tabpanel" aria-labelledby="tab-outil-ecrans">
                     <div class="guide-card">
                         <h3>De l'Imposition à la Co-construction</h3>
                         <p style="margin-bottom: 1rem;">Imposer des règles unilatérales mène à la guérilla. La meilleure approche est de co-construire une "charte" ensemble. L'objectif est de passer du contrôle à la collaboration.</p>
@@ -542,7 +543,7 @@
                     </div>
                 </div>
 
-                <div id="outil-sorties" class="outil-content">
+                <div id="outil-sorties" class="outil-content" role="tabpanel" aria-labelledby="tab-outil-sorties">
                     <div class="guide-card">
                         <h3>Le Contrat de Confiance Progressive</h3>
                         <p style="margin-bottom: 1rem;">La confiance ne se décrète pas, elle se construit. Mettez en place un système de paliers clairs : si un petit engagement est respecté, l'autonomie est élargie.</p>
@@ -609,6 +610,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function () {
     const navItems = document.querySelectorAll('.nav-btn');
     const contentSections = document.querySelectorAll('.content-section');
@@ -617,12 +621,24 @@ document.addEventListener('DOMContentLoaded', function () {
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             const targetId = item.dataset.target;
-            navItems.forEach(nav => nav.classList.remove('active'));
-            item.classList.add('active');
-            contentSections.forEach(section => {
-                section.classList.toggle('active', section.id === targetId);
+            navItems.forEach(nav => {
+                nav.classList.remove('active');
+                nav.removeAttribute('aria-current');
             });
-            mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            item.classList.add('active');
+            item.setAttribute('aria-current', 'true');
+            let activeSection = null;
+            contentSections.forEach(section => {
+                const isActive = section.id === targetId;
+                section.classList.toggle('active', isActive);
+                if (isActive) activeSection = section;
+            });
+            mainContent.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+            const heading = activeSection && activeSection.querySelector('h2, h3');
+            if (heading) {
+                heading.setAttribute('tabindex', '-1');
+                heading.focus({ preventScroll: true });
+            }
         });
     });
 
@@ -633,8 +649,12 @@ document.addEventListener('DOMContentLoaded', function () {
     outilTabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const targetClass = tab.dataset.target;
-            outilTabs.forEach(t => t.classList.remove('active'));
+            outilTabs.forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
             tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
             outilContents.forEach(content => {
                 content.classList.remove('active');
                 if (content.id === targetClass) {

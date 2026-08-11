@@ -30,33 +30,35 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">EQ</span>
         <span class="badge badge-cat-tnd">TND</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-heart"></i> Quotient d'Empathie (EQ)</h1>
+            <h1><i class="fas fa-heart" aria-hidden="true"></i> Quotient d'Empathie (EQ)</h1>
             <p class="subtitle">Empathy Quotient - Baron-Cohen & Wheelwright (60 questions)</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le Quotient d'Empathie (EQ) mesure votre capacité d'<strong>empathie cognitive</strong> (comprendre les états mentaux d'autrui) et d'<strong>empathie affective</strong> (résonance émotionnelle). Il a été développé par Baron-Cohen et Wheelwright (2004).</p>
             <p style="margin-top: 0.5rem;"><strong>Cut-off suggéré :</strong> Un score < 30 peut être associé à certaines conditions neurodéveloppementales.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire est un outil de recherche, <strong>pas un diagnostic</strong></li>
                 <li>Un score faible n'indique pas nécessairement un problème</li>
@@ -67,44 +69,46 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-clipboard-list"></i> Questions</h2>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions</h2>
             <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Indiquez dans quelle mesure vous êtes d'accord avec chaque affirmation.</p>
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore">0</span>
                     <span class="score-label">sur 80</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <div class="subscale-grid" style="margin-top: 2rem;">
                 <div class="subscale-card">
-                    <h4><i class="fas fa-brain"></i> Empathie cognitive</h4>
+                    <h4><i class="fas fa-brain" aria-hidden="true"></i> Empathie cognitive</h4>
                     <div class="subscale-score"><span id="score-cog">0</span> / <span id="max-cog">0</span></div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-cog"></div></div>
                     <p class="subscale-interp" id="interp-cog"></p>
                     <small style="color: var(--color-text-muted);">Comprendre le point de vue d'autrui</small>
                 </div>
                 <div class="subscale-card">
-                    <h4><i class="fas fa-heart"></i> Empathie affective</h4>
+                    <h4><i class="fas fa-heart" aria-hidden="true"></i> Empathie affective</h4>
                     <div class="subscale-score"><span id="score-aff">0</span> / <span id="max-aff">0</span></div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-aff"></div></div>
                     <p class="subscale-interp" id="interp-aff"></p>
@@ -112,14 +116,14 @@
                 </div>
             </div>
 
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1.5rem;">
-                <i class="fas fa-list-ul"></i> Voir l'interprétation détaillée
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary" onclick="toggleDetails()" id="detailsToggle" aria-expanded="false" aria-controls="detailsContent" style="width: 100%; margin-top: 1.5rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir l'interprétation détaillée
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -128,10 +132,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -147,6 +151,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const questions = [
             {text: "Je peux facilement dire quand quelqu'un veut entamer une conversation.", empathy: true, reversed: false, type: "cognitive"},
             {text: "Je préfère les animaux aux êtres humains.", empathy: false, reversed: false, type: null},
@@ -224,16 +233,18 @@
             container.innerHTML = '';
             questions.forEach((q, index) => {
                 const opts = responses.map(r => `
-                    <button type="button" class="option-btn" onclick="selectAnswer(${index}, ${r.value})" id="q${index}_opt${r.value}">
+                    <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${r.value})" id="q${index}_opt${r.value}">
                         ${r.label}
                     </button>
                 `).join('');
 
                 container.innerHTML += `
                     <div class="question-card" id="q-container-${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid binary">${opts}</div>
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}_text">${q.text}</div>
+                        </div>
+                        <div class="options-grid binary" role="radiogroup" aria-labelledby="q${index}_text">${opts}</div>
                     </div>
                 `;
             });
@@ -243,14 +254,24 @@
             answers[index] = value;
             responses.forEach(r => {
                 const btn = document.getElementById(`q${index}_opt${r.value}`);
-                if (btn) btn.classList.toggle('selected', r.value === value);
+                if (btn) {
+                    btn.classList.toggle('selected', r.value === value);
+                    btn.setAttribute('aria-checked', r.value === value ? 'true' : 'false');
+                }
             });
             document.getElementById(`q-container-${index}`).classList.remove('missing');
 
             if (answers.every(a => a !== null)) {
+                const results = document.getElementById('results');
+                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
+                const firstReveal = results.style.display === 'none';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (firstReveal) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -310,8 +331,10 @@
 
             document.getElementById('totalScore').textContent = total;
             const interp = getInterpretation(total);
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${total} sur 80. ${interp.level}.`;
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interp.className}`;
+            interpretationBox.className = `interpretation ${interp.className}`;
             interpretationBox.innerHTML = `<h3>${interp.level}</h3><p>${interp.desc}</p>`;
 
             document.getElementById('score-cog').textContent = cogScore;
@@ -352,17 +375,23 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', String(!isVisible));
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(60).fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('missing'));
             document.getElementById('results').style.display = 'none';
+            document.getElementById('resultSummary').textContent = '';
             document.getElementById('detailsContent').style.display = 'none';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', 'false');
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }
@@ -414,7 +443,7 @@
                 answers: answers,
                 totalScore: total,
                 subscores: { cognitive: cogScore, affective: affScore },
-                interprétation: getInterpretation(total).level
+                interpretation: getInterpretation(total).level
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);

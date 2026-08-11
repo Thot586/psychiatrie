@@ -79,11 +79,18 @@
             box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
         }
 
-        /* Accordion */
+        /* Accordion
+           visibility retire le panneau replie du parcours clavier et du
+           lecteur d'ecran ; le delai la synchronise sur la fin du repli. */
         .accordion-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s ease-in-out;
+            visibility: hidden;
+            transition: max-height 0.5s ease-in-out, visibility 0s linear 0.5s;
+        }
+        .accordion-content.is-open {
+            visibility: visible;
+            transition: max-height 0.5s ease-in-out, visibility 0s;
         }
         .accordion-item {
             background: var(--surface-card);
@@ -316,9 +323,70 @@
             color: #0f766e;
         }
 
+        /* Sommaire d'ancres et retour en haut : la page est un guide long
+           decoupe en sept sections, sans aucun moyen de circuler entre elles. */
+        .guide-toc {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 0;
+        }
+        .guide-toc a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 9999px;
+            background: var(--surface-card);
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .guide-toc a:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+        .back-to-top {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 60;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 9999px;
+            background: var(--surface-card);
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .back-to-top.is-visible {
+            display: inline-flex;
+        }
+
+        /* Cercles de causes : boutons remis a plat, l'apparence reste portee
+           par .cause-circle et les styles en ligne d'origine. */
+        .cause-circle {
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+
         /* Print : specificites de cette page.
            Le theme papier vit dans le bloc @media print de css/styles.css. */
         @media print {
+            .guide-toc,
+            .back-to-top { display: none !important; }
+
             /* Bouton Imprimer propre a la page, pose dans la barre de
                navigation (la barre elle-meme porte le titre : on garde). */
             .navigation-bar .btn-secondary { display: none !important; }
@@ -359,19 +427,29 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Burnout</span>
         <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem;">
-            <i class="fas fa-print"></i> Imprimer
+            <i class="fas fa-print" aria-hidden="true"></i> Imprimer
         </button>
     </nav>
 
-    <main>
+    <main id="main-content" tabindex="-1">
+        <nav class="guide-toc" aria-label="Sommaire du guide">
+            <a href="#mythes">Mythes vs. Réalités</a>
+            <a href="#causes">Origines et Signaux d'Alerte</a>
+            <a href="#impact">Conséquences sur la Santé</a>
+            <a href="#prévention">Stratégies de Prévention</a>
+            <a href="#debat">Points de Débat Scientifique</a>
+            <a href="#références">Références</a>
+        </nav>
+
         <!-- Section Definition -->
         <section id="definition" class="section">
             <div class="content-container text-center">
@@ -425,22 +503,22 @@
                         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3rem; width: 100%;">
                             <div class="cause-diagram">
                                 <div id="causes-diagram" style="position: relative; width: 100%; height: 100%;">
-                                    <div data-cause="orga" class="cause-circle cursor-pointer" style="position: absolute; inset: 0; background: rgba(20, 184, 166, 0.2); border: 4px solid #14b8a6;">
+                                    <button type="button" data-cause="orga" class="cause-circle cursor-pointer" aria-controls="cause-details" style="position: absolute; inset: 0; background: rgba(20, 184, 166, 0.2); border: 4px solid #14b8a6;">
                                         <span style="position: absolute; bottom: -1.75rem; text-align: center; font-size: 0.875rem; font-weight: 600; color: var(--color-text-secondary); display: block; width: 100%;" class="mobile-label">Organisationnels</span>
-                                    </div>
-                                    <div data-cause="inter" class="cause-circle cursor-pointer" style="position: absolute; inset: 18%; background: rgba(14, 165, 233, 0.2); border: 4px solid #0ea5e9;">
+                                    </button>
+                                    <button type="button" data-cause="inter" class="cause-circle cursor-pointer" aria-controls="cause-details" style="position: absolute; inset: 18%; background: rgba(14, 165, 233, 0.2); border: 4px solid #0ea5e9;">
                                         <span style="position: absolute; bottom: -1.75rem; text-align: center; font-size: 0.875rem; font-weight: 600; color: var(--color-text-secondary); display: block; width: 100%;" class="mobile-label">Interpersonnels</span>
-                                    </div>
-                                    <div data-cause="indiv" class="cause-circle cursor-pointer" style="position: absolute; inset: 36%; background: rgba(139, 92, 246, 0.2); border: 4px solid #8b5cf6;">
+                                    </button>
+                                    <button type="button" data-cause="indiv" class="cause-circle cursor-pointer" aria-controls="cause-details" style="position: absolute; inset: 36%; background: rgba(139, 92, 246, 0.2); border: 4px solid #8b5cf6;">
                                         <span style="text-align: center; font-size: 0.875rem; font-weight: 600; color: var(--color-text-primary);">Individuels</span>
-                                    </div>
+                                    </button>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin-top: 2.5rem; font-size: 0.875rem; font-weight: 600; padding: 0 0.5rem;" class="desktop-labels">
                                     <span style="color: #0f766e;">Organisationnels</span>
                                     <span style="color: #0369a1;">Interpersonnels</span>
                                 </div>
                             </div>
-                            <div id="cause-details" class="cause-details-box" style="flex: 1; min-width: 300px; max-width: 500px;">
+                            <div id="cause-details" class="cause-details-box" role="status" style="flex: 1; min-width: 300px; max-width: 500px;">
                                 <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--color-text-muted);">Cliquez sur un cercle</h4>
                                 <p style="color: var(--color-text-muted);">La recherche montre que les facteurs organisationnels sont les plus déterminants. Cliquez sur chaque niveau pour voir les facteurs de risque associés.</p>
                             </div>
@@ -452,7 +530,7 @@
                 <div>
                     <h3 style="font-size: 1.5rem; text-align: center; margin-bottom: 2rem; color: var(--color-text-primary);">Les 4 Dimensions des Symptômes</h3>
                     <div style="max-width: 900px; margin: 0 auto;">
-                        <nav id="tabs-nav" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;" aria-label="Tabs">
+                        <nav id="tabs-nav" role="tablist" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;" aria-label="Tabs">
                             <!-- Les boutons d'onglets seront injectés ici -->
                         </nav>
                         <div id="tabs-content">
@@ -520,6 +598,10 @@
 
     </main>
 
+    <button type="button" id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i> Retour en haut
+    </button>
+
     <footer class="footer">
         <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
             <div style="flex: 1; min-width: 250px;">
@@ -545,6 +627,9 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+
+            // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+            const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
             const appData = {
                 myths: [
@@ -706,6 +791,11 @@
             appData.myths.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'card-flip cursor-pointer';
+                // role/tabindex plutot qu'un <button> : la carte contient des <p>,
+                // contenu de flux interdit dans un bouton.
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-pressed', 'false');
                 card.style.cssText = 'height: 13rem;';
                 card.innerHTML = `
                     <div class="card-flip-inner" style="position: relative; width: 100%; height: 100%;">
@@ -723,7 +813,17 @@
             });
 
             document.querySelectorAll('.card-flip').forEach(card => {
-                card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+                const flip = () => {
+                    card.classList.toggle('is-flipped');
+                    card.setAttribute('aria-pressed', String(card.classList.contains('is-flipped')));
+                };
+                card.addEventListener('click', flip);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        flip();
+                    }
+                });
             });
 
             // Render Causes
@@ -747,14 +847,21 @@
             Object.keys(appData.symptoms).forEach((key, index) => {
                 const symptom = appData.symptoms[key];
                 const navBtn = document.createElement('button');
+                navBtn.type = 'button';
                 navBtn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
-                navBtn.innerHTML = `<span style="margin-right: 0.5rem; font-size: 1.25rem;">${symptom.icon}</span>${symptom.name}`;
+                navBtn.innerHTML = `<span style="margin-right: 0.5rem; font-size: 1.25rem;" aria-hidden="true">${symptom.icon}</span>${symptom.name}`;
                 navBtn.dataset.tab = key;
+                navBtn.id = `tab-${key}`;
+                navBtn.setAttribute('role', 'tab');
+                navBtn.setAttribute('aria-controls', key);
+                navBtn.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
                 tabsNav.appendChild(navBtn);
 
                 const contentDiv = document.createElement('div');
                 contentDiv.className = `tab-content tab-content-box ${index === 0 ? 'active' : ''}`;
                 contentDiv.id = key;
+                contentDiv.setAttribute('role', 'tabpanel');
+                contentDiv.setAttribute('aria-labelledby', `tab-${key}`);
                 contentDiv.innerHTML = `<ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem 2rem; list-style: disc; list-style-position: inside; color: var(--color-text-secondary);">
                     ${symptom.items.map(item => `<li>${item}</li>`).join('')}
                 </ul>`;
@@ -765,9 +872,13 @@
                 const tabBtn = e.target.closest('.tab-btn');
                 if (tabBtn) {
                     const tabId = tabBtn.dataset.tab;
-                    tabsNav.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                    tabsNav.querySelectorAll('.tab-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-selected', 'false');
+                    });
                     tabsContent.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
                     tabBtn.classList.add('active');
+                    tabBtn.setAttribute('aria-selected', 'true');
                     document.getElementById(tabId).classList.add('active');
                 }
             });
@@ -833,7 +944,7 @@
                                 ${ex.link ? `
                                     <a href="${ex.link}" target="_blank" rel="noopener noreferrer" class="pill-link">
                                         En savoir plus
-                                        <i class="fas fa-external-link-alt" style="font-size: 0.75rem;"></i>
+                                        <i class="fas fa-external-link-alt" style="font-size: 0.75rem;" aria-hidden="true"></i>
                                     </a>
                                 ` : ''}
                             </li>
@@ -845,15 +956,15 @@
 
             // Render Debates Accordion
             const accordionContainer = document.getElementById('accordion-container');
-            appData.debates.forEach(item => {
+            appData.debates.forEach((item, index) => {
                 const accordionItem = document.createElement('div');
                 accordionItem.className = 'accordion-item';
                 accordionItem.innerHTML = `
-                    <button class="accordion-toggle">
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="debat-panel-${index}">
                         <span>${item.title}</span>
-                        <span class="accordion-icon">+</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="debat-panel-${index}">
                         <div style="padding: 0 1.25rem 1.25rem; color: var(--color-text-muted);">
                            <p>${item.content}</p>
                         </div>
@@ -869,14 +980,20 @@
                     const icon = toggle.querySelector('.accordion-icon');
                     const isOpening = !content.style.maxHeight || content.style.maxHeight === "0px";
 
-                    document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                    document.querySelectorAll('.accordion-content').forEach(c => {
+                        c.style.maxHeight = null;
+                        c.classList.remove('is-open');
+                    });
                     document.querySelectorAll('.accordion-icon').forEach(i => {
                         i.textContent = '+';
                     });
+                    document.querySelectorAll('.accordion-toggle').forEach(t => t.setAttribute('aria-expanded', 'false'));
 
                     if (isOpening) {
+                        content.classList.add('is-open');
                         content.style.maxHeight = content.scrollHeight + "px";
                         icon.textContent = "−";
+                        toggle.setAttribute('aria-expanded', 'true');
                     }
                 }
             });
@@ -893,6 +1010,17 @@
                 formattedRef = formattedRef.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" class="link-teal" style="word-break: break-all;">$1</a>');
                 p.innerHTML = formattedRef;
                 referencesContainer.appendChild(p);
+            });
+
+            // Retour en haut : le focus repart en tete de <main>, pas seulement le scroll.
+            const backToTop = document.getElementById('back-to-top');
+            const mainContent = document.getElementById('main-content');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('is-visible', window.scrollY > 600);
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: scrollBehavior() });
+                mainContent.focus();
             });
         });
     </script>

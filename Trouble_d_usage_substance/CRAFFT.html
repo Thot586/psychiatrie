@@ -53,25 +53,26 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">CRAFFT</span>
         <span class="badge badge-cat-substance">Substance · Ados</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-user-graduate"></i> CRAFFT</h1>
+            <h1><i class="fas fa-user-graduate" aria-hidden="true"></i> CRAFFT</h1>
             <p class="subtitle">Dépistage des conduites addictives chez les adolescents (12–21 ans)</p>
             <div class="crafft-acronym">C·R·A·F·F·T</div>
-            <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem;">Car · Relax · Alone · Forget · Friends · Trouble</p>
+            <p style="font-size: 0.85rem; color: var(--color-text-dimmed); margin-top: 0.25rem;">Car · Relax · Alone · Forget · Friends · Trouble</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le CRAFFT (Knight et al., Boston Children's Hospital, 1999) est le questionnaire de référence pour le dépistage des troubles d'usage de substances chez les <strong>adolescents de 12 à 21 ans</strong>. Il comprend deux parties :</p>
             <ul style="margin-top: 0.5rem;">
                 <li><strong>Partie A :</strong> 3 questions de dépistage initial (alcool, cannabis, autres substances — 12 derniers mois)</li>
@@ -81,7 +82,7 @@
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire est destiné aux jeunes de 12 à 21 ans</li>
                 <li>Ce questionnaire ne remplace pas une consultation médicale</li>
@@ -92,17 +93,17 @@
 
         <section class="glass-card">
             <div class="control-buttons">
-                <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-redo"></i> Réinitialiser</button>
+                <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser</button>
             </div>
         </section>
 
         <!-- Partie A -->
         <section class="glass-card" id="partA">
             <div class="part-header">
-                <i class="fas fa-filter" style="color: var(--cat-light);"></i>
+                <i class="fas fa-filter" style="color: var(--cat-light);" aria-hidden="true"></i>
                 <h3>Partie A — Au cours des 12 derniers mois avez-vous...</h3>
             </div>
-            <p style="opacity: 0.8; margin-bottom: 1rem;">Répondez par Oui ou Non à chacune des questions suivantes.</p>
+            <p style="color: var(--color-text-muted); margin-bottom: 1rem;">Répondez par Oui ou Non à chacune des questions suivantes.</p>
             <div id="questionsA"></div>
             <div id="partAResult" class="part-a-result" style="display:none;"></div>
         </section>
@@ -110,30 +111,32 @@
         <!-- Partie B -->
         <section class="glass-card" id="partB">
             <div class="part-header">
-                <i class="fas fa-search" style="color: var(--cat-light);"></i>
+                <i class="fas fa-search" style="color: var(--cat-light);" aria-hidden="true"></i>
                 <h3>Partie B — Au cours des 12 derniers mois...</h3>
             </div>
-            <p style="opacity: 0.8; margin-bottom: 1rem;">Ces questions concernent l'alcool, le cannabis et les autres substances.</p>
+            <p style="color: var(--color-text-muted); margin-bottom: 1rem;">Ces questions concernent l'alcool, le cannabis et les autres substances.</p>
             <div id="questionsB"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore">0</span>
                     <span class="score-label">sur 6</span>
                 </div>
             </div>
-            <div id="interpretationBox" class="interprétation"></div>
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul"></i> Voir les recommandations détaillées
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <div id="interpretationBox" class="interpretation"></div>
+            <button type="button" id="toggleDetailsBtn" class="btn-primary" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les recommandations détaillées
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -141,8 +144,8 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()"><i class="fas fa-file-export"></i> Exporter en JSON</button>
-                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+                    <button class="btn-primary" onclick="exportData()"><i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON</button>
+                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
                 </div>
             </div>
         </section>
@@ -157,6 +160,13 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Déclaration sur window et non en const : js/app.js est chargé en defer
+        // et déclare le même nom, un const global provoquerait une redéclaration.
+        if (typeof scrollBehavior !== 'function') {
+            window.scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
         let answersA = new Array(3).fill(null);
         let answersB = new Array(6).fill(null);
 
@@ -182,13 +192,15 @@
             questionsA.forEach((q, index) => {
                 containerA.innerHTML += `
                     <div class="question-card" id="cardA_${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid binary">
-                            <button class="option-btn" onclick="selectAnswerA(${index}, 1)" id="qA${index}_1">
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="qA${index}_text">${q.text}</div>
+                        </div>
+                        <div class="options-grid binary" role="radiogroup" aria-labelledby="qA${index}_text">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswerA(${index}, 1)" id="qA${index}_1">
                                 <span class="option-score">Oui</span>
                             </button>
-                            <button class="option-btn" onclick="selectAnswerA(${index}, 0)" id="qA${index}_0">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswerA(${index}, 0)" id="qA${index}_0">
                                 <span class="option-score">Non</span>
                             </button>
                         </div>
@@ -201,13 +213,15 @@
             questionsB.forEach((q, index) => {
                 containerB.innerHTML += `
                     <div class="question-card" id="cardB_${index}">
-                        <span class="question-number" style="min-width:2rem; width:2rem;">${q.letter}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid binary">
-                            <button class="option-btn" onclick="selectAnswerB(${index}, 1)" id="qB${index}_1">
+                        <div class="question-head">
+                            <span class="question-number" id="qB${index}_letter" style="min-width:2rem; width:2rem;">${q.letter}</span>
+                            <div class="question-text" id="qB${index}_text">${q.text}</div>
+                        </div>
+                        <div class="options-grid binary" role="radiogroup" aria-labelledby="qB${index}_letter qB${index}_text">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswerB(${index}, 1)" id="qB${index}_1">
                                 <span class="option-score">Oui</span>
                             </button>
-                            <button class="option-btn" onclick="selectAnswerB(${index}, 0)" id="qB${index}_0">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswerB(${index}, 0)" id="qB${index}_0">
                                 <span class="option-score">Non</span>
                             </button>
                         </div>
@@ -215,10 +229,25 @@
             });
         }
 
+        // Coche visuelle et état ARIA posés dans la même passe : sans
+        // aria-checked, un bouton role="radio" est annoncé « non coché ».
+        function setChoice(yesEl, noEl, isYes) {
+            yesEl.classList.toggle('selected', isYes);
+            noEl.classList.toggle('selected', !isYes);
+            yesEl.setAttribute('aria-checked', isYes);
+            noEl.setAttribute('aria-checked', !isYes);
+        }
+
+        function showResults() {
+            document.getElementById('results').style.display = 'block';
+            const resultsTitle = document.getElementById('resultsTitle');
+            resultsTitle.focus();
+            resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        }
+
         function selectAnswerA(index, value) {
             answersA[index] = value;
-            document.getElementById(`qA${index}_1`).classList.toggle('selected', value === 1);
-            document.getElementById(`qA${index}_0`).classList.toggle('selected', value === 0);
+            setChoice(document.getElementById(`qA${index}_1`), document.getElementById(`qA${index}_0`), value === 1);
             document.getElementById(`cardA_${index}`).classList.add('answered');
 
             if (answersA.every(a => a !== null)) {
@@ -226,29 +255,26 @@
                 const resultDiv = document.getElementById('partAResult');
                 resultDiv.style.display = 'block';
                 if (anyYes) {
-                    resultDiv.innerHTML = `<i class="fas fa-arrow-down" style="color:var(--cat-light);"></i> <strong>Au moins une réponse positive</strong> — Veuillez compléter la Partie B ci-dessous.`;
+                    resultDiv.innerHTML = `<i class="fas fa-arrow-down" style="color:var(--cat-light);" aria-hidden="true"></i> <strong>Au moins une réponse positive</strong> — Veuillez compléter la Partie B ci-dessous.`;
                     document.getElementById('partB').style.display = 'block';
-                    document.getElementById('partB').scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('partB').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                 } else {
-                    resultDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981;"></i> <strong>Aucune consommation rapportée</strong> — Score CRAFFT = 0. Aucun dépistage positif.`;
+                    resultDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981;" aria-hidden="true"></i> <strong>Aucune consommation rapportée</strong> — Score CRAFFT = 0. Aucun dépistage positif.`;
                     answersB = new Array(6).fill(0);
                     updateResults();
-                    document.getElementById('results').style.display = 'block';
-                    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                    showResults();
                 }
             }
         }
 
         function selectAnswerB(index, value) {
             answersB[index] = value;
-            document.getElementById(`qB${index}_1`).classList.toggle('selected', value === 1);
-            document.getElementById(`qB${index}_0`).classList.toggle('selected', value === 0);
+            setChoice(document.getElementById(`qB${index}_1`), document.getElementById(`qB${index}_0`), value === 1);
             document.getElementById(`cardB_${index}`).classList.add('answered');
 
             if (answersB.every(a => a !== null)) {
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                showResults();
             }
         }
 
@@ -262,8 +288,10 @@
             const score = answersB.reduce((sum, val) => sum + (val || 0), 0);
             const interp = getInterpretation(score);
             document.getElementById('totalScore').textContent = score;
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${score} sur 6. ${interp.level}`;
             const box = document.getElementById('interpretationBox');
-            box.className = `interprétation ${interp.className}`;
+            box.className = `interpretation ${interp.className}`;
             box.innerHTML = `<h3>${interp.level}</h3><p><strong>Recommandation :</strong> ${interp.action}</p>`;
 
             document.getElementById('detailsContent').innerHTML = `
@@ -273,7 +301,7 @@
                         <li><strong>0–1 :</strong> Dépistage négatif — Faible risque de trouble d'usage</li>
                         <li><strong>≥ 2 :</strong> Dépistage positif — Haut risque (Se 76%, Sp 94%)</li>
                     </ul>
-                    <p style="margin-top:0.75rem; font-size:0.85rem; opacity:0.8;">Le score maximum est de 6 (une réponse "Oui" à chacune des 6 questions de la partie B).</p>
+                    <p style="margin-top:0.75rem; font-size:0.85rem; color: var(--color-text-muted);">Le score maximum est de 6 (une réponse "Oui" à chacune des 6 questions de la partie B).</p>
                 </div>
                 <p style="margin-top: 1rem;"><strong>Ressources :</strong></p>
                 <ul>
@@ -288,26 +316,32 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('toggleDetailsBtn').setAttribute('aria-expanded', !isVisible);
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answersA = new Array(3).fill(null);
             answersB = new Array(6).fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
             document.getElementById('partAResult').style.display = 'none';
             document.getElementById('partB').style.display = 'none';
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('toggleDetailsBtn').setAttribute('aria-expanded', 'false');
+            document.getElementById('resultSummary').textContent = '';
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function exportData() {
             if (!document.getElementById('exportConsent').checked) { alert("Veuillez cocher la case de consentement avant d''exporter."); return; }
             const score = answersB.reduce((sum, val) => sum + (val || 0), 0);
-            const data = { questionnaire: "CRAFFT", date: new Date().toISOString(), answers_A: answersA, answers_B: answersB, score_partie_B: score, interprétation: getInterpretation(score).level };
+            const data = { questionnaire: "CRAFFT", date: new Date().toISOString(), answers_A: answersA, answers_B: answersB, score_partie_B: score, interpretation: getInterpretation(score).level };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');

@@ -34,6 +34,7 @@
             margin: 0 -1.5rem 1.5rem -1.5rem;
         }
         /* en-tête collant sombre → texte clair lisible */
+        body.light-questionnaire .sticky-header h1,
         body.light-questionnaire .sticky-header h2 { color: #f1f5f9; }
         .sticky-header #progressText { color: #cbd5e1 !important; }
 
@@ -67,7 +68,6 @@
             box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
         }
         .scale-btn:focus {
-            outline: none;
             box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.3);
         }
 
@@ -320,24 +320,25 @@
     </style>
 </head>
 <body style="padding-bottom: 6rem;" class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Questionnaire YSQ-L3</span>
         <span class="badge badge-guides">Guides</span>
     </nav>
 
-    <div class="container" style="max-width: 900px;">
+    <main id="main-content" class="container" tabindex="-1" style="max-width: 900px;">
 
         <!-- Sticky Header with progress and scale -->
         <div class="sticky-header">
             <!-- Title and progress -->
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
-                <h2 style="font-size: 1.125rem; margin: 0;">Questionnaire YSQ-L3</h2>
+                <h1 style="font-size: 1.125rem; margin: 0;">Questionnaire YSQ-L3</h1>
                 <div style="display: flex; align-items: center; gap: 0.75rem;">
                     <span id="progressText" style="font-size: 0.875rem; color: var(--color-text-muted);">0 / 232</span>
                     <span id="progressPercent" style="font-size: 0.875rem; font-weight: 600; color: var(--color-primary-light);">0%</span>
@@ -345,7 +346,7 @@
             </div>
 
             <!-- Progress bar -->
-            <div style="width: 100%; background: rgba(30, 41, 59, 0.8); border-radius: var(--radius-full); height: 0.75rem; overflow: hidden; margin-bottom: 0.75rem;">
+            <div role="progressbar" aria-valuemin="0" aria-valuemax="232" aria-valuenow="0" aria-label="Progression du questionnaire" style="width: 100%; background: rgba(30, 41, 59, 0.8); border-radius: var(--radius-full); height: 0.75rem; overflow: hidden; margin-bottom: 0.75rem;">
                 <div id="progressBar" class="progress-fill" style="height: 100%; width: 0%; border-radius: var(--radius-full);"></div>
             </div>
 
@@ -382,7 +383,7 @@
         </div>
 
         <!-- Main content -->
-        <main>
+        <div>
             <!-- Instructions -->
             <div class="instructions-box">
                 <h2>Instructions</h2>
@@ -405,16 +406,16 @@
                 </button>
                 <p id="remainingText" style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.5rem;"></p>
             </div>
-        </main>
-    </div>
+        </div>
+    </main>
 
     <!-- Floating navigation -->
     <div class="fab-container">
         <button id="scrollTopBtn" class="fab fab-scroll" title="Remonter">
-            <i class="fas fa-chevron-up"></i>
+            <i class="fas fa-chevron-up" aria-hidden="true"></i>
         </button>
         <button id="nextUnansweredBtn" class="fab fab-next" title="Question suivante non repondue">
-            <i class="fas fa-arrow-down"></i>
+            <i class="fas fa-arrow-down" aria-hidden="true"></i>
         </button>
     </div>
 
@@ -422,11 +423,11 @@
     <div id="resultsModal" class="results-modal">
         <div class="modal-overlay" style="position: fixed; inset: 0;"></div>
         <div style="position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem;">
-            <div class="modal-card">
+            <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
                 <div class="modal-header">
-                    <h2 style="font-size: 1.25rem; margin: 0;">Résultats</h2>
+                    <h2 id="resultsTitle" tabindex="-1" style="font-size: 1.25rem; margin: 0;">Résultats</h2>
                     <button id="closeModalBtn" class="fab fab-scroll" style="width: 2.5rem; height: 2.5rem;">
-                        <i class="fas fa-times"></i>
+                        <i class="fas fa-times" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div id="resultsContent" style="padding: 1.5rem;">
@@ -445,6 +446,9 @@
     </div>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // Data for 232 questions - YSQ-L3 (Cousineau & Pascal, 2005)
@@ -751,13 +755,15 @@ document.addEventListener('DOMContentLoaded', () => {
             html += `
                 <div id="question-${q.id}" class="q-card" data-question="${q.id}">
                     <div style="display: flex; gap: 1rem;">
-                        <span class="q-number">${q.id}</span>
+                        <span class="q-number" aria-hidden="true">${q.id}</span>
                         <div style="flex: 1;">
-                            <p style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem;">${q.text}</p>
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <p id="q${q.id}-text" style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem;">${q.text}</p>
+                            <div role="radiogroup" aria-labelledby="q${q.id}-text" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
                                 ${[1,2,3,4,5,6].map(score => `
                                     <button type="button"
                                             class="scale-btn"
+                                            role="radio"
+                                            aria-checked="false"
                                             data-question="${q.id}"
                                             data-score="${score}"
                                             aria-label="Score ${score}">
@@ -787,8 +793,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const questionCard = document.getElementById(`question-${questionId}`);
         questionCard.querySelectorAll('.scale-btn').forEach(b => {
             b.classList.remove('selected');
+            b.setAttribute('aria-checked', 'false');
         });
         btn.classList.add('selected');
+        btn.setAttribute('aria-checked', 'true');
         questionCard.classList.add('answered');
 
         updateProgress();
@@ -806,6 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const percent = (answered / totalQuestions) * 100;
 
         progressBar.style.width = `${percent}%`;
+        progressBar.parentElement.setAttribute('aria-valuenow', answered);
         progressText.textContent = `${answered} / ${totalQuestions}`;
         progressPercent.textContent = `${Math.round(percent)}%`;
 
@@ -842,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function scrollToQuestion(id) {
         const el = document.getElementById(`question-${id}`);
         if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
             el.classList.add('current');
             setTimeout(() => el.classList.remove('current'), 2000);
         }
@@ -924,6 +933,9 @@ document.addEventListener('DOMContentLoaded', () => {
         html += '</div>';
         resultsContent.innerHTML = html;
         resultsModal.classList.add('visible');
+        // Sans déplacement du focus, le lecteur d'écran reste sur le bouton
+        // de validation, derrière la fenêtre de résultats.
+        document.getElementById('resultsTitle').focus();
     }
 
     function exportResults() {
@@ -972,7 +984,7 @@ document.addEventListener('DOMContentLoaded', () => {
     copyResultsBtn.addEventListener('click', copyResults);
 
     scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
     });
 
     nextUnansweredBtn.addEventListener('click', () => {

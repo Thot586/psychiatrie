@@ -31,28 +31,29 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">SFS</span>
         <span class="badge badge-cat-rehab">Social</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
-            <h2 class="page-title">Social Functioning Scale</h2>
+            <h1 class="page-title">Social Functioning Scale</h1>
             <p class="page-subtitle">Évaluation du fonctionnement social en 7 domaines</p>
         </header>
 
         <div class="alert alert-info">
             <div class="alert-icon">
-                <i class="fas fa-info-circle"></i>
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
             </div>
             <div class="alert-content">
-                <h3>Instructions</h3>
+                <h2>Instructions</h2>
                 <p>Ce questionnaire évalue votre fonctionnement social au cours des <strong>3 derniers mois</strong>. Indiquez la fréquence a laquelle vous avez réalise chaque activite.</p>
             </div>
         </div>
@@ -60,10 +61,11 @@
         <!-- Progress -->
         <div class="progress-section">
             <div class="progress-text">Progression : <span id="progressCount">0</span> / <span id="totalQuestions">0</span></div>
-            <div class="progress-bar">
+            <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-label="Progression du questionnaire">
                 <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
             </div>
         </div>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
         <!-- Questions by Domain -->
         <div id="questionsContainer"></div>
@@ -71,25 +73,25 @@
         <!-- Submit Button -->
         <div style="text-align: center; margin: 2rem 0;">
             <button id="calculateBtn" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;" disabled>
-                <i class="fas fa-chart-line" style="margin-right: 0.5rem;"></i>Voir mes résultats
+                <i class="fas fa-chart-line" style="margin-right: 0.5rem;" aria-hidden="true"></i>Voir mes résultats
             </button>
             <p id="warningText" style="color: var(--color-warning); font-size: var(--font-size-sm); margin-top: 0.5rem;">Veuillez répondre à toutes les questions</p>
         </div>
 
         <!-- Results Section -->
-        <div id="resultsSection" class="results-section" aria-live="polite">
+        <div id="resultsSection" class="results-section" tabindex="-1">
             <div class="score-display">
-                <div class="total-score" id="totalScore" role="status" aria-label="Score total">0</div>
+                <div class="total-score" id="totalScore" aria-label="Score total">0</div>
                 <div class="score-label">Score global moyen</div>
             </div>
 
             <div class="glass-card">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-th-large" style="color: #06b6d4; margin-right: 0.5rem;"></i>Scores par domaine</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-th-large" style="color: #06b6d4; margin-right: 0.5rem;" aria-hidden="true"></i>Scores par domaine</h3>
                 <div class="domain-scores-grid" id="domainScoresGrid"></div>
             </div>
 
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-radar" style="color: #06b6d4; margin-right: 0.5rem;"></i>Profil de fonctionnement social</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-radar" style="color: #06b6d4; margin-right: 0.5rem;" aria-hidden="true"></i>Profil de fonctionnement social</h3>
                 <div class="chart-container">
                     <canvas id="radarChart"></canvas>
                 </div>
@@ -97,7 +99,7 @@
 
             <div class="alert alert-success" style="margin-top: 1.5rem;">
                 <div class="alert-icon">
-                    <i class="fas fa-lightbulb"></i>
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
                 </div>
                 <div class="alert-content">
                     <h3>Pistes d'amélioration</h3>
@@ -107,11 +109,11 @@
 
             <div style="text-align: center; margin-top: 1.5rem;">
                 <button onclick="location.reload()" class="btn-secondary">
-                    <i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer le questionnaire
+                    <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer le questionnaire
                 </button>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -121,6 +123,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function() {
     // Simplified SFS - Representative items from each domain
     const domains = [
@@ -225,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function() {
         section.innerHTML = `
             <div class="domain-header">
                 <div class="domain-icon">
-                    <i class="fas ${domain.icon}"></i>
+                    <i class="fas ${domain.icon}" aria-hidden="true"></i>
                 </div>
                 <div class="domain-title">
                     <h3>${domain.name}</h3>
@@ -237,10 +242,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     totalQuestions++;
                     return `
                         <div class="question-item" id="question-${q.id}">
-                            <div class="question-text">${q.text}</div>
-                            <div class="frequency-options">
+                            <div class="question-text" id="question-text-${q.id}">${q.text}</div>
+                            <div class="frequency-options" role="radiogroup" aria-labelledby="question-text-${q.id}">
                                 ${frequencyOptions.map(opt => `
-                                    <button class="freq-btn" data-question="${q.id}" data-domain="${domain.id}" data-value="${opt.value}">
+                                    <button type="button" class="freq-btn" role="radio" aria-checked="false" data-question="${q.id}" data-domain="${domain.id}" data-value="${opt.value}">
                                         ${opt.label}
                                     </button>
                                 `).join('')}
@@ -254,6 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.getElementById('totalQuestions').textContent = totalQuestions;
+    document.getElementById('progressBar').setAttribute('aria-valuemax', totalQuestions);
 
     // Handle option selection
     document.querySelectorAll('.freq-btn').forEach(btn => {
@@ -264,8 +270,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // Update selection
             document.querySelectorAll(`[data-question="${questionId}"]`).forEach(b => {
                 b.classList.remove('selected');
+                b.setAttribute('aria-checked', 'false');
             });
             this.classList.add('selected');
+            this.setAttribute('aria-checked', 'true');
 
             // Store answer
             answers[questionId] = value;
@@ -284,6 +292,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.getElementById('progressCount').textContent = answered;
         document.getElementById('progressFill').style.width = `${percentage}%`;
+        document.getElementById('progressBar').setAttribute('aria-valuenow', answered);
 
         const calculateBtn = document.getElementById('calculateBtn');
         const warningText = document.getElementById('warningText');
@@ -393,8 +402,12 @@ document.addEventListener('DOMContentLoaded', function() {
             `Les domaines "${suggestions}" semblent présenter les scores les plus bas. Discutez avec votre équipe soignante des moyens d'améliorer ces aspects de votre fonctionnement social.`;
 
         // Show results
-        document.getElementById('resultsSection').classList.add('visible');
-        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        const resultsSection = document.getElementById('resultsSection');
+        resultsSection.classList.add('visible');
+        document.getElementById('resultSummary').textContent =
+            `Score global moyen : ${globalScore} sur 100.`;
+        resultsSection.focus();
+        resultsSection.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     });
 });
 </script>

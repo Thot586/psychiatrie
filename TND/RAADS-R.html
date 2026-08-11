@@ -30,33 +30,34 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">RAADS-R</span>
         <span class="badge badge-cat-tnd">TND</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-brain"></i> Échelle RAADS-R</h1>
+            <h1><i class="fas fa-brain" aria-hidden="true"></i> Échelle RAADS-R</h1>
             <p class="subtitle">Ritvo Autism Asperger Diagnostic Scale - Revised (80 questions)</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le RAADS-R est un questionnaire de dépistage de l'autisme chez l'adulte développé par Ritvo et al. (2011). Il évalue les traits autistiques dans 4 domaines : <strong>Relations sociales</strong>, <strong>Intérêts spécifiques</strong>, <strong>Particularités sensorimotrices</strong> et <strong>Langage</strong>.</p>
             <p style="margin-top: 0.5rem;"><strong>Seuil suggéré :</strong> Un score ≥ 65 suggère la présence de traits autistiques significatifs.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire est un outil de dépistage, <strong>pas un diagnostic</strong></li>
                 <li>Répondez en fonction de vos expériences de vie entière</li>
@@ -67,69 +68,70 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-clipboard-list"></i> Questions (1-80)</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Pour chaque affirmation, choisissez la réponse qui vous décrit le mieux.</p>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions (1-80)</h2>
+            <p style="margin-bottom: 1.5rem;">Pour chaque affirmation, choisissez la réponse qui vous décrit le mieux.</p>
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore">0</span>
                     <span class="score-label">sur 240</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <div class="subscale-grid" style="margin-top: 2rem;">
                 <div class="subscale-card">
-                    <h4><i class="fas fa-users"></i> Relations sociales</h4>
+                    <h3><i class="fas fa-users" aria-hidden="true"></i> Relations sociales</h3>
                     <div class="subscale-score"><span id="score-social">0</span> / 117</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-social"></div></div>
                     <p class="subscale-interp" id="interp-social"></p>
                 </div>
                 <div class="subscale-card">
-                    <h4><i class="fas fa-star"></i> Intérêts spécifiques</h4>
+                    <h3><i class="fas fa-star" aria-hidden="true"></i> Intérêts spécifiques</h3>
                     <div class="subscale-score"><span id="score-interests">0</span> / 42</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-interests"></div></div>
                     <p class="subscale-interp" id="interp-interests"></p>
                 </div>
                 <div class="subscale-card">
-                    <h4><i class="fas fa-hand-paper"></i> Sensorimoteur</h4>
+                    <h3><i class="fas fa-hand-paper" aria-hidden="true"></i> Sensorimoteur</h3>
                     <div class="subscale-score"><span id="score-sensory">0</span> / 60</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-sensory"></div></div>
                     <p class="subscale-interp" id="interp-sensory"></p>
                 </div>
                 <div class="subscale-card">
-                    <h4><i class="fas fa-comment"></i> Langage</h4>
+                    <h3><i class="fas fa-comment" aria-hidden="true"></i> Langage</h3>
                     <div class="subscale-score"><span id="score-language">0</span> / 21</div>
                     <div class="progress-bar"><div class="progress-fill" id="fill-language"></div></div>
                     <p class="subscale-interp" id="interp-language"></p>
                 </div>
             </div>
 
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1.5rem;">
-                <i class="fas fa-list-ul"></i> Voir l'interprétation détaillée
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" id="detailsToggle" style="width: 100%; margin-top: 1.5rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir l'interprétation détaillée
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -138,10 +140,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -157,6 +159,9 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         const questions = [
             { text: "Je suis une personne compatissante.", subscale: 'social', reversed: true },
             { text: "J'utilise souvent des mots et des phrases entendus dans des films ou à la télévision dans les conversations.", subscale: 'language', reversed: false },
@@ -255,16 +260,18 @@
             container.innerHTML = '';
             questions.forEach((q, index) => {
                 const opts = responses.map(r => `
-                    <button type="button" class="option-btn" onclick="selectAnswer(${index}, ${r.value})" id="q${index}_opt${r.value}">
+                    <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${r.value})" id="q${index}_opt${r.value}">
                         <span>${r.label}</span>
                     </button>
                 `).join('');
 
                 container.innerHTML += `
                     <div class="question-card" id="q-container-${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid">${opts}</div>
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}-text">${q.text}</div>
+                        </div>
+                        <div class="options-grid" role="radiogroup" aria-labelledby="q${index}-text">${opts}</div>
                     </div>
                 `;
             });
@@ -274,14 +281,20 @@
             answers[`q${index}`] = value;
             responses.forEach(r => {
                 const btn = document.getElementById(`q${index}_opt${r.value}`);
-                if (btn) btn.classList.toggle('selected', r.value === value);
+                if (btn) {
+                    const isSelected = r.value === value;
+                    btn.classList.toggle('selected', isSelected);
+                    btn.setAttribute('aria-checked', isSelected);
+                }
             });
             document.getElementById(`q-container-${index}`).classList.remove('missing');
 
             if (Object.keys(answers).length === questions.length) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -312,8 +325,10 @@
             document.getElementById('totalScore').textContent = total;
             const interp = getInterpretation(total);
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interp.className}`;
+            interpretationBox.className = `interpretation ${interp.className}`;
             interpretationBox.innerHTML = `<h3>${interp.level}</h3><p>${interp.desc}</p>`;
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${total} sur 240. ${interp.level}.`;
 
             // Sous-scores
             ['social', 'interests', 'sensory', 'language'].forEach(sub => {
@@ -330,8 +345,8 @@
                         <li><strong>45-64 :</strong> Zone intermédiaire avec présence de certains traits</li>
                         <li><strong>< 45 :</strong> Traits autistiques peu prononcés</li>
                     </ul>
-                    <p class="threshold-note" style="margin-top: 0.75rem; font-size: 0.85rem; opacity: 0.85;">
-                        <i class="fas fa-info-circle"></i> <strong>Note de transparence :</strong> Seul le seuil ≥ 65 est issu de la validation originale de Ritvo et al. (2011). Le seuil intermédiaire de 45 est un repère clinique ajouté pour nuancer l'interprétation et ne provient pas de l'étude de validation.
+                    <p class="threshold-note" style="margin-top: 0.75rem; font-size: 0.85rem;">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i> <strong>Note de transparence :</strong> Seul le seuil ≥ 65 est issu de la validation originale de Ritvo et al. (2011). Le seuil intermédiaire de 45 est un repère clinique ajouté pour nuancer l'interprétation et ne provient pas de l'étude de validation.
                     </p>
                 </div>
                 <p style="margin-top: 1rem;"><strong>Important :</strong> Ce questionnaire est un outil de dépistage. Un diagnostic de TSA ne peut être posé que par un clinicien qualifié après une évaluation complète incluant l'histoire développementale et l'évaluation du retentissement fonctionnel.</p>
@@ -343,7 +358,8 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', !isVisible);
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -353,7 +369,7 @@
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }

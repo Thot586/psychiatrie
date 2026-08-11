@@ -27,6 +27,15 @@
             transform: rotate(180deg);
         }
 
+        /* Motif d'accordéon : le titre de section est un h2 dont l'unique
+           contenu est le bouton. Le h2 ne doit donc rien peindre lui-même. */
+        .accordion-heading {
+            margin: 0;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: inherit;
+        }
+
         .accordion-button {
             width: 100%;
             text-align: left;
@@ -47,8 +56,6 @@
         .accordion-button:hover {
             background: linear-gradient(135deg, #115e59, #0f766e);
         }
-
-        .accordion-button:focus { outline: none; }
 
         .accordion-button .section-icon {
             margin-right: 0.5rem;
@@ -117,7 +124,7 @@
             text-align: center;
         }
 
-        .page-header h2 {
+        .page-header h1 {
             color: var(--color-text-primary);
             font-size: var(--font-size-2xl);
             margin-bottom: 0.5rem;
@@ -132,8 +139,8 @@
         /* ===== Pentagone BPSCE ===== */
         .pentagon-container {
             position: relative;
-            width: 320px;
-            height: 320px;
+            width: min(320px, 100%);
+            aspect-ratio: 1;
             margin: 2rem auto;
         }
 
@@ -178,6 +185,38 @@
             font-weight: 600;
             font-size: 0.85rem;
             padding: 0.75rem;
+        }
+
+        /* Sous 480 px les etiquettes flottantes se chevauchent : elles passent
+           en legende sous le schema, dans le flux. */
+        @media (max-width: 480px) {
+            .pentagon-container {
+                aspect-ratio: auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.4rem;
+            }
+
+            .pentagon-svg {
+                flex: 0 0 100%;
+                height: auto;
+                aspect-ratio: 1;
+            }
+
+            .pentagon-label {
+                position: static;
+                transform: none;
+            }
+
+            .pentagon-center {
+                position: static;
+                transform: none;
+                flex: 0 0 100%;
+                width: auto;
+                height: auto;
+                border-radius: var(--radius-md);
+            }
         }
 
         /* ===== Key takeaway ===== */
@@ -351,7 +390,8 @@
             border-left: 4px solid;
         }
 
-        .dim-card h4 {
+        .dim-card h3 {
+            font-size: var(--font-size-xl);
             font-weight: 700;
             margin-bottom: 0.5rem;
         }
@@ -388,35 +428,38 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Modèle BPSCE</span>
         <span class="badge badge-cat-guides">Transculturelle</span>
     </nav>
 
     <!-- Main Content -->
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
 
         <!-- Page Header -->
-        <div class="page-header">
-            <h2>Du Biopsychosocial au Culturel-Environnemental</h2>
+        <header class="page-header">
+            <h1>Du Biopsychosocial au Culturel-Environnemental</h1>
             <p>Comprendre l'évolution vers un modèle intégratif de la santé mentale</p>
-        </div>
+        </header>
 
         <div class="space-y-4">
 
             <!-- ==================== SECTION 1 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-history section-icon"></i>1. Le Modèle Biopsychosocial (BPS) d'Engel (1977)</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-1">
+                        <span><i class="fas fa-history section-icon" aria-hidden="true"></i>1. Le Modèle Biopsychosocial (BPS) d'Engel (1977)</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-1">
                     <div class="accordion-content-inner">
                         <p>En 1977, le psychiatre américain George L. Engel a proposé une alternative au modèle biomédical alors hégémonique en publiant un article fondateur dans <em>Science</em> <span class="cite">(Engel, 1977)</span>. Face à un paradigme qui réduisait la maladie à ses seules composantes biologiques, Engel a théorisé le modèle <strong>Bio-Psycho-Social</strong> (BPS), postulant que la santé et la maladie résultent de l'interaction dynamique de trois niveaux d'organisation :</p>
 
@@ -437,11 +480,13 @@
 
             <!-- ==================== SECTION 2 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-exclamation-triangle section-icon"></i>2. Les Limites du Modèle BPS</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-2">
+                        <span><i class="fas fa-exclamation-triangle section-icon" aria-hidden="true"></i>2. Les Limites du Modèle BPS</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-2">
                     <div class="accordion-content-inner">
                         <p>Malgré son apport considérable, le modèle BPS présente plusieurs limites identifiées par la littérature scientifique :</p>
 
@@ -462,11 +507,13 @@
 
             <!-- ==================== SECTION 3 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-expand-arrows-alt section-icon"></i>3. Le Modèle BPSCE : une extension intégrative</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-3">
+                        <span><i class="fas fa-expand-arrows-alt section-icon" aria-hidden="true"></i>3. Le Modèle BPSCE : une extension intégrative</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-3">
                     <div class="accordion-content-inner">
                         <p>Pour dépasser ces limites, la psychiatrie intégrative et transculturelle propose un modèle étendu : le <strong>Bio-Psycho-Social-Culturel-Environnemental (BPSCE)</strong>. Ce modèle n'ajoute pas simplement deux « cases » au BPS — il reconceptualise la culture et l'environnement comme des matrices de co-détermination dans lesquelles les facteurs biologiques, psychologiques et sociaux prennent forme et sens <span class="cite">(Kirmayer, 2023)</span>.</p>
 
@@ -510,18 +557,20 @@
 
             <!-- ==================== SECTION 4 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-globe-africa section-icon"></i>4. La Dimension Culturelle</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-4">
+                        <span><i class="fas fa-globe-africa section-icon" aria-hidden="true"></i>4. La Dimension Culturelle</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-4">
                     <div class="accordion-content-inner">
                         <p>Dans sa définition anthropologique fondatrice, la culture est « ce tout complexe qui inclut les connaissances, les croyances, l'art, la morale, le droit, la coutume et toutes les autres capacités et habitudes acquises par l'homme en tant que membre d'une société » <span class="cite">(Tylor, 1871, p. 1)</span>.</p>
 
                         <p>La culture n'est pas un attribut fixe ou réductible à l'ethnicité. C'est un <strong class="dim-culturel">système dynamique</strong> qui influence la santé mentale à plusieurs niveaux <span class="cite">(Kleinman, 1980 ; Kirmayer, 2012)</span> :</p>
 
                         <div class="dim-card" style="border-color: #f97316;">
-                            <h4 class="dim-culturel">Impact de la culture sur la santé mentale</h4>
+                            <h3 class="dim-culturel">Impact de la culture sur la santé mentale</h3>
                             <ul>
                                 <li><strong>Expression des symptômes</strong> — Les manifestations de détresse varient culturellement : somatisation dans certaines cultures asiatiques, expressions émotionnelles directes dans les cultures occidentales.</li>
                                 <li><strong>Modèles explicatifs</strong> — Chaque culture produit ses propres cadres d'interprétation de la souffrance (causes surnaturelles, déséquilibre humoral, stress psychologique, etc.) <span class="cite">(Kleinman, 1980)</span>.</li>
@@ -541,31 +590,33 @@
 
             <!-- ==================== SECTION 5 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-leaf section-icon"></i>5. La Dimension Environnementale</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-5">
+                        <span><i class="fas fa-leaf section-icon" aria-hidden="true"></i>5. La Dimension Environnementale</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-5">
                     <div class="accordion-content-inner">
                         <p>La dimension environnementale, absente du modèle BPS originel, constitue un déterminant majeur de la santé mentale dont l'importance ne cesse de croître dans la littérature scientifique. Elle comprend quatre sous-domaines :</p>
 
                         <div class="dim-card" style="border-color: #06b6d4;">
-                            <h4 class="dim-enviro"><i class="fas fa-city"></i> Environnement bâti</h4>
+                            <h3 class="dim-enviro"><i class="fas fa-city" aria-hidden="true"></i> Environnement bâti</h3>
                             <p>Urbanisme, qualité du logement, densité de population, accès aux espaces verts. Les études montrent que l'accès à la nature réduit le cortisol et les symptômes dépressifs.</p>
                         </div>
 
                         <div class="dim-card" style="border-color: #06b6d4;">
-                            <h4 class="dim-enviro"><i class="fas fa-tree"></i> Environnement naturel</h4>
+                            <h3 class="dim-enviro"><i class="fas fa-tree" aria-hidden="true"></i> Environnement naturel</h3>
                             <p>Contact avec la nature, biodiversité, biophilie. La perte de biodiversité et le manque d'exposition à la nature sont associés à une augmentation des troubles anxieux et dépressifs.</p>
                         </div>
 
                         <div class="dim-card" style="border-color: #06b6d4;">
-                            <h4 class="dim-enviro"><i class="fas fa-skull-crossbones"></i> Toxiques environnementaux</h4>
+                            <h3 class="dim-enviro"><i class="fas fa-skull-crossbones" aria-hidden="true"></i> Toxiques environnementaux</h3>
                             <p>Pollution atmosphérique, métaux lourds, perturbateurs endocriniens. La pollution de l'air est désormais reconnue comme facteur de risque pour la dépression et les troubles neurodéveloppementaux.</p>
                         </div>
 
                         <div class="dim-card" style="border-color: #06b6d4;">
-                            <h4 class="dim-enviro"><i class="fas fa-temperature-high"></i> Changement climatique</h4>
+                            <h3 class="dim-enviro"><i class="fas fa-temperature-high" aria-hidden="true"></i> Changement climatique</h3>
                             <p>Éco-anxiété, catastrophes naturelles, migrations climatiques. Obradovich et al. (2018) ont démontré empiriquement que l'exposition à des températures élevées, des catastrophes et des conditions météorologiques extrêmes est associée à une augmentation significative des problèmes de santé mentale au niveau populationnel <span class="cite">(Obradovich et al., 2018)</span>.</p>
                         </div>
 
@@ -580,11 +631,13 @@
 
             <!-- ==================== SECTION 6 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-balance-scale section-icon"></i>6. Pourquoi le BPSCE est plus intégratif que le BPS</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-6">
+                        <span><i class="fas fa-balance-scale section-icon" aria-hidden="true"></i>6. Pourquoi le BPSCE est plus intégratif que le BPS</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-6">
                     <div class="accordion-content-inner">
                         <p>Le passage du BPS au BPSCE ne constitue pas un simple ajout quantitatif de dimensions. Il représente un changement qualitatif dans la manière de conceptualiser les interactions entre déterminants de santé :</p>
 
@@ -607,11 +660,13 @@
 
             <!-- ==================== SECTION 7 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-stethoscope section-icon"></i>7. Implications cliniques</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-7">
+                        <span><i class="fas fa-stethoscope section-icon" aria-hidden="true"></i>7. Implications cliniques</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-7">
                     <div class="accordion-content-inner">
                         <p>Le modèle BPSCE à des implications directes pour la pratique clinique quotidienne :</p>
 
@@ -634,7 +689,7 @@
 
             <!-- ==================== VIGNETTES CLINIQUES BPSCE ==================== -->
             <div class="radar-section">
-                <h3><i class="fas fa-user-md"></i> Vignettes cliniques BPSCE</h3>
+                <h3><i class="fas fa-user-md" aria-hidden="true"></i> Vignettes cliniques BPSCE</h3>
                 <p style="text-align: center; color: var(--color-text-muted); font-size: 0.9rem;">Sélectionnez un cas pour voir comment le modèle BPSCE éclaire la formulation clinique.</p>
 
                 <div class="vignette-buttons">
@@ -651,28 +706,28 @@
 
                 <div class="slider-group">
                     <div class="slider-item">
-                        <label class="dim-bio">Bio</label>
-                        <input type="range" min="0" max="10" value="4" data-dim="0" oninput="updateRadar(this)">
+                        <label class="dim-bio" for="slider-bio">Bio</label>
+                        <input type="range" id="slider-bio" min="0" max="10" value="4" data-dim="0" oninput="updateRadar(this)">
                         <span class="slider-value">4</span>
                     </div>
                     <div class="slider-item">
-                        <label class="dim-psycho">Psycho</label>
-                        <input type="range" min="0" max="10" value="7" data-dim="1" oninput="updateRadar(this)">
+                        <label class="dim-psycho" for="slider-psycho">Psycho</label>
+                        <input type="range" id="slider-psycho" min="0" max="10" value="7" data-dim="1" oninput="updateRadar(this)">
                         <span class="slider-value">7</span>
                     </div>
                     <div class="slider-item">
-                        <label class="dim-social">Social</label>
-                        <input type="range" min="0" max="10" value="8" data-dim="2" oninput="updateRadar(this)">
+                        <label class="dim-social" for="slider-social">Social</label>
+                        <input type="range" id="slider-social" min="0" max="10" value="8" data-dim="2" oninput="updateRadar(this)">
                         <span class="slider-value">8</span>
                     </div>
                     <div class="slider-item">
-                        <label class="dim-culturel">Culturel</label>
-                        <input type="range" min="0" max="10" value="9" data-dim="3" oninput="updateRadar(this)">
+                        <label class="dim-culturel" for="slider-culturel">Culturel</label>
+                        <input type="range" id="slider-culturel" min="0" max="10" value="9" data-dim="3" oninput="updateRadar(this)">
                         <span class="slider-value">9</span>
                     </div>
                     <div class="slider-item">
-                        <label class="dim-enviro">Environnement</label>
-                        <input type="range" min="0" max="10" value="6" data-dim="4" oninput="updateRadar(this)">
+                        <label class="dim-enviro" for="slider-enviro">Environnement</label>
+                        <input type="range" id="slider-enviro" min="0" max="10" value="6" data-dim="4" oninput="updateRadar(this)">
                         <span class="slider-value">6</span>
                     </div>
                 </div>
@@ -682,11 +737,13 @@
 
             <!-- ==================== SECTION 8 ==================== -->
             <div class="accordion-card">
-                <button class="accordion-button">
-                    <span><i class="fas fa-bookmark section-icon"></i>8. Références</span>
-                    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-                <div class="accordion-content">
+                <h2 class="accordion-heading">
+                    <button type="button" class="accordion-button" aria-expanded="false" aria-controls="accordion-panel-8">
+                        <span><i class="fas fa-bookmark section-icon" aria-hidden="true"></i>8. Références</span>
+                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                </h2>
+                <div class="accordion-content" id="accordion-panel-8">
                     <div class="accordion-content-inner">
 
                         <div class="référence-item">
@@ -791,8 +848,12 @@
             accordionButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     button.classList.toggle('active');
-                    const content = button.nextElementSibling;
-                    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+                    // Le bouton est encapsulé dans son h2 de titre : on passe par
+                    // aria-controls plutôt que par le frère suivant.
+                    const content = document.getElementById(button.getAttribute('aria-controls'));
+                    const isOpen = content.style.display !== 'block';
+                    content.style.display = isOpen ? 'block' : 'none';
+                    button.setAttribute('aria-expanded', isOpen);
                 });
             });
 

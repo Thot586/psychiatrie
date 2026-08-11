@@ -27,39 +27,45 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Le h1 était suivi de h3 : le titre des instructions remonte en h2.
+           .alert-content n'a pas de règle propre, son titre tirait sa taille
+           de la balise h3 : on la reporte ici. */
+        .alert-content h2 { font-size: var(--font-size-2xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">S-QoL 18</span>
         <span class="badge badge-cat-rehab">Qualité de Vie</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
-            <h2 class="page-title">Schizophrenia Quality of Life</h2>
+            <h1 class="page-title">Schizophrenia Quality of Life</h1>
             <p class="page-subtitle">Questionnaire d'évaluation de la qualité de vie (18 items, 8 dimensions)</p>
         </header>
 
         <div class="alert alert-info">
             <div class="alert-icon">
-                <i class="fas fa-info-circle"></i>
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
             </div>
             <div class="alert-content">
-                <h3>Instructions</h3>
+                <h2>Instructions</h2>
                 <p>Ce questionnaire évalue votre qualité de vie au cours des <strong>4 dernières semaines</strong>. Répondez selon votre ressenti personnel. Il n'y a pas de bonnes ou mauvaises réponses.</p>
             </div>
         </div>
 
         <!-- Progress Bar -->
         <div class="progress-text">Questions repondues : <span id="progressCount">0</span> / 18</div>
-        <div class="progress-bar">
+        <div class="progress-bar" id="progressBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" aria-label="Progression du questionnaire">
             <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
         </div>
 
@@ -71,30 +77,33 @@
         <!-- Submit Button -->
         <div style="text-align: center; margin: 2rem 0;">
             <button id="calculateBtn" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;" disabled>
-                <i class="fas fa-chart-pie" style="margin-right: 0.5rem;"></i>Voir mes résultats
+                <i class="fas fa-chart-pie" style="margin-right: 0.5rem;" aria-hidden="true"></i>Voir mes résultats
             </button>
             <p id="warningText" style="color: var(--color-warning); font-size: var(--font-size-sm); margin-top: 0.5rem;">Veuillez répondre à toutes les questions</p>
         </div>
 
         <!-- Results Section -->
-        <div id="resultsSection" class="results-section" aria-live="polite">
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <div id="resultsSection" class="results-section">
+            <h2 id="resultsTitle" tabindex="-1" class="sr-only">Résultats</h2>
             <div class="score-display">
-                <div class="total-score" id="totalScore" role="status" aria-label="Score total">0</div>
+                <div class="total-score" id="totalScore">0</div>
                 <div class="score-label">Score global / 100</div>
             </div>
 
-            <div class="interprétation-box">
-                <h3><i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Interprétation</h3>
+            <div class="interpretation-box">
+                <h3><i class="fas fa-info-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Interprétation</h3>
                 <p id="interpretationText">Un score plus élevé indique une meilleure qualité de vie. Le score est transforme sur une échelle de 0 a 100.</p>
             </div>
 
             <div class="glass-card">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-th-large" style="color: #10b981; margin-right: 0.5rem;"></i>Scores par dimension</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-th-large" style="color: #10b981; margin-right: 0.5rem;" aria-hidden="true"></i>Scores par dimension</h3>
                 <div class="dimension-grid" id="dimensionGrid"></div>
             </div>
 
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-radar" style="color: #10b981; margin-right: 0.5rem;"></i>Profil de qualité de vie</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-radar" style="color: #10b981; margin-right: 0.5rem;" aria-hidden="true"></i>Profil de qualité de vie</h3>
                 <div class="chart-container">
                     <canvas id="radarChart"></canvas>
                 </div>
@@ -102,7 +111,7 @@
 
             <div class="alert alert-warning" style="margin-top: 1.5rem;">
                 <div class="alert-icon">
-                    <i class="fas fa-user-md"></i>
+                    <i class="fas fa-user-md" aria-hidden="true"></i>
                 </div>
                 <div class="alert-content">
                     <h3>Suivi recommandé</h3>
@@ -112,11 +121,11 @@
 
             <div style="text-align: center; margin-top: 1.5rem;">
                 <button onclick="location.reload()" class="btn-secondary">
-                    <i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer le questionnaire
+                    <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer le questionnaire
                 </button>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -126,6 +135,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function() {
     // S-QoL 18 Questions data
     const questions = [
@@ -168,13 +180,13 @@ document.addEventListener('DOMContentLoaded', function() {
         card.id = `question-${q.id}`;
         card.innerHTML = `
             <span class="dimension-badge">${q.dimensionName}</span>
-            <div class="question-text">
-                <span class="question-number">${index + 1}</span>
+            <div class="question-text question-head" id="q${q.id}_text">
+                <span class="question-number" aria-hidden="true">${index + 1}</span>
                 <span>${q.text}</span>
             </div>
-            <div class="options-container">
+            <div class="options-container" role="radiogroup" aria-labelledby="q${q.id}_text">
                 ${options.map(opt => `
-                    <button class="option-btn" data-question="${q.id}" data-value="${opt.value}">
+                    <button type="button" class="option-btn" role="radio" aria-checked="false" data-question="${q.id}" data-value="${opt.value}">
                         ${opt.label}
                     </button>
                 `).join('')}
@@ -192,8 +204,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // Update selection
             document.querySelectorAll(`[data-question="${questionId}"]`).forEach(b => {
                 b.classList.remove('selected');
+                b.setAttribute('aria-checked', 'false');
             });
             this.classList.add('selected');
+            this.setAttribute('aria-checked', 'true');
 
             // Store answer
             answers[questionId] = value;
@@ -213,6 +227,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.getElementById('progressCount').textContent = answered;
         document.getElementById('progressFill').style.width = `${percentage}%`;
+        document.getElementById('progressBarTrack').setAttribute('aria-valuenow', answered);
 
         const calculateBtn = document.getElementById('calculateBtn');
         const warningText = document.getElementById('warningText');
@@ -335,21 +350,25 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         // Interprétation
-        let interprétation = "";
+        let interpretation = "";
         if (globalScore >= 75) {
-            interprétation = "Votre score indique une très bonne qualité de vie globale. Continuez a maintenir ces aspects positifs dans votre quotidien.";
+            interpretation = "Votre score indique une très bonne qualité de vie globale. Continuez a maintenir ces aspects positifs dans votre quotidien.";
         } else if (globalScore >= 50) {
-            interprétation = "Votre qualité de vie est modérée. Certains domaines pourraient bénéficier d'une attention particuliere. Identifiez avec votre équipe soignante les dimensions a améliorer.";
+            interpretation = "Votre qualité de vie est modérée. Certains domaines pourraient bénéficier d'une attention particuliere. Identifiez avec votre équipe soignante les dimensions a améliorer.";
         } else if (globalScore >= 25) {
-            interprétation = "Votre score suggere des difficultés dans plusieurs domaines de votre qualité de vie. Un accompagnement renforce pourrait vous aider a améliorer votre situation.";
+            interpretation = "Votre score suggere des difficultés dans plusieurs domaines de votre qualité de vie. Un accompagnement renforce pourrait vous aider a améliorer votre situation.";
         } else {
-            interprétation = "Votre qualité de vie semble significativement alteree. Il est important d'en parler avec votre équipe soignante pour mettre en place un soutien adapté.";
+            interpretation = "Votre qualité de vie semble significativement alteree. Il est important d'en parler avec votre équipe soignante pour mettre en place un soutien adapté.";
         }
-        document.getElementById('interpretationText').textContent = interprétation;
+        document.getElementById('interpretationText').textContent = interpretation;
+        document.getElementById('resultSummary').textContent =
+            `Score global : ${globalScore} sur 100. ${interpretation}`;
 
         // Show results
         document.getElementById('resultsSection').classList.add('visible');
-        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        const resultsTitle = document.getElementById('resultsTitle');
+        resultsTitle.focus();
+        resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     });
 });
 </script>

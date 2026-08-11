@@ -155,12 +155,11 @@
             transform: rotate(135deg);
         }
         .accordion-content {
-            max-height: 0;
+            display: none;
             overflow: hidden;
-            transition: max-height 0.5s ease;
         }
         .accordion-content.open {
-            max-height: 1200px;
+            display: block;
         }
         .accordion-content > div {
             padding: 1.25rem;
@@ -327,12 +326,13 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Guide Parental de l'Adolescence</span>
         <span class="badge badge-success">Enfant/Ado</span>
@@ -348,7 +348,7 @@
             <a href="Guidance_parentale.html" title="Retour à l'accueil" class="nav-home">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
-            <button data-target="cerveau" class="nav-btn active">Le Cerveau Ado</button>
+            <button data-target="cerveau" class="nav-btn active" aria-current="true">Le Cerveau Ado</button>
             <button data-target="relation" class="nav-btn">La Relation</button>
             <button data-target="outils" class="nav-btn">Outils Parentaux</button>
             <button data-target="défis" class="nav-btn">Defis Concrets</button>
@@ -356,7 +356,7 @@
             <button data-target="références" class="nav-btn">References</button>
         </nav>
 
-        <main id="main-content" class="main-content">
+        <main id="main-content" class="main-content" tabindex="-1">
 
             <section id="cerveau" class="content-section active">
                 <h2 class="section-title">Comprendre le Cerveau Adolescent</h2>
@@ -496,6 +496,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function () {
     const navItems = document.querySelectorAll('.nav-btn');
     const contentSections = document.querySelectorAll('.content-section');
@@ -505,12 +508,17 @@ document.addEventListener('DOMContentLoaded', function () {
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             const targetId = item.dataset.target;
-            navItems.forEach(nav => nav.classList.remove('active'));
+            navItems.forEach(nav => {
+                nav.classList.remove('active');
+                nav.removeAttribute('aria-current');
+            });
             item.classList.add('active');
+            item.setAttribute('aria-current', 'true');
             contentSections.forEach(section => {
                 section.classList.toggle('active', section.id === targetId);
             });
-            mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            mainContent.focus();
+            mainContent.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         });
     });
 
@@ -524,10 +532,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const content = header.nextElementSibling;
             const wasOpen = content.classList.contains('open');
             container.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
-            container.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+            container.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('open');
+                h.setAttribute('aria-expanded', 'false');
+            });
             if (!wasOpen) {
                 content.classList.add('open');
                 header.classList.add('open');
+                header.setAttribute('aria-expanded', 'true');
             }
         });
     }
@@ -574,13 +586,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function populateAccordion(containerId, data, isAlert = false) {
         const container = document.getElementById(containerId);
         if (container) {
-            container.innerHTML = data.map(item => `
+            container.innerHTML = data.map((item, index) => `
                 <div class="accordion-item" style="${isAlert ? 'border-color: rgba(239, 68, 68, 0.3);' : ''}">
-                    <button class="accordion-header">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="${containerId}-panel-${index}">
                         <span style="${isAlert ? 'color: #b91c1c;' : ''}">${item.title}</span>
-                        <span class="icon">+</span>
+                        <span class="icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="${containerId}-panel-${index}">
                         <div>${item.content}</div>
                     </div>
                 </div>

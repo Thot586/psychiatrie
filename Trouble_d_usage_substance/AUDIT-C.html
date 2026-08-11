@@ -87,28 +87,29 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">AUDIT-C</span>
         <span class="badge badge-cat-substance">Substance</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-wine-glass-alt"></i> AUDIT-C</h1>
+            <h1><i class="fas fa-wine-glass-alt" aria-hidden="true"></i> AUDIT-C</h1>
             <p class="subtitle">Alcohol Use Disorders Identification Test — Version courte (3 questions)</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>L'AUDIT-C est la version abrégée de l'AUDIT, développé par l'OMS (Babor et al., 2001). Il évalue la consommation d'alcool en 3 questions sur les <strong>12 derniers mois</strong>. Idéal pour un dépistage rapide (&lt; 1 min). Les seuils de risque diffèrent selon le sexe biologique.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire ne remplace pas une consultation médicale</li>
                 <li>Répondez honnêtement pour une évaluation précise</li>
@@ -118,7 +119,7 @@
         </section>
 
         <section class="glass-card">
-            <h3><i class="fas fa-glass-cheers"></i> Qu'est-ce qu'un verre standard ?</h3>
+            <h3><i class="fas fa-glass-cheers" aria-hidden="true"></i> Qu'est-ce qu'un verre standard ?</h3>
             <p style="font-size: 0.9rem; color: #374151;">1 verre standard = <strong>10 g d'alcool pur</strong>, quelle que soit la boisson.</p>
             <div class="drink-grid">
                 <div class="drink-item"><div class="drink-icon">🍺</div><div class="drink-name">Bière</div><div class="drink-amount">25 cl à 5°</div></div>
@@ -131,53 +132,54 @@
 
         <section class="glass-card">
             <div class="control-buttons">
-                <button class="btn-primary" onclick="importData()"><i class="fas fa-file-import"></i> Importer</button>
-                <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-redo"></i> Réinitialiser</button>
+                <button class="btn-primary" onclick="importData()"><i class="fas fa-file-import" aria-hidden="true"></i> Importer</button>
+                <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser</button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-venus-mars"></i> Sexe biologique</h2>
-            <p style="opacity: 0.7; font-size: 0.9rem; margin-bottom: 1rem;">Les seuils de risque de l'AUDIT-C diffèrent selon le sexe biologique.</p>
-            <div class="gender-selector">
-                <button class="gender-btn" id="btn-male" onclick="selectGender('male', this)">
-                    <i class="fas fa-mars"></i> Homme
+            <h2 id="genderLabel"><i class="fas fa-venus-mars" aria-hidden="true"></i> Sexe biologique</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Les seuils de risque de l'AUDIT-C diffèrent selon le sexe biologique.</p>
+            <div class="gender-selector" role="radiogroup" aria-labelledby="genderLabel">
+                <button type="button" class="gender-btn" role="radio" aria-checked="false" id="btn-male" onclick="selectGender('male', this)">
+                    <i class="fas fa-mars" aria-hidden="true"></i> Homme
                 </button>
-                <button class="gender-btn" id="btn-female" onclick="selectGender('female', this)">
-                    <i class="fas fa-venus"></i> Femme
+                <button type="button" class="gender-btn" role="radio" aria-checked="false" id="btn-female" onclick="selectGender('female', this)">
+                    <i class="fas fa-venus" aria-hidden="true"></i> Femme
                 </button>
             </div>
         </section>
 
         <section class="glass-card" id="questionsSection" style="display: none;">
-            <h2><i class="fas fa-clipboard-list"></i> Questions</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Répondez en fonction de votre consommation au cours des 12 derniers mois.</p>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions</h2>
+            <p style="margin-bottom: 1.5rem;">Répondez en fonction de votre consommation au cours des 12 derniers mois.</p>
             <div id="questions"></div>
         </section>
 
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore">0</span>
                     <span class="score-label">sur 12</span>
                 </div>
             </div>
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
             <div id="auditFullPrompt" class="audit-full-prompt" style="display: none;">
                 <p><strong>Évaluation complète recommandée :</strong> l'AUDIT complet (10 questions) évalue plus précisément les conséquences et signes de dépendance.</p>
                 <a href="AUDIT.html" class="btn-primary" style="display: inline-block; padding: 0.5rem 1rem; text-decoration: none; border-radius: var(--radius-md);">
-                    <i class="fas fa-arrow-right"></i> Faire l'AUDIT complet
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i> Faire l'AUDIT complet
                 </a>
             </div>
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul"></i> Voir les recommandations détaillées
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" id="detailsToggle" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les recommandations détaillées
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -185,8 +187,8 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()"><i class="fas fa-file-export"></i> Exporter en JSON</button>
-                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+                    <button class="btn-primary" onclick="exportData()"><i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON</button>
+                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
                 </div>
             </div>
         </section>
@@ -201,6 +203,9 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         let selectedGender = null;
         let answers = new Array(3).fill(null);
 
@@ -242,8 +247,12 @@
 
         function selectGender(gender, btn) {
             selectedGender = gender;
-            document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('.gender-btn').forEach(b => {
+                b.classList.remove('selected');
+                b.setAttribute('aria-checked', 'false');
+            });
             btn.classList.add('selected');
+            btn.setAttribute('aria-checked', 'true');
             document.getElementById('questionsSection').style.display = 'block';
             initializeQuestions();
         }
@@ -254,11 +263,13 @@
             questions.forEach((q, index) => {
                 container.innerHTML += `
                     <div class="question-card" id="card_${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid">
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}-text">${q.text}</div>
+                        </div>
+                        <div class="options-grid" role="radiogroup" aria-labelledby="q${index}-text">
                             ${q.options.map(opt => `
-                                <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                                <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                     <span>${opt.label}</span>
                                 </button>`).join('')}
                         </div>
@@ -273,7 +284,10 @@
         function highlightAnswer(index, value) {
             questions[index].options.forEach(opt => {
                 const btn = document.getElementById(`q${index}_opt${opt.value}`);
-                if (btn) btn.classList.toggle('selected', opt.value === value);
+                if (btn) {
+                    btn.classList.toggle('selected', opt.value === value);
+                    btn.setAttribute('aria-checked', opt.value === value);
+                }
             });
             const card = document.getElementById(`card_${index}`);
             if (card) card.classList.add('answered');
@@ -285,7 +299,9 @@
             if (answers.every(a => a !== null)) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const resultsTitle = document.getElementById('resultsTitle');
+                resultsTitle.focus();
+                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -314,10 +330,12 @@
 
             document.getElementById('totalScore').textContent = score;
             const box = document.getElementById('interpretationBox');
-            box.className = `interprétation ${interp.className}`;
+            box.className = `interpretation ${interp.className}`;
             box.innerHTML = `<h3>${interp.level}</h3><p><em>Seuil (${genderLabel}) : ≥ ${threshold}</em></p><p><strong>Recommandation :</strong> ${interp.action}</p>`;
 
             document.getElementById('auditFullPrompt').style.display = interp.showAudit ? 'block' : 'none';
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${score} sur 12. ${interp.level}.`;
 
             document.getElementById('detailsContent').innerHTML = `
                 <h3>Grille d'interprétation AUDIT-C</h3>
@@ -326,7 +344,7 @@
                         <li><strong>Hommes :</strong> Score &lt; 4 = faible risque ; ≥ 4 = à risque ; ≥ 8 = dépendance probable</li>
                         <li><strong>Femmes :</strong> Score &lt; 3 = faible risque ; ≥ 3 = à risque ; ≥ 8 = dépendance probable</li>
                     </ul>
-                    <p style="margin-top:0.5rem; font-size:0.85rem; opacity:0.8;">L'AUDIT-C ne capte pas les conséquences de la consommation. En cas de score positif, l'AUDIT complet (10 items) est recommandé.</p>
+                    <p style="margin-top:0.5rem; font-size:0.85rem;">L'AUDIT-C ne capte pas les conséquences de la consommation. En cas de score positif, l'AUDIT complet (10 items) est recommandé.</p>
                 </div>
                 <p style="margin-top: 1rem;"><strong>Repères OMS :</strong></p>
                 <ul>
@@ -343,7 +361,8 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', !isVisible);
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -351,12 +370,15 @@
             selectedGender = null;
             document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
-            document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('.gender-btn').forEach(b => {
+                b.classList.remove('selected');
+                b.setAttribute('aria-checked', 'false');
+            });
             document.getElementById('questionsSection').style.display = 'none';
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }

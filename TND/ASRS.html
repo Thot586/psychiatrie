@@ -30,38 +30,39 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">ASRS-v1.1</span>
         <span class="badge badge-cat-tnd">TND</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-bolt"></i> Échelle ASRS-v1.1</h1>
+            <h1><i class="fas fa-bolt" aria-hidden="true"></i> Échelle ASRS-v1.1</h1>
             <p class="subtitle">Auto-Évaluation du TDAH chez l'Adulte</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> Instructions</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> Instructions</h2>
             <p>Répondez aux questions en vous basant sur la manière dont vous vous êtes senti(e) et comporté(e) au cours des <strong>6 derniers mois</strong>.</p>
         </section>
 
         <section class="glass-card">
             <div class="control-buttons">
                 <label class="btn-primary" for="file-import" style="cursor: pointer;">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </label>
                 <input type="file" id="file-import" accept=".json" style="display:none"/>
                 <button type="button" class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
         </section>
@@ -73,7 +74,7 @@
                     <span>Progression</span>
                     <span id="progress-text">0%</span>
                 </div>
-                <div class="progress-bar">
+                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progression du questionnaire">
                     <div class="progress-fill" id="progress-bar" style="width: 0%;"></div>
                 </div>
             </section>
@@ -82,23 +83,23 @@
 
             <section class="glass-card" style="text-align: center;">
                 <button type="submit" class="btn-primary" style="padding: 1rem 2rem;">
-                    <i class="fas fa-chart-pie"></i> Voir mes résultats
+                    <i class="fas fa-chart-pie" aria-hidden="true"></i> Voir mes résultats
                 </button>
-                <p id="valmsg" style="display: none; color: var(--color-danger); margin-top: 1rem;">
+                <p id="valmsg" role="status" style="display: none; color: var(--color-danger); margin-top: 1rem;">
                     Veuillez répondre à toutes les questions.
                 </p>
             </section>
         </form>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-clipboard-check"></i> Vos Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Vos Résultats</h2>
 
-            <div id="main-result-card" class="interprétation"></div>
+            <div id="main-result-card" class="interpretation"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="consent-export"/>
@@ -107,35 +108,35 @@
                 </div>
                 <div class="export-buttons">
                     <button type="button" id="btn-export" class="btn-primary" disabled>
-                        <i class="fas fa-file-export"></i> Exporter
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter
                     </button>
                     <button type="button" class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
 
             <!-- Interprétation détaillée -->
             <details class="glass-card" style="margin-top: 1.5rem; background: rgba(255,255,255,0.05);">
-                <summary style="cursor: pointer; font-weight: 600;"><i class="fas fa-book"></i> Interprétation détaillée</summary>
+                <summary style="cursor: pointer; font-weight: 600;"><i class="fas fa-book" aria-hidden="true"></i> Interprétation détaillée</summary>
                 <div style="padding-top: 1rem;">
-                    <h4>Partie A : Score de dépistage (<span id="part-a-score-text"></span>)</h4>
+                    <h3>Partie A : Score de dépistage (<span id="part-a-score-text"></span>)</h3>
                     <p>La Partie A sert de questionnaire de dépistage. Un score de <strong>4 ou plus</strong> est considéré comme un "dépistage positif". Cela indique qu'une évaluation plus approfondie est justifiée (Kessler et al., 2005).</p>
 
-                    <h4 style="margin-top: 1rem;">Partie B : Autres symptômes (<span id="part-b-score-text"></span>)</h4>
+                    <h3 style="margin-top: 1rem;">Partie B : Autres symptômes (<span id="part-b-score-text"></span>)</h3>
                     <p>La Partie B explore d'autres symptômes qui fournissent des informations cliniques sur l'étendue et l'impact des symptômes.</p>
                 </div>
             </details>
 
             <details class="glass-card" style="margin-top: 1rem; background: rgba(255,255,255,0.05);">
-                <summary style="cursor: pointer; font-weight: 600;"><i class="fas fa-route"></i> Étapes suivantes</summary>
+                <summary style="cursor: pointer; font-weight: 600;"><i class="fas fa-route" aria-hidden="true"></i> Étapes suivantes</summary>
                 <div style="padding-top: 1rem;">
                     <p>Indépendamment du score, si vous ressentez des difficultés dans votre vie, consultez un professionnel de santé.</p>
                     <ul>
                         <li><strong>Dépistage positif :</strong> Partagez ces résultats avec un professionnel.</li>
                         <li><strong>Dépistage négatif :</strong> Si vous avez des difficultés, ne les ignorez pas.</li>
                     </ul>
-                    <h4 style="margin-top: 1rem;">Le diagnostic du TDAH inclut :</h4>
+                    <h3 style="margin-top: 1rem;">Le diagnostic du TDAH inclut :</h3>
                     <ul>
                         <li>Entrevue clinique structurée</li>
                         <li>Évaluation de l'impact fonctionnel</li>
@@ -146,7 +147,7 @@
             </details>
 
             <details class="glass-card" style="margin-top: 1rem; background: rgba(255,255,255,0.05);">
-                <summary style="cursor: pointer; font-weight: 600;"><i class="fas fa-exclamation-triangle"></i> Limites de l'outil</summary>
+                <summary style="cursor: pointer; font-weight: 600;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Limites de l'outil</summary>
                 <div style="padding-top: 1rem;">
                     <ul>
                         <li><strong>Dépistage, pas diagnostic :</strong> Identifie un risque potentiel.</li>
@@ -168,6 +169,12 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Déclaré en var pour rester compatible avec le helper de js/app.js.
+        var scrollBehavior = function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const questions = [
             // Partie A (1-6)
             { text: "Combien de fois avez-vous du mal à finaliser les derniers détails d'un projet, une fois les parties difficiles faites ?", part: 'A', scoreIdx: [2, 3, 4] },
@@ -208,14 +215,14 @@
             if (q.part === 'A' && !partAHeaderAdded) {
                 const section = document.createElement('section');
                 section.className = 'glass-card';
-                section.innerHTML = '<h2 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list"></i> Partie A : Dépistage</h2><div id="partA"></div>';
+                section.innerHTML = '<h2 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Partie A : Dépistage</h2><div id="partA"></div>';
                 qwrap.appendChild(section);
                 partAHeaderAdded = true;
             }
             if (q.part === 'B' && !partBHeaderAdded) {
                 const section = document.createElement('section');
                 section.className = 'glass-card';
-                section.innerHTML = '<h2 style="margin-bottom: 1rem;"><i class="fas fa-list-ul"></i> Partie B : Autres symptômes</h2><div id="partB"></div>';
+                section.innerHTML = '<h2 style="margin-bottom: 1rem;"><i class="fas fa-list-ul" aria-hidden="true"></i> Partie B : Autres symptômes</h2><div id="partB"></div>';
                 qwrap.appendChild(section);
                 partBHeaderAdded = true;
             }
@@ -226,12 +233,14 @@
             div.id = `q-container-${idx}`;
 
             div.innerHTML = `
-                <span class="question-number">${idx}</span>
-                <div class="question-text">${q.text}</div>
-                <div class="options-grid">
+                <div class="question-head">
+                    <span class="question-number" aria-hidden="true">${idx}</span>
+                    <div class="question-text" id="q${idx}-text">${q.text}</div>
+                </div>
+                <div class="options-grid" role="radiogroup" aria-labelledby="q${idx}-text">
                     ${responses.map(r => `
                         <div>
-                            <input type="radio" id="q${idx}_${r.value}" name="q${idx}" value="${r.value}" style="display:none"/>
+                            <input type="radio" id="q${idx}_${r.value}" name="q${idx}" value="${r.value}" style="position:absolute; opacity:0; pointer-events:none;"/>
                             <label for="q${idx}_${r.value}" class="option-btn ${q.part === 'A' && q.scoreIdx.includes(r.value) ? 'scored' : ''}">${r.label}</label>
                         </div>
                     `).join('')}
@@ -240,13 +249,12 @@
             container.appendChild(div);
         });
 
-        document.querySelectorAll('.options-grid label').forEach(label => {
-            label.addEventListener('click', function() {
-                const name = this.previousElementSibling.name;
-                document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        document.querySelectorAll('.options-grid input[type="radio"]').forEach(input => {
+            input.addEventListener('change', function() {
+                document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
                     r.nextElementSibling.classList.remove('selected');
                 });
-                this.classList.add('selected');
+                this.nextElementSibling.classList.add('selected');
                 updateProgress();
             });
         });
@@ -254,7 +262,9 @@
         function updateProgress() {
             const answered = document.querySelectorAll('input[type="radio"]:checked').length;
             const percentage = Math.round((answered / questions.length) * 100);
-            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            const bar = document.getElementById('progress-bar');
+            bar.style.width = `${percentage}%`;
+            bar.parentElement.setAttribute('aria-valuenow', percentage);
             document.getElementById('progress-text').textContent = `${percentage}%`;
         }
 
@@ -276,15 +286,15 @@
             const positiveScreen = scoreA >= 4;
 
             if (positiveScreen) {
-                mainResultCard.className = 'interprétation high';
+                mainResultCard.className = 'interpretation high';
                 mainResultCard.innerHTML = `
-                    <h3><i class="fas fa-check-circle"></i> Dépistage positif pour les symptômes du TDAH</h3>
+                    <h3><i class="fas fa-check-circle" aria-hidden="true"></i> Dépistage positif pour les symptômes du TDAH</h3>
                     <p>Score : <strong>${scoreA}/6</strong>. Une évaluation par un professionnel est recommandée.</p>
                 `;
             } else {
-                mainResultCard.className = 'interprétation low';
+                mainResultCard.className = 'interpretation low';
                 mainResultCard.innerHTML = `
-                    <h3><i class="fas fa-info-circle"></i> Dépistage négatif</h3>
+                    <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Dépistage négatif</h3>
                     <p>Score : <strong>${scoreA}/6</strong>. Si vous avez des difficultés, consultez tout de même un professionnel.</p>
                 `;
             }
@@ -293,7 +303,9 @@
             document.getElementById('part-b-score-text').textContent = `${scoreB}/12`;
 
             document.getElementById('results').style.display = 'block';
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            const title = document.getElementById('resultsTitle');
+            title.focus();
+            title.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         const form = document.getElementById('asrs-form');
@@ -318,7 +330,7 @@
             if (!allAnswered) {
                 document.getElementById('valmsg').style.display = 'block';
                 document.getElementById('results').style.display = 'none';
-                document.querySelector('.unanswered')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.querySelector('.unanswered')?.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
                 return;
             }
 

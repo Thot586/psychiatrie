@@ -103,6 +103,16 @@ body.light-questionnaire a {
     color: #2563eb;
 }
 
+/* Le lien d'évitement a son propre fond bleu nuit (#0c4a6e, styles.css) : la
+   règle ci-dessus, plus spécifique et chargée après, y imposait #2563eb, soit
+   1,83:1. Le blanc est restauré à spécificité supérieure, 9,46:1. */
+body.light-questionnaire a.skip-link,
+body.light-questionnaire a.skip-link:hover,
+body.light-questionnaire a.skip-link:focus,
+body.light-questionnaire a.skip-link:visited {
+    color: #ffffff;
+}
+
 body.light-questionnaire strong,
 body.light-questionnaire b {
     color: var(--color-text-primary);
@@ -221,11 +231,16 @@ body.light-questionnaire .question-card.answered::after {
 /* ========================================
    Option Buttons — light neomorphism
    ======================================== */
+/* Bordure au repos : rgba(0, 0, 0, 0.07) donnait 1,17:1 sur blanc, très
+   au-dessous des 3:1 exigés pour la limite d'un contrôle (WCAG 1.4.11).
+   0.44 compose un gris #8f8f8f, soit 3,2:1. L'épaisseur revient à 2 px,
+   celle du thème sombre : l'état sélectionné ne change alors que la
+   couleur, sans décaler la mise en page d'un pixel. */
 body.light-questionnaire .option-btn,
 body.light-questionnaire .answer-btn {
     background: #ffffff;
     color: var(--color-text-secondary);
-    border: 1px solid rgba(0, 0, 0, 0.07);
+    border: 2px solid rgba(0, 0, 0, 0.44);
     box-shadow:
         3px 3px 8px rgba(0, 0, 0, 0.07),
         -3px -3px 8px rgba(255, 255, 255, 0.85);
@@ -237,7 +252,7 @@ body.light-questionnaire .answer-btn:hover {
         5px 5px 12px rgba(0, 0, 0, 0.09),
         -5px -5px 12px rgba(255, 255, 255, 0.9);
     color: var(--color-text-primary);
-    border-color: rgba(0, 0, 0, 0.12);
+    border-color: rgba(0, 0, 0, 0.6);
 }
 
 body.light-questionnaire .option-btn:active,
@@ -267,7 +282,7 @@ body.light-questionnaire .likert-options label,
 body.light-questionnaire .options-grid label {
     background: #ffffff;
     color: var(--color-text-secondary);
-    border: 1px solid rgba(0, 0, 0, 0.07);
+    border: 2px solid rgba(0, 0, 0, 0.44);
     box-shadow:
         3px 3px 8px rgba(0, 0, 0, 0.07),
         -3px -3px 8px rgba(255, 255, 255, 0.85);
@@ -281,6 +296,7 @@ body.light-questionnaire .options-grid label:hover {
         5px 5px 12px rgba(0, 0, 0, 0.09),
         -5px -5px 12px rgba(255, 255, 255, 0.9);
     color: var(--color-text-primary);
+    border-color: rgba(0, 0, 0, 0.6);
 }
 
 body.light-questionnaire .binary-options input[type="radio"]:checked + label,
@@ -539,7 +555,7 @@ body.light-questionnaire .scale-btn,
 body.light-questionnaire .likert-btn {
     background: #ffffff;
     color: var(--color-text-secondary);
-    border: 1px solid rgba(0, 0, 0, 0.07);
+    border: 2px solid rgba(0, 0, 0, 0.44);
     box-shadow:
         3px 3px 8px rgba(0, 0, 0, 0.07),
         -3px -3px 8px rgba(255, 255, 255, 0.85);
@@ -684,8 +700,11 @@ body.light-questionnaire .modal-close {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    /* 36 px sous le minimum de 44 px. Ce bouton héritant du min-height global,
+       il rendait un ovale de 36 x 44 : la largeur est alignée sur la hauteur
+       réelle, ce qui restaure le cercle et la cible tactile. */
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: #f8fafc;
@@ -764,9 +783,18 @@ body.light-questionnaire ::selection {
    get replaced by var(--cat-readable) in light mode
    for WCAG AA compliance on white backgrounds.
    ======================================== */
+
+/* L'état sélectionné ne doit pas reposer sur la seule couleur (WCAG 1.4.1) :
+   la bordure passe à la teinte de catégorie et le libellé au gras.
+   L'épaisseur reste celle du repos, 2 px, pour éviter tout décalage. */
 body.light-questionnaire .option-btn.selected,
-body.light-questionnaire .answer-btn.selected {
+body.light-questionnaire .answer-btn.selected,
+body.light-questionnaire .scale-btn.selected,
+body.light-questionnaire .likert-btn.selected,
+body.light-questionnaire input[type="radio"]:checked + label {
     color: var(--cat-readable, var(--cat-main, #2563eb));
+    border-color: var(--cat-readable, var(--cat-main, #2563eb));
+    font-weight: 700;
 }
 
 body.light-questionnaire .score-value,
@@ -996,9 +1024,35 @@ body.light-questionnaire button:focus-visible,
 body.light-questionnaire a:focus-visible,
 body.light-questionnaire input:focus-visible,
 body.light-questionnaire select:focus-visible,
+body.light-questionnaire textarea:focus-visible,
+body.light-questionnaire summary:focus-visible,
+body.light-questionnaire [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+}
+
+/* Les champs de saisie posent outline: none sur :focus, avec une
+   spécificité supérieure à la règle ci-dessus : l'anneau ne s'affichait
+   donc jamais au clavier, et le halo de remplacement, rgba à 15 %, ne
+   dépasse pas 1,2:1. On rétablit l'anneau à spécificité égale, plus bas
+   dans la feuille. */
+body.light-questionnaire input[type="text"]:focus-visible,
+body.light-questionnaire input[type="number"]:focus-visible,
+body.light-questionnaire input[type="date"]:focus-visible,
+body.light-questionnaire input[type="email"]:focus-visible,
+body.light-questionnaire select:focus-visible,
 body.light-questionnaire textarea:focus-visible {
     outline: 2px solid #0369a1;
     outline-offset: 2px;
+}
+
+/* Le lien d'évitement garde l'indicateur défini dans styles.css : sur son
+   fond bleu nuit, l'anneau #0369a1 ne donnerait que 1,6:1. */
+body.light-questionnaire .skip-link:focus,
+body.light-questionnaire .skip-link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0c4a6e;
 }
 
 /* ========================================

@@ -55,6 +55,11 @@
             gap: 1rem;
         }
         .checklist-item {
+            width: 100%;
+            border: 0;
+            font: inherit;
+            color: inherit;
+            text-align: left;
             display: flex;
             align-items: center;
             padding: 1rem 1.25rem;
@@ -209,17 +214,21 @@
 </head>
 <body class="light-questionnaire">
 
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <!-- Navigation Bar -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Guide d'Hygiène du Sommeil</span>
         <span class="badge badge-guides">Guides</span>
     </nav>
 
     <div class="container">
+
+        <main id="main-content" tabindex="-1">
 
         <!-- Header -->
         <header class="text-center" style="margin-bottom: 3rem;">
@@ -228,7 +237,6 @@
         </header>
 
         <!-- Main Content -->
-        <main>
             <!-- Introduction Section -->
             <section class="guide-section">
                 <div class="glass-card">
@@ -280,7 +288,7 @@
 
                     <!-- Progress Bar -->
                     <div class="progress-wrapper">
-                        <div class="progress-bar-bg">
+                        <div class="progress-bar-bg" id="checklistProgress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Habitudes cochées">
                             <div id="progressBar" class="progress-bar-fill" style="width: 0%"></div>
                         </div>
                     </div>
@@ -324,6 +332,7 @@
         document.addEventListener('DOMContentLoaded', function () {
             const checklistContainer = document.getElementById('checklist-container');
             const progressBar = document.getElementById('progressBar');
+            const progressWrapper = document.getElementById('checklistProgress');
             const successModal = document.getElementById('successModal');
             const closeModal = document.getElementById('closeModal');
 
@@ -361,6 +370,7 @@
             function updateProgressBar() {
                 const percentage = (checkedCount / checklistItems.length) * 100;
                 progressBar.style.width = percentage + '%';
+                progressWrapper.setAttribute('aria-valuenow', checkedCount);
 
                 if (checkedCount === checklistItems.length) {
                     setTimeout(showSuccessModal, 500);
@@ -368,7 +378,9 @@
             }
 
             checklistItems.forEach(item => {
-                const div = document.createElement('div');
+                const div = document.createElement('button');
+                div.type = 'button';
+                div.setAttribute('aria-pressed', 'false');
                 div.className = 'checklist-item';
                 div.innerHTML = `
                     <div class="checkbox-icon">
@@ -381,6 +393,7 @@
                     if(successModal.classList.contains('visible')) return;
 
                     div.classList.toggle('checked');
+                    div.setAttribute('aria-pressed', div.classList.contains('checked') ? 'true' : 'false');
                     if (div.classList.contains('checked')) {
                         checkedCount++;
                     } else {

@@ -30,26 +30,27 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">CTQ</span>
         <span class="badge badge-cat-trauma">Trauma</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- Header -->
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-child"></i> Childhood Trauma Questionnaire</h1>
+            <h1><i class="fas fa-child" aria-hidden="true"></i> Childhood Trauma Questionnaire</h1>
             <p class="subtitle">Questionnaire sur les Traumatismes de l'Enfance (CTQ-SF)</p>
         </header>
 
         <!-- Instructions -->
         <section class="glass-card" id="instructions-section">
-            <h2><i class="fas fa-info-circle"></i> Instructions</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> Instructions</h2>
             <p>Ce questionnaire porte sur certaines de vos expériences durant votre enfance et votre adolescence.</p>
             <p>Pour chaque affirmation, indiquez à quelle fréquence elle correspondait à votre vécu en utilisant l'échelle suivante :</p>
             <ul style="margin: 1rem 0; padding-left: 1.5rem;">
@@ -61,13 +62,13 @@
             </ul>
             <p style="color: var(--color-text-muted); font-size: var(--font-size-sm);">Répondez le plus honnêtement possible. Il n'y a pas de bonnes ou mauvaises réponses.</p>
             <button class="btn-primary" onclick="startQuestionnaire()" style="margin-top: 1.5rem;">
-                <i class="fas fa-play"></i> Commencer le questionnaire
+                <i class="fas fa-play" aria-hidden="true"></i> Commencer le questionnaire
             </button>
         </section>
 
         <!-- Progress Bar -->
         <div class="progress-container" id="progress-container" style="position: sticky; top: 60px; z-index: 50; display: none;">
-            <div class="progress-bar">
+            <div class="progress-bar" id="progress-meter" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" aria-label="Questions répondues">
                 <div class="progress-fill" id="progress-fill"></div>
             </div>
             <span class="progress-text" id="progress-text">0 / 28</span>
@@ -79,51 +80,52 @@
         <!-- Navigation Buttons -->
         <div class="navigation-buttons" id="nav-buttons" style="display: none;">
             <button class="btn-secondary" id="prev-btn" onclick="previousQuestion()" disabled>
-                <i class="fas fa-arrow-left"></i> Précédent
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Précédent
             </button>
             <button class="btn-primary" id="next-btn" onclick="nextQuestion()">
-                Suivant <i class="fas fa-arrow-right"></i>
+                Suivant <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </button>
             <button class="btn-primary" id="submit-btn" onclick="calculateResults()" style="display: none;">
-                <i class="fas fa-calculator"></i> Calculer les résultats
+                <i class="fas fa-calculator" aria-hidden="true"></i> Calculer les résultats
             </button>
         </div>
 
         <!-- Results -->
-        <section class="glass-card" id="results-section" aria-live="polite" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 1.5rem;"><i class="fas fa-chart-bar"></i> Résultats CTQ</h2>
+        <section class="glass-card" id="results-section" style="display: none;">
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 1.5rem;"><i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats CTQ</h2>
 
             <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
                 <div class="score-circle" style="width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%;">
-                    <span class="score-value" style="font-size: 2rem; font-weight: 700;" id="total-score" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" style="font-size: 2rem; font-weight: 700;" id="total-score">0</span>
                     <span class="score-label" style="font-size: 0.75rem;">Score Total</span>
                 </div>
             </div>
 
-            <h3 style="margin-bottom: 1rem; color: var(--color-text-secondary);"><i class="fas fa-list-ul"></i> Scores par sous-échelle</h3>
+            <h3 style="margin-bottom: 1rem; color: var(--color-text-secondary);"><i class="fas fa-list-ul" aria-hidden="true"></i> Scores par sous-échelle</h3>
             <div id="subscales-results"></div>
 
             <div class="warning-reverse">
-                <h4><i class="fas fa-exclamation-triangle"></i> Note sur la validité</h4>
+                <h4><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Note sur la validité</h4>
                 <p>Ce questionnaire contient des items de minimisation/déni. Un score élevé à ces items peut indiquer une tendance à minimiser les expériences traumatiques.</p>
             </div>
 
             <!-- Interprétation -->
             <div class="glass-card" style="margin-top: 1.5rem; border-left: 4px solid #6366f1;">
-                <h3><i class="fas fa-clipboard-list"></i> Interprétation</h3>
-                <div id="interprétation-text"></div>
+                <h3><i class="fas fa-clipboard-list" aria-hidden="true"></i> Interprétation</h3>
+                <div id="interpretation-text"></div>
             </div>
 
             <!-- Actions -->
             <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
                 <button class="btn-secondary" onclick="window.print()">
-                    <i class="fas fa-print"></i> Imprimer
+                    <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                 </button>
                 <button class="btn-secondary" onclick="resetQuestionnaire()">
-                    <i class="fas fa-redo"></i> Recommencer
+                    <i class="fas fa-redo" aria-hidden="true"></i> Recommencer
                 </button>
                 <button class="btn-primary" onclick="exportResults()">
-                    <i class="fas fa-download"></i> Exporter
+                    <i class="fas fa-download" aria-hidden="true"></i> Exporter
                 </button>
             </div>
         </section>
@@ -137,6 +139,9 @@
     </footer>
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         // CTQ-SF Questions (28 items)
         // Items are grouped by subscale:
         // Emotional Abuse (EA): 3, 8, 14, 18, 25
@@ -211,13 +216,15 @@
 
             section.innerHTML = `
                 <div class="question-card ${answers[q.id] !== undefined ? 'answered' : ''}">
-                    <div class="question-header">
-                        <span class="question-number">${currentQuestion + 1}</span>
-                        <span class="question-text">${q.text}</span>
+                    <div class="question-head">
+                        <span class="question-number" aria-hidden="true">${currentQuestion + 1}</span>
+                        <span class="question-text" id="current-question-text">${q.text}</span>
                     </div>
-                    <div class="options-container">
+                    <div class="options-container" role="radiogroup" aria-labelledby="current-question-text">
                         ${options.map(opt => `
-                            <button class="option-btn ${answers[q.id] === opt.value ? 'selected' : ''}"
+                            <button type="button" class="option-btn ${answers[q.id] === opt.value ? 'selected' : ''}"
+                                    role="radio" aria-checked="${answers[q.id] === opt.value}"
+                                    id="opt-${opt.value}"
                                     onclick="selectAnswer(${q.id}, ${opt.value})">
                                 <span class="option-value">${opt.value}</span>
                                 <span class="option-label">${opt.label}</span>
@@ -234,6 +241,9 @@
         function selectAnswer(questionId, value) {
             answers[questionId] = value;
             renderQuestion();
+            // renderQuestion remplace le DOM : sans cette ligne le focus retombe sur body.
+            const btn = document.getElementById(`opt-${value}`);
+            if (btn) btn.focus();
         }
 
         function updateProgress() {
@@ -242,6 +252,7 @@
             const percentage = (answered / total) * 100;
 
             document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-meter').setAttribute('aria-valuenow', answered);
             document.getElementById('progress-text').textContent = `${answered} / ${total}`;
         }
 
@@ -292,11 +303,17 @@
         }
 
         function getSeverityLevel(subscale, score) {
+            // Les valeurs de subscaleInfo sont les bornes BASSES de chaque bande
+            // (Bernstein et Fink) : low est le premier score de la bande « Léger »,
+            // moderate le premier de « Modéré », etc. Elles doivent donc être
+            // comparées en borne inférieure. Les tester en borne supérieure
+            // réduisait « Léger » à une valeur unique et surestimait la sévérité
+            // d'une bande sur presque toute la plage.
             const cutoffs = subscaleInfo[subscale].cutoffs;
             if (score <= cutoffs.none) return { level: "none", label: "Aucun/Minimal", class: "severity-none" };
-            if (score <= cutoffs.low) return { level: "low", label: "Léger", class: "severity-low" };
-            if (score <= cutoffs.moderate) return { level: "moderate", label: "Modéré", class: "severity-moderate" };
-            return { level: "sévère", label: "Sévère", class: "severity-sévère" };
+            if (score < cutoffs.moderate) return { level: "low", label: "Léger", class: "severity-low" };
+            if (score < cutoffs.sévère) return { level: "moderate", label: "Modéré", class: "severity-moderate" };
+            return { level: "severe", label: "Sévère", class: "severity-severe" };
         }
 
         function displayResults(subscaleScores, totalScore) {
@@ -328,7 +345,7 @@
                         <div class="subscale-bar">
                             <div class="subscale-fill ${severity.level}" style="width: ${percentage}%"></div>
                         </div>
-                        <p class="subscale-interprétation">Seuils: Aucun ≤${info.cutoffs.none}, Léger ${info.cutoffs.none + 1}-${info.cutoffs.low}, Modéré ${info.cutoffs.low + 1}-${info.cutoffs.moderate}, Sévère >${info.cutoffs.moderate}</p>
+                        <p class="subscale-interpretation">Seuils : Aucun ≤${info.cutoffs.none}, Léger ${info.cutoffs.low}-${info.cutoffs.moderate - 1}, Modéré ${info.cutoffs.moderate}-${info.cutoffs.sévère - 1}, Sévère ≥${info.cutoffs.sévère}</p>
                     </div>
                 `;
             });
@@ -341,27 +358,29 @@
                         <span class="subscale-name" style="color: #b45309;">${subscaleInfo.MD.name}</span>
                         <span class="subscale-score" style="color: #b45309;">${mdScore}/15</span>
                     </div>
-                    <p class="subscale-interprétation">Un score ≥10 suggère une possible minimisation ou déni des expériences traumatiques.</p>
+                    <p class="subscale-interpretation">Un score ≥10 suggère une possible minimisation ou déni des expériences traumatiques.</p>
                 </div>
             `;
 
             subscalesDiv.innerHTML = subscalesHTML;
 
-            // Generate interprétation
             generateInterpretation(subscaleScores, totalScore);
 
-            // Scroll to results
-            document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${totalScore} sur 125.`;
+            const resultsTitle = document.getElementById('resultsTitle');
+            resultsTitle.focus();
+            resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function generateInterpretation(subscaleScores, totalScore) {
-            let interprétation = '';
+            let interpretation = '';
             const significantTraumas = [];
 
             const mainSubscales = ['EA', 'PA', 'SA', 'EN', 'PN'];
             mainSubscales.forEach(key => {
                 const severity = getSeverityLevel(key, subscaleScores[key]);
-                if (severity.level === 'moderate' || severity.level === 'sévère') {
+                if (severity.level === 'moderate' || severity.level === 'severe') {
                     significantTraumas.push({
                         name: subscaleInfo[key].name,
                         level: severity.label
@@ -370,20 +389,20 @@
             });
 
             if (significantTraumas.length === 0) {
-                interprétation = `<p style="color: #15803d;"><i class="fas fa-check-circle"></i> Les scores obtenus ne suggèrent pas de traumatismes significatifs durant l'enfance. Cependant, ce questionnaire est un outil de dépistage et ne remplace pas une évaluation clinique complète.</p>`;
+                interpretation = `<p style="color: #15803d;"><i class="fas fa-check-circle" aria-hidden="true"></i> Les scores obtenus ne suggèrent pas de traumatismes significatifs durant l'enfance. Cependant, ce questionnaire est un outil de dépistage et ne remplace pas une évaluation clinique complète.</p>`;
             } else {
-                interprétation = `<p><i class="fas fa-exclamation-circle" style="color: #b91c1c;"></i> Les résultats suggèrent des expériences traumatiques potentiellement significatives dans les domaines suivants :</p><ul style="margin: 1rem 0; padding-left: 1.5rem;">`;
+                interpretation = `<p><i class="fas fa-exclamation-circle" style="color: #b91c1c;" aria-hidden="true"></i> Les résultats suggèrent des expériences traumatiques potentiellement significatives dans les domaines suivants :</p><ul style="margin: 1rem 0; padding-left: 1.5rem;">`;
                 significantTraumas.forEach(t => {
-                    interprétation += `<li><strong>${t.name}</strong> : niveau ${t.level.toLowerCase()}</li>`;
+                    interpretation += `<li><strong>${t.name}</strong> : niveau ${t.level.toLowerCase()}</li>`;
                 });
-                interprétation += `</ul><p style="color: var(--color-text-muted);">Ces résultats méritent une exploration approfondie avec un professionnel de santé mentale spécialisé dans le trauma.</p>`;
+                interpretation += `</ul><p style="color: var(--color-text-muted);">Ces résultats méritent une exploration approfondie avec un professionnel de santé mentale spécialisé dans le trauma.</p>`;
             }
 
             if (subscaleScores.MD >= 10) {
-                interprétation += `<p style="margin-top: 1rem; color: #b45309;"><i class="fas fa-exclamation-triangle"></i> <strong>Note :</strong> Le score de minimisation/déni est élevé (${subscaleScores.MD}/15), ce qui peut indiquer une tendance à sous-évaluer les expériences traumatiques.</p>`;
+                interpretation += `<p style="margin-top: 1rem; color: #b45309;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <strong>Note :</strong> Le score de minimisation/déni est élevé (${subscaleScores.MD}/15), ce qui peut indiquer une tendance à sous-évaluer les expériences traumatiques.</p>`;
             }
 
-            document.getElementById('interprétation-text').innerHTML = interprétation;
+            document.getElementById('interpretation-text').innerHTML = interpretation;
         }
 
         function resetQuestionnaire() {
@@ -391,7 +410,7 @@
             answers = {};
             document.getElementById('results-section').style.display = 'none';
             document.getElementById('instructions-section').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function exportResults() {

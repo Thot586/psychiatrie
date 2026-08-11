@@ -26,32 +26,45 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2 et
+           les cartes de sous-score en h3. Aucune règle partagée ne cale ces
+           deux blocs, on y rétablit les tailles d'avant la promotion. */
+        .alert-content h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        .subscale-card h3 {
+            font-size: var(--font-size-xl);
+            margin-bottom: 0.5rem;
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">BIS</span>
         <span class="badge badge-cat-rehab">Insight</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
-            <h2 class="page-title">Birchwood Insight Scale</h2>
+            <h1 class="page-title">Birchwood Insight Scale</h1>
             <p class="page-subtitle">Évaluation de la conscience du trouble en 8 items</p>
         </header>
 
         <div class="alert alert-info">
             <div class="alert-icon">
-                <i class="fas fa-info-circle"></i>
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
             </div>
             <div class="alert-content">
-                <h3>Instructions</h3>
+                <h2>Instructions</h2>
                 <p>Lisez chaque affirmation et indiquez si vous êtes <strong>D'accord</strong>, <strong>Incertain(e)</strong>, ou <strong>Pas d'accord</strong>. Répondez selon ce que vous pensez réellement.</p>
             </div>
         </div>
@@ -62,15 +75,15 @@
         <!-- Submit Button -->
         <div style="text-align: center; margin: 2rem 0;">
             <button id="calculateBtn" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;" disabled>
-                <i class="fas fa-eye" style="margin-right: 0.5rem;"></i>Voir mes résultats
+                <i class="fas fa-eye" style="margin-right: 0.5rem;" aria-hidden="true"></i>Voir mes résultats
             </button>
             <p id="warningText" style="color: var(--color-warning); font-size: var(--font-size-sm); margin-top: 0.5rem;">Veuillez répondre à toutes les questions</p>
         </div>
 
         <!-- Results Section -->
-        <div id="resultsSection" class="results-section" aria-live="polite">
+        <div id="resultsSection" class="results-section">
             <div class="score-display">
-                <div class="total-score" id="totalScore" role="status" aria-label="Score total">0</div>
+                <div class="total-score" id="totalScore" aria-label="Score total">0</div>
                 <div class="score-label">Score total / 12</div>
                 <div class="insight-meter">
                     <div class="insight-fill" id="insightFill" style="width: 0%; background: linear-gradient(90deg, #ef4444, #fbbf24, #22c55e);"></div>
@@ -81,33 +94,34 @@
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation-box">
-                <h3 id="interpretationTitle"></h3>
+            <div id="interpretationBox" class="interpretation">
+                <h2 id="interpretationTitle" tabindex="-1"></h2>
                 <p id="interpretationText"></p>
             </div>
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <div class="glass-card">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-layer-group" style="color: #ec4899; margin-right: 0.5rem;"></i>Scores par dimension</h3>
+                <h2 style="margin-bottom: 1rem;"><i class="fas fa-layer-group" style="color: #ec4899; margin-right: 0.5rem;" aria-hidden="true"></i>Scores par dimension</h2>
                 <div class="subscale-grid" id="subscaleGrid"></div>
             </div>
 
             <div class="alert alert-info" style="margin-top: 1.5rem;">
                 <div class="alert-icon">
-                    <i class="fas fa-lightbulb"></i>
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
                 </div>
                 <div class="alert-content">
-                    <h3>A propos de l'insight</h3>
+                    <h2>A propos de l'insight</h2>
                     <p>L'insight (conscience du trouble) est un élément important du rétablissement. Un meilleur insight est souvent associe a une meilleure adherence au traitement et a de meilleurs résultats. Cependant, le développement de l'insight est un processus graduel qui doit etre accompagne avec bienveillance.</p>
                 </div>
             </div>
 
             <div style="text-align: center; margin-top: 1.5rem;">
                 <button onclick="location.reload()" class="btn-secondary">
-                    <i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer le questionnaire
+                    <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer le questionnaire
                 </button>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -118,6 +132,9 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+    const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
     // BIS Questions - based on Birchwood et al. (1994)
     const questions = [
         { id: 1, text: "Certains de mes symptômes sont dus a une maladie ou un problème de santé mentale", subscale: "awareness", subscaleName: "Conscience de la maladie", reverse: false },
@@ -146,14 +163,14 @@ document.addEventListener('DOMContentLoaded', function() {
         card.id = `question-${q.id}`;
         card.innerHTML = `
             <span class="subscale-badge">${q.subscaleName}</span>
-            <div class="question-text">
-                <span class="question-number">${index + 1}</span>
+            <div class="question-text" id="q${q.id}-text">
+                <span class="question-number" aria-hidden="true">${index + 1}</span>
                 <span>${q.text}</span>
             </div>
-            <div class="options-container">
+            <div class="options-container" role="radiogroup" aria-labelledby="q${q.id}-text">
                 ${options.map(opt => `
-                    <button class="option-btn" data-question="${q.id}" data-value="${opt.value}">
-                        <i class="fas ${opt.icon}" style="margin-right: 0.5rem;"></i>${opt.label}
+                    <button type="button" class="option-btn" role="radio" aria-checked="false" data-question="${q.id}" data-value="${opt.value}">
+                        <i class="fas ${opt.icon}" style="margin-right: 0.5rem;" aria-hidden="true"></i>${opt.label}
                     </button>
                 `).join('')}
             </div>
@@ -170,8 +187,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // Update selection
             document.querySelectorAll(`[data-question="${questionId}"]`).forEach(b => {
                 b.classList.remove('selected');
+                b.setAttribute('aria-checked', 'false');
             });
             this.classList.add('selected');
+            this.setAttribute('aria-checked', 'true');
 
             // Store answer
             answers[questionId] = value;
@@ -242,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const subscaleGrid = document.getElementById('subscaleGrid');
         subscaleGrid.innerHTML = Object.values(subscales).map(s => `
             <div class="subscale-card">
-                <h4>${s.name}</h4>
+                <h3>${s.name}</h3>
                 <div class="score">${s.score}</div>
                 <div class="max">/ ${s.max}</div>
             </div>
@@ -254,22 +273,25 @@ document.addEventListener('DOMContentLoaded', function() {
         const interpretationText = document.getElementById('interpretationText');
 
         if (totalScore >= 9) {
-            interpretationBox.className = 'interprétation-box high';
-            interpretationTitle.innerHTML = '<i class="fas fa-check-circle" style="color: #15803d; margin-right: 0.5rem;"></i>Insight élevé';
+            interpretationBox.className = 'interpretation high';
+            interpretationTitle.innerHTML = '<i class="fas fa-check-circle" style="color: #15803d; margin-right: 0.5rem;" aria-hidden="true"></i>Insight élevé';
             interpretationText.textContent = "Votre score suggere une bonne conscience de votre état de santé et de la nécessité des soins. C'est un atout important pour votre rétablissement.";
         } else if (totalScore >= 5) {
-            interpretationBox.className = 'interprétation-box moderate';
-            interpretationTitle.innerHTML = '<i class="fas fa-exclamation-circle" style="color: #b45309; margin-right: 0.5rem;"></i>Insight modere';
+            interpretationBox.className = 'interpretation moderate';
+            interpretationTitle.innerHTML = '<i class="fas fa-exclamation-circle" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>Insight modere';
             interpretationText.textContent = "Votre score suggere une conscience partielle de votre situation. Certains aspects de votre état de santé ou du traitement peuvent encore etre explores avec votre équipe soignante.";
         } else {
-            interpretationBox.className = 'interprétation-box low';
-            interpretationTitle.innerHTML = '<i class="fas fa-info-circle" style="color: #b91c1c; margin-right: 0.5rem;"></i>Insight limite';
+            interpretationBox.className = 'interpretation low';
+            interpretationTitle.innerHTML = '<i class="fas fa-info-circle" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Insight limite';
             interpretationText.textContent = "Votre score suggere des difficultés a reconnaître certains aspects de votre situation. Cela est courant et peut evoluer avec le temps et le dialogue avec votre équipe soignante.";
         }
 
         // Show results
         document.getElementById('resultsSection').classList.add('visible');
-        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('resultSummary').textContent =
+            `Score total : ${totalScore} sur 12. ${interpretationTitle.textContent}`;
+        interpretationTitle.focus();
+        interpretationTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     });
 });
 </script>

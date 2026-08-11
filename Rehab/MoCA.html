@@ -26,32 +26,44 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        /* Résumé annoncé aux lecteurs d'écran, en attendant .sr-only dans la feuille partagée. */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+        /* Le h1 était suivi de h3 : toute la hiérarchie remonte d'un cran
+           (h3 -> h2, h4 -> h3). Ces conteneurs n'ayant pas de règle propre,
+           les titres tiraient leur taille de leur balise : on la reporte. */
+        .alert-content h2,
+        .interpretation-box h2,
+        .glass-card h2 { font-size: var(--font-size-2xl); }
+        .task-card h3,
+        .domain-score-card h3 { font-size: var(--font-size-xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">MoCA</span>
         <span class="badge badge-cat-rehab">Cognition</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
-            <h2 class="page-title">Montreal Cognitive Assessment</h2>
+            <h1 class="page-title">Montreal Cognitive Assessment</h1>
             <p class="page-subtitle">Évaluation cognitive rapide en 8 domaines (30 points)</p>
         </header>
 
         <div class="alert alert-warning">
             <div class="alert-icon">
-                <i class="fas fa-exclamation-triangle"></i>
+                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
             </div>
             <div class="alert-content">
-                <h3>Avertissement</h3>
+                <h2>Avertissement</h2>
                 <p>Cette version simplifiee du MoCA est un outil de dépistage. Elle ne remplace pas une évaluation neuropsychologique complete. Consultez un professionnel pour une interprétation clinique.</p>
             </div>
         </div>
@@ -59,10 +71,10 @@
         <!-- Education Section -->
         <div class="alert alert-info" style="margin-bottom: 2rem;">
             <div class="alert-icon">
-                <i class="fas fa-info-circle"></i>
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
             </div>
             <div class="alert-content">
-                <h3>Correction pour la scolarite</h3>
+                <h2>Correction pour la scolarite</h2>
                 <p>Si vous avez 12 annees d'études ou moins, ajoutez 1 point a votre score final (maximum 30 points).</p>
             </div>
         </div>
@@ -71,13 +83,13 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-compass"></i>
+                    <i class="fas fa-compass" aria-hidden="true"></i>
                     <span>1. Orientation</span>
                 </div>
                 <span class="domain-points">/ 6 points</span>
             </div>
             <div class="task-card">
-                <h4>Questions d'orientation</h4>
+                <h3>Questions d'orientation</h3>
                 <p>Répondez aux questions suivantes :</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -112,14 +124,14 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-crosshairs"></i>
+                    <i class="fas fa-crosshairs" aria-hidden="true"></i>
                     <span>2. Attention</span>
                 </div>
                 <span class="domain-points">/ 6 points</span>
             </div>
 
             <div class="task-card">
-                <h4>Repetition de chiffres (ordre direct)</h4>
+                <h3>Repetition de chiffres (ordre direct)</h3>
                 <p>Memorisez puis repetez dans l'ordre : <strong>2 - 1 - 8 - 5 - 4</strong></p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -130,7 +142,7 @@
             </div>
 
             <div class="task-card">
-                <h4>Repetition de chiffres (ordre inverse)</h4>
+                <h3>Repetition de chiffres (ordre inverse)</h3>
                 <p>Memorisez puis repetez dans l'ordre INVERSE : <strong>7 - 4 - 2</strong> (réponse attendue : 2-4-7)</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -141,7 +153,7 @@
             </div>
 
             <div class="task-card">
-                <h4>Vigilance (détection de lettre)</h4>
+                <h3>Vigilance (détection de lettre)</h3>
                 <p>Dans la sequence suivante, comptez mentalement le nombre de fois ou vous entendez/voyez la lettre "A" :</p>
                 <p style="font-family: monospace; font-size: 1.1rem; letter-spacing: 0.5rem; color: #5b21b6; margin: 1rem 0;">F B A C M N A A J K L B A F A K D E A A A J A M O F A A B</p>
                 <p>Il y a <strong>11 lettres "A"</strong> dans cette sequence.</p>
@@ -154,7 +166,7 @@
             </div>
 
             <div class="task-card">
-                <h4>Calcul en serie (soustraction de 7)</h4>
+                <h3>Calcul en serie (soustraction de 7)</h3>
                 <p>En partant de 100, soustrayez 7 successivement : 100 - 93 - 86 - 79 - 72 - 65</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -177,14 +189,14 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-memory"></i>
+                    <i class="fas fa-memory" aria-hidden="true"></i>
                     <span>3. Memoire (Rappel Differe)</span>
                 </div>
                 <span class="domain-points">/ 5 points</span>
             </div>
 
             <div class="task-card">
-                <h4>Memorisation de mots</h4>
+                <h3>Memorisation de mots</h3>
                 <p>Memorisez les 5 mots suivants. Vous devrez les rappeler plus tard :</p>
                 <div class="words-list">
                     <span class="word-tag">VISAGE</span>
@@ -197,7 +209,7 @@
             </div>
 
             <div class="task-card" id="recall-section">
-                <h4>Rappel des mots (a compléter à la fin du test)</h4>
+                <h3>Rappel des mots (a compléter à la fin du test)</h3>
                 <p>Quels mots avez-vous retenu ? Cochez ceux dont vous vous souvenez SANS indice :</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -228,14 +240,14 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-language"></i>
+                    <i class="fas fa-language" aria-hidden="true"></i>
                     <span>4. Langage</span>
                 </div>
                 <span class="domain-points">/ 3 points</span>
             </div>
 
             <div class="task-card">
-                <h4>Repetition de phrases</h4>
+                <h3>Repetition de phrases</h3>
                 <p>Repetez exactement les phrases suivantes :</p>
                 <ol style="color: var(--color-text-secondary); margin: 1rem 0; padding-left: 1.5rem;">
                     <li style="margin-bottom: 0.5rem;">"Je sais que c'est Jean qui doit venir ce matin."</li>
@@ -254,7 +266,7 @@
             </div>
 
             <div class="task-card">
-                <h4>Fluence verbale</h4>
+                <h3>Fluence verbale</h3>
                 <p>En 1 minute, citez le maximum de mots commencant par la lettre "F" (pas de noms propres).</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -269,14 +281,14 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-lightbulb"></i>
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
                     <span>5. Abstraction</span>
                 </div>
                 <span class="domain-points">/ 2 points</span>
             </div>
 
             <div class="task-card">
-                <h4>Similitudes</h4>
+                <h3>Similitudes</h3>
                 <p>Trouvez le point commun (catégorie) entre les paires suivantes :</p>
                 <div style="margin: 1rem 0;">
                     <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem;"><strong>Train - Velo</strong> : Reponse attendue = "Moyens de transport"</p>
@@ -299,14 +311,14 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-paw"></i>
+                    <i class="fas fa-paw" aria-hidden="true"></i>
                     <span>6. Denomination</span>
                 </div>
                 <span class="domain-points">/ 3 points</span>
             </div>
 
             <div class="task-card">
-                <h4>Identification d'animaux</h4>
+                <h3>Identification d'animaux</h3>
                 <p>Identifiez les animaux suivants :</p>
                 <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin: 1rem 0; font-size: 3rem;">
                     <span title="Lion">🦁</span>
@@ -334,14 +346,14 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-shapes"></i>
+                    <i class="fas fa-shapes" aria-hidden="true"></i>
                     <span>7. Visuospatial / Executif</span>
                 </div>
                 <span class="domain-points">/ 5 points</span>
             </div>
 
             <div class="task-card">
-                <h4>Trail Making B (adaptation)</h4>
+                <h3>Trail Making B (adaptation)</h3>
                 <p>Reliez mentalement dans l'ordre : 1 → A → 2 → B → 3 → C → 4 → D → 5 → E</p>
                 <div class="sequence-container">
                     <span class="sequence-item">1</span>
@@ -373,7 +385,7 @@
             </div>
 
             <div class="task-card">
-                <h4>Copie de cube</h4>
+                <h3>Copie de cube</h3>
                 <p>Imaginez que vous devez dessiner un cube en 3D. Pouvez-vous visualiser toutes les aretes ?</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -384,7 +396,7 @@
             </div>
 
             <div class="task-card">
-                <h4>Dessin de l'horloge</h4>
+                <h3>Dessin de l'horloge</h3>
                 <p>Imaginez une horloge indiquant "11h10". Pouvez-vous placer correctement :</p>
                 <div class="checkbox-group">
                     <div class="checkbox-item">
@@ -407,7 +419,7 @@
         <div class="domain-section">
             <div class="domain-header">
                 <div class="domain-title">
-                    <i class="fas fa-graduation-cap"></i>
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                     <span>Correction pour la scolarite</span>
                 </div>
             </div>
@@ -424,44 +436,46 @@
         <!-- Submit Button -->
         <div style="text-align: center; margin: 2rem 0;">
             <button id="calculateBtn" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">
-                <i class="fas fa-calculator" style="margin-right: 0.5rem;"></i>Calculer mon score
+                <i class="fas fa-calculator" style="margin-right: 0.5rem;" aria-hidden="true"></i>Calculer mon score
             </button>
         </div>
 
         <!-- Results Section -->
-        <div id="resultsSection" class="results-section" aria-live="polite">
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <div id="resultsSection" class="results-section">
             <div class="score-display">
-                <div class="total-score" id="totalScore" role="status" aria-label="Score total">0</div>
+                <div class="total-score" id="totalScore" aria-label="Score total">0</div>
                 <div class="score-max">/ 30 points</div>
             </div>
 
-            <div id="interpretationBox" class="interprétation-box">
-                <h3 id="interpretationTitle"></h3>
+            <div id="interpretationBox" class="interpretation-box">
+                <h2 id="interpretationTitle" tabindex="-1"></h2>
                 <p id="interpretationText"></p>
             </div>
 
             <div class="glass-card">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar" style="color: #8b5cf6; margin-right: 0.5rem;"></i>Scores par domaine</h3>
+                <h2 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar" style="color: #8b5cf6; margin-right: 0.5rem;" aria-hidden="true"></i>Scores par domaine</h2>
                 <div class="domain-scores" id="domainScores"></div>
             </div>
 
             <div class="alert alert-info" style="margin-top: 1.5rem;">
                 <div class="alert-icon">
-                    <i class="fas fa-user-md"></i>
+                    <i class="fas fa-user-md" aria-hidden="true"></i>
                 </div>
                 <div class="alert-content">
-                    <h3>Interprétation clinique</h3>
+                    <h2>Interprétation clinique</h2>
                     <p>Ces résultats doivent etre interpretes par un professionnel de santé en tenant compte du contexte clinique, de l'age, du niveau d'education et d'éventuels facteurs confondants (fatigue, anxiété, médicaments).</p>
                 </div>
             </div>
 
             <div style="text-align: center; margin-top: 1.5rem;">
                 <button onclick="location.reload()" class="btn-secondary">
-                    <i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer le test
+                    <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer le test
                 </button>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer class="footer">
         <p><strong>&copy; Nasreddine et al. (2005) - Montreal Cognitive Assessment (MoCA)</strong></p>
@@ -471,6 +485,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function() {
     const calculateBtn = document.getElementById('calculateBtn');
     const resultsSection = document.getElementById('resultsSection');
@@ -519,16 +536,16 @@ document.addEventListener('DOMContentLoaded', function() {
         const interpretationText = document.getElementById('interpretationText');
 
         if (totalScore >= 26) {
-            interpretationBox.className = 'interprétation-box normal';
-            interpretationTitle.innerHTML = '<i class="fas fa-check-circle" style="color: #15803d; margin-right: 0.5rem;"></i>Fonctionnement cognitif normal';
+            interpretationBox.className = 'interpretation-box normal';
+            interpretationTitle.innerHTML = '<i class="fas fa-check-circle" style="color: #15803d; margin-right: 0.5rem;" aria-hidden="true"></i>Fonctionnement cognitif normal';
             interpretationText.textContent = 'Votre score suggere un fonctionnement cognitif dans les limites de la normale. Aucun deficit significatif n\'est détecte par ce dépistage.';
         } else if (totalScore >= 18) {
-            interpretationBox.className = 'interprétation-box mild';
-            interpretationTitle.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #b45309; margin-right: 0.5rem;"></i>Deficit cognitif leger possible';
+            interpretationBox.className = 'interpretation-box mild';
+            interpretationTitle.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>Deficit cognitif leger possible';
             interpretationText.textContent = 'Votre score suggere un possible deficit cognitif leger (MCI). Une évaluation neuropsychologique complete est recommandée pour confirmer et caracteriser ces difficultés.';
         } else {
-            interpretationBox.className = 'interprétation-box moderate';
-            interpretationTitle.innerHTML = '<i class="fas fa-times-circle" style="color: #b91c1c; margin-right: 0.5rem;"></i>Deficit cognitif significatif probable';
+            interpretationBox.className = 'interpretation-box moderate';
+            interpretationTitle.innerHTML = '<i class="fas fa-times-circle" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Deficit cognitif significatif probable';
             interpretationText.textContent = 'Votre score suggere un deficit cognitif significatif. Une consultation neurologique et une évaluation neuropsychologique approfondie sont fortement recommandees.';
         }
 
@@ -536,14 +553,18 @@ document.addEventListener('DOMContentLoaded', function() {
         const domainScoresDiv = document.getElementById('domainScores');
         domainScoresDiv.innerHTML = Object.keys(domains).map(key => `
             <div class="domain-score-card">
-                <h4>${domains[key].name}</h4>
+                <h3>${domains[key].name}</h3>
                 <div class="domain-score-value">${domains[key].score} / ${domains[key].max}</div>
             </div>
         `).join('');
 
+        document.getElementById('resultSummary').textContent =
+            `Score total : ${totalScore} sur 30. ${interpretationTitle.textContent}`;
+
         // Show results
         resultsSection.classList.add('visible');
-        resultsSection.scrollIntoView({ behavior: 'smooth' });
+        interpretationTitle.focus();
+        interpretationTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     });
 });
 </script>

@@ -26,38 +26,47 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* L'encadré d'avertissement est une section de premier niveau : son
+           titre passe en h2. La feuille partagée ne cale que .warning-box h3,
+           on reporte ici sa taille. */
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">AUDIT</span>
         <span class="badge badge-cat-substance">Substance</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-wine-glass-alt"></i> Questionnaire AUDIT</h1>
+            <h1><i class="fas fa-wine-glass-alt" aria-hidden="true"></i> Questionnaire AUDIT</h1>
             <p class="subtitle">Évaluation complète de la consommation d'alcool</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>L'AUDIT (Alcohol Use Disorders Identification Test) est un outil de dépistage en 10 questions développé par l'OMS pour identifier une consommation d'alcool à risque, nocive, ou une dépendance. Il évalue votre consommation au cours des <strong>12 derniers mois</strong>.</p>
-            <h4 style="margin-top: 1rem;"><i class="fas fa-glass-cheers"></i> Qu'est-ce qu'un "verre standard" ?</h4>
+            <h3 style="margin-top: 1rem;"><i class="fas fa-glass-cheers" aria-hidden="true"></i> Qu'est-ce qu'un "verre standard" ?</h3>
             <p>Un verre standard contient environ <strong>10 grammes d'alcool pur</strong> : 25cl de bière (5°), 10cl de vin (12°), ou 3cl de spiritueux (40°).</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h2>
             <ul>
                 <li>Ce questionnaire ne remplace pas une consultation médicale</li>
                 <li>Soyez honnête pour une évaluation précise</li>
@@ -68,42 +77,42 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-clipboard-list"></i> Questions</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Répondez en fonction de votre consommation au cours des 12 derniers mois.</p>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Répondez en fonction de votre consommation au cours des 12 derniers mois.</p>
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
                     <span class="score-label">sur 40</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul"></i> Voir les recommandations détaillées
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les recommandations détaillées
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -112,10 +121,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -131,6 +140,12 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Déclaré en var pour rester compatible avec le helper de js/app.js.
+        var scrollBehavior = function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         let answers = new Array(10).fill(null);
 
         const questions = [
@@ -174,11 +189,13 @@
                 const isBinary = q.options.length === 3;
                 container.innerHTML += `
                     <div class="question-card">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid ${isBinary ? 'binary' : ''}">
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}-text">${q.text}</div>
+                        </div>
+                        <div class="options-grid ${isBinary ? 'binary' : ''}" role="radiogroup" aria-labelledby="q${index}-text">
                             ${q.options.map(opt => `
-                                <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                                <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                     <span>${opt.label}</span>
                                 </button>
                             `).join('')}
@@ -192,12 +209,18 @@
             answers[index] = value;
             questions[index].options.forEach(opt => {
                 const btn = document.getElementById(`q${index}_opt${opt.value}`);
-                if (btn) btn.classList.toggle('selected', opt.value === value);
+                if (btn) {
+                    const isSelected = opt.value === value;
+                    btn.classList.toggle('selected', isSelected);
+                    btn.setAttribute('aria-checked', isSelected);
+                }
             });
             if (answers.every(a => a !== null)) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const title = document.getElementById('resultsTitle');
+                title.focus();
+                title.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -213,7 +236,7 @@
             const interp = getInterpretation(score);
             document.getElementById('totalScore').textContent = score;
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interp.className}`;
+            interpretationBox.className = `interpretation ${interp.className}`;
             interpretationBox.innerHTML = `<h3>${interp.level}</h3><p><strong>Recommandation :</strong> ${interp.action}</p>`;
 
             document.getElementById('detailsContent').innerHTML = `
@@ -236,7 +259,7 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -245,7 +268,7 @@
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }
@@ -278,7 +301,7 @@
                 date: new Date().toISOString(),
                 answers: answers,
                 score: score,
-                interprétation: getInterpretation(score).level
+                interpretation: getInterpretation(score).level
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);

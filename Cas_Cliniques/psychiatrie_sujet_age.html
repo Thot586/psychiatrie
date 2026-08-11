@@ -90,11 +90,13 @@
         .case-tab {
             flex: 1;
             min-width: 200px;
+            min-height: 44px;
             padding: 1rem 1.5rem;
             background: var(--color-bg-card);
             border: 2px solid var(--color-border);
             border-radius: var(--radius-lg);
             color: var(--color-text-muted);
+            font: inherit;
             cursor: pointer;
             transition: all 0.3s ease;
             text-align: center;
@@ -110,8 +112,10 @@
             border-color: #c2410c;
             color: var(--accent-amber);
         }
-        .case-tab h4 { margin: 0 0 0.25rem 0; font-size: 1.1rem; }
-        .case-tab p { margin: 0; font-size: var(--font-size-sm); }
+        /* Les onglets de cas sont des <button role="tab"> : leurs intitules ne
+           sont plus des titres de document, d'ou ces deux classes. */
+        .case-tab-title { display: block; margin: 0 0 0.25rem 0; font-size: 1.1rem; font-weight: 600; }
+        .case-tab-sub { display: block; margin: 0; font-size: var(--font-size-sm); }
 
         .scénario-box {
             background: var(--color-bg-card);
@@ -149,15 +153,23 @@
         }
         .accordion-button.open .accordion-arrow { transform: rotate(180deg); }
         .accordion-arrow { transition: transform 0.3s ease; color: var(--color-text-muted); }
+        /* Replie : max-height ne retire rien du parcours clavier ni de l'arbre
+           d'accessibilite. visibility: hidden le fait, et son basculement est
+           differe a la fin de la transition pour conserver l'animation. */
         .accordion-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s ease-out;
+            visibility: hidden;
+            transition: max-height 0.5s ease-out, visibility 0s linear 0.5s;
             background: var(--color-bg-dark);
             border: 1px solid var(--color-border);
             border-top: none;
             border-radius: 0 0 var(--radius-md) var(--radius-md);
             margin-bottom: 0.5rem;
+        }
+        .accordion-content.open {
+            visibility: visible;
+            transition: max-height 0.5s ease-out, visibility 0s linear 0s;
         }
         .accordion-content-inner { padding: 1rem 1.25rem; }
         .accordion-content p, .accordion-content li { color: var(--color-text-muted); line-height: 1.7; }
@@ -165,6 +177,11 @@
         .quiz-item { margin-bottom: 2rem; }
         .quiz-item h4 { color: var(--color-text-primary); margin-bottom: 1rem; }
         .quiz-option {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            text-align: left;
+            font: inherit;
             padding: 1rem;
             background: var(--color-bg-card);
             border: 2px solid var(--color-border);
@@ -184,8 +201,11 @@
         .feedback-box.error { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--accent-red); }
 
         .decision-container { position: relative; min-height: 200px; }
-        .decision-node { transition: opacity 0.5s ease, transform 0.5s ease; }
-        .decision-node.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; }
+        .decision-node { transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0s; }
+        /* opacity: 0 laissait les branches non explorees dans le parcours
+           clavier et dans l'arbre d'accessibilite : visibility: hidden les en
+           retire, differe a la fin de la transition pour garder le fondu. */
+        .decision-node.hidden { opacity: 0; visibility: hidden; transform: scale(0.95); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s; }
         .decision-option {
             width: 100%;
             text-align: left;
@@ -368,6 +388,7 @@
             .decision-node.hidden {
                 position: static !important;
                 opacity: 1 !important;
+                visibility: visible !important;
                 transform: none !important;
                 pointer-events: auto !important;
                 margin-bottom: 8pt;
@@ -387,28 +408,30 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Psychiatrie du Sujet Âgé</span>
         <span class="badge badge-cat-clinique">Cas Cliniques</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
+            <h1 class="page-title">Psychiatrie du Sujet Âgé</h1>
             <p class="subtitle">Parcours pédagogique en gérontopsychiatrie</p>
         </header>
 
         <div class="sticky-header">
-            <div class="progress-bar">
+            <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="Progression du cas clinique">
                 <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
             </div>
 
             <nav class="step-nav">
-                <button class="step-btn active" data-step="1">
+                <button class="step-btn active" data-step="1" aria-current="step">
                     <span class="step-number">1</span>
                     <span>Contexte</span>
                 </button>
@@ -431,41 +454,41 @@
             </nav>
         </div>
 
-        <main>
+        <div class="case-steps">
             <!-- ÉTAPE 1: CONTEXTE -->
             <section id="step-1" class="step-content active">
                 <div class="glass-card">
-                    <h2><i class="fas fa-user-md" style="color: #14b8a6; margin-right: 0.5rem;"></i>Étape 1 : Contexte</h2>
+                    <h2><i class="fas fa-user-md" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 1 : Contexte</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Découvrez deux cas cliniques illustrant les enjeux psychiatriques spécifiques du sujet âgé.</p>
 
-                    <div class="case-tabs">
-                        <div class="case-tab active-teal" data-case="dépression">
-                            <h4><i class="fas fa-brain" style="margin-right: 0.5rem;"></i>Rasoa</h4>
-                            <p>Dépression tardive</p>
-                        </div>
-                        <div class="case-tab" data-case="delirium">
-                            <h4><i class="fas fa-triangle-exclamation" style="margin-right: 0.5rem;"></i>Rakoto</h4>
-                            <p>Confusion/Délirium</p>
-                        </div>
+                    <div class="case-tabs" role="tablist" aria-label="Choix du cas clinique">
+                        <button type="button" class="case-tab active-teal" role="tab" aria-selected="true" data-case="dépression">
+                            <span class="case-tab-title"><i class="fas fa-brain" style="margin-right: 0.5rem;" aria-hidden="true"></i>Rasoa</span>
+                            <span class="case-tab-sub">Dépression tardive</span>
+                        </button>
+                        <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="delirium">
+                            <span class="case-tab-title"><i class="fas fa-triangle-exclamation" style="margin-right: 0.5rem;" aria-hidden="true"></i>Rakoto</span>
+                            <span class="case-tab-sub">Confusion/Délirium</span>
+                        </button>
                     </div>
 
                     <!-- Dépression Case -->
                     <div id="case-dépression" class="case-content active">
                         <div class="scenario-box teal">
-                            <h3 style="color: #0f766e; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>Cas 1 : La fatigue de Rasoa</h3>
+                            <h3 style="color: #0f766e; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;" aria-hidden="true"></i>Cas 1 : La fatigue de Rasoa</h3>
                             <p><strong>Rasoa, 72 ans</strong>, vit en EHPAD depuis 6 mois après le décès de son mari. Elle consulte fréquemment l'infirmière pour des plaintes multiples : maux de tête, douleurs abdominales, fatigué. Les bilans somatiques sont normaux. Le personnel note qu'elle ne participe plus aux activités, reste dans sa chambre, mange peu. Elle dit qu'elle « attend la fin » et qu'elle est « un fardeau pour tout le monde ». Elle a perdu 4 kg en 2 mois. Elle à des antécédents de dépression traitée il y a 20 ans.</p>
                         </div>
                         <div class="feature-grid">
                             <div class="feature-card teal">
-                                <h4><i class="fas fa-birthday-cake" style="color: #0f766e; margin-right: 0.5rem;"></i>Âge</h4>
+                                <h4><i class="fas fa-birthday-cake" style="color: #0f766e; margin-right: 0.5rem;" aria-hidden="true"></i>Âge</h4>
                                 <p>72 ans</p>
                             </div>
                             <div class="feature-card teal">
-                                <h4><i class="fas fa-home" style="color: #0f766e; margin-right: 0.5rem;"></i>Lieu de vie</h4>
+                                <h4><i class="fas fa-home" style="color: #0f766e; margin-right: 0.5rem;" aria-hidden="true"></i>Lieu de vie</h4>
                                 <p>EHPAD depuis 6 mois</p>
                             </div>
                             <div class="feature-card teal">
-                                <h4><i class="fas fa-heart-broken" style="color: #0f766e; margin-right: 0.5rem;"></i>Événement récent</h4>
+                                <h4><i class="fas fa-heart-broken" style="color: #0f766e; margin-right: 0.5rem;" aria-hidden="true"></i>Événement récent</h4>
                                 <p>Décès du conjoint</p>
                             </div>
                         </div>
@@ -474,20 +497,20 @@
                     <!-- Delirium Case -->
                     <div id="case-delirium" class="case-content">
                         <div class="scenario-box amber">
-                            <h3 style="color: #ea580c; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>Cas 2 : La confusion de Rakoto</h3>
+                            <h3 style="color: #ea580c; margin-bottom: 1rem;"><i class="fas fa-file-alt" style="margin-right: 0.5rem;" aria-hidden="true"></i>Cas 2 : La confusion de Rakoto</h3>
                             <p><strong>Rakoto, 78 ans</strong>, est hospitalisé en chirurgie pour une fracture du col du fémur opérée il y a 3 jours. Depuis hier soir, il est agité, ne reconnaît plus l'équipe soignante, essaie d'arracher sa perfusion. Il dit voir « des gens dans la chambre » et pense être chez lui. La nuit, il est très agité ; le jour, il alterne entre somnolence et agitation. Il était autonome avant l'hospitalisation. Antécédents : HTA, diabète type 2, prothèse auditive.</p>
                         </div>
                         <div class="feature-grid">
                             <div class="feature-card amber">
-                                <h4><i class="fas fa-birthday-cake" style="color: #ea580c; margin-right: 0.5rem;"></i>Âge</h4>
+                                <h4><i class="fas fa-birthday-cake" style="color: #ea580c; margin-right: 0.5rem;" aria-hidden="true"></i>Âge</h4>
                                 <p>78 ans</p>
                             </div>
                             <div class="feature-card amber">
-                                <h4><i class="fas fa-procedures" style="color: #ea580c; margin-right: 0.5rem;"></i>Contexte</h4>
+                                <h4><i class="fas fa-procedures" style="color: #ea580c; margin-right: 0.5rem;" aria-hidden="true"></i>Contexte</h4>
                                 <p>Post-opératoire J3 (fracture col fémoral)</p>
                             </div>
                             <div class="feature-card amber">
-                                <h4><i class="fas fa-clock" style="color: #ea580c; margin-right: 0.5rem;"></i>Installation</h4>
+                                <h4><i class="fas fa-clock" style="color: #ea580c; margin-right: 0.5rem;" aria-hidden="true"></i>Installation</h4>
                                 <p>Brutale (depuis hier soir)</p>
                             </div>
                         </div>
@@ -496,7 +519,7 @@
                     <div class="nav-buttons-bottom">
                         <div></div>
                         <button class="btn-primary" onclick="goToStep(2)">
-                            Étape suivante : Évaluation <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Évaluation <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -505,28 +528,28 @@
             <!-- ÉTAPE 2: ÉVALUATION -->
             <section id="step-2" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-stethoscope" style="color: #14b8a6; margin-right: 0.5rem;"></i>Étape 2 : Évaluation clinique</h2>
+                    <h2><i class="fas fa-stethoscope" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 2 : Évaluation clinique</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Apprenez à évaluer les troubles psychiatriques du sujet âgé.</p>
 
-                    <div class="case-tabs">
-                        <div class="case-tab active-teal" data-case="dépression">
-                            <h4>Rasoa</h4>
-                            <p>Évaluation dépression</p>
-                        </div>
-                        <div class="case-tab" data-case="delirium">
-                            <h4>Rakoto</h4>
-                            <p>Évaluation confusion</p>
-                        </div>
+                    <div class="case-tabs" role="tablist" aria-label="Choix du cas clinique">
+                        <button type="button" class="case-tab active-teal" role="tab" aria-selected="true" data-case="dépression">
+                            <span class="case-tab-title">Rasoa</span>
+                            <span class="case-tab-sub">Évaluation dépression</span>
+                        </button>
+                        <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="delirium">
+                            <span class="case-tab-title">Rakoto</span>
+                            <span class="case-tab-sub">Évaluation confusion</span>
+                        </button>
                     </div>
 
                     <!-- Dépression Évaluation -->
                     <div id="eval-dépression" class="case-content active">
-                        <h3 style="color: #0f766e; margin-bottom: 1rem;"><i class="fas fa-search" style="margin-right: 0.5rem;"></i>Évaluation de Rasoa</h3>
+                        <h3 style="color: #0f766e; margin-bottom: 1rem;"><i class="fas fa-search" style="margin-right: 0.5rem;" aria-hidden="true"></i>Évaluation de Rasoa</h3>
 
                         <div class="accordion-container">
-                            <button type="button" class="accordion-button" data-target="acc-dep-1">
-                                <span><i class="fas fa-mask" style="color: #14b8a6; margin-right: 0.5rem;"></i>1. Dépression masquée</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-dep-1" aria-expanded="false" aria-controls="acc-dep-1">
+                                <span><i class="fas fa-mask" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>1. Dépression masquée</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-dep-1" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -541,9 +564,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-dep-2">
-                                <span><i class="fas fa-skull" style="color: #ef4444; margin-right: 0.5rem;"></i>2. Risque suicidaire</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-dep-2" aria-expanded="false" aria-controls="acc-dep-2">
+                                <span><i class="fas fa-skull" style="color: #ef4444; margin-right: 0.5rem;" aria-hidden="true"></i>2. Risque suicidaire</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-dep-2" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -558,9 +581,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-dep-3">
-                                <span><i class="fas fa-brain" style="color: #14b8a6; margin-right: 0.5rem;"></i>3. Diagnostic différentiel avec démence</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-dep-3" aria-expanded="false" aria-controls="acc-dep-3">
+                                <span><i class="fas fa-brain" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>3. Diagnostic différentiel avec démence</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-dep-3" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -575,9 +598,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-dep-4">
-                                <span><i class="fas fa-pills" style="color: #14b8a6; margin-right: 0.5rem;"></i>4. Iatrogénie</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-dep-4" aria-expanded="false" aria-controls="acc-dep-4">
+                                <span><i class="fas fa-pills" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>4. Iatrogénie</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-dep-4" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -594,28 +617,28 @@
                         </div>
 
                         <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;"></i>Quiz</h3>
+                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz</h3>
                             <div class="quiz-item">
                                 <h4>Quelle est la particularité de la dépression du sujet âgé ?</h4>
                                 <div class="quiz-options" data-quiz="dep-q1" data-answer="C">
-                                    <div class="quiz-option" data-option="A">A) Elle est toujours moins sévère que chez l'adulte jeune</div>
-                                    <div class="quiz-option" data-option="B">B) Elle se présente toujours avec une tristesse intense</div>
-                                    <div class="quiz-option" data-option="C">C) Elle est souvent masquée par des plaintes somatiques</div>
-                                    <div class="quiz-option" data-option="D">D) Elle ne nécessite généralement pas de traitement</div>
+                                    <button type="button" class="quiz-option" data-option="A">A) Elle est toujours moins sévère que chez l'adulte jeune</button>
+                                    <button type="button" class="quiz-option" data-option="B">B) Elle se présente toujours avec une tristesse intense</button>
+                                    <button type="button" class="quiz-option" data-option="C">C) Elle est souvent masquée par des plaintes somatiques</button>
+                                    <button type="button" class="quiz-option" data-option="D">D) Elle ne nécessite généralement pas de traitement</button>
                                 </div>
-                                <div class="feedback-box" id="feedback-dep-q1"></div>
+                                <div class="feedback-box" role="status" id="feedback-dep-q1"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Delirium Évaluation -->
                     <div id="eval-delirium" class="case-content">
-                        <h3 style="color: #ea580c; margin-bottom: 1rem;"><i class="fas fa-search" style="margin-right: 0.5rem;"></i>Évaluation de Rakoto</h3>
+                        <h3 style="color: #ea580c; margin-bottom: 1rem;"><i class="fas fa-search" style="margin-right: 0.5rem;" aria-hidden="true"></i>Évaluation de Rakoto</h3>
 
                         <div class="accordion-container">
-                            <button type="button" class="accordion-button" data-target="acc-del-1">
-                                <span><i class="fas fa-bolt" style="color: #c2410c; margin-right: 0.5rem;"></i>1. Reconnaître le délirium (confusion aiguë)</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-del-1" aria-expanded="false" aria-controls="acc-del-1">
+                                <span><i class="fas fa-bolt" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>1. Reconnaître le délirium (confusion aiguë)</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-del-1" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -629,9 +652,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-del-2">
-                                <span><i class="fas fa-search-plus" style="color: #c2410c; margin-right: 0.5rem;"></i>2. Rechercher les causes</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-del-2" aria-expanded="false" aria-controls="acc-del-2">
+                                <span><i class="fas fa-search-plus" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>2. Rechercher les causes</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-del-2" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -653,9 +676,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-del-3">
-                                <span><i class="fas fa-pills" style="color: #ef4444; margin-right: 0.5rem;"></i>3. Médicaments à risque</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-del-3" aria-expanded="false" aria-controls="acc-del-3">
+                                <span><i class="fas fa-pills" style="color: #ef4444; margin-right: 0.5rem;" aria-hidden="true"></i>3. Médicaments à risque</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-del-3" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -671,9 +694,9 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="accordion-button" data-target="acc-del-4">
-                                <span><i class="fas fa-balance-scale" style="color: #c2410c; margin-right: 0.5rem;"></i>4. Délirium vs Démence</span>
-                                <i class="fas fa-chevron-down accordion-arrow"></i>
+                            <button type="button" class="accordion-button" data-target="acc-del-4" aria-expanded="false" aria-controls="acc-del-4">
+                                <span><i class="fas fa-balance-scale" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>4. Délirium vs Démence</span>
+                                <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                             </button>
                             <div id="acc-del-4" class="accordion-content">
                                 <div class="accordion-content-inner">
@@ -689,24 +712,24 @@
                         </div>
 
                         <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;"></i>Quiz</h3>
+                            <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz</h3>
                             <div class="quiz-item">
                                 <h4>Quel est le critère ESSENTIEL pour diagnostiquer un délirium ?</h4>
                                 <div class="quiz-options" data-quiz="del-q1" data-answer="B">
-                                    <div class="quiz-option" data-option="A">A) La présence d'hallucinations</div>
-                                    <div class="quiz-option" data-option="B">B) Le début aigu et la fluctuation des symptômes</div>
-                                    <div class="quiz-option" data-option="C">C) L'agitation nocturne</div>
-                                    <div class="quiz-option" data-option="D">D) L'âge > 75 ans</div>
+                                    <button type="button" class="quiz-option" data-option="A">A) La présence d'hallucinations</button>
+                                    <button type="button" class="quiz-option" data-option="B">B) Le début aigu et la fluctuation des symptômes</button>
+                                    <button type="button" class="quiz-option" data-option="C">C) L'agitation nocturne</button>
+                                    <button type="button" class="quiz-option" data-option="D">D) L'âge > 75 ans</button>
                                 </div>
-                                <div class="feedback-box" id="feedback-del-q1"></div>
+                                <div class="feedback-box" role="status" id="feedback-del-q1"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Comparison Table -->
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-columns" style="color: #14b8a6; margin-right: 0.5rem;"></i>Comparaison : Dépression vs Délirium vs Démence</h3>
-                        <div style="overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-columns" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Comparaison : Dépression vs Délirium vs Démence</h3>
+                        <div class="table-scroll" role="region" tabindex="0" aria-label="Tableau comparatif : dépression, délirium, démence">
                             <table class="comparison-table">
                                 <thead>
                                     <tr>
@@ -760,10 +783,10 @@
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(1)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(3)">
-                            Étape suivante : Diagnostic <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Diagnostic <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -772,38 +795,38 @@
             <!-- ÉTAPE 3: DIAGNOSTIC -->
             <section id="step-3" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-diagnoses" style="color: #14b8a6; margin-right: 0.5rem;"></i>Étape 3 : Raisonnement diagnostique</h2>
+                    <h2><i class="fas fa-diagnoses" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 3 : Raisonnement diagnostique</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Utilisez l'arbre décisionnel pour guider votre réflexion.</p>
 
-                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-sitemap" style="color: #14b8a6; margin-right: 0.5rem;"></i>Arbre décisionnel</h3>
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-sitemap" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Arbre décisionnel</h3>
 
                     <div class="decision-container" id="decision-tree">
                         <div id="node-start" class="decision-node">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;"></i>Patient âgé avec troubles du comportement ou de l'humeur. Quel est le mode d'installation ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Patient âgé avec troubles du comportement ou de l'humeur. Quel est le mode d'installation ?</p>
                             <div>
-                                <button onclick="showDecisionNode('node-aigu')" class="decision-option"><i class="fas fa-bolt" style="margin-right: 0.5rem; color: #c2410c;"></i>Aigu (heures/jours) avec fluctuation</button>
-                                <button onclick="showDecisionNode('node-progressif')" class="decision-option"><i class="fas fa-chart-line" style="margin-right: 0.5rem; color: #14b8a6;"></i>Progressif (semaines/mois)</button>
+                                <button onclick="showDecisionNode('node-aigu')" class="decision-option"><i class="fas fa-bolt" style="margin-right: 0.5rem; color: #c2410c;" aria-hidden="true"></i>Aigu (heures/jours) avec fluctuation</button>
+                                <button onclick="showDecisionNode('node-progressif')" class="decision-option"><i class="fas fa-chart-line" style="margin-right: 0.5rem; color: #14b8a6;" aria-hidden="true"></i>Progressif (semaines/mois)</button>
                             </div>
                         </div>
 
                         <div id="node-aigu" class="decision-node hidden">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;"></i>Y a-t-il une inattention marquée et une altération de la conscience ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>Y a-t-il une inattention marquée et une altération de la conscience ?</p>
                             <div>
-                                <button onclick="showDecisionResult('result-delirium')" class="decision-option"><i class="fas fa-check" style="margin-right: 0.5rem; color: #166534;"></i>Oui → Délirium probable</button>
-                                <button onclick="showDecisionResult('result-autre-aigu')" class="decision-option"><i class="fas fa-times" style="margin-right: 0.5rem; color: #ef4444;"></i>Non → Autre cause aiguë à rechercher</button>
+                                <button onclick="showDecisionResult('result-delirium')" class="decision-option"><i class="fas fa-check" style="margin-right: 0.5rem; color: #166534;" aria-hidden="true"></i>Oui → Délirium probable</button>
+                                <button onclick="showDecisionResult('result-autre-aigu')" class="decision-option"><i class="fas fa-times" style="margin-right: 0.5rem; color: #ef4444;" aria-hidden="true"></i>Non → Autre cause aiguë à rechercher</button>
                             </div>
                         </div>
 
                         <div id="node-progressif" class="decision-node hidden">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;"></i>Quel est le tableau clinique prédominant ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Quel est le tableau clinique prédominant ?</p>
                             <div>
-                                <button onclick="showDecisionResult('result-dépression')" class="decision-option"><i class="fas fa-cloud-rain" style="margin-right: 0.5rem; color: #1d4ed8;"></i>Tristesse, plaintes somatiques, perte d'intérêt</button>
-                                <button onclick="showDecisionResult('result-demence')" class="decision-option"><i class="fas fa-brain" style="margin-right: 0.5rem; color: #a855f7;"></i>Troubles de la mémoire, désorientation progressive</button>
+                                <button onclick="showDecisionResult('result-dépression')" class="decision-option"><i class="fas fa-cloud-rain" style="margin-right: 0.5rem; color: #1d4ed8;" aria-hidden="true"></i>Tristesse, plaintes somatiques, perte d'intérêt</button>
+                                <button onclick="showDecisionResult('result-demence')" class="decision-option"><i class="fas fa-brain" style="margin-right: 0.5rem; color: #a855f7;" aria-hidden="true"></i>Troubles de la mémoire, désorientation progressive</button>
                             </div>
                         </div>
 
                         <div id="result-delirium" class="decision-node hidden result-box danger">
-                            <h3><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem;"></i>Délirium (confusion aiguë)</h3>
+                            <h3><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Délirium (confusion aiguë)</h3>
                             <p><strong>Chez Rakoto :</strong> Début brutal, fluctuation, hallucinations visuelles, contexte post-opératoire.</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li><strong>Urgence médicale :</strong> Rechercher et traiter la cause</li>
@@ -814,7 +837,7 @@
                         </div>
 
                         <div id="result-autre-aigu" class="decision-node hidden result-box warning">
-                            <h3><i class="fas fa-search" style="margin-right: 0.5rem;"></i>Autre cause aiguë</h3>
+                            <h3><i class="fas fa-search" style="margin-right: 0.5rem;" aria-hidden="true"></i>Autre cause aiguë</h3>
                             <p>Si pas de critères de délirium mais début aigu :</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li>AVC (rechercher déficit neurologique)</li>
@@ -825,7 +848,7 @@
                         </div>
 
                         <div id="result-dépression" class="decision-node hidden result-box">
-                            <h3><i class="fas fa-cloud-rain" style="margin-right: 0.5rem;"></i>Dépression du sujet âgé</h3>
+                            <h3><i class="fas fa-cloud-rain" style="margin-right: 0.5rem;" aria-hidden="true"></i>Dépression du sujet âgé</h3>
                             <p><strong>Chez Rasoa :</strong> Deuil récent, plaintes somatiques, retrait social, propos de désespoir.</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li>Évaluation du risque suicidaire (RUD)</li>
@@ -836,7 +859,7 @@
                         </div>
 
                         <div id="result-demence" class="decision-node hidden result-box warning">
-                            <h3><i class="fas fa-brain" style="margin-right: 0.5rem;"></i>Démence débutante probable</h3>
+                            <h3><i class="fas fa-brain" style="margin-right: 0.5rem;" aria-hidden="true"></i>Démence débutante probable</h3>
                             <p>Évolution progressive sur plusieurs mois avec troubles mnésiques au premier plan.</p>
                             <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                                 <li>Bilan cognitif approfondi (neuropsychologue)</li>
@@ -848,14 +871,14 @@
                         </div>
                     </div>
 
-                    <button onclick="resetDecisionTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer</button>
+                    <button onclick="resetDecisionTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer</button>
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(2)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(4)">
-                            Étape suivante : Prise en charge <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Prise en charge <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -864,25 +887,25 @@
             <!-- ÉTAPE 4: PRISE EN CHARGE -->
             <section id="step-4" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-hand-holding-médical" style="color: #14b8a6; margin-right: 0.5rem;"></i>Étape 4 : Prise en charge</h2>
+                    <h2><i class="fas fa-hand-holding-médical" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 4 : Prise en charge</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Apprenez les spécificités de la prise en charge psychiatrique du sujet âgé.</p>
 
-                    <div class="case-tabs">
-                        <div class="case-tab active-teal" data-case="dépression">
-                            <h4>Rasoa</h4>
-                            <p>Traitement dépression</p>
-                        </div>
-                        <div class="case-tab" data-case="delirium">
-                            <h4>Rakoto</h4>
-                            <p>Gestion délirium</p>
-                        </div>
+                    <div class="case-tabs" role="tablist" aria-label="Choix du cas clinique">
+                        <button type="button" class="case-tab active-teal" role="tab" aria-selected="true" data-case="dépression">
+                            <span class="case-tab-title">Rasoa</span>
+                            <span class="case-tab-sub">Traitement dépression</span>
+                        </button>
+                        <button type="button" class="case-tab" role="tab" aria-selected="false" data-case="delirium">
+                            <span class="case-tab-title">Rakoto</span>
+                            <span class="case-tab-sub">Gestion délirium</span>
+                        </button>
                     </div>
 
                     <!-- Dépression Management -->
                     <div id="pec-dépression" class="case-content active">
-                        <h3 style="color: #0f766e; margin-bottom: 1rem;"><i class="fas fa-procedures" style="margin-right: 0.5rem;"></i>Prise en charge de Rasoa</h3>
+                        <h3 style="color: #0f766e; margin-bottom: 1rem;"><i class="fas fa-procedures" style="margin-right: 0.5rem;" aria-hidden="true"></i>Prise en charge de Rasoa</h3>
 
-                        <h4 style="margin-bottom: 1rem; color: var(--color-text-primary);"><i class="fas fa-pills" style="color: #14b8a6; margin-right: 0.5rem;"></i>Traitement médicamenteux</h4>
+                        <h4 style="margin-bottom: 1rem; color: var(--color-text-primary);"><i class="fas fa-pills" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Traitement médicamenteux</h4>
                         <ul class="action-list">
                             <li><strong>ISRS en 1ère intention :</strong> Sertraline, escitalopram. Débuter à demi-dose, augmenter progressivement.</li>
                             <li><strong>Éviter les tricycliques :</strong> Effets anticholinergiques, risque cardiaque.</li>
@@ -891,7 +914,7 @@
                             <li><strong>Anxiolytiques :</strong> Si nécessaire, préférer oxazépam (demi-vie courte), durée limitée.</li>
                         </ul>
 
-                        <h4 style="margin: 1.5rem 0 1rem; color: var(--color-text-primary);"><i class="fas fa-comments" style="color: #14b8a6; margin-right: 0.5rem;"></i>Prise en charge non médicamenteuse</h4>
+                        <h4 style="margin: 1.5rem 0 1rem; color: var(--color-text-primary);"><i class="fas fa-comments" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Prise en charge non médicamenteuse</h4>
                         <ul class="action-list">
                             <li><strong>Psychothérapie :</strong> TCC adaptée, psychothérapie de soutien, réminiscence.</li>
                             <li><strong>Activités sociales :</strong> Encourager la participation aux activités de l'EHPAD.</li>
@@ -901,7 +924,7 @@
                         </ul>
 
                         <div class="alert alert-warning" style="margin-top: 1.5rem;">
-                            <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="alert-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
                             <div class="alert-content">
                                 <h4>Points de vigilance</h4>
                                 <ul style="margin: 0; padding-left: 1.25rem;">
@@ -916,9 +939,9 @@
 
                     <!-- Delirium Management -->
                     <div id="pec-delirium" class="case-content">
-                        <h3 style="color: #ea580c; margin-bottom: 1rem;"><i class="fas fa-procedures" style="margin-right: 0.5rem;"></i>Prise en charge de Rakoto</h3>
+                        <h3 style="color: #ea580c; margin-bottom: 1rem;"><i class="fas fa-procedures" style="margin-right: 0.5rem;" aria-hidden="true"></i>Prise en charge de Rakoto</h3>
 
-                        <h4 style="margin-bottom: 1rem; color: var(--color-text-primary);"><i class="fas fa-search-plus" style="color: #c2410c; margin-right: 0.5rem;"></i>1. Traiter la cause</h4>
+                        <h4 style="margin-bottom: 1rem; color: var(--color-text-primary);"><i class="fas fa-search-plus" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>1. Traiter la cause</h4>
                         <ul class="action-list">
                             <li><strong>Bilan étiologique :</strong> NFS, iono, créat, CRP, BU, glycémie, TSH.</li>
                             <li><strong>Chez Rakoto :</strong> Rechercher infection (pulmonaire, urinaire), globe vésical, fécalome, douleur mal contrôlée.</li>
@@ -926,7 +949,7 @@
                             <li><strong>Corriger les troubles métaboliques :</strong> Hydratation, correction électrolytique.</li>
                         </ul>
 
-                        <h4 style="margin: 1.5rem 0 1rem; color: var(--color-text-primary);"><i class="fas fa-bed" style="color: #c2410c; margin-right: 0.5rem;"></i>2. Mesures non médicamenteuses</h4>
+                        <h4 style="margin: 1.5rem 0 1rem; color: var(--color-text-primary);"><i class="fas fa-bed" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>2. Mesures non médicamenteuses</h4>
                         <ul class="action-list">
                             <li><strong>Réorientation :</strong> Calendrier, horloge visible, photos familiales, objets familiers.</li>
                             <li><strong>Environnement calme :</strong> Lumière douce, réduire le bruit, éviter les changements de chambre.</li>
@@ -936,7 +959,7 @@
                             <li><strong>Présence rassurante :</strong> Famille si possible, personnel stable.</li>
                         </ul>
 
-                        <h4 style="margin: 1.5rem 0 1rem; color: var(--color-text-primary);"><i class="fas fa-pills" style="color: #c2410c; margin-right: 0.5rem;"></i>3. Traitement symptomatique (si nécessaire)</h4>
+                        <h4 style="margin: 1.5rem 0 1rem; color: var(--color-text-primary);"><i class="fas fa-pills" style="color: #c2410c; margin-right: 0.5rem;" aria-hidden="true"></i>3. Traitement symptomatique (si nécessaire)</h4>
                         <ul class="action-list">
                             <li><strong>En dernier recours :</strong> Si agitation mettant en danger le patient ou les soins.</li>
                             <li><strong>Halopéridol :</strong> 0.5-1 mg PO ou IM, dose minimale efficace.</li>
@@ -945,7 +968,7 @@
                         </ul>
 
                         <div class="alert alert-danger" style="margin-top: 1.5rem;">
-                            <div class="alert-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="alert-icon"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></div>
                             <div class="alert-content">
                                 <h4>Contention physique</h4>
                                 <p>À éviter autant que possible ! Augmente la mortalité, l'agitation et prolonge le délirium. Si absolument nécessaire : prescription médicale, durée limitée, réévaluation horaire.</p>
@@ -954,25 +977,25 @@
                     </div>
 
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;"></i>Quiz</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz</h3>
                         <div class="quiz-item">
                             <h4>Dans la prise en charge du délirium, quelle est la PRIORITÉ ?</h4>
                             <div class="quiz-options" data-quiz="pec-q1" data-answer="A">
-                                <div class="quiz-option" data-option="A">A) Rechercher et traiter la cause sous-jacente</div>
-                                <div class="quiz-option" data-option="B">B) Prescrire un neuroleptique pour calmer le patient</div>
-                                <div class="quiz-option" data-option="C">C) Mettre en place une contention</div>
-                                <div class="quiz-option" data-option="D">D) Transférer en psychiatrie</div>
+                                <button type="button" class="quiz-option" data-option="A">A) Rechercher et traiter la cause sous-jacente</button>
+                                <button type="button" class="quiz-option" data-option="B">B) Prescrire un neuroleptique pour calmer le patient</button>
+                                <button type="button" class="quiz-option" data-option="C">C) Mettre en place une contention</button>
+                                <button type="button" class="quiz-option" data-option="D">D) Transférer en psychiatrie</button>
                             </div>
-                            <div class="feedback-box" id="feedback-pec-q1"></div>
+                            <div class="feedback-box" role="status" id="feedback-pec-q1"></div>
                         </div>
                     </div>
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(3)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(5)">
-                            Étape suivante : Synthèse <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Synthèse <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -981,11 +1004,11 @@
             <!-- ÉTAPE 5: SYNTHÈSE -->
             <section id="step-5" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-flag-checkered" style="color: #14b8a6; margin-right: 0.5rem;"></i>Étape 5 : Synthèse</h2>
+                    <h2><i class="fas fa-flag-checkered" style="color: #14b8a6; margin-right: 0.5rem;" aria-hidden="true"></i>Étape 5 : Synthèse</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Récapitulatif des points essentiels en gérontopsychiatrie.</p>
 
                     <div class="key-points">
-                        <h3><i class="fas fa-star" style="margin-right: 0.5rem;"></i>Points clés à retenir</h3>
+                        <h3><i class="fas fa-star" style="margin-right: 0.5rem;" aria-hidden="true"></i>Points clés à retenir</h3>
                         <ul>
                             <li><strong>Dépression masquée :</strong> Chez le sujet âgé, les plaintes somatiques peuvent être au premier plan.</li>
                             <li><strong>Risque suicidaire élevé :</strong> Les > 75 ans ont un taux de suicide élevé, méthodes plus létales.</li>
@@ -997,7 +1020,7 @@
                     </div>
 
                     <div style="margin-top: 2rem;">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: #166534; margin-right: 0.5rem;"></i>Checklist d'auto-évaluation</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: #166534; margin-right: 0.5rem;" aria-hidden="true"></i>Checklist d'auto-évaluation</h3>
                         <div class="checklist-item">
                             <input id="check-1" type="checkbox">
                             <label for="check-1">Je sais reconnaître une dépression masquée chez le sujet âgé</label>
@@ -1032,12 +1055,12 @@
                         </div>
 
                         <div id="checklist-result" style="margin-top: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); display: none;">
-                            <p style="color: #166534; margin: 0;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i><span id="checklist-count">0</span>/8 compétences validées</p>
+                            <p style="color: #166534; margin: 0;"><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i><span id="checklist-count">0</span>/8 compétences validées</p>
                         </div>
                     </div>
 
                     <div class="alert alert-success" style="margin-top: 2rem;">
-                        <div class="alert-icon"><i class="fas fa-medal"></i></div>
+                        <div class="alert-icon"><i class="fas fa-medal" aria-hidden="true"></i></div>
                         <div class="alert-content">
                             <h4>Parcours terminé !</h4>
                             <p>Vous avez complété ce module sur la psychiatrie du sujet âgé. N'hésitez pas à revoir les différentes étapes.</p>
@@ -1046,16 +1069,16 @@
 
                     <div class="nav-buttons-bottom">
                         <button class="btn-secondary" onclick="goToStep(4)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(1)">
-                            <i class="fas fa-redo" style="margin-right: 0.5rem;"></i> Recommencer le parcours
+                            <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i> Recommencer le parcours
                         </button>
                     </div>
                 </div>
             </section>
-        </main>
-    </div>
+        </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -1064,6 +1087,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function() {
     const quizAnswers = {
         'dep-q1': {
@@ -1086,11 +1112,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const stepBtns = document.querySelectorAll('.step-btn');
     const stepContents = document.querySelectorAll('.step-content');
     const progressFill = document.getElementById('progressFill');
+    const progressBar = progressFill ? progressFill.closest('.progress-bar') : null;
 
     window.goToStep = function(stepNum) {
         stepBtns.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.step == stepNum);
+            const isCurrent = btn.dataset.step == stepNum;
+            btn.classList.toggle('active', isCurrent);
+            if (isCurrent) {
+                btn.setAttribute('aria-current', 'step');
+            } else {
+                btn.removeAttribute('aria-current');
+            }
         });
+        let activeHeading = null;
         stepContents.forEach(content => {
             const isActive = content.id === `step-${stepNum}`;
             content.classList.toggle('active', isActive);
@@ -1098,11 +1132,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 content.classList.remove('fade-in');
                 void content.offsetWidth;
                 content.classList.add('fade-in');
+                activeHeading = content.querySelector('h2');
             }
         });
         progressFill.style.width = (stepNum * 20) + '%';
+        if (progressBar) progressBar.setAttribute('aria-valuenow', stepNum);
         updateCaseDisplay();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        if (activeHeading) {
+            activeHeading.setAttribute('tabindex', '-1');
+            activeHeading.focus({ preventScroll: true });
+        }
     };
 
     stepBtns.forEach(btn => {
@@ -1114,9 +1154,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateCaseTabs(caseName) {
         document.querySelectorAll('.case-tab').forEach(t => {
             t.classList.remove('active-teal', 'active-amber');
-            if (t.dataset.case === caseName) {
+            const isCurrent = t.dataset.case === caseName;
+            if (isCurrent) {
                 t.classList.add(caseName === 'dépression' ? 'active-teal' : 'active-amber');
             }
+            t.setAttribute('aria-selected', isCurrent);
         });
     }
 
@@ -1142,6 +1184,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetId = button.dataset.target;
             const content = document.getElementById(targetId);
             const isOpen = button.classList.toggle('open');
+            content.classList.toggle('open', isOpen);
+            button.setAttribute('aria-expanded', isOpen);
             content.style.maxHeight = isOpen ? content.scrollHeight + "px" : null;
         });
     });
@@ -1176,25 +1220,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    window.showDecisionNode = function(nodeId) {
+    function revealDecisionNode(nodeId) {
         document.querySelectorAll('.decision-node').forEach(node => {
             node.classList.add('hidden');
         });
-        document.getElementById(nodeId).classList.remove('hidden');
+        const node = document.getElementById(nodeId);
+        node.classList.remove('hidden');
+        node.setAttribute('tabindex', '-1');
+        node.focus({ preventScroll: true });
+    }
+
+    window.showDecisionNode = function(nodeId) {
+        revealDecisionNode(nodeId);
     };
 
     window.showDecisionResult = function(resultId) {
-        document.querySelectorAll('.decision-node').forEach(node => {
-            node.classList.add('hidden');
-        });
-        document.getElementById(resultId).classList.remove('hidden');
+        revealDecisionNode(resultId);
     };
 
     window.resetDecisionTree = function() {
-        document.querySelectorAll('.decision-node').forEach(node => {
-            node.classList.add('hidden');
-        });
-        document.getElementById('node-start').classList.remove('hidden');
+        revealDecisionNode('node-start');
     };
 
     const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');

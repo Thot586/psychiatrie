@@ -72,14 +72,27 @@
             gap: 1.5rem;
             flex-wrap: wrap;
         }
-        .dual-interpretations .interprétation {
+        .dual-interpretations .interpretation {
             flex: 1;
             min-width: 250px;
+        }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           .info-box h3 et .warning-box h3 de la feuille partagée ne les
+           atteignent plus, on reporte ici leur taille. */
+        .info-box h2,
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        .instructions-title {
+            font-size: var(--font-size-lg);
         }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -87,29 +100,29 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">HADS</span>
         <span class="badge badge-cat-humeur">Humeur</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">Échelle Hospitalière d'Anxiété et de Dépression</h2>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Échelle Hospitalière d'Anxiété et de Dépression</h1>
             <p>Évaluation de l'anxiété et de la dépression - 14 questions</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box">
-            <h3><i class="fas fa-info-circle"></i> À propos de ce questionnaire</h3>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de ce questionnaire</h2>
             <p>La HADS est un outil de dépistage validé scientifiquement, recommandé par la HAS, pour évaluer la présence et la sévérité des symptômes anxieux et dépressifs. Elle comporte <strong>7 items d'anxiété (A)</strong> et <strong>7 items de dépression (D)</strong>, évalués séparément. Choisissez la réponse qui décrit le mieux votre état au cours de la <strong>semaine écoulée</strong>.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Ce questionnaire ne remplace pas une consultation médicale</li>
                 <li>En cas de pensées suicidaires, contactez immédiatement un professionnel de santé</li>
@@ -122,10 +135,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -133,21 +146,21 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;">Lisez chaque série de questions et cochez la réponse qui exprime le mieux ce que vous avez éprouvé au cours de la semaine écoulée :</h3>
+            <h2 class="instructions-title" style="margin-bottom: 1rem;">Lisez chaque série de questions et cochez la réponse qui exprime le mieux ce que vous avez éprouvé au cours de la semaine écoulée :</h2>
 
             <!-- Questions générées par JS -->
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de votre évaluation
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de votre évaluation
             </h2>
 
             <div class="dual-scores">
                 <div class="score-block">
-                    <h3><i class="fas fa-bolt"></i> Anxiété (A)</h3>
+                    <h3><i class="fas fa-bolt" aria-hidden="true"></i> Anxiété (A)</h3>
                     <div class="score-display">
                         <div class="score-circle">
                             <span class="score-value" id="anxietyScore">0</span>
@@ -156,7 +169,7 @@
                     </div>
                 </div>
                 <div class="score-block">
-                    <h3><i class="fas fa-cloud-rain"></i> Dépression (D)</h3>
+                    <h3><i class="fas fa-cloud-rain" aria-hidden="true"></i> Dépression (D)</h3>
                     <div class="score-display">
                         <div class="score-circle">
                             <span class="score-value" id="depressionScore">0</span>
@@ -167,20 +180,20 @@
             </div>
 
             <div class="dual-interpretations">
-                <div id="anxietyInterpretationBox" class="interprétation"></div>
-                <div id="depressionInterpretationBox" class="interprétation"></div>
+                <div id="anxietyInterpretationBox" class="interpretation"></div>
+                <div id="depressionInterpretationBox" class="interpretation"></div>
             </div>
 
             <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les détails
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les détails
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -189,15 +202,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -214,6 +227,12 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+        // Déclaré en var pour rester compatible avec le helper de js/app.js.
+        var scrollBehavior = function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const questions = [
             {
                 text: "Je me sens tendu(e) ou énervé(e)",
@@ -372,15 +391,15 @@
 
                 questionDiv.innerHTML = `
                     <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span class="question-number">${index + 1}</span>
-                        <span class="question-text" style="margin-bottom: 0;">
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
+                        <span class="question-text" id="q${index}-text" style="margin-bottom: 0;">
                             ${question.text}
                             <span class="subscale-badge ${subscaleClass}">${subscaleLabel}</span>
                         </span>
                     </div>
-                    <div class="options-grid">
+                    <div class="options-grid" role="radiogroup" aria-labelledby="q${index}-text">
                         ${question.options.map((opt, optIndex) => `
-                            <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value}, ${optIndex})" id="q${index}_opt${optIndex}">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value}, ${optIndex})" id="q${index}_opt${optIndex}">
                                 <strong>${opt.value}</strong> - ${opt.label}
                             </button>
                         `).join('')}
@@ -399,6 +418,7 @@
             for (let i = 0; i < numOptions; i++) {
                 const btn = document.getElementById(`q${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === optIndex);
+                btn.setAttribute('aria-checked', i === optIndex);
             }
 
             // Marquer la carte comme répondue
@@ -414,7 +434,9 @@
             if (allAnswered) {
                 updateResults();
                 document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                const title = document.getElementById('resultsTitle');
+                title.focus();
+                title.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
             }
         }
 
@@ -466,17 +488,17 @@
             document.getElementById('depressionScore').textContent = scores.dépression;
 
             const anxietyBox = document.getElementById('anxietyInterpretationBox');
-            anxietyBox.className = `interprétation ${anxietyInterp.className}`;
+            anxietyBox.className = `interpretation ${anxietyInterp.className}`;
             anxietyBox.innerHTML = `
-                <h3><i class="fas fa-bolt"></i> Anxiété : ${anxietyInterp.level}</h3>
+                <h3><i class="fas fa-bolt" aria-hidden="true"></i> Anxiété : ${anxietyInterp.level}</h3>
                 <p><strong>Interprétation :</strong> ${anxietyInterp.description}</p>
                 <p><strong>Recommandation :</strong> ${anxietyInterp.action}</p>
             `;
 
             const depressionBox = document.getElementById('depressionInterpretationBox');
-            depressionBox.className = `interprétation ${depressionInterp.className}`;
+            depressionBox.className = `interpretation ${depressionInterp.className}`;
             depressionBox.innerHTML = `
-                <h3><i class="fas fa-cloud-rain"></i> Dépression : ${depressionInterp.level}</h3>
+                <h3><i class="fas fa-cloud-rain" aria-hidden="true"></i> Dépression : ${depressionInterp.level}</h3>
                 <p><strong>Interprétation :</strong> ${depressionInterp.description}</p>
                 <p><strong>Recommandation :</strong> ${depressionInterp.action}</p>
             `;
@@ -506,7 +528,7 @@
             detailsContent.innerHTML = `
                 <h3 style="margin-bottom: 1rem;">Détail des réponses par dimension :</h3>
 
-                <h4 style="color: #ef4444; margin-bottom: 0.75rem;"><i class="fas fa-bolt"></i> Items Anxiété (score : ${scores.anxiety}/21)</h4>
+                <h4 style="color: #ef4444; margin-bottom: 0.75rem;"><i class="fas fa-bolt" aria-hidden="true"></i> Items Anxiété (score : ${scores.anxiety}/21)</h4>
                 ${anxietyItems.map(item => `
                     <div class="info-box" style="margin-bottom: 0.75rem;">
                         <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">Q${item.index}. ${item.text}</h4>
@@ -514,7 +536,7 @@
                     </div>
                 `).join('')}
 
-                <h4 style="color: #3b82f6; margin-top: 1.5rem; margin-bottom: 0.75rem;"><i class="fas fa-cloud-rain"></i> Items Dépression (score : ${scores.dépression}/21)</h4>
+                <h4 style="color: #3b82f6; margin-top: 1.5rem; margin-bottom: 0.75rem;"><i class="fas fa-cloud-rain" aria-hidden="true"></i> Items Dépression (score : ${scores.dépression}/21)</h4>
                 ${depressionItems.map(item => `
                     <div class="info-box" style="margin-bottom: 0.75rem;">
                         <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">Q${item.index}. ${item.text}</h4>
@@ -539,7 +561,7 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
@@ -552,7 +574,7 @@
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -607,7 +629,7 @@
                     anxiety: scores.anxiety,
                     dépression: scores.dépression
                 },
-                interprétation: {
+                interpretation: {
                     anxiety: anxietyInterp.level,
                     dépression: depressionInterp.level
                 }

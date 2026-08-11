@@ -93,10 +93,11 @@
         }
         .accordion-button.open .accordion-arrow { transform: rotate(180deg); }
         .accordion-arrow { transition: transform 0.3s ease; color: var(--color-text-muted); }
+        /* display:none plutot que max-height:0 : un panneau a hauteur nulle reste
+           dans le parcours clavier et lisible par les lecteurs d'ecran. */
         .accordion-content {
-            max-height: 0;
+            display: none;
             overflow: hidden;
-            transition: max-height 0.5s ease-out, padding 0.5s ease;
             background: var(--surface-inset);
             border: 1px solid var(--color-border);
             border-top: none;
@@ -105,8 +106,10 @@
         .accordion-content p { padding: 1rem 1.25rem; margin: 0; color: var(--color-text-muted); }
 
         /* Decision Tree */
-        .decision-node { transition: opacity 0.5s ease, transform 0.5s ease; }
-        .decision-node.hidden { opacity: 0; transform: scale(0.95); pointer-events: none; position: absolute; }
+        /* visibility retire le noeud replie du parcours clavier et de l'arbre
+           d'accessibilite ; le delai la conserve jusqu'a la fin du fondu. */
+        .decision-node { transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0s; }
+        .decision-node.hidden { opacity: 0; transform: scale(0.95); visibility: hidden; pointer-events: none; position: absolute; transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s; }
         .decision-option {
             width: 100%;
             text-align: left;
@@ -223,6 +226,10 @@
         .quiz-item { margin-bottom: 2rem; }
         .quiz-item h4 { color: var(--color-text-primary); margin-bottom: 1rem; }
         .quiz-option {
+            display: block;
+            width: 100%;
+            font: inherit;
+            text-align: left;
             padding: 1rem;
             background: var(--color-bg-card);
             border: 2px solid var(--color-border);
@@ -318,24 +325,26 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Guide Question de Recherche</span>
         <span class="badge badge-cat-recherche">Recherche</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
+            <h1 class="page-title">Guide Question de Recherche</h1>
             <p class="subtitle">Parcours pédagogique en 5 étapes pour maîtriser la formulation de questions de recherche selon les cadres PICO, SPIDER et autres.</p>
         </header>
 
         <!-- Step Navigation -->
         <nav class="step-nav">
-            <button class="step-btn active" data-step="1">
+            <button class="step-btn active" data-step="1" aria-current="step">
                 <span class="step-number">1</span>
                 <span>Fondamentaux</span>
             </button>
@@ -357,15 +366,15 @@
             </button>
         </nav>
 
-        <main>
+        <div class="step-panels">
             <!-- ETAPE 1: Fondamentaux -->
             <section id="step-1" class="step-content active">
                 <div class="glass-card">
-                    <h2><i class="fas fa-lightbulb" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Étape 1 : Comprendre les Fondamentaux</h2>
+                    <h2 id="step-1-title" tabindex="-1"><i class="fas fa-lightbulb" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Étape 1 : Comprendre les Fondamentaux</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Pourquoi une bonne question de recherche est-elle cruciale ? Quelles sont ses qualités essentielles ?</p>
 
                     <div class="guide-card">
-                        <h3><i class="fas fa-star" style="color: #b45309; margin-right: 0.5rem;"></i>L'Importance de la Question de Recherche</h3>
+                        <h3><i class="fas fa-star" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>L'Importance de la Question de Recherche</h3>
                         <p style="line-height: 1.8;">La formulation de la question de recherche est l'étape la plus critique de toute synthèse de la connaissance. Elle est la <strong>clé de voûte</strong> qui détermine la rigueur, la pertinence et la validité de vos travaux. Une question bien posée est un gage de transparence et de fiabilité.</p>
                         <ul style="margin-top: 1rem; padding-left: 1.5rem;">
                             <li>Elle <strong>guide votre méthodologie</strong> : stratégie de recherche, critères d'inclusion</li>
@@ -376,25 +385,25 @@
                     </div>
 
                     <div class="guide-card">
-                        <h3><i class="fas fa-gem" style="color: #a855f7; margin-right: 0.5rem;"></i>Les 3 Qualités d'une Bonne Question</h3>
+                        <h3><i class="fas fa-gem" style="color: #a855f7; margin-right: 0.5rem;" aria-hidden="true"></i>Les 3 Qualités d'une Bonne Question</h3>
                         <div class="feature-grid">
                             <div style="padding: 1rem; background: rgba(34, 197, 94, 0.1); border-radius: var(--radius-md); border: 1px solid rgba(34, 197, 94, 0.3);">
-                                <h4 style="color: #15803d; margin-bottom: 0.5rem;"><i class="fas fa-eye"></i> Clarté</h4>
+                                <h4 style="color: #15803d; margin-bottom: 0.5rem;"><i class="fas fa-eye" aria-hidden="true"></i> Clarté</h4>
                                 <p style="font-size: var(--font-size-sm);">La question doit être sans ambiguïté. Chaque terme doit être défini précisément.</p>
                             </div>
                             <div style="padding: 1rem; background: rgba(14, 165, 233, 0.1); border-radius: var(--radius-md); border: 1px solid rgba(14, 165, 233, 0.3);">
-                                <h4 style="color: #075985; margin-bottom: 0.5rem;"><i class="fas fa-crosshairs"></i> Focalisation</h4>
+                                <h4 style="color: #075985; margin-bottom: 0.5rem;"><i class="fas fa-crosshairs" aria-hidden="true"></i> Focalisation</h4>
                                 <p style="font-size: var(--font-size-sm);">Ni trop large (impossible à traiter), ni trop étroite (pas assez de littérature).</p>
                             </div>
                             <div style="padding: 1rem; background: rgba(251, 191, 36, 0.1); border-radius: var(--radius-md); border: 1px solid rgba(251, 191, 36, 0.3);">
-                                <h4 style="color: #b45309; margin-bottom: 0.5rem;"><i class="fas fa-check-double"></i> Faisabilité</h4>
+                                <h4 style="color: #b45309; margin-bottom: 0.5rem;"><i class="fas fa-check-double" aria-hidden="true"></i> Faisabilité</h4>
                                 <p style="font-size: var(--font-size-sm);">Les ressources et la littérature disponibles doivent permettre d'y répondre.</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="guide-card">
-                        <h3><i class="fas fa-code-branch" style="color: #ec4899; margin-right: 0.5rem;"></i>Quantitatif vs Qualitatif</h3>
+                        <h3><i class="fas fa-code-branch" style="color: #ec4899; margin-right: 0.5rem;" aria-hidden="true"></i>Quantitatif vs Qualitatif</h3>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem;">
                             <div style="padding: 1rem; background: rgba(14, 165, 233, 0.05); border-radius: var(--radius-md); border-left: 4px solid #0ea5e9;">
                                 <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">Approche Quantitative</h4>
@@ -413,7 +422,7 @@
 
                     <div style="text-align: center; margin-top: 2rem;">
                         <button class="btn-primary" onclick="goToStep(2)">
-                            Étape suivante : Choisir son Cadre <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante : Choisir son Cadre <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -422,72 +431,72 @@
             <!-- ETAPE 2: Choisir son Cadre -->
             <section id="step-2" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-compass" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Étape 2 : Choisir son Cadre</h2>
+                    <h2 id="step-2-title" tabindex="-1"><i class="fas fa-compass" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Étape 2 : Choisir son Cadre</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Répondez aux questions suivantes pour identifier le cadre de formulation le plus adapté à votre recherche.</p>
 
                     <div id="decision-tree-container" style="position: relative; min-height: 250px;">
                         <!-- Decision Tree Nodes -->
                         <div id="node-start" class="decision-node" style="padding: 1.5rem; background: #f1f5f9; border: 1px solid var(--color-border); border-radius: var(--radius-lg); width: 100%;">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Quel est l'objectif principal de votre revue ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-question-circle" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Quel est l'objectif principal de votre revue ?</p>
                             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <button onclick="showNode('quant')" class="decision-option"><i class="fas fa-chart-bar" style="margin-right: 0.5rem; color: var(--color-primary);"></i>Évaluer l'efficacité ou l'effet d'une intervention / exposition</button>
-                                <button onclick="showNode('qual')" class="decision-option"><i class="fas fa-comments" style="margin-right: 0.5rem; color: var(--color-primary);"></i>Comprendre une expérience, une perception, un processus ou un contexte</button>
+                                <button onclick="showNode('quant')" class="decision-option"><i class="fas fa-chart-bar" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>Évaluer l'efficacité ou l'effet d'une intervention / exposition</button>
+                                <button onclick="showNode('qual')" class="decision-option"><i class="fas fa-comments" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>Comprendre une expérience, une perception, un processus ou un contexte</button>
                             </div>
                         </div>
 
                         <div id="node-quant" class="decision-node hidden" style="padding: 1.5rem; background: #f1f5f9; border: 1px solid var(--color-border); border-radius: var(--radius-lg); width: 100%;">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-flask" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Quel type d'évaluation quantitative réalisez-vous ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-flask" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Quel type d'évaluation quantitative réalisez-vous ?</p>
                             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <button onclick="showResult('result-pico')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);"></i>Je compare une intervention délibérée (traitement, programme) à une alternative</button>
-                                <button onclick="showResult('result-peco')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);"></i>J'étudie l'effet d'une exposition subie (facteur de risque, environnement)</button>
+                                <button onclick="showResult('result-pico')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>Je compare une intervention délibérée (traitement, programme) à une alternative</button>
+                                <button onclick="showResult('result-peco')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>J'étudie l'effet d'une exposition subie (facteur de risque, environnement)</button>
                             </div>
                         </div>
 
                         <div id="node-qual" class="decision-node hidden" style="padding: 1.5rem; background: #f1f5f9; border: 1px solid var(--color-border); border-radius: var(--radius-lg); width: 100%;">
-                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-user-friends" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Quel est votre focus qualitatif principal ?</p>
+                            <p style="font-weight: 600; font-size: var(--font-size-lg); color: var(--color-text-primary); margin-bottom: 1rem;"><i class="fas fa-user-friends" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Quel est votre focus qualitatif principal ?</p>
                             <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <button onclick="showResult('result-spider')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);"></i>L'expérience vécue par un échantillon et la manière dont elle a été étudiée (méthodologie)</button>
-                                <button onclick="showResult('result-spice')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);"></i>L'évaluation d'un service ou programme en insistant sur le contexte et le point de vue des acteurs</button>
-                                <button onclick="showResult('result-pico-qual')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);"></i>Un phénomène d'intérêt pour une population dans un contexte donné (approche JBI)</button>
+                                <button onclick="showResult('result-spider')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>L'expérience vécue par un échantillon et la manière dont elle a été étudiée (méthodologie)</button>
+                                <button onclick="showResult('result-spice')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>L'évaluation d'un service ou programme en insistant sur le contexte et le point de vue des acteurs</button>
+                                <button onclick="showResult('result-pico-qual')" class="decision-option"><i class="fas fa-chevron-right" style="margin-right: 0.5rem; color: var(--color-primary);" aria-hidden="true"></i>Un phénomène d'intérêt pour une population dans un contexte donné (approche JBI)</button>
                             </div>
                         </div>
 
                         <!-- Results -->
                         <div id="result-pico" class="decision-node hidden result-box">
-                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Le cadre PICO est recommandé</h3>
+                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Le cadre PICO est recommandé</h3>
                             <p>Idéal pour structurer les questions sur l'efficacité des interventions. Pensez aussi à ses variantes <strong>PICOT</strong> (avec Timeframe) ou <strong>PICOS</strong> (avec Study Design).</p>
                             <p style="margin-top: 1rem;"><strong>P</strong>opulation - <strong>I</strong>ntervention - <strong>C</strong>omparison - <strong>O</strong>utcome</p>
                         </div>
                         <div id="result-peco" class="decision-node hidden result-box">
-                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Le cadre PECO est recommandé</h3>
+                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Le cadre PECO est recommandé</h3>
                             <p>Spécifiquement adapté aux questions d'étiologie et de facteurs de risque, où l'on remplace l'Intervention par une <strong>Exposition</strong>.</p>
                             <p style="margin-top: 1rem;"><strong>P</strong>opulation - <strong>E</strong>xposition - <strong>C</strong>omparison - <strong>O</strong>utcome</p>
                         </div>
                         <div id="result-spider" class="decision-node hidden result-box">
-                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Le cadre SPIDER est recommandé</h3>
+                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Le cadre SPIDER est recommandé</h3>
                             <p>Parfait pour synthétiser la recherche qualitative en se concentrant sur l'Échantillon, le Phénomène d'Intérêt, le Devis, l'Évaluation et le Type de Recherche.</p>
                             <p style="margin-top: 1rem;"><strong>S</strong>ample - <strong>P</strong>henomenon of <strong>I</strong>nterest - <strong>D</strong>esign - <strong>E</strong>valuation - <strong>R</strong>esearch Type</p>
                         </div>
                         <div id="result-spice" class="decision-node hidden result-box">
-                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Le cadre SPICE est recommandé</h3>
+                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Le cadre SPICE est recommandé</h3>
                             <p>Utilisez SPICE pour évaluer des services ou des interventions, en mettant l'accent sur le Contexte, la Perspective des acteurs, l'Intervention, la Comparaison et l'Évaluation.</p>
                             <p style="margin-top: 1rem;"><strong>S</strong>etting - <strong>P</strong>erspective - <strong>I</strong>ntervention - <strong>C</strong>omparison - <strong>E</strong>valuation</p>
                         </div>
                         <div id="result-pico-qual" class="decision-node hidden result-box">
-                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>Le cadre PICo (JBI) est recommandé</h3>
+                            <h3><i class="fas fa-check-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Le cadre PICo (JBI) est recommandé</h3>
                             <p>L'approche du Joanna Briggs Institute avec PICo (Population, Phénomène d'Intérêt, Contexte) est excellente pour cadrer les revues qualitatives de manière claire et systématique.</p>
                             <p style="margin-top: 1rem;"><strong>P</strong>opulation - Phenomenon of <strong>I</strong>nterest - <strong>Co</strong>ntext</p>
                         </div>
                     </div>
 
-                    <button onclick="resetTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;"></i>Recommencer</button>
+                    <button onclick="resetTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer</button>
 
                     <div style="display: flex; justify-content: space-between; margin-top: 2rem; flex-wrap: wrap; gap: 1rem;">
                         <button class="btn-secondary" onclick="goToStep(1)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(3)">
-                            Étape suivante <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -496,7 +505,7 @@
             <!-- ETAPE 3: Maîtriser les Composantes -->
             <section id="step-3" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-layer-group" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Étape 3 : Maîtriser les Composantes</h2>
+                    <h2 id="step-3-title" tabindex="-1"><i class="fas fa-layer-group" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Étape 3 : Maîtriser les Composantes</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Explorez en détail les composantes de chaque cadre avec des explications et exemples commentés.</p>
 
                     <div class="framework-tabs">
@@ -506,42 +515,42 @@
 
                     <!-- PICO Content -->
                     <div id="pico-content" class="framework-tab-content active">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Le Cadre PICO</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-chart-bar" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Le Cadre PICO</h3>
                         <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">L'outil de référence pour les revues systématiques évaluant l'efficacité des interventions.</p>
 
                         <!-- PICO Accordion -->
                         <div id="pico-accordion" style="margin-bottom: 2rem;">
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-p">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-p" aria-expanded="false" aria-controls="acc-pico-p">
                                     <span style="color: var(--color-primary-light);">P - Population</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-pico-p" class="accordion-content">
                                     <p>Le groupe de sujets concerné (âge, sexe, pathologie, contexte). <strong>Qui sont les sujets de l'étude ?</strong> Soyez spécifique : "adultes > 65 ans" plutôt que "personnes âgées".</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-i">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-i" aria-expanded="false" aria-controls="acc-pico-i">
                                     <span style="color: var(--color-primary-light);">I - Intervention</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-pico-i" class="accordion-content">
                                     <p>L'action principale évaluée (traitement, programme, thérapie). <strong>Quelle est l'intervention testée ?</strong> Précisez la durée, la fréquence, le dosage si pertinent.</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-c">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-c" aria-expanded="false" aria-controls="acc-pico-c">
                                     <span style="color: var(--color-primary-light);">C - Comparison</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-pico-c" class="accordion-content">
                                     <p>L'alternative à laquelle l'intervention est comparée (placebo, soins standards, autre intervention). <strong>Par rapport à quoi ?</strong> Un comparateur explicite renforce la question.</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-o">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-pico-o" aria-expanded="false" aria-controls="acc-pico-o">
                                     <span style="color: var(--color-primary-light);">O - Outcome</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-pico-o" class="accordion-content">
                                     <p>Le résultat mesurable pour évaluer l'effet (mortalité, qualité de vie, douleur). <strong>Quel est le critère de jugement ?</strong> Spécifiez l'échelle ou l'outil de mesure si possible.</p>
@@ -549,20 +558,20 @@
                             </div>
                         </div>
 
-                        <h4 style="margin: 1.5rem 0 1rem;"><i class="fas fa-lightbulb" style="color: #b45309; margin-right: 0.5rem;"></i>Exemples Commentés (PICO)</h4>
+                        <h4 style="margin: 1.5rem 0 1rem;"><i class="fas fa-lightbulb" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>Exemples Commentés (PICO)</h4>
                         <div class="feature-grid">
                             <div class="example-card">
-                                <h5><i class="fas fa-check-circle" style="margin-right: 0.5rem; color: var(--color-success);"></i>Bien Formulé</h5>
+                                <h5><i class="fas fa-check-circle" style="margin-right: 0.5rem; color: var(--color-success);" aria-hidden="true"></i>Bien Formulé</h5>
                                 <p class="italic">"Chez les adultes (> 65 ans) souffrant d'arthrose du genou modérée (P), une thérapie par exercices aquatiques de 12 semaines (I) comparée à l'absence d'exercice (C) réduit-elle la douleur (EVA) et améliore-t-elle la fonction physique (WOMAC) (O)?"</p>
                                 <p class="analysis">Chaque composant est précis, délimité et mesurable, ce qui rend la revue réalisable et rigoureuse.</p>
                             </div>
                             <div class="example-card">
-                                <h5><i class="fas fa-times-circle" style="margin-right: 0.5rem; color: var(--color-danger);"></i>Trop Vague</h5>
+                                <h5><i class="fas fa-times-circle" style="margin-right: 0.5rem; color: var(--color-danger);" aria-hidden="true"></i>Trop Vague</h5>
                                 <p class="italic">"L'exercice est-il bon pour l'arthrose?"</p>
                                 <p class="analysis">Question impossible à traiter : "L'exercice" et "bon" sont trop larges, la population et la comparaison sont indéfinies.</p>
                             </div>
                             <div class="example-card">
-                                <h5><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem; color: var(--color-warning);"></i>À Améliorer</h5>
+                                <h5><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem; color: var(--color-warning);" aria-hidden="true"></i>À Améliorer</h5>
                                 <p class="italic">"Chez les patients diabétiques, les applis mobiles aident-elles?"</p>
                                 <p class="analysis">Manque de précision. Problèmes: quel type de diabète/appli? Comparé à quoi? Quel critère pour "aider"? À reformuler en spécifiant chaque élément (ex: HbA1c après 6 mois).</p>
                             </div>
@@ -571,51 +580,51 @@
 
                     <!-- SPIDER Content -->
                     <div id="spider-content" class="framework-tab-content">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-comments" style="color: #a855f7; margin-right: 0.5rem;"></i>Le Cadre SPIDER</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-comments" style="color: #a855f7; margin-right: 0.5rem;" aria-hidden="true"></i>Le Cadre SPIDER</h3>
                         <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Une structure plus souple et pertinente pour la recherche qualitative.</p>
 
                         <!-- SPIDER Accordion -->
                         <div id="spider-accordion" style="margin-bottom: 2rem;">
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-s">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-s" aria-expanded="false" aria-controls="acc-spider-s">
                                     <span style="color: #7e22ce;">S - Sample</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-spider-s" class="accordion-content">
                                     <p>L'échantillon de personnes. Privilégié à "Population" car souvent plus petit et non probabiliste en qualitatif. Ex: "infirmières nouvellement diplômées".</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-pi">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-pi" aria-expanded="false" aria-controls="acc-spider-pi">
                                     <span style="color: #7e22ce;">PI - Phenomenon of Interest</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-spider-pi" class="accordion-content">
                                     <p>Le phénomène au cœur de la recherche (expériences, perceptions, processus). Remplace "Intervention". Ex: "transition vers la pratique professionnelle".</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-d">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-d" aria-expanded="false" aria-controls="acc-spider-d">
                                     <span style="color: #7e22ce;">D - Design</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-spider-d" class="accordion-content">
                                     <p>Le devis de recherche utilisé dans les études primaires (entretiens, ethnographie, focus group, phénoménologie).</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-e">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-e" aria-expanded="false" aria-controls="acc-spider-e">
                                     <span style="color: #7e22ce;">E - Évaluation</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-spider-e" class="accordion-content">
                                     <p>Les résultats qualitatifs (attitudes, croyances, points de vue). Remplace "Outcome". Ex: "perceptions sur l'équilibre vie pro/perso".</p>
                                 </div>
                             </div>
                             <div style="margin-bottom: 0.5rem;">
-                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-r">
+                                <button type="button" class="accordion-button" data-accordion-target="acc-spider-r" aria-expanded="false" aria-controls="acc-spider-r">
                                     <span style="color: #7e22ce;">R - Research Type</span>
-                                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                                    <i class="fas fa-chevron-down accordion-arrow" aria-hidden="true"></i>
                                 </button>
                                 <div id="acc-spider-r" class="accordion-content">
                                     <p>Le type de recherche à inclure (qualitative, mixte). Aide à filtrer les études pertinentes.</p>
@@ -623,20 +632,20 @@
                             </div>
                         </div>
 
-                        <h4 style="margin: 1.5rem 0 1rem;"><i class="fas fa-lightbulb" style="color: #b45309; margin-right: 0.5rem;"></i>Exemples Commentés (SPIDER)</h4>
+                        <h4 style="margin: 1.5rem 0 1rem;"><i class="fas fa-lightbulb" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>Exemples Commentés (SPIDER)</h4>
                         <div class="feature-grid">
                             <div class="example-card">
-                                <h5><i class="fas fa-check-circle" style="margin-right: 0.5rem; color: var(--color-success);"></i>Bien Formulé</h5>
+                                <h5><i class="fas fa-check-circle" style="margin-right: 0.5rem; color: var(--color-success);" aria-hidden="true"></i>Bien Formulé</h5>
                                 <p class="italic">"Quelles sont les expériences (E) des infirmières nouvellement diplômées (S) concernant la transition vers la pratique professionnelle (PI), explorées via des études qualitatives (R) utilisant des entretiens (D)?"</p>
                                 <p class="analysis">Clair, structuré et focalisé. Chaque composant guide efficacement la recherche des études pertinentes.</p>
                             </div>
                             <div class="example-card">
-                                <h5><i class="fas fa-times-circle" style="margin-right: 0.5rem; color: var(--color-danger);"></i>Trop Vague</h5>
+                                <h5><i class="fas fa-times-circle" style="margin-right: 0.5rem; color: var(--color-danger);" aria-hidden="true"></i>Trop Vague</h5>
                                 <p class="italic">"Que pensent les gens du changement climatique?"</p>
                                 <p class="analysis">Question inexploitable. "Les gens", "penser" et "changement climatique" sont trop vastes et ambigus. Aucun devis spécifié.</p>
                             </div>
                             <div class="example-card">
-                                <h5><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem; color: var(--color-warning);"></i>À Améliorer</h5>
+                                <h5><i class="fas fa-exclamation-circle" style="margin-right: 0.5rem; color: var(--color-warning);" aria-hidden="true"></i>À Améliorer</h5>
                                 <p class="italic">"Comment les patients vivent-ils avec une maladie chronique?"</p>
                                 <p class="analysis">Bon début mais doit être focalisé. Quelle maladie? Quel aspect de "vivre avec"? Quelles évaluations? À reformuler pour cibler un phénomène précis (ex: stratégies d'adaptation).</p>
                             </div>
@@ -645,10 +654,10 @@
 
                     <div style="display: flex; justify-content: space-between; margin-top: 2rem; flex-wrap: wrap; gap: 1rem;">
                         <button class="btn-secondary" onclick="goToStep(2)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(4)">
-                            Étape suivante <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -657,13 +666,13 @@
             <!-- ETAPE 4: S'exercer -->
             <section id="step-4" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-hammer" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Étape 4 : S'exercer</h2>
+                    <h2 id="step-4-title" tabindex="-1"><i class="fas fa-hammer" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Étape 4 : S'exercer</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Passez de la théorie à la pratique. Utilisez nos constructeurs pour formuler pas à pas vos propres questions.</p>
 
                     <div class="workshop-container">
                         <!-- Atelier PICO -->
                         <div class="workshop-card">
-                            <h3 style="margin-bottom: 0.5rem;"><i class="fas fa-flask" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Atelier PICO : Mentorat Étudiant</h3>
+                            <h3 style="margin-bottom: 0.5rem;"><i class="fas fa-flask" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Atelier PICO : Mentorat Étudiant</h3>
                             <p style="font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: 1.5rem;">Une équipe pédagogique s'interroge sur l'impact des programmes de mentorat par les pairs sur la réussite des étudiants de première année à l'université.</p>
                             <div id="form-pico" style="display: flex; flex-direction: column; gap: 1rem;">
                                 <div>
@@ -688,7 +697,7 @@
                                 <p id="preview-pico" style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-style: italic; min-height: 40px;">...</p>
                             </div>
                             <div style="margin-top: 1rem;">
-                                <button class="btn-secondary solution-button" data-target="solution-pico"><i class="fas fa-lightbulb" style="margin-right: 0.5rem;"></i>Voir la réponse type</button>
+                                <button class="btn-secondary solution-button" data-target="solution-pico"><i class="fas fa-lightbulb" style="margin-right: 0.5rem;" aria-hidden="true"></i>Voir la réponse type</button>
                                 <div id="solution-pico" class="solution-box" style="display: none; margin-top: 0.5rem;">
                                     <p style="font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); margin-bottom: 0.5rem;">Réponse Suggérée :</p>
                                     <p style="font-size: var(--font-size-sm); font-style: italic; color: var(--color-text-muted);">"Chez les étudiants universitaires de première année (P), la participation à un programme de mentorat par les pairs structuré (I) comparée à l'absence de programme de mentorat (C) améliore-t-elle le taux de réussite académique (moyenne générale) et réduit-elle le taux d'abandon (O)?"</p>
@@ -699,7 +708,7 @@
 
                         <!-- Atelier SPIDER -->
                         <div class="workshop-card">
-                            <h3 style="margin-bottom: 0.5rem;"><i class="fas fa-flask" style="color: #a855f7; margin-right: 0.5rem;"></i>Atelier SPIDER : Télétravail</h3>
+                            <h3 style="margin-bottom: 0.5rem;"><i class="fas fa-flask" style="color: #a855f7; margin-right: 0.5rem;" aria-hidden="true"></i>Atelier SPIDER : Télétravail</h3>
                             <p style="font-size: var(--font-size-sm); color: var(--color-text-muted); margin-bottom: 1.5rem;">Une sociologue veut comprendre l'expérience du télétravail à temps plein imposé pendant la pandémie, notamment son impact sur l'équilibre vie pro/perso.</p>
                             <div id="form-spider" style="display: flex; flex-direction: column; gap: 1rem;">
                                 <div>
@@ -728,7 +737,7 @@
                                 <p id="preview-spider" style="font-size: var(--font-size-sm); color: var(--color-text-secondary); font-style: italic; min-height: 40px;">...</p>
                             </div>
                             <div style="margin-top: 1rem;">
-                                <button class="btn-secondary solution-button" data-target="solution-spider"><i class="fas fa-lightbulb" style="margin-right: 0.5rem;"></i>Voir la réponse type</button>
+                                <button class="btn-secondary solution-button" data-target="solution-spider"><i class="fas fa-lightbulb" style="margin-right: 0.5rem;" aria-hidden="true"></i>Voir la réponse type</button>
                                 <div id="solution-spider" class="solution-box" style="display: none; margin-top: 0.5rem;">
                                     <p style="font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); margin-bottom: 0.5rem;">Réponse Suggérée :</p>
                                     <p style="font-size: var(--font-size-sm); font-style: italic; color: var(--color-text-muted);">"Comment les employés de bureau (S) ont-ils perçu l'impact (E) du télétravail à temps plein pendant la pandémie (PI) sur leur équilibre vie pro/perso, selon des études qualitatives (R) utilisant des entretiens (D)?"</p>
@@ -740,7 +749,7 @@
 
                     <!-- Quiz Section -->
                     <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-gamepad" style="color: #10b981; margin-right: 0.5rem;"></i>Quiz : Testez vos Connaissances</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-gamepad" style="color: #10b981; margin-right: 0.5rem;" aria-hidden="true"></i>Quiz : Testez vos Connaissances</h3>
                         <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Évaluez votre compréhension avec ces exercices interactifs.</p>
 
                         <div id="quiz-container">
@@ -749,10 +758,10 @@
                                 <p style="color: var(--color-text-muted); margin-bottom: 0.5rem;">Un chercheur veut synthétiser des études pour déterminer si une nouvelle application de méditation est plus efficace qu'un enregistrement audio de relaxation standard pour réduire l'anxiété auto-déclarée chez les étudiants universitaires pendant les périodes d'examens.</p>
                                 <h4>Quel cadre est le plus approprié pour formuler cette question de recherche ?</h4>
                                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                    <div class="quiz-option" data-quiz-id="q1" data-option="PICO">PICO</div>
-                                    <div class="quiz-option" data-quiz-id="q1" data-option="SPIDER">SPIDER</div>
+                                    <button type="button" class="quiz-option" data-quiz-id="q1" data-option="PICO">PICO</button>
+                                    <button type="button" class="quiz-option" data-quiz-id="q1" data-option="SPIDER">SPIDER</button>
                                 </div>
-                                <div id="feedback-q1" class="feedback-box" style="opacity: 0;"></div>
+                                <div id="feedback-q1" class="feedback-box" role="status" style="opacity: 0;"></div>
                             </div>
 
                             <!-- Quiz 2 -->
@@ -760,10 +769,10 @@
                                 <p style="color: var(--color-text-muted); margin-bottom: 0.5rem;">Une équipe de sociologues souhaite comprendre comment les travailleurs indépendants (freelances) perçoivent et gèrent l'insécurité financière. Ils prévoient de synthétiser des études basées sur des entretiens approfondis.</p>
                                 <h4>Quel cadre est le plus approprié ?</h4>
                                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                    <div class="quiz-option" data-quiz-id="q2" data-option="PICO">PICO</div>
-                                    <div class="quiz-option" data-quiz-id="q2" data-option="SPIDER">SPIDER</div>
+                                    <button type="button" class="quiz-option" data-quiz-id="q2" data-option="PICO">PICO</button>
+                                    <button type="button" class="quiz-option" data-quiz-id="q2" data-option="SPIDER">SPIDER</button>
                                 </div>
-                                <div id="feedback-q2" class="feedback-box" style="opacity: 0;"></div>
+                                <div id="feedback-q2" class="feedback-box" role="status" style="opacity: 0;"></div>
                             </div>
 
                             <!-- Quiz 3 - Drag and Drop -->
@@ -790,17 +799,17 @@
                                         <span style="font-weight: 700; color: var(--color-primary-light);">O:</span> qualité du sommeil mesurée par le PSQI
                                     </div>
                                 </div>
-                                <div id="feedback-q3" class="feedback-box" style="opacity: 0;"></div>
+                                <div id="feedback-q3" class="feedback-box" role="status" style="opacity: 0;"></div>
                             </div>
                         </div>
                     </div>
 
                     <div style="display: flex; justify-content: space-between; margin-top: 2rem; flex-wrap: wrap; gap: 1rem;">
                         <button class="btn-secondary" onclick="goToStep(3)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                         <button class="btn-primary" onclick="goToStep(5)">
-                            Étape suivante <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                            Étape suivante <i class="fas fa-arrow-right" style="margin-left: 0.5rem;" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -809,12 +818,12 @@
             <!-- ETAPE 5: Valider et Affiner -->
             <section id="step-5" class="step-content">
                 <div class="glass-card">
-                    <h2><i class="fas fa-clipboard-check" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Étape 5 : Valider et Affiner</h2>
+                    <h2 id="step-5-title" tabindex="-1"><i class="fas fa-clipboard-check" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Étape 5 : Valider et Affiner</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Utilisez ces outils pour comparer les approches et évaluer la qualité de votre question.</p>
 
                     <!-- Tableau Comparatif -->
                     <div style="margin-bottom: 2rem;">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-columns" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Tableau Comparatif : PICO vs SPIDER</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-columns" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Tableau Comparatif : PICO vs SPIDER</h3>
                         <p style="color: var(--color-text-muted); margin-bottom: 1rem;">Ce tableau synthétise les différences fondamentales entre les deux approches.</p>
                         <div style="overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
                             <table class="comparison-table">
@@ -858,7 +867,7 @@
 
                     <!-- Checklist -->
                     <div style="padding-top: 2rem; border-top: 1px solid var(--color-border);">
-                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: #10b981; margin-right: 0.5rem;"></i>Checklist d'Auto-évaluation</h3>
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-tasks" style="color: #10b981; margin-right: 0.5rem;" aria-hidden="true"></i>Checklist d'Auto-évaluation</h3>
                         <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Votre question est-elle prête ? Utilisez cette checklist en 10 points pour vous en assurer.</p>
                         <div>
                             <div class="checklist-item">
@@ -907,26 +916,26 @@
                     <!-- Call to Action -->
                     <div class="alert alert-success" style="margin-top: 2rem;">
                         <div class="alert-icon">
-                            <i class="fas fa-rocket"></i>
+                            <i class="fas fa-rocket" aria-hidden="true"></i>
                         </div>
                         <div class="alert-content">
                             <h3>Prêt à Tester Votre Question ?</h3>
                             <p>Utilisez notre <strong>Testeur de Question</strong> pour obtenir une analyse automatique de votre question de recherche : détection des composantes, score de qualité et suggestions d'amélioration.</p>
                             <a href="Testeur_Question.html" class="btn-primary" style="display: inline-block; margin-top: 1rem;">
-                                <i class="fas fa-flask" style="margin-right: 0.5rem;"></i>Accéder au Testeur
+                                <i class="fas fa-flask" style="margin-right: 0.5rem;" aria-hidden="true"></i>Accéder au Testeur
                             </a>
                         </div>
                     </div>
 
                     <div style="display: flex; justify-content: flex-start; margin-top: 2rem;">
                         <button class="btn-secondary" onclick="goToStep(4)">
-                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Étape précédente
+                            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
                         </button>
                     </div>
                 </div>
             </section>
-        </main>
-    </div>
+        </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -935,6 +944,9 @@
     </footer>
 
 <script>
+// Defilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function() {
     // Quiz data
     const quizAnswers = {
@@ -948,12 +960,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
     window.goToStep = function(stepNum) {
         stepBtns.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.step == stepNum);
+            const estActif = btn.dataset.step == stepNum;
+            btn.classList.toggle('active', estActif);
+            if (estActif) {
+                btn.setAttribute('aria-current', 'step');
+            } else {
+                btn.removeAttribute('aria-current');
+            }
         });
         stepContents.forEach(content => {
             content.classList.toggle('active', content.id === `step-${stepNum}`);
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        const titre = document.getElementById(`step-${stepNum}-title`);
+        if (titre) titre.focus();
     };
 
     stepBtns.forEach(btn => {
@@ -1000,7 +1020,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const contentId = button.dataset.accordionTarget;
             const content = document.getElementById(contentId);
             const isOpen = button.classList.toggle('open');
-            content.style.maxHeight = isOpen ? content.scrollHeight + "px" : null;
+            button.setAttribute('aria-expanded', isOpen);
+            content.style.display = isOpen ? 'block' : 'none';
             content.style.paddingTop = isOpen ? "1.25rem" : "0";
             content.style.paddingBottom = isOpen ? "1.25rem" : "0";
         });
@@ -1051,11 +1072,13 @@ document.addEventListener('DOMContentLoaded', function() {
             if (selectedOption === quizItem.answer) {
                 feedbackDiv.innerHTML = quizItem.correct;
                 feedbackDiv.className = 'feedback-box success';
+                feedbackDiv.setAttribute('role', 'status');
                 feedbackDiv.style.opacity = '1';
                 option.classList.add('correct');
             } else {
                 feedbackDiv.innerHTML = quizItem.incorrect;
                 feedbackDiv.className = 'feedback-box error';
+                feedbackDiv.setAttribute('role', 'status');
                 feedbackDiv.style.opacity = '1';
                 option.classList.add('incorrect');
                 document.querySelector(`[data-quiz-id="${quizId}"][data-option="${quizItem.answer}"]`).classList.add('correct');
@@ -1099,11 +1122,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     dropZone.classList.remove('incorrect');
                     feedbackDiv.innerHTML = "<strong>Bravo !</strong> Vous avez correctement identifié la Comparison (C) : les somnifères (zopiclone) sont le comparateur contre lequel la TCC est évaluée.";
                     feedbackDiv.className = 'feedback-box success';
+                feedbackDiv.setAttribute('role', 'status');
                 } else {
                     dropZone.classList.add('incorrect');
                     dropZone.classList.remove('correct');
                     feedbackDiv.innerHTML = `<strong>Incorrect.</strong> Vous avez sélectionné ${componentName}, mais la bonne réponse était C (Comparison). La Comparison dans cette question est 'somnifères (zopiclone)'.`;
                     feedbackDiv.className = 'feedback-box error';
+                feedbackDiv.setAttribute('role', 'status');
                 }
                 feedbackDiv.style.opacity = '1';
             }

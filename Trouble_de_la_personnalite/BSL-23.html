@@ -23,6 +23,46 @@
         .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
         .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
         .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
+        /* Echelle de Likert : .likert-container, .likert-option, .likert-value et
+           .likert-label n'etaient definies nulle part. L'etat retenu n'etait donc
+           signale par aucun rendu, et la cible tactile tombait sous 44 px. */
+        .likert-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+        /* Selecteur porte a la specificite de la regle generique
+           button:not(.btn-home):not(.btn-back):not(.btn-print) de styles.css,
+           sans quoi ni la bordure ni la graisse ne s'appliquent. */
+        body.light-questionnaire .likert-container .likert-option {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            flex: 1 1 6rem;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0.5rem 0.6rem;
+            background: var(--neo-bg);
+            border: 1px solid rgba(0, 0, 0, 0.28);
+            border-radius: var(--radius-md);
+            color: var(--color-text-secondary);
+            font: inherit;
+            text-align: center;
+            cursor: pointer;
+        }
+        /* L'etat retenu ne repose pas sur la seule couleur : anneau interieur
+           et graisse s'ajoutent au changement de teinte. */
+        body.light-questionnaire .likert-container .likert-option.selected {
+            box-shadow: inset 0 0 0 2px var(--cat-readable);
+            color: var(--cat-light);
+            font-weight: 700;
+        }
+        .likert-value { font-weight: 700; }
+        .likert-label { font-size: 0.75rem; line-height: 1.2; }
+
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
@@ -30,29 +70,31 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">BSL-23</span>
         <span class="badge badge-cat-perso">Personnalité</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tete -->
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-heartbeat"></i> Questionnaire BSL-23</h1>
+            <h1><i class="fas fa-heartbeat" aria-hidden="true"></i> Questionnaire BSL-23</h1>
             <p class="subtitle">Borderline Symptom List - 23 items</p>
         </header>
 
         <!-- Informations -->
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos de ce questionnaire</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de ce questionnaire</h2>
             <p style="margin: 15px 0; line-height: 1.6;">
                 La BSL-23 (Borderline Symptom List) est un outil d'auto-évaluation validé scientifiquement pour mesurer
                 la sévérité des symptômes du trouble de la personnalité borderline. Elle évalue vos expériences
@@ -67,7 +109,7 @@
 
         <!-- Avertissements -->
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h3>
             <ul>
                 <li>Ce questionnaire ne remplace pas une évaluation clinique complète</li>
                 <li>Le diagnostic de TPB nécessite une évaluation par un professionnel qualifié</li>
@@ -81,10 +123,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -92,14 +134,16 @@
 
         <!-- Questions -->
         <section class="glass-card">
-            <h2 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list"></i> Au cours de la dernière semaine...</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Indiquez dans quelle mesure chaque affirmation s'applique à vous.</p>
+            <h2 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Au cours de la dernière semaine...</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Indiquez dans quelle mesure chaque affirmation s'applique à vous.</p>
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats de votre évaluation</h2>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats de votre évaluation</h2>
 
             <div class="scores-container">
                 <div class="mean-score">
@@ -107,7 +151,7 @@
                     <div class="mean-label">Score moyen (0-4)</div>
                 </div>
                 <div class="mean-score">
-                    <div class="mean-value" id="totalScore" role="status" aria-label="Score total">0</div>
+                    <div class="mean-value" id="totalScore">0</div>
                     <div class="mean-label">Score brut (0-92)</div>
                 </div>
             </div>
@@ -125,23 +169,23 @@
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <div id="criticalAlert" class="danger-box" style="display: none;">
-                <h3><i class="fas fa-exclamation-circle"></i> Alerte - Item critique</h3>
+                <h3><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Alerte - Item critique</h3>
                 <p id="criticalAlertText"></p>
             </div>
 
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul"></i> Voir les détails et recommandations cliniques
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary" onclick="toggleDetails()" id="detailsToggle" aria-expanded="false" aria-controls="detailsContent" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les détails et recommandations cliniques
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="details-content"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -150,10 +194,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -172,6 +216,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         // BSL-23 Items (French version)
         const questions = [
             "J'avais du mal à me concentrer",
@@ -227,23 +276,23 @@
                 if (isCritical) {
                     criticalWarningHTML = `
                         <div class="critical-warning">
-                            <i class="fas fa-exclamation-triangle"></i>
+                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
                             <span>Cet item concerne les pensées d'automutilation. Une réponse élevée nécessite une évaluation clinique du risque.</span>
                         </div>
                     `;
                 }
 
                 questionDiv.innerHTML = `
-                    <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
-                        <span class="question-number">${index + 1}</span>
+                    <div class="question-head">
+                        <span class="question-number" aria-hidden="true">${index + 1}</span>
                         <div style="flex: 1;">
-                            <div class="question-text">${question}</div>
-                            <div class="likert-container">
+                            <div class="question-text" id="q${index}_text">${question}</div>
+                            <div class="likert-container" role="radiogroup" aria-labelledby="q${index}_text">
                                 ${likertOptions.map(opt => `
-                                    <div class="likert-option" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                                    <button type="button" class="likert-option" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                         <span class="likert-value">${opt.value}</span>
                                         <span class="likert-label">${opt.label}</span>
-                                    </div>
+                                    </button>
                                 `).join('')}
                             </div>
                             ${criticalWarningHTML}
@@ -262,6 +311,7 @@
             for (let i = 0; i < 5; i++) {
                 const opt = document.getElementById(`q${questionIndex}_opt${i}`);
                 opt.classList.toggle('selected', i === value);
+                opt.setAttribute('aria-checked', i === value ? 'true' : 'false');
             }
 
             // Mark question as answered
@@ -275,9 +325,16 @@
             const allAnswered = answers.every(a => a !== null);
 
             if (allAnswered) {
+                const results = document.getElementById('results');
+                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
+                const firstReveal = results.style.display === 'none';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (firstReveal) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -327,11 +384,13 @@
 
         function updateResults() {
             const { total, mean } = calculateScores();
-            const interprétation = getInterpretation(mean);
+            const interpretation = getInterpretation(mean);
 
             // Update scores
             document.getElementById('totalScore').textContent = total;
             document.getElementById('meanScore').textContent = mean.toFixed(2);
+            document.getElementById('resultSummary').textContent =
+                `Score brut : ${total} sur 92. Score moyen : ${mean.toFixed(2)} sur 4. Sévérité : ${interpretation.level}.`;
 
             // Update score marker position (mean 0-4 mapped to 0-100%)
             const markerPosition = (mean / 4) * 100;
@@ -339,11 +398,11 @@
 
             // Update interprétation
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3>Sévérité : ${interprétation.level}</h3>
-                <p><strong>Interprétation :</strong> ${interprétation.description}</p>
-                <p><strong>Recommandation :</strong> ${interprétation.action}</p>
+                <h3>Sévérité : ${interpretation.level}</h3>
+                <p><strong>Interprétation :</strong> ${interpretation.description}</p>
+                <p><strong>Recommandation :</strong> ${interpretation.action}</p>
             `;
 
             // Check critical item (item 18 - index 17)
@@ -393,7 +452,7 @@
             // Clinical thresholds
             const thresholdsHTML = `
                 <div class="info-box" style="margin-top: 1.5rem;">
-                    <h4><i class="fas fa-bookmark"></i> Seuils cliniques (score moyen)</h4>
+                    <h4><i class="fas fa-bookmark" aria-hidden="true"></i> Seuils cliniques (score moyen)</h4>
                     <ul style="margin-top: 0.5rem;">
                         <li><strong>0 - 0.3 :</strong> Symptômes absents ou faibles</li>
                         <li><strong>0.3 - 0.7 :</strong> Symptômes légers</li>
@@ -488,16 +547,22 @@
             const isVisible = content.classList.contains('show');
 
             content.classList.toggle('show');
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', String(!isVisible));
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(23).fill(null);
 
-            document.querySelectorAll('.likert-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.likert-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
             document.getElementById('results').style.display = 'none';
+            document.getElementById('resultSummary').textContent = '';
             document.getElementById('detailsContent').classList.remove('show');
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', 'false');
             document.getElementById('exportConsent').checked = false;
             document.getElementById('scoreMarker').style.left = '0%';
         }
@@ -538,7 +603,7 @@
             }
 
             const { total, mean } = calculateScores();
-            const interprétation = getInterpretation(mean);
+            const interpretation = getInterpretation(mean);
 
             const data = {
                 questionnaire: "BSL-23",
@@ -549,7 +614,7 @@
                     raw: total,
                     mean: parseFloat(mean.toFixed(2))
                 },
-                interprétation: interprétation.level,
+                interpretation: interpretation.level,
                 criticalItem: {
                     item: 18,
                     value: answers[CRITICAL_ITEM],

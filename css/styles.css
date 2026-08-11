@@ -191,6 +191,12 @@ button,
 .likert-options label,
 input[type="radio"] + label,
 input[type="checkbox"] + label,
+.accordion-button,
+.step-btn,
+.case-tab,
+.quiz-option,
+.decision-option,
+.tab-btn,
 .filter-btn {
     min-height: 44px;
 }
@@ -201,9 +207,14 @@ input[type="checkbox"] + label,
    ======================================== */
 .skip-link {
     position: absolute;
-    top: -40px;
+    /* -64px et non -40px : la pastille mesure 44 px de haut une fois la cible
+       tactile respectée, elle dépassait donc du haut de page au repos. */
+    top: -64px;
     left: 8px;
     z-index: 10000;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px 16px;
     background: #0c4a6e;
     color: #ffffff;
@@ -212,11 +223,15 @@ input[type="checkbox"] + label,
     text-decoration: none;
     transition: top var(--transition-fast);
 }
+/* Anneau blanc encadré de deux fois le bleu du fond : l'indicateur contraste
+   alors avec le bouton comme avec la page, en thème clair comme en sombre.
+   Un anneau bleu sur ce fond bleu nuit ne donnait que 1,6:1. */
 .skip-link:focus,
 .skip-link:focus-visible {
     top: 8px;
-    outline: 2px solid var(--color-primary-light);
+    outline: 2px solid #ffffff;
     outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0c4a6e;
 }
 
 /* ========================================
@@ -229,7 +244,9 @@ h1, h2, h3, h4, h5, h6 {
     margin: 0 0 1rem 0;
 }
 
-h1 { font-size: var(--font-size-4xl); }
+/* Titre de page fluide : aucune règle mobile n'existait pour h1, un titre long
+   en 2.25rem débordait à 360 px. La borne haute reste le jeton du système. */
+h1 { font-size: clamp(1.5rem, 1.1rem + 2vw, var(--font-size-4xl)); }
 h2 { font-size: var(--font-size-3xl); }
 h3 { font-size: var(--font-size-2xl); }
 h4 { font-size: var(--font-size-xl); }
@@ -657,7 +674,11 @@ a:hover {
    ======================================== */
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
@@ -951,6 +972,12 @@ input:focus-visible {
    Results Section
    ======================================== */
 .results-section {
+    /* Masquée tant que le score n'existe pas. Vérification exhaustive avant
+       ajout : les 7 pages qui ne portent pas style="display:none" en ligne
+       révèlent toutes leur panneau par .show ou .visible (Rehab/BIS, MoCA,
+       PSI(QS), S-QoL, SFS, STORI, Ressources_Formation/Testeur_Question).
+       Aucune autre voie de révélation n'existe dans le dépôt. */
+    display: none;
     background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
@@ -967,7 +994,8 @@ input:focus-visible {
    Le !important est ici volontaire et sûr : il ne lève le masquage que lorsque
    le JavaScript a posé .show, c'est-à-dire lorsque le score existe. */
 .results-section.show,
-.results-section.is-scored {
+.results-section.is-scored,
+.results-section.visible {
     display: block !important;
 }
 
@@ -1006,11 +1034,16 @@ input:focus-visible {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.score-value {
+.score-value,
+.score-number {
     animation: countUp 0.4s ease 0.3s both;
 }
 
-.score-value {
+/* .score-number était employée par 23 pages sans qu'aucune règle de taille
+   n'existe : le score sortait en 16 px non gras au centre d'un cercle de
+   120 px. */
+.score-value,
+.score-number {
     color: var(--color-primary-light);
     font-size: var(--font-size-4xl);
     font-weight: 700;
@@ -1686,26 +1719,26 @@ button:disabled,
    Small mobile (≤480px)
    ======================================== */
 @media (max-width: 480px) {
+    /* Le nombre de colonnes n'est plus fixé ici : la grille de base en
+       auto-fit (bloc A11Y-1) descend d'elle-même à 4 colonnes à cette
+       largeur. Sept colonnes tombaient à 30,6 px de large, sous les 44 px
+       exigés. Seul le calibrage typographique reste utile. */
     .options-scale {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
         gap: 0.35rem;
     }
     .options-scale .option-btn,
     .options-scale .scale-btn {
-        min-width: auto;
+        min-width: 0;
         padding: 0.6rem 0.25rem;
         font-size: 0.85rem;
         min-height: 44px;
     }
 
     .scale-options {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
         gap: 0.35rem;
     }
     .scale-options .option-btn {
-        min-width: auto;
+        min-width: 0;
         padding: 0.5rem 0.25rem;
         font-size: 0.7rem;
         min-height: 44px;
@@ -1731,9 +1764,13 @@ button:disabled,
         gap: 0.375rem;
     }
 
+    /* 40 px passait sous le minimum de 44 px exigé pour une cible tactile,
+       sur mobile précisément. La règle globale min-height ramenait la hauteur
+       à 44 sans corriger la largeur : le bouton rendait un rectangle 40 x 44
+       au lieu d'un carré. On garde la déclaration comme garde-fou. */
     .btn-home {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     .btn-back {
@@ -1755,14 +1792,28 @@ button:disabled,
     }
 }
 
-/* ===== Réduction des mouvements (accessibilité) ===== */
+/* ===== Réduction des mouvements (accessibilité) =====
+   Principe : on ramène les durées et les délais à zéro, on ne supprime JAMAIS
+   l'animation ni la transition. Un `animation: none` laisserait figés à leur
+   état initial les éléments révélés par une animation (opacity 0 de départ),
+   et un `transition: none` casserait les accordéons qui ouvrent par max-height.
+   Avec une durée quasi nulle, l'état final est atteint immédiatement : le
+   contenu apparaît, sans mouvement.
+   Les deux ajouts par rapport à la version précédente sont les délais :
+   .score-value porte `countUp 0.4s ease 0.3s both`, l'élément restait donc à
+   opacity 0 pendant 300 ms ; et le motif `transition: max-height .5s,
+   visibility 0s linear .5s` retardait la réapparition d'un panneau replié.
+   Vérifié : aucun écouteur transitionend ni animationend dans le dépôt, rien
+   ne dépend de la durée. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: -1ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
         scroll-behavior: auto !important;
     }
 }
@@ -1776,6 +1827,261 @@ button:disabled,
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   A11Y-1 : socle partagé accessibilité et responsive
+   --------------------------------------------------------------------------
+   Bloc unique regroupant les règles introduites par la spécification v1.
+   Il est placé après toutes les règles de composant et avant @media print,
+   qui doit rester le dernier bloc du fichier.
+   ========================================================================== */
+
+/* ========================================
+   En-tête de contenu (titre de page)
+   .page-header, .page-title et .page-subtitle étaient employées par 25 pages
+   sans être définies nulle part : elles sont désormais le motif unique.
+   ======================================== */
+.page-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.page-title {
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    max-width: 68ch;
+    margin: 0 auto;
+}
+
+/* Un h1 posé dans la barre de navigation serait une erreur de landmark.
+   La règle .navigation-bar h1 conserve la mise en forme des pages
+   existantes, mais aucune nouvelle page ne doit s'appuyer dessus. */
+
+/* La cible du lien d'évitement est focalisable par programme uniquement.
+   Elle n'est pas un contrôle : on neutralise l'anneau sur cette cible
+   précise, nulle part ailleurs. */
+#main-content:focus {
+    outline: none;
+}
+
+/* ========================================
+   Focus reporté sur le label des radios masqués
+   Les radios de .binary-options, .radio-options et .likert-options sont
+   masqués par opacity: 0 : ils restent focalisables, mais l'anneau se
+   peignait sur un élément invisible. On le reporte sur le label voisin,
+   seul élément réellement visible. Le bleu #0369a1 est celui déjà retenu
+   pour le thème clair, où se trouvent les 63 pages concernées.
+   ======================================== */
+.binary-options input[type="radio"]:focus-visible + label,
+.radio-options input[type="radio"]:focus-visible + label,
+.likert-options input[type="radio"]:focus-visible + label,
+.options-grid input[type="radio"]:focus-visible + label,
+.options-scale input[type="radio"]:focus-visible + label,
+.scale-options input[type="radio"]:focus-visible + label {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+}
+
+/* Même report sur les pages restées en thème sombre, où ce bleu serait trop
+   proche du fond. */
+body:not(.light-questionnaire) .binary-options input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .radio-options input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .likert-options input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .options-grid input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .options-scale input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .scale-options input[type="radio"]:focus-visible + label {
+    outline-color: var(--color-primary);
+}
+
+/* ========================================
+   Utilitaire lecteur d'écran
+   Réservé aux légendes de groupes de réponses et aux résumés de résultat.
+   Interdit sur un h1 : le titre de page doit rester visible.
+   ======================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ========================================
+   Ancrage sous la barre collante
+   .navigation-bar est sticky : environ 77 px, davantage sous 768 px où elle
+   passe en flex-wrap. Aucune déclaration scroll-padding n'existait, le haut
+   des résultats passait sous la barre.
+   ======================================== */
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 8rem; }
+}
+
+/* ========================================
+   Boutons d'option construits sur un label
+   min-height et min-width ne s'appliquent pas à un élément inline non
+   remplacé : chevauchement mesuré entre options sur IES-R et PCL-5.
+   Restreint aux label : les 82 usages sur <button> sont déjà des blocs et
+   passer leur contenu en flex casserait le retour à la ligne des libellés.
+   ======================================== */
+label.option-btn,
+label.answer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+/* ========================================
+   Grille de cotation : règle de base, absente jusqu'ici
+   .scale-options n'était stylée que sous 480 px : entre 481 et 768 px les
+   boutons s'empilaient bord à bord.
+   auto-fit plutôt qu'un nombre fixe de colonnes : ces conteneurs portent
+   7 modalités sur BPRS, PANSS et CAT-Q mais 4 sur LSAS, où un repeat(7, 1fr)
+   laisserait trois pistes vides et des cibles de 1/7 de la largeur.
+   ======================================== */
+.scale-options,
+.options-scale {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: 0.5rem;
+}
+
+/* .option-btn porte min-width: 120px pour son usage en flex ; dans une
+   grille ce minimum déborde la piste. */
+.scale-options > .option-btn,
+.scale-options > .scale-btn,
+.options-scale > .option-btn,
+.options-scale > .scale-btn {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* ========================================
+   Bandeau collant : compensation alignée sur le padding réel du conteneur
+   .container passe à 1rem sous 768 px alors que les pages compensent
+   -1.5rem : 8 px de débordement de chaque côté, mesurés sur 5 fichiers.
+   La surcharge par body est délibérée, les pages déclarent .sticky-header
+   dans leur <style> local, chargé après cette feuille.
+   Restreint à `screen` : la zone imprimable A4 déclenche aussi 768 px, et
+   le conteneur y perd son padding, la marge négative sortirait le bandeau
+   de la zone imprimable.
+   ======================================== */
+@media screen and (max-width: 768px) {
+    body .sticky-header {
+        margin: 0 -1rem;
+        padding: 1rem;
+    }
+}
+
+/* ========================================
+   Tableaux : conteneur de défilement
+   Scopé à `screen` : sur papier un overflow: auto tronquerait un tableau
+   plus large que la zone imprimable au lieu de le laisser se réduire.
+   ======================================== */
+@media screen {
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+    }
+}
+
+/* ========================================
+   Longueur de ligne
+   Les conteneurs élargis en style en ligne (1100 et 1200 px) combinés à des
+   polices de 12 et 14 px produisent des lignes de 119 à 139 caractères.
+   ======================================== */
+.prose,
+.prose p,
+.prose li {
+    max-width: 68ch;
+}
+
+/* ========================================
+   En-tête d'item : numéro et énoncé sur une même ligne
+   Motif cible du balisage des questionnaires.
+   ======================================== */
+.question-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+/* ========================================
+   Alias de classes employées dans le balisage et définies nulle part.
+   Corriger la feuille coûte une ligne, corriger les pages en coûte autant
+   qu'il y a de pages.
+   ======================================== */
+.binary {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.subscale-grid,
+.subs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.scale-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.panel {
+    background: var(--surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.toolbar,
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.section-header {
+    border-left: 4px solid var(--cat-readable, var(--color-primary));
+    padding: 0.5rem 0 0.5rem 0.85rem;
+    margin: 2rem 0 1rem;
+}
+
+.subscale-score {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--cat-readable, var(--color-primary));
+}
+
+.note,
+.license {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-dimmed);
 }
 
 /* ==========================================================================

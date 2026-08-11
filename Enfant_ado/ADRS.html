@@ -26,14 +26,30 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        /* Résumé annoncé aux lecteurs d'écran, en attendant .sr-only dans la feuille partagée. */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           Les règles .info-box h3 / .warning-box h3 des feuilles partagées ne
+           les atteignent plus, on reporte ici taille, marge et couleur. */
+        .info-box h2,
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        body.light-questionnaire .info-box h2 { color: #1d4ed8; }
+        body.light-questionnaire .warning-box h2 { color: #92400e; }
+        .instructions-title { font-size: var(--font-size-2xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <!-- Fixed Progress Bar -->
     <div class="progress-fixed" id="progressFixed">
         <div class="progress-fixed-inner">
-            <span class="progress-fixed-label"><i class="fas fa-tasks"></i> Progression</span>
+            <span class="progress-fixed-label"><i class="fas fa-tasks" aria-hidden="true"></i> Progression</span>
             <div class="progress-fixed-bar">
                 <div class="progress-fixed-fill" id="progressBarFixed" style="width: 0%"></div>
             </div>
@@ -44,34 +60,34 @@
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">ADRS</span>
         <span class="badge badge-cat-enfant">Enfant/Ado</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- Header -->
         <div class="header">
-            <h2>Adolescent Depression Rating Scale</h2>
+            <h1>Adolescent Depression Rating Scale</h1>
             <p>Comment tu te sens vraiment ?</p>
-            <span class="age-badge"><i class="fas fa-user-graduate"></i> 10-20 ans</span>
+            <span class="age-badge"><i class="fas fa-user-graduate" aria-hidden="true"></i> 10-20 ans</span>
         </div>
 
         <!-- Info Card -->
         <div class="glass-card">
             <div class="info-box">
-                <h3><i class="fas fa-info-circle"></i> A propos de ce test</h3>
+                <h2><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce test</h2>
                 <p>
                     10 questions rapides pour évaluer comment tu vas vraiment.
                     <br><br>
-                    <strong><i class="fas fa-clock"></i> Temps :</strong> 2-3 minutes<br>
-                    <strong><i class="fas fa-user"></i> Pour qui :</strong> Les jeunes qui veulent faire le point
+                    <strong><i class="fas fa-clock" aria-hidden="true"></i> Temps :</strong> 2-3 minutes<br>
+                    <strong><i class="fas fa-user" aria-hidden="true"></i> Pour qui :</strong> Les jeunes qui veulent faire le point
                 </p>
             </div>
 
             <div class="warning-box">
-                <h3><i class="fas fa-exclamation-triangle"></i> Important</h3>
+                <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Important</h2>
                 <ul>
                     <li>Ce test aide à comprendre, mais ne remplace pas une consultation</li>
                     <li>Si tu vas mal, parle-en a quelqu'un de confiance</li>
@@ -85,10 +101,10 @@
         <div class="glass-card">
             <div class="control-buttons">
                 <button class="btn btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Reset
+                    <i class="fas fa-redo" aria-hidden="true"></i> Reset
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -96,12 +112,12 @@
 
         <!-- Questions -->
         <div class="glass-card">
-            <h3 style="margin-bottom: 1.5rem; text-align: center;">
+            <h2 class="instructions-title" style="margin-bottom: 1.5rem; text-align: center;">
                 Reponds <span style="color: #14b8a6;">VRAI</span> ou <span style="color: #ef4444;">FAUX</span> pour chaque phrase
-            </h3>
+            </h2>
 
             <div class="progress-container" style="position: sticky; top: 60px; z-index: 50;">
-                <div class="progress-bar">
+                <div class="progress-bar" id="progressBarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Progression du questionnaire">
                     <div class="progress-fill" id="progressBar" style="width: 0%"></div>
                 </div>
                 <p class="progress-text" id="progressText">0/10 questions</p>
@@ -111,27 +127,29 @@
         </div>
 
         <!-- Results -->
-        <div id="results" class="results-section" aria-live="polite" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Tes résultats
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <div id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Tes résultats
             </h2>
 
             <div class="score-display">
                 <div class="score-circle" id="scoreCircle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
                     <span class="score-label">sur 10</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <div class="recommendation-card">
-                <h3><i class="fas fa-hand-holding-heart"></i> Que faire maintenant ?</h3>
+                <h3><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Que faire maintenant ?</h3>
                 <ul id="recommendations"></ul>
             </div>
 
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3><i class="fas fa-save"></i> Sauvegarder mes résultats</h3>
+                <h3><i class="fas fa-save" aria-hidden="true"></i> Sauvegarder mes résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -140,10 +158,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn btn-primary" onclick="exportData()">
-                        <i class="fas fa-download"></i> Telecharger
+                        <i class="fas fa-download" aria-hidden="true"></i> Telecharger
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -157,7 +175,7 @@
                 </p>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -168,6 +186,9 @@
     </footer>
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         const questions = [
             "Je n'ai pas d'énergie pour l'école, pour le travail",
             "J'ai du mal à réfléchir",
@@ -200,20 +221,20 @@
                 if (isCritical) {
                     criticalWarning = `
                         <div class="critical-warning">
-                            <i class="fas fa-heart-broken"></i> <span>Si tu reponds VRAI ici, parle-en vite a quelqu'un ou appelle le 3114</span>
+                            <i class="fas fa-heart-broken" aria-hidden="true"></i> <span>Si tu reponds VRAI ici, parle-en vite a quelqu'un ou appelle le 3114</span>
                         </div>
                     `;
                 }
 
                 questionDiv.innerHTML = `
-                    <span class="question-number">${index + 1}</span>
-                    <div class="question-text">${question}</div>
-                    <div class="answer-buttons">
-                        <button class="answer-btn option-btn true" onclick="selectAnswer(${index}, true)" id="q${index}_true">
-                            <i class="fas fa-check"></i> VRAI
+                    <span class="question-number" aria-hidden="true">${index + 1}</span>
+                    <div class="question-text" id="q${index}_text">${question}</div>
+                    <div class="answer-buttons" role="radiogroup" aria-labelledby="q${index}_text">
+                        <button type="button" class="answer-btn option-btn true" role="radio" aria-checked="false" onclick="selectAnswer(${index}, true)" id="q${index}_true">
+                            <i class="fas fa-check" aria-hidden="true"></i> VRAI
                         </button>
-                        <button class="answer-btn option-btn false" onclick="selectAnswer(${index}, false)" id="q${index}_false">
-                            <i class="fas fa-times"></i> FAUX
+                        <button type="button" class="answer-btn option-btn false" role="radio" aria-checked="false" onclick="selectAnswer(${index}, false)" id="q${index}_false">
+                            <i class="fas fa-times" aria-hidden="true"></i> FAUX
                         </button>
                     </div>
                     ${criticalWarning}
@@ -237,6 +258,8 @@
                 falseBtn.classList.add('selected', 'false');
                 trueBtn.classList.remove('selected', 'true');
             }
+            trueBtn.setAttribute('aria-checked', value === true);
+            falseBtn.setAttribute('aria-checked', value === false);
 
             // Update progress
             updateProgress();
@@ -262,6 +285,7 @@
 
             // Update regular progress bar
             document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBarTrack').setAttribute('aria-valuenow', answered);
             document.getElementById('progressText').textContent = `${answered}/10 questions`;
 
             // Update fixed progress bar
@@ -276,7 +300,9 @@
                 updateResults();
                 document.getElementById('results').classList.add('show');
                 setTimeout(() => {
-                    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                    const titre = document.getElementById('resultsTitle');
+                    titre.focus();
+                    titre.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                 }, 100);
             }
         }
@@ -285,7 +311,22 @@
             return answers.filter(answer => answer === true).length;
         }
 
-        function getInterpretation(score) {
+        function getInterpretation(score, ideesNoires) {
+            // L'item 6 porte sur l'envie de mourir. Un score total bas ne doit jamais
+            // conduire à afficher « Tout va bien » à quelqu'un qui vient d'y répondre
+            // VRAI : le message global contredirait l'alerte 3114 affichée juste en
+            // dessous, sur le même écran.
+            if (ideesNoires && score < 8) return {
+                level: "Il faut en parler maintenant",
+                className: "high",
+                description: "Tu as dit avoir envie de mourir. Même si le reste de tes réponses semble aller, ça compte plus que le total : tu n'as pas à rester seul(e) avec ça.",
+                recommendations: [
+                    "Appelle le 3114 : c'est gratuit, 24h/24, et la personne au bout du fil est là pour ça",
+                    "Parle à un adulte en qui tu as confiance dès aujourd'hui",
+                    "Tu peux aussi appeler le Fil Santé Jeunes : 0 800 235 236 (anonyme et gratuit)",
+                    "Si tu es en danger tout de suite, appelle le 15"
+                ]
+            };
             if (score < 4) return {
                 level: "Tout va bien !",
                 className: "low",
@@ -326,22 +367,25 @@
 
         function updateResults() {
             const score = calculateScore();
-            const interprétation = getInterpretation(score);
+            const interpretation = getInterpretation(score, answers[5] === true);
 
             document.getElementById('totalScore').textContent = score;
 
             const scoreCircle = document.getElementById('scoreCircle');
-            scoreCircle.className = `score-circle ${interprétation.className}`;
+            scoreCircle.className = `score-circle ${interpretation.className}`;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3 style="margin-bottom: 15px; font-size: 1.5rem;">${interprétation.level}</h3>
-                <p style="font-size: 1.1rem; line-height: 1.6;">${interprétation.description}</p>
+                <h3 style="margin-bottom: 15px; font-size: 1.5rem;">${interpretation.level}</h3>
+                <p style="font-size: 1.1rem; line-height: 1.6;">${interpretation.description}</p>
             `;
 
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${score} sur 10. ${interpretation.level}`;
+
             const recommendationsList = document.getElementById('recommendations');
-            recommendationsList.innerHTML = interprétation.recommendations
+            recommendationsList.innerHTML = interpretation.recommendations
                 .map(rec => `<li>${rec}</li>`)
                 .join('');
 
@@ -360,7 +404,7 @@
                     font-size: 1.2em;
                 `;
                 alertBox.innerHTML = `
-                    <i class="fas fa-heart-broken"></i> TU AS DES IDEES NOIRES <i class="fas fa-heart-broken"></i><br>
+                    <i class="fas fa-heart-broken" aria-hidden="true"></i> TU AS DES IDEES NOIRES <i class="fas fa-heart-broken" aria-hidden="true"></i><br>
                     <span style="font-size: 1.5em; display: block; margin: 15px 0;">Appelle le 3114 MAINTENANT</span>
                     C'est gratuit, 24h/7j, et ça peut sauver ta vie
                 `;
@@ -374,17 +418,20 @@
             // Reset UI
             document.querySelectorAll('.answer-btn').forEach(btn => {
                 btn.classList.remove('selected', 'true', 'false');
+                btn.setAttribute('aria-checked', 'false');
             });
 
             document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressBarTrack').setAttribute('aria-valuenow', 0);
             document.getElementById('progressText').textContent = '0/10 questions';
             document.getElementById('progressBarFixed').style.width = '0%';
             document.getElementById('progressTextFixed').textContent = '0/10';
             document.getElementById('progressFixed').classList.remove('show');
             document.getElementById('results').classList.remove('show');
             document.getElementById('exportConsent').checked = false;
+            document.getElementById('resultSummary').textContent = '';
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -422,14 +469,14 @@
             }
 
             const score = calculateScore();
-            const interprétation = getInterpretation(score);
+            const interpretation = getInterpretation(score, answers[5] === true);
 
             const data = {
                 questionnaire: "ADRS",
                 date: new Date().toISOString(),
                 answers: answers,
                 score: score,
-                interprétation: interprétation.level,
+                interpretation: interpretation.level,
                 criticalQuestionAlert: answers[5] === true
             };
 

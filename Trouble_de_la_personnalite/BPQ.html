@@ -30,21 +30,22 @@
 
 </head>
 <body class="light-questionnaire">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
   <nav class="navigation-bar">
     <div class="nav-buttons">
       <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
     </div>
     <span class="nav-title">BPQ</span>
     <span class="badge badge-cat-perso">Personnalité</span>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <div class="header-section">
-      <h2>Questionnaire sur la Personnalité Limite</h2>
+      <h1>Questionnaire sur la Personnalité Limite</h1>
       <p class="subtitle">Poreh et al., 2006</p>
       <div class="toolbar">
-        <label class="btn" for="file-import"><i class="fas fa-file-import"></i> Importer un résultat</label>
+        <label class="btn" for="file-import"><i class="fas fa-file-import" aria-hidden="true"></i> Importer un résultat</label>
         <input type="file" id="file-import" accept=".json" style="display:none"/>
       </div>
     </div>
@@ -64,7 +65,7 @@
         <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary);">Progression</span>
         <span id="progress-text" style="font-size: 0.85rem; font-weight: 700; color: var(--cat-main);">0 / 80</span>
       </div>
-      <div class="progress-bar" style="height: 6px; border-radius: 3px; background: var(--neo-bg); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1), inset -2px -2px 4px rgba(255,255,255,0.7);">
+      <div class="progress-bar" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0" aria-label="Progression du questionnaire" style="height: 6px; border-radius: 3px; background: var(--neo-bg); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1), inset -2px -2px 4px rgba(255,255,255,0.7);">
         <div class="progress-fill" id="progress-fill" style="height: 100%; width: 0%; border-radius: 3px; transition: width 0.3s ease;"></div>
       </div>
     </div>
@@ -73,19 +74,21 @@
       <div id="qwrap"></div>
 
       <div class="actions">
-        <button type="submit" class="btn-primary"><i class="fas fa-calculator"></i> Calculer les résultats</button>
+        <button type="submit" class="btn-primary"><i class="fas fa-calculator" aria-hidden="true"></i> Calculer les résultats</button>
       </div>
-      <p id="valmsg" class="validation">Veuillez répondre à toutes les questions.</p>
+      <p id="valmsg" class="validation" role="status" style="display:none">Veuillez répondre à toutes les questions.</p>
 
-      <div id="results" class="results-section" aria-live="polite" style="display: none;">
+      <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+      <div id="results" class="results-section" style="display: none;">
         <div class="grid">
           <div class="panel">
-            <h3>Résultats de l'évaluation</h3>
+            <h2 id="resultsTitle" tabindex="-1">Résultats de l'évaluation</h2>
             <p id="eval-date-display" style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1rem;"></p>
 
             <div class="score-display">
               <div class="score-number">
-                <div class="score-value" id="totalscore" role="status" aria-label="Score total">0</div>
+                <div class="score-value" id="totalscore">0</div>
                 <div class="score-label">Score total / 80</div>
               </div>
               <div id="probability-badge" style="flex: 1;"></div>
@@ -223,21 +226,21 @@
           </details>
 
           <div class="panel">
-            <h3>Exporter votre résultat</h3>
+            <h2>Exporter votre résultat</h2>
             <p style="font-size: 0.9rem; color: var(--color-text-muted);">Aucun stockage local n'est effectué. Pour exporter, cochez la case de consentement puis cliquez sur "Exporter".</p>
             <label class="consent">
               <input type="checkbox" id="consent"/>
               <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je les conserverai de façon sécurisée.</strong> Aucune donnée n'est transmise à un serveur.</span>
             </label>
             <div class="export-buttons">
-              <button type="button" id="btn-export" class="btn-primary" disabled><i class="fas fa-download"></i> Exporter</button>
-              <button type="button" class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+              <button type="button" id="btn-export" class="btn-primary" disabled><i class="fas fa-download" aria-hidden="true"></i> Exporter</button>
+              <button type="button" class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
             </div>
           </div>
         </div>
       </div>
     </form>
-  </div>
+  </main>
 
   <footer class="footer">
     <p><strong>&copy; Poreh et al., 2006 - Borderline Personality Questionnaire (BPQ)</strong></p>
@@ -249,6 +252,13 @@
   <script src="../js/app.js" defer></script>
 
   <script>
+    // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+    // Déclaration sur window et non en const : js/app.js est chargé en defer
+    // et déclare le même nom, un const global provoquerait une redéclaration.
+    if (typeof scrollBehavior !== 'function') {
+        window.scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    }
+
     // 80 items du BPQ (traduction française - Poreh et al., 2006)
     const questions = [
       "Je fais souvent les choses sans y avoir bien pensé.",
@@ -405,10 +415,10 @@
       div.id = `question-${idx}`;
 
       div.innerHTML = `
-        <div class="question-text">
-          <span class="question-number">${idx}</span>${text}
+        <div class="question-text" id="q${idx}_text">
+          <span class="question-number" aria-hidden="true">${idx}</span>${text}
         </div>
-        <div class="binary-options">
+        <div class="binary-options" role="radiogroup" aria-labelledby="q${idx}_text">
           <div>
             <input type="radio" id="q${idx}_true" name="q${idx}" value="true"/>
             <label for="q${idx}_true">Vrai</label>
@@ -439,6 +449,7 @@
       const pct = (answered / total) * 100;
       progressFill.style.width = `${pct}%`;
       progressText.textContent = `${answered} / ${total}`;
+      document.getElementById('progress-track').setAttribute('aria-valuenow', answered);
     }
 
     // Fonctions d'interprétation
@@ -514,7 +525,7 @@
         valmsg.style.display = 'block';
         results.style.display = 'none';
         const firstMissing = document.getElementById(`question-${missing[0]}`);
-        if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (firstMissing) firstMissing.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
         return false;
       }
       valmsg.style.display = 'none';
@@ -572,8 +583,8 @@
 
       // Interprétation détaillée
       interpLong.innerHTML = `<p>${probInfo.detailedDesc}</p>
-        <p class="threshold-note" style="margin-top: 0.75rem; font-size: 0.85rem; opacity: 0.85;">
-            <i class="fas fa-info-circle"></i> <strong>Note de transparence :</strong> Les paliers de score sont des repères cliniques dérivés de la pratique. Poreh et al. (2006) ne définissent pas de seuils spécifiques — le score total est conçu comme variable continue.
+        <p class="threshold-note" style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--color-text-dimmed);">
+            <i class="fas fa-info-circle" aria-hidden="true"></i> <strong>Note de transparence :</strong> Les paliers de score sont des repères cliniques dérivés de la pratique. Poreh et al. (2006) ne définissent pas de seuils spécifiques — le score total est conçu comme variable continue.
         </p>`;
 
       // Scores par dimension
@@ -598,7 +609,11 @@
 
       // Afficher les résultats
       results.style.display = 'block';
-      results.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('resultSummary').textContent =
+        `Score total : ${total} sur 80. Probabilité ${probInfo.probability}.`;
+      const resultsTitle = document.getElementById('resultsTitle');
+      resultsTitle.focus();
+      resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 
       // Activer le bouton d'export
       document.getElementById('btn-export').disabled = !document.getElementById('consent').checked;

@@ -360,6 +360,30 @@
     .row-2, .row-3, .row-4 { grid-template-columns: 1fr; }
   }
 
+  /* Lien d'evitement. Cette page n'inclut pas css/styles.css : la regle
+     partagee .skip-link est donc recopiee ici, avec les couleurs du theme. */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 8px;
+    z-index: 10000;
+    padding: 8px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: 8px;
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+  #main-content:focus { outline: none; }
+
   /* PRINT
      Ecart assume au partage : cette page n'inclut pas css/styles.css, elle
      embarque son propre theme. Le contrat d'impression du projet (format A4,
@@ -416,6 +440,7 @@
 </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
 <div class="shell">
   <aside class="nav">
@@ -452,7 +477,7 @@
     </div>
   </aside>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="topbar">
       <div>
         <h1>Design System.</h1>

@@ -30,32 +30,34 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">MDQ</span>
         <span class="badge badge-cat-humeur">Humeur</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-balance-scale"></i> Questionnaire MDQ</h1>
+            <h1><i class="fas fa-balance-scale" aria-hidden="true"></i> Questionnaire MDQ</h1>
             <p class="subtitle">Dépistage des Troubles de l'Humeur (Bipolaire)</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le MDQ (Mood Disorder Questionnaire) est un outil de dépistage validé pour reconnaître les symptômes d'un trouble bipolaire (type I et II) sur la vie entière. Il évalue les symptômes maniaques/hypomaniaques, leur simultanéité et l'impact fonctionnel.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Cet auto-questionnaire est un outil de dépistage et <strong>ne constitue pas un diagnostic</strong></li>
                 <li>Il ne remplace pas une évaluation par un professionnel de santé</li>
@@ -66,10 +68,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -77,38 +79,40 @@
 
         <!-- Partie 1 -->
         <section class="glass-card">
-            <h2><i class="fas fa-list-ol"></i> Partie 1 : Périodes d'humeur "élevée"</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Est-ce qu'il y a déjà eu une période au cours de laquelle vous n'étiez pas vraiment vous-même et où...</p>
+            <h2><i class="fas fa-list-ol" aria-hidden="true"></i> Partie 1 : Périodes d'humeur "élevée"</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Est-ce qu'il y a déjà eu une période au cours de laquelle vous n'étiez pas vraiment vous-même et où...</p>
             <div id="part1-questions"></div>
         </section>
 
         <!-- Partie 2 -->
         <section id="part2-card" class="glass-card" style="display: none;">
-            <h2><i class="fas fa-sync-alt"></i> Partie 2 : Simultanéité</h2>
+            <h2><i class="fas fa-sync-alt" aria-hidden="true"></i> Partie 2 : Simultanéité</h2>
             <div id="part2-question"></div>
         </section>
 
         <!-- Partie 3 -->
         <section id="part3-card" class="glass-card" style="display: none;">
-            <h2><i class="fas fa-exclamation-circle"></i> Partie 3 : Impact sur votre vie</h2>
+            <h2><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Partie 3 : Impact sur votre vie</h2>
             <div id="part3-question"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
 
             <div id="criteriaSummary" class="criteria-summary"></div>
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul"></i> Voir les pistes diagnostiques différentielles
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary" onclick="toggleDetails()" id="detailsToggle" aria-expanded="false" aria-controls="detailsContent" style="width: 100%; margin-top: 1rem;">
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les pistes diagnostiques différentielles
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -117,10 +121,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -136,6 +140,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const part1Questions = [
             "...vous vous sentiez tellement bien ou accéléré(e), au point que d'autres personnes pensaient que vous n'étiez pas dans votre état habituel ou que le fait d'être tellement accéléré(e) vous attira des ennuis ?",
             "...vous vous sentiez tellement irritable que vous avez insulté des gens ou que vous avez déclenché des bagarres ou des disputes ?",
@@ -166,11 +175,13 @@
             part1Questions.forEach((q, i) => {
                 containerP1.innerHTML += `
                     <div class="question-card">
-                        <span class="question-number">${i + 1}</span>
-                        <div class="question-text">${q}</div>
-                        <div class="options-binary">
-                            <button class="option-btn" id="q1_${i}_opt1" onclick="selectAnswerPart1(${i}, 1)">Oui</button>
-                            <button class="option-btn" id="q1_${i}_opt0" onclick="selectAnswerPart1(${i}, 0)">Non</button>
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${i + 1}</span>
+                            <div class="question-text" id="q1_${i}_text">${q}</div>
+                        </div>
+                        <div class="options-binary" role="radiogroup" aria-labelledby="q1_${i}_text">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q1_${i}_opt1" onclick="selectAnswerPart1(${i}, 1)">Oui</button>
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q1_${i}_opt0" onclick="selectAnswerPart1(${i}, 0)">Non</button>
                         </div>
                     </div>
                 `;
@@ -178,19 +189,19 @@
 
             document.getElementById('part2-question').innerHTML = `
                 <div class="question-card">
-                    <div class="question-text">${part2Question}</div>
-                    <div class="options-binary">
-                        <button class="option-btn" id="q2_opt1" onclick="selectAnswerPart2(1)">Oui</button>
-                        <button class="option-btn" id="q2_opt0" onclick="selectAnswerPart2(0)">Non</button>
+                    <div class="question-text" id="q2_text">${part2Question}</div>
+                    <div class="options-binary" role="radiogroup" aria-labelledby="q2_text">
+                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q2_opt1" onclick="selectAnswerPart2(1)">Oui</button>
+                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q2_opt0" onclick="selectAnswerPart2(0)">Non</button>
                     </div>
                 </div>`;
 
             document.getElementById('part3-question').innerHTML = `
                 <div class="question-card">
-                    <div class="question-text">${part3Question}</div>
-                    <div class="options-grid">
+                    <div class="question-text" id="q3_text">${part3Question}</div>
+                    <div class="options-grid" role="radiogroup" aria-labelledby="q3_text">
                         ${part3Options.map((opt, i) => `
-                            <button class="option-btn" id="q3_opt${i}" onclick="selectAnswerPart3(${i})">${opt}</button>
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q3_opt${i}" onclick="selectAnswerPart3(${i})">${opt}</button>
                         `).join('')}
                     </div>
                 </div>`;
@@ -198,8 +209,12 @@
 
         function selectAnswerPart1(index, value) {
             answersPart1[index] = value;
-            document.getElementById(`q1_${index}_opt1`).classList.toggle('selected', value === 1);
-            document.getElementById(`q1_${index}_opt0`).classList.toggle('selected', value === 0);
+            const btnYes = document.getElementById(`q1_${index}_opt1`);
+            const btnNo = document.getElementById(`q1_${index}_opt0`);
+            btnYes.classList.toggle('selected', value === 1);
+            btnYes.setAttribute('aria-checked', value === 1 ? 'true' : 'false');
+            btnNo.classList.toggle('selected', value === 0);
+            btnNo.setAttribute('aria-checked', value === 0 ? 'true' : 'false');
 
             if (answersPart1.filter(a => a !== null).length === part1Questions.length) {
                 document.getElementById('part2-card').style.display = 'block';
@@ -209,8 +224,12 @@
 
         function selectAnswerPart2(value) {
             answerPart2 = value;
-            document.getElementById('q2_opt1').classList.toggle('selected', value === 1);
-            document.getElementById('q2_opt0').classList.toggle('selected', value === 0);
+            const p2Yes = document.getElementById('q2_opt1');
+            const p2No = document.getElementById('q2_opt0');
+            p2Yes.classList.toggle('selected', value === 1);
+            p2Yes.setAttribute('aria-checked', value === 1 ? 'true' : 'false');
+            p2No.classList.toggle('selected', value === 0);
+            p2No.setAttribute('aria-checked', value === 0 ? 'true' : 'false');
             document.getElementById('part3-card').style.display = 'block';
             checkCompletion();
         }
@@ -218,16 +237,25 @@
         function selectAnswerPart3(value) {
             answerPart3 = value;
             part3Options.forEach((_, i) => {
-                document.getElementById(`q3_opt${i}`).classList.toggle('selected', i === value);
+                const btn = document.getElementById(`q3_opt${i}`);
+                btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value ? 'true' : 'false');
             });
             checkCompletion();
         }
 
         function checkCompletion() {
             if (answersPart1.every(a => a !== null) && answerPart2 !== null && answerPart3 !== null) {
-                document.getElementById('results').style.display = 'block';
+                const results = document.getElementById('results');
+                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
+                const firstReveal = results.style.display === 'none';
+                results.style.display = 'block';
                 updateResults();
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                if (firstReveal) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -255,14 +283,16 @@
 
             const interpretationBox = document.getElementById('interpretationBox');
             if (isScreeningPositive) {
-                interpretationBox.className = 'interprétation high';
+                interpretationBox.className = 'interpretation high';
                 interpretationBox.innerHTML = `<h3>Dépistage Positif</h3><p>Vos réponses suggèrent la possibilité d'un trouble bipolaire. Ce n'est pas un diagnostic. Consultez un professionnel.</p>`;
                 updateDifferentials(true);
             } else {
-                interpretationBox.className = 'interprétation low';
+                interpretationBox.className = 'interpretation low';
                 interpretationBox.innerHTML = `<h3>Dépistage Négatif</h3><p>Vos réponses ne suggèrent pas un trouble bipolaire. Si vous avez des inquiétudes, parlez-en à un professionnel.</p>`;
                 updateDifferentials(false);
             }
+            document.getElementById('resultSummary').textContent =
+                `Symptomes : ${score} sur 13. Dépistage ${isScreeningPositive ? 'positif' : 'négatif'}.`;
         }
 
         function updateDifferentials(show) {
@@ -286,20 +316,26 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', String(!isVisible));
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answersPart1.fill(null);
             answerPart2 = null;
             answerPart3 = null;
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.getElementById('part2-card').style.display = 'none';
             document.getElementById('part3-card').style.display = 'none';
             document.getElementById('results').style.display = 'none';
+            document.getElementById('resultSummary').textContent = '';
             document.getElementById('detailsContent').style.display = 'none';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', 'false');
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }

@@ -30,29 +30,31 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> Retour
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Retour
             </button>
         </div>
         <span class="nav-title">C-SSRS</span>
         <span class="badge badge-cat-crise">Crise</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-shield-alt"></i> Questionnaire C-SSRS</h1>
+            <h1><i class="fas fa-shield-alt" aria-hidden="true"></i> Questionnaire C-SSRS</h1>
             <p class="subtitle">Échelle Columbia d'évaluation du risque suicidaire</p>
         </header>
 
         <!-- Ressources d'urgence -->
         <section class="glass-card danger-box">
-            <h3><i class="fas fa-ambulance"></i> RESSOURCES D'URGENCE 24H/24</h3>
+            <h3><i class="fas fa-ambulance" aria-hidden="true"></i> RESSOURCES D'URGENCE 24H/24</h3>
             <ul>
                 <li>Ligne nationale de prévention du suicide : <strong class="phone-number">3114</strong> (gratuit)</li>
                 <li>SAMU : <strong class="phone-number">15</strong></li>
@@ -64,7 +66,7 @@
 
         <!-- Informations -->
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p style="margin: 15px 0; line-height: 1.6;">
                 Le C-SSRS est un outil validé scientifiquement pour évaluer le risque suicidaire.
                 Il évalue les idées suicidaires, leur intensité et les comportements suicidaires.
@@ -74,7 +76,7 @@
 
         <!-- Avertissements -->
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire aborde des sujets sensibles</li>
                 <li>Si vous êtes en détresse, contactez immédiatement le 3114</li>
@@ -87,13 +89,13 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-danger" onclick="showEmergencyResources()">
-                    <i class="fas fa-phone-alt"></i> Aide immédiate
+                    <i class="fas fa-phone-alt" aria-hidden="true"></i> Aide immédiate
                 </button>
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -101,7 +103,7 @@
 
         <!-- Sélection période -->
         <section class="glass-card">
-            <h2><i class="fas fa-calendar-alt"></i> Période d'évaluation</h2>
+            <h2><i class="fas fa-calendar-alt" aria-hidden="true"></i> Période d'évaluation</h2>
             <div class="period-selector">
                 <button class="period-btn" onclick="selectPeriod(this, 'lifetime')">Toute la vie</button>
                 <button class="period-btn" onclick="selectPeriod(this, 'past_year')">Dernière année</button>
@@ -112,23 +114,25 @@
 
         <!-- Section 1: Idéation -->
         <section class="glass-card question-section active" id="ideationSection">
-            <h2><i class="fas fa-brain"></i> Section 1 : Idéation suicidaire</h2>
+            <h2><i class="fas fa-brain" aria-hidden="true"></i> Section 1 : Idéation suicidaire</h2>
             <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Répondez selon la période sélectionnée.</p>
             <div id="ideationQuestions"></div>
             <button class="btn-primary next-btn" onclick="proceedToIntensity()" style="display: none;" id="intensityBtn">
-                <i class="fas fa-arrow-right"></i> Continuer vers l'intensité
+                <i class="fas fa-arrow-right" aria-hidden="true"></i> Continuer vers l'intensité
             </button>
         </section>
 
         <!-- Section 2: Intensité -->
         <section class="glass-card question-section" id="intensitySection">
-            <h2><i class="fas fa-chart-bar"></i> Section 2 : Intensité de l'idéation</h2>
+            <h2 id="intensityTitle" tabindex="-1"><i class="fas fa-chart-bar" aria-hidden="true"></i> Section 2 : Intensité de l'idéation</h2>
             <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Évaluez l'intensité de vos idées suicidaires.</p>
 
             <div class="question-card">
-                <span class="question-number">1</span>
-                <div class="question-text">Fréquence des idées suicidaires</div>
-                <select class="form-select" id="frequency">
+                <div class="question-head">
+                    <span class="question-number" aria-hidden="true">1</span>
+                    <div class="question-text" id="q-frequency-text">Fréquence des idées suicidaires</div>
+                </div>
+                <select class="form-select" id="frequency" aria-labelledby="q-frequency-text">
                     <option value="0">Moins d'une fois par semaine</option>
                     <option value="1">Une fois par semaine</option>
                     <option value="2">2-5 fois par semaine</option>
@@ -138,9 +142,11 @@
             </div>
 
             <div class="question-card">
-                <span class="question-number">2</span>
-                <div class="question-text">Durée des idées suicidaires</div>
-                <select class="form-select" id="duration">
+                <div class="question-head">
+                    <span class="question-number" aria-hidden="true">2</span>
+                    <div class="question-text" id="q-duration-text">Durée des idées suicidaires</div>
+                </div>
+                <select class="form-select" id="duration" aria-labelledby="q-duration-text">
                     <option value="0">Fugaces - quelques secondes</option>
                     <option value="1">Moins de 1 heure</option>
                     <option value="2">1-4 heures</option>
@@ -150,9 +156,11 @@
             </div>
 
             <div class="question-card">
-                <span class="question-number">3</span>
-                <div class="question-text">Contrôlabilité</div>
-                <select class="form-select" id="controllability">
+                <div class="question-head">
+                    <span class="question-number" aria-hidden="true">3</span>
+                    <div class="question-text" id="q-controllability-text">Contrôlabilité</div>
+                </div>
+                <select class="form-select" id="controllability" aria-labelledby="q-controllability-text">
                     <option value="0">Peut facilement les contrôler</option>
                     <option value="1">Peut les contrôler avec peu de difficulté</option>
                     <option value="2">Peut les contrôler avec difficulté</option>
@@ -162,9 +170,11 @@
             </div>
 
             <div class="question-card">
-                <span class="question-number">4</span>
-                <div class="question-text">Raisons de ne pas passer à l'acte</div>
-                <select class="form-select" id="deterrents">
+                <div class="question-head">
+                    <span class="question-number" aria-hidden="true">4</span>
+                    <div class="question-text" id="q-deterrents-text">Raisons de ne pas passer à l'acte</div>
+                </div>
+                <select class="form-select" id="deterrents" aria-labelledby="q-deterrents-text">
                     <option value="0">Les raisons de ne pas le faire l'emportent définitivement</option>
                     <option value="1">Les raisons de ne pas le faire l'emportent</option>
                     <option value="2">Incertain</option>
@@ -174,9 +184,11 @@
             </div>
 
             <div class="question-card">
-                <span class="question-number">5</span>
-                <div class="question-text">Niveau de détresse associé</div>
-                <select class="form-select" id="distress">
+                <div class="question-head">
+                    <span class="question-number" aria-hidden="true">5</span>
+                    <div class="question-text" id="q-distress-text">Niveau de détresse associé</div>
+                </div>
+                <select class="form-select" id="distress" aria-labelledby="q-distress-text">
                     <option value="0">Aucune détresse</option>
                     <option value="1">Détresse minime</option>
                     <option value="2">Détresse modérée</option>
@@ -186,34 +198,36 @@
             </div>
 
             <button class="btn-primary next-btn" onclick="proceedToBehavior()">
-                <i class="fas fa-arrow-right"></i> Continuer vers les comportements
+                <i class="fas fa-arrow-right" aria-hidden="true"></i> Continuer vers les comportements
             </button>
         </section>
 
         <!-- Section 3: Comportements -->
         <section class="glass-card question-section" id="behaviorSection">
-            <h2><i class="fas fa-exclamation-circle"></i> Section 3 : Comportements suicidaires</h2>
+            <h2 id="behaviorTitle" tabindex="-1"><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Section 3 : Comportements suicidaires</h2>
             <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Cette section évalue les comportements et actes préparatoires.</p>
             <div id="behaviorQuestions"></div>
             <button class="btn-primary next-btn" onclick="calculateResults()">
-                <i class="fas fa-chart-pie"></i> Voir les résultats
+                <i class="fas fa-chart-pie" aria-hidden="true"></i> Voir les résultats
             </button>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-clipboard-check"></i> Résultats de l'évaluation</h2>
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
-            <div id="riskLevel" class="interprétation"></div>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Résultats de l'évaluation</h2>
+
+            <div id="riskLevel" class="interpretation"></div>
 
             <div class="info-box" style="margin-top: 1.5rem;">
-                <h4><i class="fas fa-tasks"></i> Plan d'action recommandé</h4>
+                <h4><i class="fas fa-tasks" aria-hidden="true"></i> Plan d'action recommandé</h4>
                 <ul id="actionPlan"></ul>
             </div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -222,17 +236,17 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
 
             <!-- Rappel urgence -->
             <div class="danger-box" style="margin-top: 1.5rem;">
-                <h4><i class="fas fa-hands-helping"></i> Rappel des ressources</h4>
+                <h4><i class="fas fa-hands-helping" aria-hidden="true"></i> Rappel des ressources</h4>
                 <ul>
                     <li>Ligne nationale : <strong>3114</strong></li>
                     <li>Un professionnel peut vous aider</li>
@@ -253,6 +267,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         let currentPeriod = 'past_month';
         let ideationAnswers = {};
         let intensityAnswers = {};
@@ -289,11 +308,13 @@
                 }
 
                 questionDiv.innerHTML = `
-                    <span class="question-number ${isHighRisk ? 'high-risk' : ''}">${index + 1}</span>
-                    <div class="question-text">${question.text}</div>
-                    <div class="options-binary">
-                        <button class="option-btn" onclick="answerIdeation('${question.id}', false)">Non</button>
-                        <button class="option-btn yes" onclick="answerIdeation('${question.id}', true)">Oui</button>
+                    <div class="question-head">
+                        <span class="question-number ${isHighRisk ? 'high-risk' : ''}" aria-hidden="true">${index + 1}</span>
+                        <div class="question-text" id="q_${question.id}_text">${question.text}</div>
+                    </div>
+                    <div class="options-binary" role="radiogroup" aria-labelledby="q_${question.id}_text">
+                        <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="answerIdeation('${question.id}', false)">Non</button>
+                        <button type="button" class="option-btn yes" role="radio" aria-checked="false" onclick="answerIdeation('${question.id}', true)">Oui</button>
                     </div>
                 `;
 
@@ -311,14 +332,16 @@
                 questionDiv.id = `question_${question.id}`;
 
                 questionDiv.innerHTML = `
-                    <span class="question-number ${question.critical ? 'high-risk' : ''}">${index + 1}</span>
-                    <div class="question-text">
-                        ${question.text}
-                        ${question.examples ? `<div style="margin-top: 0.5rem; font-size: 0.9em; color: var(--color-text-muted); font-style: italic;">${question.examples}</div>` : ''}
+                    <div class="question-head">
+                        <span class="question-number ${question.critical ? 'high-risk' : ''}" aria-hidden="true">${index + 1}</span>
+                        <div class="question-text" id="q_${question.id}_text">
+                            ${question.text}
+                            ${question.examples ? `<div style="margin-top: 0.5rem; font-size: 0.9em; color: var(--color-text-muted); font-style: italic;">${question.examples}</div>` : ''}
+                        </div>
                     </div>
-                    <div class="options-binary">
-                        <button class="option-btn" onclick="answerBehavior('${question.id}', false)">Non</button>
-                        <button class="option-btn yes" onclick="answerBehavior('${question.id}', true)">Oui</button>
+                    <div class="options-binary" role="radiogroup" aria-labelledby="q_${question.id}_text">
+                        <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="answerBehavior('${question.id}', false)">Non</button>
+                        <button type="button" class="option-btn yes" role="radio" aria-checked="false" onclick="answerBehavior('${question.id}', true)">Oui</button>
                     </div>
                 `;
 
@@ -367,9 +390,15 @@
             const questionDiv = document.getElementById(`question_${questionId}`);
             if (questionDiv) {
                 const buttons = questionDiv.querySelectorAll('.option-btn');
-                buttons.forEach(btn => btn.classList.remove('selected'));
+                buttons.forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.setAttribute('aria-checked', 'false');
+                });
                 const buttonToSelect = value ? buttons[1] : buttons[0];
-                if (buttonToSelect) buttonToSelect.classList.add('selected');
+                if (buttonToSelect) {
+                    buttonToSelect.classList.add('selected');
+                    buttonToSelect.setAttribute('aria-checked', 'true');
+                }
             }
         }
 
@@ -377,7 +406,9 @@
             document.getElementById('ideationSection').classList.remove('active');
             const intensitySection = document.getElementById('intensitySection');
             intensitySection.classList.add('active');
-            intensitySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const intensityTitle = document.getElementById('intensityTitle');
+            intensityTitle.focus();
+            intensityTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function proceedToBehavior() {
@@ -392,8 +423,10 @@
             document.getElementById('intensitySection').classList.remove('active');
             const behaviorSection = document.getElementById('behaviorSection');
             behaviorSection.classList.add('active');
-            behaviorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             initializeBehaviorQuestions();
+            const behaviorTitle = document.getElementById('behaviorTitle');
+            behaviorTitle.focus();
+            behaviorTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function calculateResults() {
@@ -485,14 +518,18 @@
 
             const config = riskConfigs[riskLevel];
 
-            riskLevelDiv.className = `interprétation ${config.className}`;
+            riskLevelDiv.className = `interpretation ${config.className}`;
             riskLevelDiv.innerHTML = `
                 <h3>${config.title}</h3>
                 <p>${config.description}</p>
             `;
 
             actionPlanList.innerHTML = config.actions.map(action => `<li>${action}</li>`).join('');
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('resultSummary').textContent = `${config.title}. ${config.description}`;
+
+            const resultsTitle = document.getElementById('resultsTitle');
+            resultsTitle.focus();
+            resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function showEmergencyResources() {
@@ -504,7 +541,10 @@
             intensityAnswers = {};
             behaviorAnswers = {};
 
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('select').forEach(sel => sel.selectedIndex = 0);
 
             document.getElementById('ideationSection').classList.add('active');
@@ -515,7 +555,8 @@
             document.getElementById('intensityBtn').style.display = 'none';
 
             initializeIdeationQuestions();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('resultSummary').textContent = '';
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {

@@ -155,13 +155,13 @@
         .accordion-header.open .icon {
             transform: rotate(135deg);
         }
+        /* display: none plutôt que max-height: 0 : un panneau replié en
+           max-height garde ses liens dans l'ordre de tabulation. */
         .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.7s ease;
+            display: none;
         }
         .accordion-content.open {
-            max-height: 1500px;
+            display: block;
         }
         .accordion-content > div {
             padding: 1.25rem;
@@ -286,18 +286,20 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Guide Parental sur les Écrans</span>
         <span class="badge badge-success">Enfant/Ado</span>
     </nav>
 
     <div class="container" style="max-width: 1100px;">
+      <main id="main-content" tabindex="-1">
         <header class="header-section">
             <h1>Naviguer dans le Monde des Écrans</h1>
             <p>Un guide parental complet et nuancé pour l'enfant et l'adolescent (0-18 ans), basé sur les connaissances scientifiques actuelles.</p>
@@ -307,14 +309,14 @@
             <a href="Guidance_parentale.html" title="Retour à l'accueil" class="nav-home">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
-            <button data-target="mythes" class="nav-btn active">Idées Reçues</button>
+            <button type="button" data-target="mythes" class="nav-btn active" aria-current="true">Idées Reçues</button>
             <button data-target="inefficaces" class="nav-btn">Stratégies Inefficaces</button>
             <button data-target="guide" class="nav-btn">Guide par Age</button>
             <button data-target="lacunes" class="nav-btn">Angles Morts</button>
             <button data-target="références" class="nav-btn">Références</button>
         </nav>
 
-        <main id="main-content" class="main-content">
+        <div class="main-content">
 
             <section id="mythes" class="content-section active">
                 <h2 class="section-title">Démystifier les Idées Reçues sur les Écrans</h2>
@@ -333,7 +335,7 @@
                 <p class="section-subtitle">Chaque stade de développement présente des enjeux spécifiques qui appellent des stratégies parentales différentes. L'approche évolue du contrôle vers l'accompagnement.</p>
 
                 <nav class="age-tabs" id="age-tabs">
-                    <button data-target="age-0-3" class="age-tab active">0-3 ans</button>
+                    <button type="button" data-target="age-0-3" class="age-tab active" aria-current="true">0-3 ans</button>
                     <button data-target="age-3-6" class="age-tab">3-6 ans</button>
                     <button data-target="age-7-12" class="age-tab">7-12 ans</button>
                     <button data-target="age-13-18" class="age-tab">13-18 ans</button>
@@ -368,7 +370,8 @@
                 <p class="section-subtitle">Ce guide s'appuie sur une revue de la littérature scientifique. Voici les principales sources citées.</p>
                 <div class="références-list" id="références-container"></div>
             </section>
-        </main>
+        </div>
+      </main>
     </div>
 
     <footer class="footer">
@@ -392,6 +395,9 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 document.addEventListener('DOMContentLoaded', function () {
     const navItems = document.querySelectorAll('.nav-btn');
     const contentSections = document.querySelectorAll('.content-section');
@@ -401,12 +407,25 @@ document.addEventListener('DOMContentLoaded', function () {
     navItems.forEach(item => {
         item.addEventListener('click', () => {
             const targetId = item.dataset.target;
-            navItems.forEach(nav => nav.classList.remove('active'));
-            item.classList.add('active');
-            contentSections.forEach(section => {
-                section.classList.toggle('active', section.id === targetId);
+            navItems.forEach(nav => {
+                nav.classList.remove('active');
+                nav.removeAttribute('aria-current');
             });
-            mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            item.classList.add('active');
+            item.setAttribute('aria-current', 'true');
+            let heading = null;
+            contentSections.forEach(section => {
+                const isActive = section.id === targetId;
+                section.classList.toggle('active', isActive);
+                if (isActive) heading = section.querySelector('.section-title');
+            });
+            // Le focus suit la section affichée : un défilement seul laisserait
+            // le lecteur d'écran sur le bouton de navigation.
+            if (heading) {
+                heading.setAttribute('tabindex', '-1');
+                heading.focus();
+            }
+            mainContent.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         });
     });
 
@@ -420,10 +439,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const content = header.nextElementSibling;
             const wasOpen = content.classList.contains('open');
             container.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
-            container.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+            container.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('open');
+                h.setAttribute('aria-expanded', 'false');
+            });
             if (!wasOpen) {
                 content.classList.add('open');
                 header.classList.add('open');
+                header.setAttribute('aria-expanded', 'true');
             }
         });
     }
@@ -435,8 +458,12 @@ document.addEventListener('DOMContentLoaded', function () {
         ageTabsContainer.addEventListener('click', (e) => {
             if (e.target.matches('.age-tab')) {
                 const targetId = e.target.dataset.target;
-                ageTabsContainer.querySelectorAll('.age-tab').forEach(tab => tab.classList.remove('active'));
+                ageTabsContainer.querySelectorAll('.age-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                    tab.setAttribute('aria-current', 'false');
+                });
                 e.target.classList.add('active');
+                e.target.setAttribute('aria-current', 'true');
                 ageContentContainer.querySelectorAll('.age-content').forEach(content => {
                     content.classList.toggle('active', content.id === targetId);
                 });
@@ -502,13 +529,13 @@ document.addEventListener('DOMContentLoaded', function () {
     function populateAccordion(containerId, data) {
         const container = document.getElementById(containerId);
         if (container) {
-            container.innerHTML = data.map(item => `
+            container.innerHTML = data.map((item, index) => `
                 <div class="accordion-item">
-                    <button class="accordion-header">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="${containerId}-panel-${index}">
                         <span>${item.title}</span>
-                        <span class="icon">+</span>
+                        <span class="icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="accordion-content">
+                    <div class="accordion-content" id="${containerId}-panel-${index}">
                         <div>${item.content}</div>
                     </div>
                 </div>

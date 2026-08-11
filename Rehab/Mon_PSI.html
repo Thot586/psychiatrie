@@ -26,44 +26,87 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* La boite de dialogue s'appuyait sur une classe .modal definie nulle
+           part : le panneau restait affiche en bas de page et closeModal()
+           n'avait aucun effet. .modal-content est, lui, deja style. */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            overflow-y: auto;
+        }
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        /* Selecteur d'humeur : boutons remis a plat, et etat retenu rendu
+           visible autrement que par la seule classe (aucune regle n'existait). */
+        .mood-option {
+            background: none;
+            border: 0;
+            font: inherit;
+            font-size: 1.75rem;
+            line-height: 1;
+            min-width: 44px;
+            min-height: 44px;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+        }
+        .mood-option.selected {
+            background: rgba(var(--cat-rgb), 0.18);
+            box-shadow: inset 0 0 0 2px var(--cat-readable);
+        }
+
+        .domain-item {
+            cursor: pointer;
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <div class="container app-container">
         <!-- Navigation Bar -->
         <nav class="navigation-bar">
             <div class="nav-buttons">
                 <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-                <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+                <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
             </div>
             <span class="nav-title">Mon PSI</span>
             <span class="badge badge-cat-rehab">Rehab</span>
         </nav>
 
+        <main id="main-content" tabindex="-1">
         <!-- Header -->
         <div class="app-header">
             <div class="user-info">
-                <div class="avatar"><i class="fas fa-user"></i></div>
+                <div class="avatar"><i class="fas fa-user" aria-hidden="true"></i></div>
                 <div class="welcome-text">
                     <h1 id="userName">Mon PSI</h1>
                     <p id="lastUpdate">Commencez par importer votre plan</p>
                 </div>
             </div>
             <div class="streak-badge">
-                <i class="fas fa-fire"></i> <span id="streakCount">0</span> jours de suivi
+                <i class="fas fa-fire" aria-hidden="true"></i> <span id="streakCount">0</span> jours de suivi
             </div>
         </div>
 
         <!-- Import Section (shown initially) -->
         <div id="importSection" class="dashboard-card">
             <div class="empty-state">
-                <div class="empty-state-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="empty-state-icon"><i class="fas fa-clipboard-list" aria-hidden="true"></i></div>
                 <h2>Bienvenue dans votre espace personnel</h2>
                 <p>Importez votre Plan de Suivi Individualisé pour commencer</p>
                 <div class="action-buttons" style="justify-content: center; margin-top: 30px;">
                     <button class="btn btn-primary" onclick="importPSI()">
-                        <i class="fas fa-file-import"></i> Importer mon PSI
+                        <i class="fas fa-file-import" aria-hidden="true"></i> Importer mon PSI
                     </button>
                 </div>
                 <input type="file" id="fileInput" accept=".json" onchange="loadPSI(event)">
@@ -78,7 +121,7 @@
                     <!-- Progress Overview -->
                     <div class="dashboard-card">
                         <div class="card-header">
-                            <h2 class="card-title"><i class="fas fa-chart-pie"></i> Vue d'ensemble</h2>
+                            <h2 class="card-title"><i class="fas fa-chart-pie" aria-hidden="true"></i> Vue d'ensemble</h2>
                             <button class="btn btn-secondary" onclick="showAllDomains()">
                                 Voir tout
                             </button>
@@ -107,17 +150,17 @@
                     <!-- Journal Section -->
                     <div class="journal-section" style="margin-top: 20px;">
                         <div class="card-header">
-                            <h2 class="card-title"><i class="fas fa-book"></i> Mon Journal</h2>
+                            <h2 class="card-title"><i class="fas fa-book" aria-hidden="true"></i> Mon Journal</h2>
                         </div>
                         <div id="journalEntries"></div>
                         <div class="add-note-area">
                             <textarea id="newNote" class="note-input" placeholder="Comment vous sentez-vous aujourd'hui ? Notez vos progrès, vos pensées..."></textarea>
                             <div class="action-buttons">
                                 <button class="btn btn-primary" onclick="addJournalEntry()">
-                                    <i class="fas fa-pen"></i> Ajouter une note
+                                    <i class="fas fa-pen" aria-hidden="true"></i> Ajouter une note
                                 </button>
                                 <button class="btn btn-secondary" onclick="addVoiceNote()">
-                                    <i class="fas fa-microphone"></i> Note vocale
+                                    <i class="fas fa-microphone" aria-hidden="true"></i> Note vocale
                                 </button>
                             </div>
                         </div>
@@ -128,35 +171,35 @@
                 <div class="sidebar">
                     <!-- Mood Tracker -->
                     <div class="mood-tracker">
-                        <h3 class="card-title"><i class="fas fa-comment-dots"></i> Mon humeur aujourd'hui</h3>
-                        <div class="mood-selector">
-                            <span class="mood-option" data-mood="1" onclick="selectMood(1)">😔</span>
-                            <span class="mood-option" data-mood="2" onclick="selectMood(2)">😐</span>
-                            <span class="mood-option" data-mood="3" onclick="selectMood(3)">🙂</span>
-                            <span class="mood-option" data-mood="4" onclick="selectMood(4)">😊</span>
-                            <span class="mood-option" data-mood="5" onclick="selectMood(5)">😄</span>
+                        <h3 class="card-title" id="moodTitle"><i class="fas fa-comment-dots" aria-hidden="true"></i> Mon humeur aujourd'hui</h3>
+                        <div class="mood-selector" role="radiogroup" aria-labelledby="moodTitle">
+                            <button type="button" class="mood-option" role="radio" aria-checked="false" aria-label="Humeur 1 sur 5" data-mood="1" onclick="selectMood(1)">😔</button>
+                            <button type="button" class="mood-option" role="radio" aria-checked="false" aria-label="Humeur 2 sur 5" data-mood="2" onclick="selectMood(2)">😐</button>
+                            <button type="button" class="mood-option" role="radio" aria-checked="false" aria-label="Humeur 3 sur 5" data-mood="3" onclick="selectMood(3)">🙂</button>
+                            <button type="button" class="mood-option" role="radio" aria-checked="false" aria-label="Humeur 4 sur 5" data-mood="4" onclick="selectMood(4)">😊</button>
+                            <button type="button" class="mood-option" role="radio" aria-checked="false" aria-label="Humeur 5 sur 5" data-mood="5" onclick="selectMood(5)">😄</button>
                         </div>
                         <canvas id="moodChart" width="300" height="150" style="margin-top: 15px;"></canvas>
                     </div>
 
                     <!-- Timeline Widget -->
                     <div class="timeline-widget">
-                        <h3 class="card-title"><i class="fas fa-clock"></i> Prochaines echeances</h3>
+                        <h3 class="card-title"><i class="fas fa-clock" aria-hidden="true"></i> Prochaines echeances</h3>
                         <div id="upcomingDeadlines"></div>
                     </div>
 
                     <!-- Quick Actions -->
                     <div class="dashboard-card">
-                        <h3 class="card-title"><i class="fas fa-bolt"></i> Actions rapides</h3>
+                        <h3 class="card-title"><i class="fas fa-bolt" aria-hidden="true"></i> Actions rapides</h3>
                         <div class="action-buttons" style="flex-direction: column;">
                             <button class="btn btn-success" onclick="showCheckIn()">
-                                <i class="fas fa-check-circle"></i> Check-in quotidien
+                                <i class="fas fa-check-circle" aria-hidden="true"></i> Check-in quotidien
                             </button>
                             <button class="btn btn-secondary" onclick="exportProgress()">
-                                <i class="fas fa-chart-bar"></i> Exporter mon suivi
+                                <i class="fas fa-chart-bar" aria-hidden="true"></i> Exporter mon suivi
                             </button>
                             <button class="btn btn-secondary" onclick="showHelp()">
-                                <i class="fas fa-lightbulb"></i> Conseils & Aide
+                                <i class="fas fa-lightbulb" aria-hidden="true"></i> Conseils & Aide
                             </button>
                         </div>
                     </div>
@@ -165,15 +208,16 @@
         </div>
 
         <!-- Domain Détail Modal -->
-        <div id="domainModal" class="modal">
+        <div id="domainModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2 id="modalTitle">Details du domaine</h2>
-                    <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+                    <h2 id="modalTitle" tabindex="-1">Details du domaine</h2>
+                    <button class="close-btn" onclick="closeModal()" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
                 </div>
                 <div id="modalBody"></div>
             </div>
         </div>
+        </main>
 
         <footer class="footer">
             <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
@@ -182,11 +226,15 @@
     </div>
 
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
         let psiData = null;
         let journalEntries = [];
         let moodHistory = [];
         let streakDays = 0;
         let domainProgress = {};
+        let lastFocusBeforeModal = null;
 
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
@@ -461,7 +509,17 @@
 
                 const domainItem = document.createElement('div');
                 domainItem.className = `domain-item ${progressPercent === 100 ? 'completed' : ''} ${domain.parsedDeadlines && domain.parsedDeadlines.length > 0 ? 'active' : ''}`;
+                // role/tabindex plutot qu'un <button> : la carte contient du
+                // contenu de flux, interdit dans un bouton.
+                domainItem.setAttribute('role', 'button');
+                domainItem.setAttribute('tabindex', '0');
                 domainItem.onclick = () => showDomainDetails(domain);
+                domainItem.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showDomainDetails(domain);
+                    }
+                });
 
                 domainItem.innerHTML = `
                     <div class="domain-header">
@@ -472,11 +530,11 @@
                                     ${formatDeadline(domain.parsedDeadlines[0].date)}
                                 </span>` : ''}
                             <span class="status-icon" style="background: ${progressPercent === 100 ? '#27ae60' : progressPercent > 0 ? '#f39c12' : 'var(--color-border)'}; color: white;">
-                                ${progressPercent === 100 ? '<i class="fas fa-check"></i>' : progressPercent > 0 ? progressPercent + '%' : ''}
+                                ${progressPercent === 100 ? '<i class="fas fa-check" aria-hidden="true"></i>' : progressPercent > 0 ? progressPercent + '%' : ''}
                             </span>
                         </div>
                     </div>
-                    <div class="progress-bar">
+                    <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPercent}" aria-label="Progression du domaine ${domain.title}">
                         <div class="progress-fill" style="width: ${progressPercent}%"></div>
                     </div>
                 `;
@@ -566,22 +624,22 @@
 
             let content = `
                 <div style="margin-bottom: 20px;">
-                    <h4><i class="fas fa-map-marker-alt"></i> Situation actuelle</h4>
+                    <h4><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Situation actuelle</h4>
                     <p>${domain.situation_actuelle || 'Non renseigne'}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4><i class="fas fa-bullseye"></i> Objectifs</h4>
+                    <h4><i class="fas fa-bullseye" aria-hidden="true"></i> Objectifs</h4>
                     <p style="background: rgba(6, 182, 212, 0.1) !important;">${domain.situation_souhaitee || 'Non renseigne'}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4><i class="fas fa-tools"></i> Moyens proposes</h4>
+                    <h4><i class="fas fa-tools" aria-hidden="true"></i> Moyens proposes</h4>
                     <p style="background: rgba(253, 203, 110, 0.15) !important;">${domain.moyens || 'Non renseigne'}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4><i class="fas fa-tasks"></i> Taches a accomplir</h4>
+                    <h4><i class="fas fa-tasks" aria-hidden="true"></i> Taches a accomplir</h4>
                     <ul class="task-list">
             `;
 
@@ -590,10 +648,12 @@
                     const isCompleted = progress.completed.includes(task.id);
                     content += `
                         <li class="task-item">
-                            <input type="checkbox" class="task-checkbox"
-                                ${isCompleted ? 'checked' : ''}
-                                onchange="toggleTask('${domain.id}', '${task.id}', this.checked)">
-                            <span style="${isCompleted ? 'text-decoration: line-through; color: var(--color-text-muted);' : ''}">${task.text}</span>
+                            <label>
+                                <input type="checkbox" class="task-checkbox"
+                                    ${isCompleted ? 'checked' : ''}
+                                    onchange="toggleTask('${domain.id}', '${task.id}', this.checked)">
+                                <span style="${isCompleted ? 'text-decoration: line-through; color: var(--color-text-muted);' : ''}">${task.text}</span>
+                            </label>
                         </li>
                     `;
                 });
@@ -607,7 +667,7 @@
 
                 <div class="action-buttons">
                     <button class="btn btn-primary" onclick="addTask('${domain.id}')">
-                        <i class="fas fa-plus"></i> Ajouter une tache
+                        <i class="fas fa-plus" aria-hidden="true"></i> Ajouter une tache
                     </button>
                     <button class="btn btn-secondary" onclick="closeModal()">
                         Fermer
@@ -616,7 +676,15 @@
             `;
 
             modalBody.innerHTML = content;
+            // Le focus entre dans la boite de dialogue, et l'element qui l'a
+            // ouverte est memorise pour le lui rendre a la fermeture. Le
+            // reaffichage declenche par une case a cocher ne rejoue rien.
+            const wasOpen = modal.classList.contains('active');
             modal.classList.add('active');
+            if (!wasOpen) {
+                lastFocusBeforeModal = document.activeElement;
+                modalTitle.focus();
+            }
         }
 
         function toggleTask(domainId, taskId, isChecked) {
@@ -673,8 +741,11 @@
             // Visual feedback
             document.querySelectorAll('.mood-option').forEach(option => {
                 option.classList.remove('selected');
+                option.setAttribute('aria-checked', 'false');
             });
-            document.querySelector(`.mood-option[data-mood="${mood}"]`).classList.add('selected');
+            const chosen = document.querySelector(`.mood-option[data-mood="${mood}"]`);
+            chosen.classList.add('selected');
+            chosen.setAttribute('aria-checked', 'true');
 
             // Save mood
             const moodEntry = {
@@ -794,9 +865,12 @@
             // Create celebration popup
             const celebration = document.createElement('div');
             celebration.className = 'celebration';
+            // role="status" plutot qu'un <h2> : la bulle vit deux secondes,
+            // un titre transitoire pollue le plan du document.
+            celebration.setAttribute('role', 'status');
             celebration.innerHTML = `
-                <h2>${message}</h2>
-                <div style="font-size: 4em;"><i class="fas fa-party-horn"></i></div>
+                <p>${message}</p>
+                <div style="font-size: 4em;"><i class="fas fa-party-horn" aria-hidden="true"></i></div>
             `;
             document.body.appendChild(celebration);
 
@@ -818,7 +892,17 @@
 
         function closeModal() {
             document.getElementById('domainModal').classList.remove('active');
+            if (lastFocusBeforeModal) {
+                lastFocusBeforeModal.focus();
+                lastFocusBeforeModal = null;
+            }
         }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('domainModal').classList.contains('active')) {
+                closeModal();
+            }
+        });
 
         function showCheckIn() {
             const questions = [
@@ -895,7 +979,7 @@ N'oubliez pas : Chaque petit pas compte !
 
         function showAllDomains() {
             // Scroll to domains list
-            document.getElementById('domainsList').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('domainsList').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
         function addVoiceNote() {

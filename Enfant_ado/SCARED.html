@@ -30,10 +30,23 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           Les règles .info-box h3 / .warning-box h3 des feuilles partagées ne
+           les atteignent plus, on reporte ici taille, marge et couleur. */
+        .info-box h2,
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+        body.light-questionnaire .warning-box h2 { color: #92400e; }
+        .instructions-title { font-size: var(--font-size-2xl); }
     </style>
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -41,30 +54,30 @@
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">SCARED</span>
         <span class="badge badge-cat-enfant">Enfant/Ado</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <!-- En-tete -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 class="gradient-text">Screen for Child Anxiety Related Disorders</h2>
-            <p>Questionnaire de dépistage des troubles anxieux chez l'enfant et l'adolescent (8-18 ans)</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Screen for Child Anxiety Related Disorders</h1>
+            <p class="page-subtitle">Questionnaire de dépistage des troubles anxieux chez l'enfant et l'adolescent (8-18 ans)</p>
         </header>
 
         <!-- Informations -->
         <section class="info-box" style="background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-color: rgba(16, 185, 129, 0.3);">
-            <h3 style="color: #15803d;"><i class="fas fa-info-circle"></i> A propos de ce questionnaire</h3>
+            <h2 style="color: #15803d;"><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h2>
             <p>Le SCARED est un <strong>auto-questionnaire</strong> de dépistage des troubles anxieux destiné aux enfants et adolescents de <strong>8 a 18 ans</strong>. Il peut également etre rempli par les parents (version parent).</p>
             <p style="margin-top: 0.5rem;">Il évalue 41 items repartis en 5 sous-échelles : Trouble panique/Symptomes somatiques, Anxiété generalisee, Anxiété de séparation, Phobie sociale et Evitement scolaire.</p>
         </section>
 
         <!-- Avertissement -->
         <section class="warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements importants</h3>
+            <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Ce questionnaire est un outil de dépistage et ne remplace pas une évaluation clinique complete</li>
                 <li>Les résultats doivent etre interpretes par un professionnel de santé</li>
@@ -77,10 +90,10 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-secondary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -88,44 +101,46 @@
 
         <!-- Instructions -->
         <section class="glass-card">
-            <h3 style="margin-bottom: 1rem;">Vous trouverez ci-dessous une liste de phrases qui decrivent comment les gens se sentent. Pour chaque phrase, indiquez si elle est "Pas vrai ou rarement vrai", "Quelquefois vrai" ou "Souvent vrai" pour vous. Répondez à toutes les questions du mieux que vous pouvez, même si certaines ne semblent pas vous concerner exactement.</h3>
+            <h2 class="instructions-title" style="margin-bottom: 1rem;">Vous trouverez ci-dessous une liste de phrases qui decrivent comment les gens se sentent. Pour chaque phrase, indiquez si elle est "Pas vrai ou rarement vrai", "Quelquefois vrai" ou "Souvent vrai" pour vous. Répondez à toutes les questions du mieux que vous pouvez, même si certaines ne semblent pas vous concerner exactement.</h2>
 
             <!-- Questions generees par JS -->
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;">
-                <i class="fas fa-chart-bar"></i> Résultats de l'évaluation
+        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
+
+        <section id="results" class="results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de l'évaluation
             </h2>
 
             <!-- Score total -->
             <div class="score-display">
                 <div class="score-circle" style="background: linear-gradient(135deg, #10b981, #059669);">
-                    <span class="score-value" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-value" id="totalScore">0</span>
                 </div>
                 <p class="score-label">Score total (sur 82)</p>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <!-- Scores par sous-échelle -->
             <div class="glass-card" style="margin-top: 1.5rem;">
-                <h3 style="margin-bottom: 1rem;"><i class="fas fa-list-ul"></i> Scores par sous-échelle</h3>
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-list-ul" aria-hidden="true"></i> Scores par sous-échelle</h3>
                 <div id="subscaleScores"></div>
             </div>
 
-            <button class="btn-primary w-full" onclick="toggleDetails()" style="margin-top: 1.5rem;">
-                <i class="fas fa-list"></i> Voir les details et interpretations par échelle
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+            <button type="button" class="btn-primary w-full" onclick="toggleDetails()" id="detailsToggle" aria-expanded="false" aria-controls="detailsContent" style="margin-top: 1.5rem;">
+                <i class="fas fa-list" aria-hidden="true"></i> Voir les details et interpretations par échelle
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
             <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
             <div class="glass-card" style="margin-top: 2rem;">
-                <h3><i class="fas fa-download"></i> Exporter les résultats</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -134,15 +149,15 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -159,6 +174,11 @@
     <!-- Scripts -->
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         // Les 41 items du SCARED
         const questions = [
             { text: "Quand j'ai peur, j'ai du mal à respirer", subscale: "panic" },
@@ -261,10 +281,10 @@
                 const subscaleLabel = subscaleInfo[question.subscale];
 
                 questionDiv.innerHTML = `
-                    <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span class="question-number" style="background: linear-gradient(135deg, #10b981, #059669);">${index + 1}</span>
+                    <div class="question-head" style="margin-bottom: 1rem;">
+                        <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #10b981, #059669);">${index + 1}</span>
                         <div>
-                            <span class="question-text" style="margin-bottom: 0;">${question.text}</span>
+                            <span class="question-text" id="q${index}_text" style="margin-bottom: 0;">${question.text}</span>
                             <div style="margin-top: 0.25rem;">
                                 <span style="font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px; background: ${subscaleLabel.color}20; color: ${subscaleLabel.color};">
                                     ${subscaleLabel.name}
@@ -272,9 +292,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="options-grid">
+                    <div class="options-grid" role="radiogroup" aria-labelledby="q${index}_text">
                         ${options.map(opt => `
-                            <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                 <strong>${opt.value}</strong> - ${opt.label}
                             </button>
                         `).join('')}
@@ -291,6 +311,7 @@
             for (let i = 0; i < 3; i++) {
                 const btn = document.getElementById(`q${questionIndex}_opt${i}`);
                 btn.classList.toggle('selected', i === value);
+                btn.setAttribute('aria-checked', i === value ? 'true' : 'false');
             }
 
             // Marquer la carte comme repondue
@@ -304,9 +325,16 @@
             const allAnswered = answers.every(a => a !== null);
 
             if (allAnswered) {
+                const results = document.getElementById('results');
+                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
+                const firstReveal = results.style.display === 'none';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (firstReveal) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -360,18 +388,20 @@
 
         function updateResults() {
             const totalScore = calculateTotalScore();
-            const interprétation = getTotalInterpretation(totalScore);
+            const interpretation = getTotalInterpretation(totalScore);
 
             document.getElementById('totalScore').textContent = totalScore;
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${totalScore} sur 82. ${interpretation.level}. ${interpretation.description}`;
 
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interprétation.className}`;
+            interpretationBox.className = `interpretation ${interpretation.className}`;
             interpretationBox.innerHTML = `
-                <h3>Score total : ${interprétation.level}</h3>
-                <p><strong>Interprétation :</strong> ${interprétation.description}</p>
-                <p><strong>Recommandation :</strong> ${interprétation.action}</p>
+                <h3>Score total : ${interpretation.level}</h3>
+                <p><strong>Interprétation :</strong> ${interpretation.description}</p>
+                <p><strong>Recommandation :</strong> ${interpretation.action}</p>
                 <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-text-muted);">
-                    <i class="fas fa-info-circle"></i> Seuil clinique : >= 25 points
+                    <i class="fas fa-info-circle" aria-hidden="true"></i> Seuil clinique : >= 25 points
                 </p>
             `;
 
@@ -456,7 +486,7 @@
             // Information supplementaire
             html += `
                 <div class="warning-box" style="margin-top: 1rem;">
-                    <h4><i class="fas fa-info-circle"></i> Note sur l'interprétation</h4>
+                    <h4><i class="fas fa-info-circle" aria-hidden="true"></i> Note sur l'interprétation</h4>
                     <p style="margin-bottom: 0.5rem;">Le <strong>SCARED</strong> est un outil de dépistage validé pour les troubles anxieux chez l'enfant et l'adolescent.</p>
                     <p style="margin-bottom: 0.5rem;">Un <strong>score total >= 25</strong> suggere la présence d'un trouble anxieux.</p>
                     <p style="margin-bottom: 0;">Les scores des sous-échelles permettent d'orienter vers un type spécifique de trouble anxieux, mais seule une évaluation clinique complete permet de poser un diagnostic.</p>
@@ -472,20 +502,26 @@
             const isVisible = content.style.display !== 'none';
 
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', String(!isVisible));
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(41).fill(null);
 
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
 
             document.getElementById('results').style.display = 'none';
+            document.getElementById('resultSummary').textContent = '';
             document.getElementById('detailsContent').style.display = 'none';
+            document.getElementById('detailsToggle').setAttribute('aria-expanded', 'false');
             document.getElementById('exportConsent').checked = false;
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() {
@@ -524,7 +560,7 @@
             }
 
             const totalScore = calculateTotalScore();
-            const interprétation = getTotalInterpretation(totalScore);
+            const interpretation = getTotalInterpretation(totalScore);
 
             const subscaleResults = {};
             for (const [key, info] of Object.entries(subscaleInfo)) {
@@ -536,7 +572,7 @@
                     maxScore: info.maxScore,
                     cutoff: info.cutoff,
                     aboveCutoff: score >= info.cutoff,
-                    interprétation: interp.level
+                    interpretation: interp.level
                 };
             }
 
@@ -548,7 +584,7 @@
                 totalScore: totalScore,
                 maxTotalScore: 82,
                 clinicalCutoff: 25,
-                totalInterpretation: interprétation.level,
+                totalInterpretation: interpretation.level,
                 subscales: subscaleResults
             };
 

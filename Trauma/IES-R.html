@@ -26,34 +26,43 @@
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
         .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+
+        /* Le h1 était suivi de h3 : les titres de section remontent en h2.
+           La feuille partagée ne cale que .warning-box h3, on reporte ici sa
+           taille et sa couleur sur le h2. */
+        .warning-box h2 {
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
     </style>
 
 </head>
 <body class="light-questionnaire">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
   <nav class="navigation-bar">
     <div class="nav-buttons">
       <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
     </div>
     <span class="nav-title">IES-R</span>
     <span class="badge badge-cat-trauma">Trauma</span>
   </nav>
 
-  <div class="container">
-    <div class="glass-card" style="margin-bottom: 1.5rem;">
-      <h2 style="margin-bottom: 0.5rem;">Impact of Event Scale-Revised</h2>
+  <main id="main-content" class="container" tabindex="-1">
+    <div class="glass-card page-header" style="margin-bottom: 1.5rem;">
+      <h1 class="page-title" style="margin-bottom: 0.5rem;">Impact of Event Scale-Revised</h1>
       <p style="color: var(--color-text-muted);">(Weiss & Marmar, 1997)</p>
 
       <div class="toolbar">
-        <label class="btn" for="file-import"><i class="fas fa-upload"></i> Importer un résultat</label>
+        <label class="btn" for="file-import"><i class="fas fa-upload" aria-hidden="true"></i> Importer un résultat</label>
         <input type="file" id="file-import" accept=".json" style="display:none"/>
-        <button type="button" class="btn btn-reset" onclick="resetForm()"><i class="fas fa-undo"></i> Réinitialiser</button>
+        <button type="button" class="btn btn-reset" onclick="resetForm()"><i class="fas fa-undo" aria-hidden="true"></i> Réinitialiser</button>
       </div>
     </div>
 
     <!-- Section A propos -->
     <div class="about-section">
-      <h3><i class="fas fa-info-circle"></i> A propos de l'IES-R</h3>
+      <h2><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de l'IES-R</h2>
       <p>L'IES-R (Impact of Event Scale-Revised) est un questionnaire de <strong>22 items</strong> mesurant la détresse liée a un événement traumatique. Il évalue trois dimensions :</p>
       <ul>
         <li><strong>Intrusion</strong> (8 items) : pensées intrusives, cauchemars, reviviscences</li>
@@ -65,7 +74,7 @@
 
     <!-- Avertissement -->
     <div class="warning-box" style="margin-bottom: 1.5rem;">
-      <h3><i class="fas fa-exclamation-triangle"></i> Avertissement</h3>
+      <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissement</h2>
       <p>Ce questionnaire est un outil de dépistage et ne constitue pas un diagnostic. Si vous êtes en détresse, veuillez contacter un professionnel de santé ou appeler le <strong>3114</strong> (numéro national de prévention du suicide).</p>
     </div>
 
@@ -87,19 +96,19 @@
       <div id="qwrap"></div>
 
       <div class="actions">
-        <button type="submit" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.05rem;"><i class="fas fa-calculator"></i> Calculer les résultats</button>
+        <button type="submit" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.05rem;"><i class="fas fa-calculator" aria-hidden="true"></i> Calculer les résultats</button>
       </div>
-      <p id="valmsg" class="validation">Veuillez répondre à toutes les questions.</p>
+      <p id="valmsg" class="validation" role="status" style="display:none;">Veuillez répondre à toutes les questions.</p>
 
-      <div id="results" aria-live="polite">
+      <div id="results" style="display:none;">
         <div class="panel">
-          <h3>Résultats de l'évaluation</h3>
+          <h2 id="resultsTitle" tabindex="-1">Résultats de l'évaluation</h2>
           <p id="eval-date-display" style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;"></p>
           <p id="event-display" style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 1rem; font-style: italic;"></p>
 
           <div class="score-display">
             <div class="score-number">
-              <div class="score-value" id="totalscore" role="status" aria-label="Score total">0</div>
+              <div class="score-value" id="totalscore" aria-label="Score total">0</div>
               <div class="score-label">Score total / 88</div>
             </div>
             <div class="mean-score">
@@ -218,20 +227,20 @@
         </details>
 
         <div class="panel">
-          <h3>Exporter votre résultat</h3>
+          <h2>Exporter votre résultat</h2>
           <p class="small">Aucun stockage local n'est effectué. Pour exporter, cochez la case de consentement puis cliquez sur Exporter.</p>
           <label class="consent">
             <input type="checkbox" id="consent"/>
             <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je les conserverai de façon sécurisée.</strong> Aucune donnée n'est transmise à un serveur.</span>
           </label>
           <div class="export-buttons">
-            <button type="button" id="btn-export" class="btn-primary" disabled><i class="fas fa-download"></i> Exporter (JSON)</button>
-            <button type="button" class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+            <button type="button" id="btn-export" class="btn-primary" disabled><i class="fas fa-download" aria-hidden="true"></i> Exporter (JSON)</button>
+            <button type="button" class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
           </div>
         </div>
       </div>
     </form>
-  </div>
+  </main>
 
   <footer class="footer">
     <p><strong>&copy; Weiss, D. S., & Marmar, C. R. (1997).</strong></p>
@@ -243,6 +252,12 @@
   <script src="../js/app.js" defer></script>
 
   <script>
+    // Défilement : respecte prefers-reduced-motion (voir js/app.js).
+    // Déclaré en var pour rester compatible avec le helper de js/app.js.
+    var scrollBehavior = function () {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    };
+
     // 22 items de l'IES-R (Version française)
     const questions = [
       "Tout rappel de l'événement ravivait mes sentiments",
@@ -302,10 +317,10 @@
       div.id = `question-${idx}`;
 
       div.innerHTML = `
-        <div class="question-text">
-          <span class="question-number">${idx}</span>${text}
+        <div class="question-text" id="q${idx}-text">
+          <span class="question-number" aria-hidden="true">${idx}</span>${text}
         </div>
-        <div class="options-grid likert-options">
+        <div class="options-grid likert-options" role="radiogroup" aria-labelledby="q${idx}-text">
           <div>
             <input type="radio" id="q${idx}_0" name="q${idx}" value="0"/>
             <label for="q${idx}_0" class="option-btn"><strong>0</strong>Pas du tout</label>
@@ -494,7 +509,9 @@
 
       // Afficher les résultats
       results.style.display = 'block';
-      results.scrollIntoView({ behavior: 'smooth' });
+      const resultsTitle = document.getElementById('resultsTitle');
+      resultsTitle.focus();
+      resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 
       // Activer le bouton d'export
       document.getElementById('btn-export').disabled = !document.getElementById('consent').checked;
@@ -605,7 +622,7 @@
         document.querySelectorAll('.question-card').forEach(card => {
           card.classList.remove('answered');
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior() });
       }
     }
   </script>

@@ -34,28 +34,29 @@
     </style>
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">CAST</span>
         <span class="badge badge-cat-substance">Substance</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-leaf"></i> CAST</h1>
+            <h1><i class="fas fa-leaf" aria-hidden="true"></i> CAST</h1>
             <p class="subtitle">Cannabis Abuse Screening Test — Dépistage d'un usage problématique du cannabis</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le CAST (Legleye et al., 2003) est un outil de dépistage validé en 6 questions évaluant un usage potentiellement problématique du cannabis. Il est recommandé dans les enquêtes épidémiologiques et en consultation. Un score ≥ 3 indique un usage problématique avec une <strong>sensibilité de 88 % et une spécificité de 88 %</strong>.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Ce questionnaire ne remplace pas une consultation médicale</li>
                 <li>Répondez en référence à votre consommation habituelle de cannabis</li>
@@ -65,35 +66,37 @@
 
         <section class="glass-card">
             <div class="control-buttons">
-                <button class="btn-primary" onclick="importData()"><i class="fas fa-file-import"></i> Importer</button>
-                <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-redo"></i> Réinitialiser</button>
+                <button class="btn-primary" onclick="importData()"><i class="fas fa-file-import" aria-hidden="true"></i> Importer</button>
+                <button class="btn-secondary" onclick="resetForm()"><i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser</button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-clipboard-list"></i> Questions</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Indiquez la fréquence pour chaque comportement en lien avec votre consommation de cannabis.</p>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Indiquez la fréquence pour chaque comportement en lien avec votre consommation de cannabis.</p>
             <div id="questions"></div>
         </section>
 
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
+
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
                     <span class="score-label">sur 24</span>
                 </div>
             </div>
             <div id="scoreBinary" class="threshold-box" style="text-align:center;"></div>
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
             <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul"></i> Voir les recommandations détaillées
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les recommandations détaillées
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -101,8 +104,8 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()"><i class="fas fa-file-export"></i> Exporter en JSON</button>
-                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print"></i> Imprimer</button>
+                    <button class="btn-primary" onclick="exportData()"><i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON</button>
+                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
                 </div>
             </div>
         </section>
@@ -117,6 +120,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         let answers = new Array(6).fill(null);
 
         const questions = [
@@ -142,11 +150,13 @@
             questions.forEach((q, index) => {
                 container.innerHTML += `
                     <div class="question-card" id="card_${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q.text}</div>
-                        <div class="options-grid">
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}-text">${q.text}</div>
+                        </div>
+                        <div class="options-grid" role="radiogroup" aria-labelledby="q${index}-text">
                             ${freqOptions.map(opt => `
-                                <button class="option-btn" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
+                                <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
                                     <span>${opt.label}</span>
                                 </button>`).join('')}
                         </div>
@@ -158,13 +168,24 @@
             answers[index] = value;
             freqOptions.forEach(opt => {
                 const btn = document.getElementById(`q${index}_opt${opt.value}`);
-                if (btn) btn.classList.toggle('selected', opt.value === value);
+                if (btn) {
+                    btn.classList.toggle('selected', opt.value === value);
+                    btn.setAttribute('aria-checked', opt.value === value);
+                }
             });
             document.getElementById(`card_${index}`).classList.add('answered');
             if (answers.every(a => a !== null)) {
+                const results = document.getElementById('results');
+                // Le renvoi du focus ne vaut qu'au premier affichage : recorriger une
+                // réponse ensuite ne doit pas arracher le focus de la question.
+                const wasHidden = results.style.display !== 'block';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (wasHidden) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -183,11 +204,14 @@
             document.getElementById('totalScore').textContent = score;
             document.getElementById('scoreBinary').innerHTML = `
                 <strong>Score binaire CAST :</strong> ${binaryScore}/6 items positifs
-                <small style="display:block;opacity:0.7;margin-top:0.25rem;">(items avec réponse autre que "Jamais")</small>`;
+                <small style="display:block;color:var(--color-text-dimmed);margin-top:0.25rem;">(items avec réponse autre que "Jamais")</small>`;
 
             const box = document.getElementById('interpretationBox');
-            box.className = `interprétation ${interp.className}`;
+            box.className = `interpretation ${interp.className}`;
             box.innerHTML = `<h3>${interp.level}</h3><p><strong>Recommandation :</strong> ${interp.action}</p>`;
+
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${score} sur 24. Score binaire : ${binaryScore} sur 6. ${interp.level}`;
 
             document.getElementById('detailsContent').innerHTML = `
                 <h3>Interprétation CAST</h3>
@@ -198,7 +222,7 @@
                         <li><strong>3–4 :</strong> Usage potentiellement problématique (Se 88%, Sp 88%)</li>
                         <li><strong>5–6 :</strong> Usage problématique significatif</li>
                     </ul>
-                    <p style="margin-top:0.75rem; font-size:0.85rem; opacity:0.8;">Le seuil de ≥3 a été validé par Legleye et al. (2003) sur une population d'adolescents français.</p>
+                    <p style="margin-top:0.75rem; font-size:0.85rem; color:var(--color-text-muted);">Le seuil de ≥3 a été validé par Legleye et al. (2003) sur une population d'adolescents français.</p>
                 </div>
                 <p style="margin-top: 1rem;"><strong>Ressources :</strong></p>
                 <ul>
@@ -212,17 +236,20 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(6).fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }
@@ -248,7 +275,7 @@
             if (!document.getElementById('exportConsent').checked) { alert("Veuillez cocher la case de consentement avant d''exporter."); return; }
             const score = answers.reduce((sum, val) => sum + (val || 0), 0);
             const binaryScore = answers.filter(a => a > 0).length;
-            const data = { questionnaire: "CAST", date: new Date().toISOString(), answers, score_total: score, score_binaire: binaryScore, interprétation: getInterpretation(score, binaryScore).level };
+            const data = { questionnaire: "CAST", date: new Date().toISOString(), answers, score_total: score, score_binaire: binaryScore, interpretation: getInterpretation(score, binaryScore).level };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');

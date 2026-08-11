@@ -30,33 +30,34 @@
 
 </head>
 <body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
             <button onclick="history.back()" class="btn-back" title="Retour">
-                <i class="fas fa-arrow-left"></i> <span>Retour</span>
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">WURS-25</span>
         <span class="badge badge-cat-tnd">TND</span>
     </nav>
 
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-child"></i> Échelle WURS-25</h1>
+            <h1><i class="fas fa-child" aria-hidden="true"></i> Échelle WURS-25</h1>
             <p class="subtitle">Wender Utah Rating Scale - Évaluation rétrospective du TDAH dans l'enfance</p>
         </header>
 
         <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle"></i> À propos</h2>
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
             <p>Le WURS-25 (Ward, Wender & Reimherr, 1993) est un questionnaire d'<strong>évaluation rétrospective</strong> des symptômes du TDAH durant l'enfance. Il aide à documenter l'antériorité des symptômes pour le diagnostic du TDAH adulte.</p>
             <p style="margin-top: 0.5rem;"><strong>Seuil clinique :</strong> Un score ≥ 46 suggère une forte probabilité de TDAH dans l'enfance.</p>
         </section>
 
         <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle"></i> Avertissements</h3>
+            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
             <ul>
                 <li>Évaluez votre comportement durant votre <strong>enfance (6-10 ans)</strong></li>
                 <li>Ce questionnaire est un outil de dépistage, <strong>pas un diagnostic</strong></li>
@@ -67,42 +68,44 @@
         <section class="glass-card">
             <div class="control-buttons">
                 <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import"></i> Importer
+                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
                 <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo"></i> Réinitialiser
+                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </section>
 
         <section class="glass-card">
-            <h2><i class="fas fa-clipboard-list"></i> Questions</h2>
-            <p style="margin-bottom: 1.5rem; opacity: 0.8;">Quand j'étais enfant, j'avais...</p>
+            <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> Questions</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Quand j'étais enfant, j'avais...</p>
             <div id="questions"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
-            <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie"></i> Résultats</h2>
+        <section id="results" class="glass-card results-section" style="display: none;">
+            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
+
+            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
             <div class="score-display">
                 <div class="score-circle">
-                    <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
                     <span class="score-label">sur 100</span>
                 </div>
             </div>
 
-            <div id="interpretationBox" class="interprétation"></div>
+            <div id="interpretationBox" class="interpretation"></div>
 
             <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1.5rem;">
-                <i class="fas fa-list-ul"></i> Voir l'interprétation détaillée
-                <span id="toggleIcon"><i class="fas fa-chevron-down"></i></span>
+                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir l'interprétation détaillée
+                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download"></i> Exporter</h3>
+                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
@@ -111,10 +114,10 @@
                 </div>
                 <div class="export-buttons">
                     <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Exporter en JSON
+                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
                     <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print"></i> Imprimer
+                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
             </div>
@@ -130,6 +133,11 @@
 
     <script src="../js/app.js" defer></script>
     <script>
+        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+        window.scrollBehavior = window.scrollBehavior || function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        };
+
         const questions = [
             "Des problèmes de concentration. J'étais facilement distrait(e)",
             "Anxieux. Je me faisais du souci",
@@ -173,16 +181,18 @@
             container.innerHTML = '';
             questions.forEach((q, index) => {
                 const opts = responses.map(r => `
-                    <button type="button" class="option-btn" onclick="selectAnswer(${index}, ${r.value})" id="q${index}_opt${r.value}">
+                    <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${r.value})" id="q${index}_opt${r.value}">
                         <span>${r.label}</span>
                     </button>
                 `).join('');
 
                 container.innerHTML += `
                     <div class="question-card" id="q-container-${index}">
-                        <span class="question-number">${index + 1}</span>
-                        <div class="question-text">${q}</div>
-                        <div class="options-grid">${opts}</div>
+                        <div class="question-head">
+                            <span class="question-number" aria-hidden="true">${index + 1}</span>
+                            <div class="question-text" id="q${index}-text">${q}</div>
+                        </div>
+                        <div class="options-grid" role="radiogroup" aria-labelledby="q${index}-text">${opts}</div>
                     </div>
                 `;
             });
@@ -192,14 +202,25 @@
             answers[index] = value;
             responses.forEach(r => {
                 const btn = document.getElementById(`q${index}_opt${r.value}`);
-                if (btn) btn.classList.toggle('selected', r.value === value);
+                if (btn) {
+                    btn.classList.toggle('selected', r.value === value);
+                    btn.setAttribute('aria-checked', r.value === value);
+                }
             });
             document.getElementById(`q-container-${index}`).classList.remove('missing');
 
             if (answers.every(a => a !== null)) {
+                const results = document.getElementById('results');
+                // Le renvoi du focus ne vaut qu'au premier affichage : recorriger une
+                // réponse ensuite ne doit pas arracher le focus de la question.
+                const wasHidden = results.style.display !== 'block';
                 updateResults();
-                document.getElementById('results').style.display = 'block';
-                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                results.style.display = 'block';
+                if (wasHidden) {
+                    const resultsTitle = document.getElementById('resultsTitle');
+                    resultsTitle.focus();
+                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+                }
             }
         }
 
@@ -214,8 +235,11 @@
 
             const interp = getInterpretation(total);
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interprétation ${interp.className}`;
+            interpretationBox.className = `interpretation ${interp.className}`;
             interpretationBox.innerHTML = `<h3>${interp.level}</h3><p>${interp.desc}</p>`;
+
+            document.getElementById('resultSummary').textContent =
+                `Score total : ${total} sur 100. ${interp.level}`;
 
             document.getElementById('detailsContent').innerHTML = `
                 <h3>À propos du seuil de 46</h3>
@@ -237,17 +261,20 @@
             const icon = document.getElementById('toggleIcon');
             const isVisible = content.style.display !== 'none';
             content.style.display = isVisible ? 'none' : 'block';
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down"></i>' : '<i class="fas fa-chevron-up"></i>';
+            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
         }
 
         function resetForm() {
             answers = new Array(25).fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-checked', 'false');
+            });
             document.querySelectorAll('.question-card').forEach(card => card.classList.remove('missing'));
             document.getElementById('results').style.display = 'none';
             document.getElementById('detailsContent').style.display = 'none';
             document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }
 
         function importData() { document.getElementById('fileInput').click(); }
@@ -280,7 +307,7 @@
                 date: new Date().toISOString(),
                 answers: answers,
                 totalScore: total,
-                interprétation: getInterpretation(total).level
+                interpretation: getInterpretation(total).level
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);

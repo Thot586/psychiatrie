@@ -149,40 +149,43 @@
 </head>
 <body class="light-questionnaire">
 
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
   <!-- Navigation -->
   <nav class="navigation-bar">
     <div class="nav-buttons">
       <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
     </div>
     <span class="nav-title">Auto-questionnaire d'Angst</span>
     <span class="badge badge-cat-humeur">Humeur</span>
   </nav>
 
-  <div class="container">
+  <main id="main-content" class="container" tabindex="-1">
 
     <!-- En-tête -->
     <header class="page-header">
+      <h1 class="page-title">Auto-questionnaire d'Angst</h1>
       <p class="page-subtitle">Évaluation des épisodes hypomaniaques — Pr Jules Angst</p>
     </header>
 
     <!-- Info clinique -->
     <div class="glass-card" style="margin-bottom: 1.5rem;">
-      <h2 class="card-title"><i class="fas fa-info-circle" style="color: var(--cat-readable);"></i> À propos</h2>
+      <h2 class="card-title"><i class="fas fa-info-circle" style="color: var(--cat-readable);" aria-hidden="true"></i> À propos</h2>
       <p style="color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem;">
         L'auto-questionnaire d'Angst permet de dépister d'éventuels <strong>épisodes hypomaniaques ou maniaques</strong>.
         Il évalue les périodes où vous vous êtes senti(e) particulièrement bien, énergique ou exalté(e),
         distinctes de votre état habituel.
       </p>
       <div class="alert alert-info" style="margin: 0 0 1rem 0;">
-        <div class="alert-icon"><i class="fas fa-pencil-alt"></i></div>
+        <div class="alert-icon"><i class="fas fa-pencil-alt" aria-hidden="true"></i></div>
         <div class="alert-content">
           <p><strong>Instructions :</strong> Répondez en pensant aux <strong>périodes passées</strong> où vous étiez
           particulièrement « bien dans votre peau », heureux(se), agité(e) ou irritable — et non à votre état actuel.</p>
         </div>
       </div>
       <div class="alert alert-warning" style="margin: 0;">
-        <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <div class="alert-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></div>
         <div class="alert-content">
           <h3>Avertissement</h3>
           <p>Outil de dépistage uniquement — pas de diagnostic. Un score élevé nécessite une évaluation psychiatrique.
@@ -195,10 +198,10 @@
     <div class="glass-card" style="margin-bottom: 1.5rem;">
       <div class="action-row">
         <button class="btn-action-primary" onclick="importData()">
-          <i class="fas fa-file-import"></i> Importer un questionnaire
+          <i class="fas fa-file-import" aria-hidden="true"></i> Importer un questionnaire
         </button>
         <button class="btn-action-secondary" onclick="resetForm()">
-          <i class="fas fa-redo"></i> Réinitialiser
+          <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
         </button>
       </div>
       <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
@@ -207,7 +210,7 @@
     <!-- Questions -->
     <div class="glass-card" style="margin-bottom: 1.5rem;">
       <h2 class="card-title">
-        <i class="fas fa-list-check" style="color: var(--cat-readable);"></i>
+        <i class="fas fa-list-check" style="color: var(--cat-readable);" aria-hidden="true"></i>
         Avez-vous connu des périodes avec les caractéristiques suivantes ?
       </h2>
 
@@ -217,7 +220,7 @@
           <span>Progression</span>
           <span id="progressText">0 / 20</span>
         </div>
-        <div class="angst-progress-bar">
+        <div class="angst-progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Items renseignés">
           <div class="angst-progress-fill" id="progressFill"></div>
         </div>
       </div>
@@ -228,13 +231,13 @@
     <!-- Résultats -->
     <div id="results" aria-live="polite" class="glass-card" style="display: none; margin-bottom: 1.5rem;">
       <h2 class="card-title" style="text-align: center;">
-        <i class="fas fa-chart-bar" style="color: var(--cat-readable);"></i> Résultats
+        <i class="fas fa-chart-bar" style="color: var(--cat-readable);" aria-hidden="true"></i> Résultats
       </h2>
 
       <!-- Score circle -->
       <div style="display: flex; justify-content: center; margin: 1.5rem 0;">
         <div class="score-circle" id="scoreCircle">
-          <span class="score-number" id="totalScore" role="status" aria-label="Score total">0</span>
+          <span class="score-number" id="totalScore">0</span>
           <span class="score-label">sur 20</span>
         </div>
       </div>
@@ -245,21 +248,21 @@
       <!-- Symptômes positifs -->
       <div id="symptomSection" style="display: none; margin-top: 1.25rem;">
         <h4 style="color: var(--color-text-secondary); margin-bottom: 0.75rem; font-size: var(--font-size-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-          <i class="fas fa-list"></i> Symptômes identifiés
+          <i class="fas fa-list" aria-hidden="true"></i> Symptômes identifiés
         </h4>
         <div id="positiveSymptoms"></div>
       </div>
 
       <!-- Recommandations -->
       <div class="result-recommendations" id="recommendationsBox" style="margin-top: 1.25rem;">
-        <h4><i class="fas fa-lightbulb"></i> Recommandations</h4>
+        <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Recommandations</h4>
         <ul id="recommendations"></ul>
       </div>
 
       <!-- Export -->
       <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border);">
         <h3 class="card-title" style="font-size: 1rem; margin-bottom: 1rem;">
-          <i class="fas fa-download" style="color: var(--cat-readable);"></i> Exporter les résultats
+          <i class="fas fa-download" style="color: var(--cat-readable);" aria-hidden="true"></i> Exporter les résultats
         </h3>
         <label class="consent-label" style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; cursor: pointer;">
           <input type="checkbox" id="exportConsent" style="margin-top: 3px; flex-shrink: 0;">
@@ -270,16 +273,16 @@
         </label>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
           <button class="btn-action-primary" onclick="exportData()" style="flex: 1; min-width: 160px; justify-content: center;">
-            <i class="fas fa-file-export"></i> Exporter en JSON
+            <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
           </button>
           <button class="btn-action-secondary" onclick="printResults()" style="flex: 1; min-width: 160px; justify-content: center;">
-            <i class="fas fa-print"></i> Imprimer
+            <i class="fas fa-print" aria-hidden="true"></i> Imprimer
           </button>
         </div>
       </div>
     </div>
 
-  </div>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -291,6 +294,11 @@
   </footer>
 
   <script>
+    // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+    function scrollBehavior() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    }
+
     const questions = [
       "Moins d'heures de sommeil",
       "Davantage d'énergie et de résistance physique",
@@ -325,15 +333,15 @@
         div.className = 'question-card';
         div.innerHTML = `
           <div class="q-header">
-            <span class="q-num">${i + 1}</span>
-            <span class="q-text">${q}</span>
+            <span class="q-num" aria-hidden="true">${i + 1}</span>
+            <span class="q-text" id="q${i}-text">${q}</span>
           </div>
-          <div class="yn-row">
-            <button class="yn-btn" id="q${i}_oui" onclick="selectAnswer(${i}, true)">
-              <i class="fas fa-check"></i> Oui
+          <div class="yn-row" role="radiogroup" aria-labelledby="q${i}-text">
+            <button type="button" class="yn-btn" role="radio" aria-checked="false" id="q${i}_oui" onclick="selectAnswer(${i}, true)">
+              <i class="fas fa-check" aria-hidden="true"></i> Oui
             </button>
-            <button class="yn-btn" id="q${i}_non" onclick="selectAnswer(${i}, false)">
-              <i class="fas fa-times"></i> Non
+            <button type="button" class="yn-btn" role="radio" aria-checked="false" id="q${i}_non" onclick="selectAnswer(${i}, false)">
+              <i class="fas fa-times" aria-hidden="true"></i> Non
             </button>
           </div>
         `;
@@ -350,8 +358,10 @@
 
       ouiBtn.classList.toggle('selected-oui', value === true);
       ouiBtn.classList.remove('selected-non');
+      ouiBtn.setAttribute('aria-checked', value === true ? 'true' : 'false');
       nonBtn.classList.toggle('selected-non', value === false);
       nonBtn.classList.remove('selected-oui');
+      nonBtn.setAttribute('aria-checked', value === false ? 'true' : 'false');
 
       updateProgress();
       checkCompletion();
@@ -361,6 +371,7 @@
     function updateProgress() {
       const answered = answers.filter(a => a !== null).length;
       document.getElementById('progressFill').style.width = (answered / 20 * 100) + '%';
+      document.getElementById('progressBar').setAttribute('aria-valuenow', answered);
       document.getElementById('progressText').textContent = `${answered} / 20`;
     }
 
@@ -370,7 +381,7 @@
         updateResults();
         const resultsEl = document.getElementById('results');
         resultsEl.style.display = 'block';
-        setTimeout(() => resultsEl.scrollIntoView({ behavior: 'smooth' }), 100);
+        setTimeout(() => resultsEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }), 100);
       }
     }
 
@@ -435,7 +446,7 @@
       box.innerHTML = `
         <h3 style="margin-bottom: 0.5rem;">${interp.level}</h3>
         <p>${interp.description}</p>
-        ${score > 10 ? '<p style="margin-top: 0.75rem; font-weight: 700;"><i class="fas fa-exclamation-triangle"></i> Score > 10 : seuil de significativité atteint</p>' : ''}
+        ${score > 10 ? '<p style="margin-top: 0.75rem; font-weight: 700;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Score > 10 : seuil de significativité atteint</p>' : ''}
       `;
 
       // Symptômes positifs
@@ -444,7 +455,7 @@
       if (score > 10 && positiveSymptoms.length > 0) {
         symptomSection.style.display = 'block';
         document.getElementById('positiveSymptoms').innerHTML =
-          positiveSymptoms.map(s => `<div class="symptom-item"><i class="fas fa-circle-dot" style="font-size:0.65rem; margin-right:6px; color: var(--cat-main);"></i>${s}</div>`).join('');
+          positiveSymptoms.map(s => `<div class="symptom-item"><i class="fas fa-circle-dot" style="font-size:0.65rem; margin-right:6px; color: var(--cat-main);" aria-hidden="true"></i>${s}</div>`).join('');
       } else {
         symptomSection.style.display = 'none';
       }
@@ -461,10 +472,11 @@
         btn.classList.remove('selected-oui', 'selected-non');
       });
       document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('progressBar').setAttribute('aria-valuenow', 0);
       document.getElementById('progressText').textContent = '0 / 20';
       document.getElementById('results').style.display = 'none';
       document.getElementById('exportConsent').checked = false;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     }
 
     // ── Importer ───────────────────────────────────────────────

@@ -22,6 +22,8 @@
         }
 
         .framework-option {
+            width: 100%;
+            font: inherit;
             flex: 1;
             min-width: 200px;
             padding: 1.25rem;
@@ -43,12 +45,16 @@
             background: rgba(14, 165, 233, 0.15);
         }
 
-        .framework-option h4 {
+        .framework-option .framework-name {
+            display: block;
+            font-size: var(--font-size-xl);
+            font-weight: 600;
             color: var(--color-text-primary);
             margin-bottom: 0.25rem;
         }
 
-        .framework-option p {
+        .framework-option .framework-desc {
+            display: block;
             color: var(--color-text-muted);
             font-size: var(--font-size-xs);
             margin: 0;
@@ -69,7 +75,6 @@
         }
 
         .question-input:focus {
-            outline: none;
             border-color: var(--color-primary);
             box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
         }
@@ -399,58 +404,61 @@
 </head>
 <body class="light-questionnaire">
 
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
         <span class="nav-title">Testeur de Question</span>
         <span class="badge badge-cat-recherche">Recherche</span>
     </nav>
 
-    <div class="container">
+    <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
+            <h1 class="page-title">Testeur de Question</h1>
             <p class="subtitle">Analysez votre question de recherche et obtenez des suggestions d'amélioration instantanées.</p>
         </header>
 
         <div class="tester-container">
             <!-- Main Input Section -->
             <div class="glass-card">
-                <h2><i class="fas fa-flask" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Testeur de Question de Recherche</h2>
+                <h2><i class="fas fa-flask" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Testeur de Question de Recherche</h2>
 
                 <!-- Framework Selection -->
                 <div style="margin-bottom: 1.5rem;">
                     <label style="display: block; margin-bottom: 0.75rem; font-weight: 600; color: var(--color-text-secondary);">
-                        <i class="fas fa-th-large" style="margin-right: 0.5rem;"></i>Sélectionnez votre cadre :
+                        <i class="fas fa-th-large" style="margin-right: 0.5rem;" aria-hidden="true"></i>Sélectionnez votre cadre :
                     </label>
                     <div class="framework-selector">
-                        <div class="framework-option selected" data-framework="PICO">
-                            <h4><i class="fas fa-chart-bar" style="margin-right: 0.5rem; color: #0ea5e9;"></i>PICO</h4>
-                            <p>Population, Intervention, Comparison, Outcome</p>
-                        </div>
-                        <div class="framework-option" data-framework="SPIDER">
-                            <h4><i class="fas fa-comments" style="margin-right: 0.5rem; color: #a855f7;"></i>SPIDER</h4>
-                            <p>Sample, Phenomenon of Interest, Design, Évaluation, Research Type</p>
-                        </div>
+                        <button type="button" class="framework-option selected" data-framework="PICO" aria-pressed="true">
+                            <span class="framework-name"><i class="fas fa-chart-bar" style="margin-right: 0.5rem; color: #0ea5e9;" aria-hidden="true"></i>PICO</span>
+                            <span class="framework-desc">Population, Intervention, Comparison, Outcome</span>
+                        </button>
+                        <button type="button" class="framework-option" data-framework="SPIDER" aria-pressed="false">
+                            <span class="framework-name"><i class="fas fa-comments" style="margin-right: 0.5rem; color: #a855f7;" aria-hidden="true"></i>SPIDER</span>
+                            <span class="framework-desc">Sample, Phenomenon of Interest, Design, Évaluation, Research Type</span>
+                        </button>
                     </div>
                 </div>
 
                 <!-- Question Input -->
                 <div style="margin-bottom: 1rem;">
-                    <label style="display: block; margin-bottom: 0.75rem; font-weight: 600; color: var(--color-text-secondary);">
-                        <i class="fas fa-edit" style="margin-right: 0.5rem;"></i>Entrez votre question de recherche :
+                    <label for="questionInput" style="display: block; margin-bottom: 0.75rem; font-weight: 600; color: var(--color-text-secondary);">
+                        <i class="fas fa-edit" style="margin-right: 0.5rem;" aria-hidden="true"></i>Entrez votre question de recherche :
                     </label>
                     <textarea id="questionInput" class="question-input" placeholder="Ex: Chez les adultes souffrant de dépression (P), la thérapie cognitivo-comportementale (I) comparée aux antidépresseurs seuls (C) améliore-t-elle la qualité de vie (O) ?"></textarea>
                 </div>
 
                 <button id="analyzeBtn" class="analyze-btn">
-                    <i class="fas fa-search"></i>Analyser ma question
+                    <i class="fas fa-search" aria-hidden="true"></i>Analyser ma question
                 </button>
 
                 <!-- Examples -->
                 <div class="examples-section">
                     <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0.75rem;">
-                        <i class="fas fa-lightbulb" style="color: #b45309; margin-right: 0.5rem;"></i>Essayez avec ces exemples :
+                        <i class="fas fa-lightbulb" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>Essayez avec ces exemples :
                     </p>
                     <div>
                         <button class="example-btn" data-framework="PICO" data-question="Chez les adultes (> 65 ans) souffrant d'arthrose du genou modérée, une thérapie par exercices aquatiques de 12 semaines comparée à l'absence d'exercice réduit-elle la douleur (EVA) et améliore-t-elle la fonction physique (WOMAC)?">PICO - Bien formulé</button>
@@ -470,7 +478,7 @@
                             <circle class="bg" cx="60" cy="60" r="50"/>
                             <circle id="scoreProgress" class="progress" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
                         </svg>
-                        <span id="scoreValue" class="score-value" role="status" aria-label="Score total">0%</span>
+                        <span id="scoreValue" class="score-value">0%</span>
                     </div>
                     <div class="score-details">
                         <h3>Score Global</h3>
@@ -481,7 +489,7 @@
 
                 <!-- Components Analysis -->
                 <div class="glass-card">
-                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-puzzle-piece" style="color: var(--color-primary); margin-right: 0.5rem;"></i>Analyse des Composantes</h3>
+                    <h3 style="margin-bottom: 1rem;"><i class="fas fa-puzzle-piece" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Analyse des Composantes</h3>
                     <div id="componentsGrid" class="components-grid">
                         <!-- Dynamically filled -->
                     </div>
@@ -489,7 +497,7 @@
 
                 <!-- Suggestions -->
                 <div id="suggestionsBox" class="suggestions-box" style="display: none;">
-                    <h3><i class="fas fa-lightbulb" style="color: #b45309;"></i>Suggestions d'Amélioration</h3>
+                    <h3><i class="fas fa-lightbulb" style="color: #b45309;" aria-hidden="true"></i>Suggestions d'Amélioration</h3>
                     <div id="suggestionsList">
                         <!-- Dynamically filled -->
                     </div>
@@ -497,12 +505,12 @@
 
                 <!-- Reformulated Question -->
                 <div id="reformulatedBox" class="reformulated-box" style="display: none;">
-                    <h3><i class="fas fa-magic"></i>Question Reformulée (suggestion)</h3>
+                    <h3><i class="fas fa-magic" aria-hidden="true"></i>Question Reformulée (suggestion)</h3>
                     <div id="reformulatedQuestion" class="reformulated-question">
                         <!-- Dynamically filled -->
                     </div>
                     <p style="font-size: var(--font-size-xs); color: var(--color-text-dimmed); margin-top: 1rem;">
-                        <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>Les éléments entre <span class="placeholder">[crochets]</span> sont à préciser selon votre contexte.
+                        <i class="fas fa-info-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Les éléments entre <span class="placeholder">[crochets]</span> sont à préciser selon votre contexte.
                     </p>
                 </div>
             </div>
@@ -510,18 +518,18 @@
             <!-- Link to Guide -->
             <div class="alert alert-info" style="margin-top: 2rem;">
                 <div class="alert-icon">
-                    <i class="fas fa-book-open"></i>
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
                 </div>
                 <div class="alert-content">
                     <h3>Besoin d'aide ?</h3>
                     <p>Consultez notre <strong>Guide pédagogique</strong> pour apprendre à formuler des questions de recherche selon les cadres PICO, SPIDER et autres.</p>
                     <a href="Guide_Question_Recherche.html" class="btn-secondary" style="display: inline-block; margin-top: 0.75rem;">
-                        <i class="fas fa-graduation-cap" style="margin-right: 0.5rem;"></i>Accéder au Guide
+                        <i class="fas fa-graduation-cap" style="margin-right: 0.5rem;" aria-hidden="true"></i>Accéder au Guide
                     </a>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <footer class="footer">
         <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
@@ -530,6 +538,11 @@
     </footer>
 
 <script>
+// Défilement : respecte prefers-reduced-motion (voir js/app.js)
+function scrollBehavior() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     let selectedFramework = 'PICO';
 
@@ -672,8 +685,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Framework Selection
     document.querySelectorAll('.framework-option').forEach(option => {
         option.addEventListener('click', () => {
-            document.querySelectorAll('.framework-option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.framework-option').forEach(o => {
+                o.classList.remove('selected');
+                o.setAttribute('aria-pressed', 'false');
+            });
             option.classList.add('selected');
+            option.setAttribute('aria-pressed', 'true');
             selectedFramework = option.dataset.framework;
         });
     });
@@ -686,7 +703,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Select framework
             document.querySelectorAll('.framework-option').forEach(o => {
-                o.classList.toggle('selected', o.dataset.framework === framework);
+                const isCurrent = o.dataset.framework === framework;
+                o.classList.toggle('selected', isCurrent);
+                o.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
             });
             selectedFramework = framework;
 
@@ -840,7 +859,7 @@ document.addEventListener('DOMContentLoaded', function() {
             componentsGrid.innerHTML += `
                 <div class="component-item ${status}">
                     <div class="component-icon">
-                        <i class="fas fa-${icon}"></i>
+                        <i class="fas fa-${icon}" aria-hidden="true"></i>
                     </div>
                     <div class="component-content">
                         <h4>${key} - ${comp.name}</h4>
@@ -860,7 +879,7 @@ document.addEventListener('DOMContentLoaded', function() {
             suggestionsBox.style.display = 'block';
             suggestionsList.innerHTML = allSuggestions.map(s => `
                 <div class="suggestion-item">
-                    <i class="fas fa-arrow-right"></i>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     <span>${s}</span>
                 </div>
             `).join('');
@@ -880,7 +899,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Scroll to results
-        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        resultsSection.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }
 
     function generateReformulation(results) {
