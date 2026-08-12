@@ -495,7 +495,20 @@
 
       // Interprétation resumee (sévérité)
       interp.textContent = severity.shortDesc;
-      interpLong.innerHTML = `<p>${severity.longDesc}</p>`;
+
+      // Le critère 5 porte sur les gestes suicidaires et les automutilations. Coté
+      // seul au maximum, il ne pèse que 4 points sur 36, ce qui affichait « symptômes
+      // minimes ». Une réponse positive doit primer sur le total, comme sur les
+      // autres échelles du site.
+      const critereAutoAgression = parseInt(answers['q5']);
+      const alerteSecurite = !isNaN(critereAutoAgression) && critereAutoAgression > 0;
+      const encadreAlerte = alerteSecurite ? `
+        <div class="danger-box" style="margin-bottom: 1rem;">
+          <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Évaluation du risque suicidaire nécessaire</h3>
+          <p>Le critère 5 porte sur les gestes suicidaires et les comportements d'automutilation, et la réponse donnée est positive. Ce point appelle une évaluation quel que soit le score total, y compris lorsque celui-ci est bas.</p>
+          <p><strong>Numéro national de prévention du suicide : 3114</strong>, gratuit et joignable 24 h sur 24. En cas de danger immédiat, appeler le 15.</p>
+        </div>` : '';
+      interpLong.innerHTML = encadreAlerte + `<p>${severity.longDesc}</p>`;
 
       // Probabilité selon critères DSM-5 (dans accordeon)
       const probInfo = getProbabilityInfo(scores);

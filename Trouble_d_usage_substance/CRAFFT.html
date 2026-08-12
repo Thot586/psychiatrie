@@ -259,10 +259,21 @@
                     document.getElementById('partB').style.display = 'block';
                     document.getElementById('partB').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                 } else {
-                    resultDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981;" aria-hidden="true"></i> <strong>Aucune consommation rapportée</strong> — Score CRAFFT = 0. Aucun dépistage positif.`;
-                    answersB = new Array(6).fill(0);
-                    updateResults();
-                    showResults();
+                    // Le manuel officiel impose de poser malgré tout la question C
+                    // (« CAR »), qualifiée de dépistage de sécurité : elle porte sur le
+                    // fait de monter en voiture avec un conducteur sous influence, une
+                    // des premières causes de mortalité chez l'adolescent. Un jeune qui
+                    // ne consomme pas doit donc être interrogé dessus.
+                    resultDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981;" aria-hidden="true"></i> <strong>Aucune consommation rapportée</strong> au cours des 12 derniers mois. Une dernière question reste à poser, elle porte sur votre sécurité en voiture.`;
+                    answersB = new Array(6).fill(null);
+                    answersB[0] = null;
+                    for (let i = 1; i < 6; i++) answersB[i] = 0;
+                    document.getElementById('partB').style.display = 'block';
+                    for (let i = 1; i < 6; i++) {
+                        const c = document.getElementById(`cardB_${i}`);
+                        if (c) c.style.display = 'none';
+                    }
+                    document.getElementById('partB').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                 }
             }
         }
@@ -278,7 +289,11 @@
             }
         }
 
-        function getInterpretation(score) {
+        function getInterpretation(score, carPositif) {
+            // Le manuel classe en risque moyen tout jeune répondant oui à la question
+            // C, y compris sans aucune consommation : monter avec un conducteur sous
+            // influence justifie un entretien à lui seul.
+            if (carPositif && score <= 1) return { level: "Risque lié aux trajets", className: "moderate", action: "Aucune consommation n'est rapportée, mais la réponse à la question sur la voiture appelle un échange sur les trajets avec un conducteur ayant bu ou consommé. C'est une des premières causes d'accident chez les jeunes." };
             if (score <= 1) return { level: "Dépistage négatif — Risque faible", className: "low", action: "Aucune intervention spécialisée nécessaire. Encourager les comportements sains." };
             if (score === 2) return { level: "Dépistage positif — Risque modéré", className: "moderate", action: "Intervention brève recommandée. Discussion sur les risques et les conséquences de la consommation." };
             return { level: "Dépistage positif — Risque élevé", className: "high", action: "Évaluation approfondie et orientation vers une prise en charge spécialisée (addictologie pédiatrique ou CSAPA jeunes) recommandées." };
@@ -286,7 +301,7 @@
 
         function updateResults() {
             const score = answersB.reduce((sum, val) => sum + (val || 0), 0);
-            const interp = getInterpretation(score);
+            const interp = getInterpretation(score, answersB[0] === 1);
             document.getElementById('totalScore').textContent = score;
             document.getElementById('resultSummary').textContent =
                 `Score total : ${score} sur 6. ${interp.level}`;
@@ -341,7 +356,7 @@
         function exportData() {
             if (!document.getElementById('exportConsent').checked) { alert("Veuillez cocher la case de consentement avant d''exporter."); return; }
             const score = answersB.reduce((sum, val) => sum + (val || 0), 0);
-            const data = { questionnaire: "CRAFFT", date: new Date().toISOString(), answers_A: answersA, answers_B: answersB, score_partie_B: score, interpretation: getInterpretation(score).level };
+            const data = { questionnaire: "CRAFFT", date: new Date().toISOString(), answers_A: answersA, answers_B: answersB, score_partie_B: score, interpretation: getInterpretation(score, answersB[0] === 1).level };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');

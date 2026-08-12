@@ -394,15 +394,29 @@
 
             document.getElementById('totalScore').textContent = totalScore;
 
+            // L'item sur les perceptions visuelles inhabituelles ne pèse que 3 points
+            // sur 75. Endossé seul au maximum, il renvoyait « aucune évaluation
+            // nécessaire ». Il appelle un avis quel que soit le total.
+            const idxPerception = questions.indexOf("Je vois des choses que les autres ne voient pas");
+            const perception = idxPerception >= 0 ? answers[idxPerception] : null;
+            const alertePerception = typeof perception === 'number' && perception >= 2;
+
             const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interpretation ${interpretation.className}`;
+            interpretationBox.className = `interpretation ${alertePerception ? 'high' : interpretation.className}`;
             interpretationBox.innerHTML = `
+                ${alertePerception ? `
+                <div class="danger-box" style="margin-bottom: 1rem;">
+                    <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Un point mérite un avis, indépendamment du score</h3>
+                    <p>Vous avez indiqué voir des choses que les autres ne voient pas. Ce seul élément justifie d'en parler à un médecin ou à un psychiatre, même si le score total est bas : il n'est pas dilué dans une moyenne.</p>
+                    <p>En cas de détresse, le <strong>3114</strong> est gratuit et joignable 24 h sur 24. En cas d'urgence, appeler le 15.</p>
+                </div>` : ''}
                 <h3>${interpretation.level}</h3>
                 <p><strong>Interprétation :</strong> ${interpretation.description}</p>
                 <p><strong>Recommandation :</strong> ${interpretation.action}</p>
             `;
             document.getElementById('resultSummary').textContent =
-                `Score total : ${totalScore} sur 75. ${interpretation.level}.`;
+                `Score total : ${totalScore} sur 75. ${interpretation.level}.`
+                + (alertePerception ? ' Un item de perception inhabituelle est endossé : un avis est conseillé.' : '');
 
             // Domain scores with progress bars
             const domainResults = document.getElementById('domainResults');
