@@ -1970,7 +1970,46 @@ label.answer-btn {
 .options-scale > .option-btn,
 .options-scale > .scale-btn {
     min-width: 0;
-    overflow-wrap: break-word;
+}
+
+/* Bouton de cotation : le chiffre en tête, le libellé dessous, sur une ou
+   deux lignes, jamais coupé au milieu d'un mot (« Absen-t », « Sévèr-e »).
+   Le rembourrage latéral des boutons ordinaires (1,5 rem de chaque côté) ne
+   laissait que 28 px au texte dans une piste de 76 px : il est réduit ici.
+   Le sélecteur égale la spécificité de button:not(.btn-home)... (bloc BPQ)
+   et vient après lui. */
+:is(.scale-options, .options-scale) > button:is(.option-btn, .scale-btn):not(.btn-home) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.6rem 0.35rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+}
+/* Quatre modalités (LSAS) : deux par deux sur téléphone, une rangée de
+   quatre dès que la place le permet, jamais 3 + 1.
+   Échelle de chiffres seuls (CAT-Q, 1 à 7) : 4 + 3 plutôt que 3 + 3 + 1. */
+.scale-options:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+}
+.options-scale {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 52px), 1fr));
+}
+:is(.scale-options, .options-scale) > button:is(.option-btn, .scale-btn) strong {
+    font-size: 1.05em;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+    :is(.scale-options, .options-scale) > button:is(.option-btn, .scale-btn):not(.btn-home) {
+        font-size: 0.82rem;
+        padding: 0.55rem 0.25rem;
+    }
 }
 
 /* ========================================
@@ -2240,11 +2279,26 @@ textarea {
 @media (max-width: 480px) {
     /* Hérité partout : un mot trop long pour sa boîte passe à la ligne */
     body { overflow-wrap: break-word; }
-    h1, h2, h3, h4, h5, h6,
-    p, li, dt, dd, td, th, label, legend, summary, blockquote, figcaption {
+    /* Texte courant : césure française quand la colonne est étroite */
+    p, li, dd, td, blockquote, figcaption {
         overflow-wrap: anywhere;
         hyphens: auto;
         -webkit-hyphens: auto;
+    }
+    /* Titres : jamais de césure (« obser-vée »). Un mot n'est coupé que s'il
+       ne tient pas du tout dans sa ligne ; « anywhere » laisse aussi le titre
+       rétrécir dans une rangée flexible au lieu de pousser la page. */
+    h1, h2, h3, h4, h5, h6, dt, th, legend, summary {
+        overflow-wrap: anywhere;
+        hyphens: manual;
+        -webkit-hyphens: manual;
+    }
+    /* Libellés de réponse : ni césure ni coupure au milieu d'un mot tant
+       qu'il tient dans sa boîte */
+    label {
+        overflow-wrap: break-word;
+        hyphens: manual;
+        -webkit-hyphens: manual;
     }
 }
 @media (max-width: 360px) {
