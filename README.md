@@ -123,6 +123,7 @@ Personnalisez facilement les couleurs dans `css/styles.css` :
 - **Grain** : une tuile très légère (`images/textures/grain.png`, régénérée par `python3 make_grain.py`) sur le fond seulement, papier en clair, craie en sombre ; elle évite aussi les paliers dans les grands dégradés. Les cartes restent lisses. Retirée en contraste renforcé et à l'impression.
 - **Quadrillage** : limité au haut de la page, il s'efface vers le bas.
 - **Barre de navigation** : une seule ligne sur téléphone, titre sur deux lignes au plus.
+- **Du très petit écran à l'écran géant** : aucune page ne déborde à 280, 320 ou 375 px (colonnes de grille en `minmax(min(100%, …), 1fr)`, médias et champs bornés à leur colonne, mots longs coupés). Sur un écran 4K ou plus réglé à 100 %, l'interface entière est agrandie (`zoom`, facteur `--z`) ; les hauteurs en `vh` s'écrivent `calc(100vh / var(--z, 1))` pour rester dans l'écran.
 
 ## 📝 License
 

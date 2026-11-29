@@ -152,7 +152,7 @@ body {
     font-family: var(--font-family);
     background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-bg-dark-secondary) 50%, var(--color-bg-dark) 100%);
     color: var(--color-text-secondary);
-    min-height: 100vh;
+    min-height: calc(100vh / var(--z, 1));
     margin: 0;
     line-height: 1.6;
 }
@@ -602,7 +602,7 @@ a:hover {
     border-radius: var(--radius-xl);
     padding: 2rem;
     max-width: 90vw;
-    max-height: 90vh;
+    max-height: calc(90vh / var(--z, 1));
     overflow: auto;
     animation: modalSlideIn 0.25s ease-out;
 }
@@ -1959,7 +1959,7 @@ label.answer-btn {
 .scale-options,
 .options-scale {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 72px), 1fr));
     gap: 0.5rem;
 }
 
@@ -1987,6 +1987,10 @@ label.answer-btn {
     body .sticky-header {
         margin: 0 -1rem;
         padding: 1rem;
+    }
+    /* Bandeau posé directement dans <body>, hors conteneur : rien à compenser */
+    body > .sticky-header {
+        margin: 0;
     }
 }
 
@@ -2039,7 +2043,7 @@ label.answer-btn {
 .subscale-grid,
 .subs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 1rem;
 }
 
@@ -2115,7 +2119,7 @@ label.answer-btn {
 /* Quadrillage : haut de page seulement, fondu vers le bas, sous le contenu */
 body::before {
     position: absolute;
-    height: min(100vh, 900px);
+    height: min((100vh / var(--z, 1)), 900px);
     z-index: -1;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
@@ -2205,6 +2209,59 @@ body::after {
     body::before,
     body::after,
     .header-glow::after { display: none; }
+}
+
+/* ==========================================================================
+   DU TRÈS PETIT ÉCRAN À L'ÉCRAN GÉANT
+   --------------------------------------------------------------------------
+   Très petits écrans (jusqu'à 280 px, téléphone plié) : aucun élément ne
+   doit dépasser la largeur de l'écran. Les médias et les champs ne
+   dépassent jamais leur colonne, les mots très longs (« Neurodéveloppe-
+   mentaux ») se coupent au lieu de pousser la page vers la droite.
+   Écrans géants (4K et au-delà à 100 %) : toute l'interface est agrandie
+   d'un bloc (zoom), comme si l'on zoomait dans le navigateur, pour que le
+   texte garde une taille lisible et que la page n'occupe pas un tiers de
+   l'écran. --z vaut ce facteur : les hauteurs exprimées en vh le divisent
+   (calc(100vh / var(--z, 1))), sinon elles seraient agrandies elles aussi
+   et dépasseraient l'écran. Un écran 4K réglé à 150 ou 200 % n'est pas
+   concerné : sa largeur utile reste celle d'un écran ordinaire.
+   ========================================================================== */
+img,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+select,
+input,
+textarea {
+    max-width: 100%;
+}
+@media (max-width: 480px) {
+    /* Hérité partout : un mot trop long pour sa boîte passe à la ligne */
+    body { overflow-wrap: break-word; }
+    h1, h2, h3, h4, h5, h6,
+    p, li, dt, dd, td, th, label, legend, summary, blockquote, figcaption {
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+}
+@media (max-width: 360px) {
+    .navigation-bar { gap: 0.4rem; padding: 0.5rem 0.6rem; }
+    .navigation-bar .nav-buttons { gap: 0.3rem; }
+    .navigation-bar h1,
+    .navigation-bar .nav-title { font-size: 0.92rem; }
+}
+
+@media (min-width: 2800px) and (min-height: 1500px) {
+    html { --z: 1.5; zoom: 1.5; }
+}
+@media (min-width: 3400px) and (min-height: 1900px) {
+    html { --z: 1.75; zoom: 1.75; }
+}
+@media (min-width: 4800px) and (min-height: 2600px) {
+    html { --z: 2.25; zoom: 2.25; }
 }
 
 /* ==========================================================================
