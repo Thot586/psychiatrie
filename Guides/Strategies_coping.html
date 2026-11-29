@@ -3,191 +3,704 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Stratégies de Coping — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="Stratégies de coping : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Stratégies de Coping</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <style>
-        .section-title { border-bottom: 3px solid #0ea5e9; }
-        .citation { color: var(--color-text-muted); font-size: 0.9em; font-style: italic; }
-        .accordion-header { transition: background-color 0.2s ease-in-out; }
-        .accordion-header.active { background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(6, 182, 212, 0.1)); border-color: #0369a1; }
-        /* Repli par display:none : un panneau en max-height:0 reste dans
-           l'ordre de tabulation et lisible par les lecteurs d'écran. */
-        .accordion-content { display: none; }
-        .accordion-content.is-open { display: block; }
-        .nav-link-coping { transition: all 0.2s ease-in-out; border-bottom: 2px solid transparent; }
-        .nav-link-coping.active { color: #0369a1; border-bottom-color: #0369a1; }
-        .nav-link-coping:hover { color: #0284c7; }
-        .accordion-item {
-            background: var(--surface-card);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
+        /* ==========================================================
+           Stratégies de coping : même direction artistique que le guide
+           Burnout. Trait encre, aplats, une couleur porteuse de sens :
+             teal   : engagement, agir sur le problème
+             braise : désengagement et stratégies qui tournent à vide
+             violet : agir sur l'émotion quand la situation ne change pas
+           L'essentiel est visible d'emblée ; le détail se déplie.
+           ========================================================== */
+        main {
+            --ink: #1e293b;
+            --ink-soft: #64748b;
+            --ink-faint: #cbd5e1;
+            --eng: #0f766e;
+            --eng-tint: #e3f5f1;
+            --dis: #c2410c;
+            --dis-tint: #fff1e6;
+            --emo: #6d28d9;
+            --emo-tint: #f0eafe;
         }
-        .accordion-header:hover { background: rgba(255, 255, 255, 0.05); }
-        .accordion-detail-card {
-            background: var(--surface-inset);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-md);
-            padding: 1rem;
+        .cope { max-width: 1160px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+        .cope-section { margin-bottom: 4.5rem; scroll-margin-top: 5rem; }
+        .cope-head { text-align: center; max-width: 760px; margin: 0 auto 2.25rem; }
+        .cope-head h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 0.6rem; }
+        .cope .cope-head p { color: var(--color-text-muted); line-height: 1.65; margin: 0; }
+        .cite { color: var(--ink-soft); font-size: 0.92em; white-space: normal; }
+
+        /* Pictogrammes : gabarit 64 x 64 */
+        .picto { display: block; width: 100%; height: 100%; overflow: visible; }
+        .picto .l { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+        .picto .l-soft { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 4; }
+        .picto .w { fill: #ffffff; }
+        .picto .a { fill: var(--accent); }
+        .picto .al { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        .medal {
+            --accent: var(--eng);
+            --tint: var(--eng-tint);
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 3.6rem;
+            height: 3.6rem;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 35%, #ffffff 0, var(--tint) 70%);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 6px 16px -8px color-mix(in srgb, var(--accent) 55%, transparent);
         }
-        .advantage-card { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
-        .risk-card { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3); }
-        /* Print : specificites de cette page.
-           Le theme papier vit dans le bloc @media print de css/styles.css. */
+        .medal .picto { width: 2.3rem; height: 2.3rem; }
+        .tone-dis { --accent: var(--dis); --tint: var(--dis-tint); }
+        .tone-emo { --accent: var(--emo); --tint: var(--emo-tint); }
+        .tone-eng { --accent: var(--eng); --tint: var(--eng-tint); }
+
+        /* --- En-tête --- */
+        .cope-hero { text-align: center; max-width: 780px; margin: 0 auto 3rem; }
+        .cope-hero h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); font-weight: 750; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 0.75rem; }
+        .cope .cope-hero p { font-size: 1.1rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0; }
+
+        /* --- Définitions --- */
+        .defs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-bottom: 1.5rem; }
+        .def {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 0 1rem;
+            align-items: start;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.35rem;
+            box-shadow: var(--elev-1);
+        }
+        .def h3 { margin: 0.3rem 0 0.4rem; font-size: 1.15rem; font-weight: 650; color: var(--ink); }
+        .cope .def p { margin: 0; color: var(--color-text-secondary); line-height: 1.6; }
+
+        /* --- Le modèle transactionnel --- */
+        .flow-fig { background: #ffffff; border-radius: 18px; padding: 1.5rem 1.25rem 1.25rem; box-shadow: var(--elev-1); margin: 0; }
+        .flow-fig figcaption { text-align: center; font-weight: 650; color: var(--ink); margin-bottom: 1.25rem; }
+        .flow-fig figcaption small { display: block; font-weight: 500; color: var(--ink-soft); margin-top: 0.2rem; }
+        .flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: etape; }
+        @media (min-width: 560px) { .flow-steps { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 960px) { .flow-steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+        .flow-steps li {
+            position: relative;
+            counter-increment: etape;
+            display: grid;
+            justify-items: center;
+            text-align: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.25rem;
+        }
+        .flow-steps li .medal { --accent: var(--dis); --tint: var(--dis-tint); }
+        .flow-steps li:nth-child(n+3) .medal { --accent: var(--eng); --tint: var(--eng-tint); }
+        .flow-steps strong { color: var(--ink); font-size: 1rem; }
+        .flow-steps strong::before { content: counter(etape) ". "; color: var(--ink-soft); font-weight: 600; }
+        .flow-steps span { color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.45; }
+        @media (min-width: 960px) {
+            .flow-steps li:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                top: 1.8rem;
+                right: -1.6rem;
+                width: 1.2rem;
+                height: 0.7rem;
+                background: var(--ink-faint);
+                clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%);
+            }
+        }
+        .cope .flow-loop { margin: 1rem auto 0; max-width: 640px; text-align: center; font-size: 0.9rem; color: var(--ink-soft); }
+
+        /* --- Classification : deux familles, toujours visibles --- */
+        .families { display: grid; gap: 2rem; align-items: start; }
+        @media (min-width: 1000px) { .families { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+        .family-head {
+            display: flex;
+            gap: 0.9rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.25rem 0.25rem 0.9rem;
+            border-bottom: 3px solid var(--accent);
+        }
+        .family-head h3 { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+        .cope .family-head p { margin: 0.2rem 0 0; color: var(--color-text-secondary); font-size: 0.93rem; line-height: 1.5; }
+        .family-cards { display: grid; gap: 0.85rem; }
+        .strat {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: var(--elev-1);
+            padding: 1.1rem 1.2rem 0.6rem;
+        }
+        .strat__top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.9rem; align-items: start; }
+        .strat h4 { margin: 0.35rem 0 0.25rem; font-size: 1.08rem; font-weight: 650; color: var(--ink); }
+        .cope .strat__def { margin: 0; color: var(--color-text-secondary); line-height: 1.55; font-size: 0.96rem; }
+        .strat details { margin-top: 0.5rem; border-top: 1px solid var(--color-border); }
+        .strat summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 44px;
+            font-size: 0.9rem;
+            font-weight: 650;
+            color: var(--accent);
+        }
+        .strat summary::-webkit-details-marker { display: none; }
+        body.light-questionnaire .strat details summary,
+        body.light-questionnaire .strat details summary:hover,
+        body.light-questionnaire .strat details[open] summary,
+        body.light-questionnaire .debates details summary,
+        body.light-questionnaire .debates details summary:hover,
+        body.light-questionnaire .debates details[open] summary {
+            background: none;
+            box-shadow: none;
+            padding: 0;
+            border-radius: 0;
+            transform: none;
+            color: var(--accent);
+        }
+        body.light-questionnaire .debates details summary,
+        body.light-questionnaire .debates details[open] summary { color: var(--ink); }
+        body.light-questionnaire .strat details summary:hover,
+        body.light-questionnaire .debates details summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .strat summary::after {
+            content: "";
+            flex: none;
+            width: 0.55rem;
+            height: 0.55rem;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: transform 0.2s ease;
+        }
+        .strat details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+        .strat summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+        .strat__body { padding: 0.25rem 0 0.9rem; display: grid; gap: 0.75rem; }
+        .strat__body h5 { margin: 0 0 0.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+        .cope .strat__body ul,
+        .cope .strat__body li { margin: 0; padding-left: 1.1rem; color: var(--color-text-secondary); line-height: 1.5; }
+        .cope .strat__body p { margin: 0; color: var(--color-text-secondary); line-height: 1.55; font-size: 0.94rem; }
+        .pm { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+        .pm > div { border-radius: 12px; padding: 0.75rem 0.85rem; }
+        .pm .plus { background: #ecfdf5; }
+        .pm .minus { background: #fef2f2; }
+        .pm .plus h5 { color: #047857; }
+        .pm .minus h5 { color: #b91c1c; }
+        .cope .classif-note { max-width: 760px; margin: 1.75rem auto 0; text-align: center; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; }
+
+        /* --- Adéquation : une question, deux voies --- */
+        .fork { max-width: 980px; margin: 0 auto; }
+        .cope .fork__q {
+            display: table;
+            margin: 0 auto;
+            padding: 0.7rem 1.3rem;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #ffffff;
+            font-weight: 650;
+            text-align: center;
+        }
+        .fork__ways { display: grid; gap: 1rem; margin-top: 1.25rem; position: relative; }
+        @media (min-width: 760px) {
+            .fork__ways { grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.25rem; }
+            .fork__ways::before {
+                content: "";
+                position: absolute;
+                top: -2.25rem;
+                left: 25%;
+                right: 25%;
+                height: 1.5rem;
+                border: 2px solid var(--ink-faint);
+                border-bottom: 0;
+                border-radius: 14px 14px 0 0;
+            }
+            .fork__ways::after {
+                content: "";
+                position: absolute;
+                top: -3.25rem;
+                left: 50%;
+                width: 2px;
+                height: 1rem;
+                margin-left: -1px;
+                background: var(--ink-faint);
+            }
+        }
+        .way {
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: var(--elev-1);
+            padding: 1.35rem;
+            border-top: 4px solid var(--accent);
+        }
+        .way__head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.75rem; }
+        .way__tag { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--accent); background: var(--tint); padding: 0.12rem 0.55rem; border-radius: 6px; }
+        .way h3 { margin: 0.25rem 0 0; font-size: 1.15rem; font-weight: 650; color: var(--ink); }
+        .cope .way p { margin: 0; color: var(--color-text-secondary); line-height: 1.6; }
+        .way ul { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .cope .way li { background: var(--tint); color: var(--ink); border-radius: 999px; padding: 0.25rem 0.7rem; font-size: 0.86rem; }
+        .flex-band {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 0 1rem;
+            align-items: center;
+            max-width: 980px;
+            margin: 1.25rem auto 0;
+            padding: 1.1rem 1.3rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--eng-tint), var(--emo-tint));
+        }
+        .flex-band h3 { margin: 0 0 0.25rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+        .cope .flex-band p { margin: 0; color: var(--color-text-secondary); line-height: 1.55; }
+
+        /* --- Débats --- */
+        .debates { max-width: 860px; margin: 0 auto; display: grid; gap: 0.75rem; }
+        .debates details { background: #ffffff; border-radius: 14px; box-shadow: var(--elev-1); padding: 0 1.2rem; }
+        .debates summary {
+            list-style: none;
+            cursor: pointer;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-weight: 650;
+            color: var(--ink);
+        }
+        .debates summary::-webkit-details-marker { display: none; }
+        .debates summary::after { content: "+"; font-size: 1.3rem; font-weight: 500; color: var(--ink-soft); }
+        .debates details[open] summary::after { content: "\2212"; }
+        .debates summary:focus-visible { outline: 2px solid var(--eng); outline-offset: 2px; border-radius: 6px; }
+        .cope .debates details p { margin: 0 0 1.1rem; color: var(--color-text-secondary); line-height: 1.65; }
+
+        /* --- Références --- */
+        .refs { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 18px; box-shadow: var(--elev-1); padding: 1.5rem 1.6rem; }
+        .refs ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; font-size: 0.87rem; color: var(--color-text-secondary); line-height: 1.55; }
+        .cope .refs li { color: var(--color-text-secondary); }
+        .refs li { padding-left: 1.6em; text-indent: -1.6em; }
+
+        /* Téléphone : le pictogramme et le titre sur une ligne, le texte dessous sur toute la largeur */
+        @media (max-width: 560px) {
+            .strat__top > div,
+            .def > div { display: contents; }
+            .strat__top,
+            .def { align-items: center; row-gap: 0.6rem; }
+            .strat h4,
+            .def h3 { margin: 0; }
+            .cope .strat__def,
+            .cope .def p { grid-column: 1 / -1; }
+            .flow-steps li {
+                grid-template-columns: auto minmax(0, 1fr);
+                justify-items: start;
+                text-align: left;
+                column-gap: 0.9rem;
+                row-gap: 0.15rem;
+                align-items: center;
+            }
+            .flow-steps li .medal { grid-row: span 2; }
+        }
+        @media (max-width: 400px) {
+            .cope { padding-left: 0.75rem; padding-right: 0.75rem; }
+            .strat, .def, .way { padding-left: 1rem; padding-right: 1rem; }
+            .medal { width: 3.1rem; height: 3.1rem; }
+            .medal .picto { width: 2rem; height: 2rem; }
+            .cope-head h2 { font-size: 1.55rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .strat summary::after { transition: none; }
+        }
         @media print {
-            /* Bouton Imprimer propre a la page, pose dans la barre de
-               navigation (la barre elle-meme porte le titre : on garde). */
             .navigation-bar .btn-secondary { display: none !important; }
-
-            /* .accordion-header porte le titre de la strategie : il reste
-               visible et devient un intertitre, seul le chevron disparait. */
-            .accordion-header {
-                background: none !important;
-                padding: 6pt 0 3pt !important;
-                break-after: avoid;
-                page-break-after: avoid;
-            }
-            .accordion-header .fa-chevron-down { display: none !important; }
-
-            .accordion-detail-card {
+            .cope-section { margin-bottom: 14pt; }
+            .def, .flow-fig, .strat, .way, .debates details, .refs, .flex-band {
+                box-shadow: none !important;
+                border: 0.75pt solid #cbd5e1 !important;
                 break-inside: avoid;
-                page-break-inside: avoid;
             }
+            .strat summary::after, .debates summary::after { display: none; }
+            .fork__ways::before, .fork__ways::after, .flow-steps li::after { display: none; }
+            .families { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body class="light-questionnaire">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-    <!-- Navigation -->
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
             <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
         </div>
-        <span class="nav-title">Stratégies de Coping</span>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-            <div class="hidden md:flex items-center gap-4" style="display: none;">
-                <a href="#introduction" class="nav-link-coping px-2 py-1" style="color: var(--color-text-secondary);">Introduction</a>
-                <a href="#classification" class="nav-link-coping px-2 py-1" style="color: var(--color-text-secondary);">Classification</a>
-                <a href="#goodness-of-fit" class="nav-link-coping px-2 py-1" style="color: var(--color-text-secondary);">Adéquation</a>
-                <a href="#debates" class="nav-link-coping px-2 py-1" style="color: var(--color-text-secondary);">Débats</a>
-                <a href="#références" class="nav-link-coping px-2 py-1" style="color: var(--color-text-secondary);">Références</a>
-            </div>
-            <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
-                <i class="fas fa-print" aria-hidden="true"></i> Imprimer
-            </button>
-        </div>
+        <span class="nav-title">Stratégies de coping</span>
+        <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+            <i class="fas fa-print" aria-hidden="true"></i> Imprimer
+        </button>
     </nav>
 
-    <main id="main-content" class="container" tabindex="-1">
+    <main id="main-content" class="cope" tabindex="-1">
 
-        <header class="text-center" style="margin-bottom: 3rem;">
-            <h1 style="font-size: 2.5rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 1rem;">
-                <i class="fas fa-brain" style="color: #0369a1;" aria-hidden="true"></i> Stratégies de Coping
-            </h1>
-            <p style="color: var(--color-text-secondary); font-size: 1.125rem; max-width: 800px; margin: 0 auto;">
-                Un outil interactif pour comprendre comment nous faisons face au stress, basé sur la recherche scientifique.
-            </p>
+        <header class="cope-hero">
+            <h1>Stratégies de coping</h1>
+            <p>Comment nous faisons face au stress, ce qui aide, ce qui nuit, et ce qu'en dit la recherche.</p>
         </header>
 
-        <!-- Section Introduction -->
-        <section id="introduction" class="glass-card" style="margin-bottom: 3rem; scroll-margin-top: 5rem;">
-            <h2 style="font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 2rem; color: var(--color-text-primary); border-bottom: 3px solid #0ea5e9; width: fit-content; margin-left: auto; margin-right: auto; padding-bottom: 0.5rem;">
-                Introduction
-            </h2>
-            <div style="max-width: 900px; margin: 0 auto;">
-                <div style="margin-bottom: 2rem;">
-                    <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 0.75rem; color: #0369a1;">Pourquoi s'intéresser au coping ?</h3>
-                    <p style="color: var(--color-text-secondary); line-height: 1.7;">Le stress fait partie intégrante de la vie. La manière dont nous y faisons face — nos stratégies de coping — a un impact direct et profond sur notre santé mentale, notre bien-être et même notre santé physique. Comprendre ces stratégies n'est pas un simple exercice académique ; c'est acquérir une compétence de vie essentielle. Cet outil a pour but de rendre cette connaissance accessible, nuancée et directement applicable, en se basant sur des articles scientifiques.</p>
-                </div>
-                <div>
-                    <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 0.75rem; color: #0369a1;">Définitions Clés</h3>
-                    <p style="color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 0.75rem;">
-                        <strong style="color: var(--color-text-primary);">Stress :</strong> Ce n'est pas juste un événement, mais une <strong>transaction</strong> entre une personne et son environnement, qui survient lorsque les exigences perçues dépassent les ressources perçues <span class="citation">(Lazarus & Folkman, 1984)</span>.
-                    </p>
-                    <p style="color: var(--color-text-secondary); line-height: 1.7;">
-                        <strong style="color: var(--color-text-primary);">Coping :</strong> L'ensemble des <strong>efforts cognitifs et comportementaux</strong>, en constante évolution, pour gérer ces exigences. Il s'agit de "gérer", pas nécessairement de "résoudre" <span class="citation">(Lazarus & Folkman, 1984)</span>.
-                    </p>
-                </div>
+        <section id="introduction" class="cope-section" aria-labelledby="intro-titre">
+            <div class="cope-head">
+                <h2 id="intro-titre">Stress et coping</h2>
+                <p>La manière dont on fait face au stress, ses stratégies de coping, est liée à la santé physique et psychologique <span class="cite">(Penley et al., 2002)</span>. Deux définitions posent le cadre.</p>
             </div>
-        </section>
-
-        <!-- Section Classification -->
-        <section id="classification" style="margin-bottom: 3rem; scroll-margin-top: 5rem;">
-            <h2 style="font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 0.5rem; color: var(--color-text-primary); border-bottom: 3px solid #0ea5e9; width: fit-content; margin-left: auto; margin-right: auto; padding-bottom: 0.5rem;">
-                Classification des Stratégies
-            </h2>
-            <p style="text-align: center; color: var(--color-text-muted); margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
-                Cliquez sur une stratégie pour déplier son analyse détaillée. Une seule peut être ouverte à la fois.
-            </p>
-
-            <div style="max-width: 900px; margin: 0 auto;">
-                <!-- Approche -->
-                <div style="margin-bottom: 2rem;">
-                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: #0369a1;">
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i> Stratégies d'Approche (Engagement)
-                    </h3>
-                    <div id="accordion-approche" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <!-- Accordion items injected by JS -->
+            <div class="defs">
+                <div class="def tone-dis">
+                    <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l" d="M32 18v36M22 54h20M12 26l40-12"/><circle cx="32" cy="18" r="2.6" fill="#1e293b"/><path class="l" d="M12 26l-6 14M12 26l6 14M52 14l-6 14M52 14l6 14"/><path class="w" d="M4 40h16a8 8 0 0 1-16 0z"/><path class="l" d="M4 40h16a8 8 0 0 1-16 0z"/><rect class="a" x="7" y="31" width="10" height="9" rx="1.5"/><path class="w" d="M44 28h16a8 8 0 0 1-16 0z"/><path class="l" d="M44 28h16a8 8 0 0 1-16 0z"/></svg></span>
+                    <div>
+                        <h3>Le stress</h3>
+                        <p>Une relation entre la personne et son environnement, que la personne évalue comme mettant à l'épreuve ou dépassant ses ressources et menaçant son bien-être <span class="cite">(Lazarus & Folkman, 1984)</span>.</p>
                     </div>
                 </div>
-                <!-- Évitement -->
-                <div>
-                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: #b45309;">
-                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Stratégies d'Évitement (Désengagement)
-                    </h3>
-                    <div id="accordion-évitement" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <!-- Accordion items injected by JS -->
+                <div class="def tone-eng">
+                    <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="w" x="8" y="24" width="48" height="28" rx="4"/><rect class="l" x="8" y="24" width="48" height="28" rx="4"/><path class="l" d="M24 24v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/><path class="a" d="M8 34h48v6H8z"/><path class="l" d="M8 34h48M8 40h48"/></svg></span>
+                    <div>
+                        <h3>Le coping</h3>
+                        <p>Les efforts cognitifs et comportementaux, en changement constant, pour gérer ces exigences <span class="cite">(Lazarus & Folkman, 1984)</span>. Gérer ne veut pas dire résoudre.</p>
                     </div>
                 </div>
             </div>
+            <figure class="flow-fig">
+                <figcaption>Le modèle transactionnel<small>Lazarus &amp; Folkman (1984)</small></figcaption>
+                <ol class="flow-steps">
+                    <li><span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="32" cy="32" r="22"/><circle class="l" cx="32" cy="32" r="22"/><path class="a" d="M35 12L21 36h10l-3 16 15-25H33z"/></svg></span><strong>La situation</strong><span>Un événement, une exigence, un changement.</span></li>
+                    <li><span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="27" cy="27" r="15"/><circle class="l" cx="27" cy="27" r="15"/><path class="l" d="M38 38l15 15"/><path class="al" d="M22.5 23a4.5 4.5 0 1 1 6.5 4c-1.6.9-2 1.8-2 3.5"/><circle class="a" cx="27" cy="35.5" r="1.8"/></svg></span><strong>Première évaluation</strong><span>Est-ce une perte, une menace ou un défi ?</span></li>
+                    <li><span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l" d="M32 18v36M22 54h20M12 26l40-12"/><circle cx="32" cy="18" r="2.6" fill="#1e293b"/><path class="l" d="M12 26l-6 14M12 26l6 14M52 14l-6 14M52 14l6 14"/><path class="w" d="M4 40h16a8 8 0 0 1-16 0z"/><path class="l" d="M4 40h16a8 8 0 0 1-16 0z"/><rect class="a" x="7" y="31" width="10" height="9" rx="1.5"/><path class="w" d="M44 28h16a8 8 0 0 1-16 0z"/><path class="l" d="M44 28h16a8 8 0 0 1-16 0z"/></svg></span><strong>Seconde évaluation</strong><span>Que puis-je faire ? De quelles ressources est-ce que je dispose ?</span></li>
+                    <li><span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="w" x="8" y="24" width="48" height="28" rx="4"/><rect class="l" x="8" y="24" width="48" height="28" rx="4"/><path class="l" d="M24 24v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/><path class="a" d="M8 34h48v6H8z"/><path class="l" d="M8 34h48M8 40h48"/></svg></span><strong>Le coping</strong><span>Agir sur le problème ou sur l'émotion.</span></li>
+                </ol>
+                <p class="flow-loop">Puis la personne réévalue la situation : le coping change au fil du temps.</p>
+            </figure>
         </section>
 
-        <!-- Section Goodness of Fit -->
-        <section id="goodness-of-fit" class="glass-card" style="margin-bottom: 3rem; scroll-margin-top: 5rem; text-align: center;">
-            <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-text-primary); border-bottom: 3px solid #0ea5e9; width: fit-content; margin-left: auto; margin-right: auto; padding-bottom: 0.5rem;">
-                L'Hypothèse de l'Adéquation
-            </h2>
-            <p style="color: var(--color-text-muted); margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
-                L'efficacité d'une stratégie n'est pas absolue. Elle dépend de votre capacité à influencer la situation. Testez ce principe avec le scénario interactif ci-dessous.
-            </p>
-            <div style="background: var(--surface-inset); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); max-width: 700px; margin: 0 auto;">
-                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--color-text-primary);">Ma situation stressante est-elle...</h3>
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;">
-                    <button id="btn-controllable" class="btn-primary" style="background: linear-gradient(135deg, #0369a1, #075985); color:#fff; padding: 0.75rem 1.5rem;">
-                        <i class="fas fa-check-circle" aria-hidden="true"></i> Contrôlable
-                    </button>
-                    <button id="btn-uncontrollable" class="btn-primary" style="background: linear-gradient(135deg, #b45309, #92400e); color:#fff; padding: 0.75rem 1.5rem;">
-                        <i class="fas fa-times-circle" aria-hidden="true"></i> Incontrôlable
-                    </button>
+        <section id="classification" class="cope-section" aria-labelledby="classif-titre">
+            <div class="cope-head">
+                <h2 id="classif-titre">Classification des stratégies</h2>
+                <p>On distingue les stratégies d'engagement, tournées vers le problème ou l'émotion, et les stratégies de désengagement <span class="cite">(Carver & Connor-Smith, 2010)</span>. Dépliez une carte pour voir des exemples, ses intérêts et ses limites.</p>
+            </div>
+            <div class="families">
+                <div class="family tone-eng">
+                    <div class="family-head">
+                        <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="w" d="M8 54V44h13V34h13V24h13v30z"/><path class="l" d="M8 54V44h13V34h13V24h13v30zM5 54h54"/><path class="l" d="M47 24V7"/><path class="a" d="M47 7l11 4.5L47 16z"/></svg></span>
+                        <div>
+                            <h3>Engagement</h3>
+                            <p>Faire face : agir sur le problème, ou sur l'émotion qu'il provoque.</p>
+                        </div>
+                    </div>
+                    <div class="family-cards">
+                        <article class="strat tone-eng">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="w" d="M8 54V44h13V34h13V24h13v30z"/><path class="l" d="M8 54V44h13V34h13V24h13v30zM5 54h54"/><path class="l" d="M47 24V7"/><path class="a" d="M47 7l11 4.5L47 16z"/></svg></span>
+                                <div>
+                                    <h4>Résolution de problèmes</h4>
+                                    <p class="strat__def">Analyser la situation, chercher des solutions, choisir un plan et le mettre en œuvre pour modifier la source du stress <span class="cite">(D’Zurilla & Nezu, 2007)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Découper un projet intimidant en tâches faisables.</li><li>Chercher des informations auprès d'une personne expérimentée ou de collègues.</li><li>Préparer une conversation pour régler un conflit.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Le coping centré sur le problème est associé à une meilleure santé <span class="cite">(Penley et al., 2002)</span> et à moins de symptômes <span class="cite">(Aldao et al., 2010)</span>, surtout quand une action est possible.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Peu adapté aux situations qu'on ne peut pas changer : s'acharner sur un problème insoluble entretient la frustration <span class="cite">(Forsythe & Compas, 1987)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-eng">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="18" cy="33" r="6"/><circle class="l" cx="18" cy="33" r="6"/><path class="w" d="M7 56c0-8 4.5-13 11-13s11 5 11 13z"/><path class="l" d="M7 56c0-8 4.5-13 11-13s11 5 11 13"/><circle class="w" cx="46" cy="33" r="6"/><circle class="l" cx="46" cy="33" r="6"/><path class="w" d="M35 56c0-8 4.5-13 11-13s11 5 11 13z"/><path class="l" d="M35 56c0-8 4.5-13 11-13s11 5 11 13"/><path class="a" d="M24 6h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-5l-3 4-3-4h-5a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z"/><path d="M32 18.5s-4.5-2.6-4.5-5.6a2.3 2.3 0 0 1 4.5-.7 2.3 2.3 0 0 1 4.5.7c0 3-4.5 5.6-4.5 5.6z" fill="#ffffff"/></svg></span>
+                                <div>
+                                    <h4>Recherche de soutien social</h4>
+                                    <p class="strat__def">Se tourner vers son entourage pour une aide concrète (soutien instrumental) ou du réconfort (soutien émotionnel) <span class="cite">(Algorani & Gupta, 2023)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Demander de l'aide pour un déménagement (soutien instrumental).</li><li>Se confier à un proche après une rupture (soutien émotionnel).</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Le soutien dont on dispose amortit l'effet du stress sur la santé : c'est l'hypothèse « tampon » <span class="cite">(Cohen & Wills, 1985 ; Schwarzer & Leppin, 1991)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Le fait de chercher du soutien va souvent de pair avec une détresse plus forte, et n'est pas associé à une meilleure santé dans les méta-analyses <span class="cite">(Penley et al., 2002)</span>. Demander de l'aide est aussi moins valorisé dans certaines cultures <span class="cite">(Kim et al., 2008)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-eng">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="a" cx="41" cy="22" r="9"/><path class="al" d="M41 6v3M53 10l-2 2M57 22h-3M29 10l2 2"/><path class="w" d="M15 48h27a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-6 18z"/><path class="l" d="M15 48h27a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-6 18z"/></svg></span>
+                                <div>
+                                    <h4>Réévaluation positive</h4>
+                                    <p class="strat__def">Changer volontairement le sens donné à une situation pour la rendre moins menaçante ou y trouver des aspects positifs <span class="cite">(Carver et al., 1989 ; Troy et al., 2010)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Voir un licenciement comme l'occasion de changer de métier.</li><li>Trouver des aspects positifs à une convalescence, comme du temps pour lire.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Chez des personnes très stressées, savoir réévaluer protège des symptômes dépressifs <span class="cite">(Troy et al., 2010)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Son lien avec la santé est plus faible qu'on ne le pense <span class="cite">(Aldao et al., 2010 ; Penley et al., 2002)</span>. Poussée trop loin, elle peut nier des émotions légitimes ou la gravité d'un problème réel.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-eng">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="w" d="M8 34c2 12 12 20 24 20s22-8 24-20z"/><path class="l" d="M8 34c2 12 12 20 24 20s22-8 24-20"/><path class="l" d="M8 34l-2-7M56 34l2-7"/><circle class="a" cx="32" cy="22" r="8.5"/><path class="al" d="M20 12l3 3M44 12l-3 3M32 6v4"/></svg></span>
+                                <div>
+                                    <h4>Acceptation</h4>
+                                    <p class="strat__def">Reconnaître la réalité d'une situation qu'on ne peut pas changer, sans se résigner passivement <span class="cite">(Carver et al., 1989)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Accepter un diagnostic de maladie chronique pour se concentrer sur ce qui peut être fait.</li><li>Admettre la fin d'une relation pour commencer le deuil.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Cesser une lutte vaine libère de l'énergie pour des actions qui ont du sens ; c'est un pilier de la thérapie d'acceptation et d'engagement <span class="cite">(Hayes, 2004)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>On la confond avec la résignation si on ne la comprend pas comme active. Son lien avec moins de symptômes reste modeste <span class="cite">(Aldao et al., 2010)</span>, et quand la situation peut encore changer, agir est souvent plus utile <span class="cite">(Forsythe & Compas, 1987)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-eng">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="32" cy="33" r="21"/><circle class="l" cx="32" cy="33" r="21"/><path class="l" d="M21 28q3.5-4 7 0M36 28q3.5-4 7 0"/><path class="a" d="M21 37h22a11 11 0 0 1-22 0z"/></svg></span>
+                                <div>
+                                    <h4>Humour</h4>
+                                    <p class="strat__def">Utiliser l'humour pour détendre, prendre de la distance ou voir la situation autrement <span class="cite">(Martin et al., 1993)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Rire de sa propre maladresse.</li><li>Commenter une frustration avec ironie.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Au travail, l'humour positif est associé à moins de stress et d'épuisement <span class="cite">(Mesmer-Magnus et al., 2012)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Ses bienfaits sur la santé physique restent peu démontrés <span class="cite">(Martin, 2001)</span>. Mal placé, il peut blesser ; il peut aussi servir à éviter des émotions difficiles.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                    </div>
                 </div>
-                <div id="fit-result" role="status" style="padding: 1rem; border-radius: var(--radius-md); min-height: 100px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border);">
-                    <p style="color: var(--color-text-muted);">Choisissez un type de situation pour voir l'approche la plus adaptée.</p>
+                <div class="family tone-dis">
+                    <div class="family-head">
+                        <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="w" x="9" y="10" width="22" height="44" rx="2"/><rect class="l" x="9" y="10" width="22" height="44" rx="2"/><circle cx="25" cy="33" r="1.8" fill="#1e293b"/><path class="al" d="M36 32h20M49 25l7 7-7 7"/></svg></span>
+                        <div>
+                            <h3>Désengagement</h3>
+                            <p>S'éloigner du problème, ou tourner en rond. Ces stratégies soulagent parfois sur le moment, mais sont associées à plus de détresse.</p>
+                        </div>
+                    </div>
+                    <div class="family-cards">
+                        <article class="strat tone-dis">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="w" x="9" y="10" width="22" height="44" rx="2"/><rect class="l" x="9" y="10" width="22" height="44" rx="2"/><circle cx="25" cy="33" r="1.8" fill="#1e293b"/><path class="al" d="M36 32h20M49 25l7 7-7 7"/></svg></span>
+                                <div>
+                                    <h4>Évitement</h4>
+                                    <p class="strat__def">Fuir ou ignorer un problème et les émotions qu'il suscite <span class="cite">(Holahan et al., 2005)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Repousser une échéance.</li><li>Enchaîner les séries pour ne pas penser à ses problèmes.</li><li>Éviter les conversations difficiles.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Soulage vite. Une pause choisie et limitée dans le temps peut aider à récupérer.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>À long terme, l'évitement crée de nouveaux problèmes et prédit plus de symptômes dépressifs dix ans plus tard <span class="cite">(Holahan et al., 2005)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-dis">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="a" d="M32 6l11 19H21z"/><path d="M32 12.5v6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="22" r="1.4" fill="#ffffff"/><path class="l" d="M9 38c6 8 14 12 23 12s17-4 23-12"/><path class="l" d="M16 45l-4 5M25 48.5l-2 6M39 48.5l2 6M48 45l4 5"/></svg></span>
+                                <div>
+                                    <h4>Déni</h4>
+                                    <p class="strat__def">Refuser de croire à la réalité d'une situation ou à sa gravité <span class="cite">(Carver et al., 1989)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Ne pas chercher de traitement après un diagnostic.</li><li>Ignorer des signes évidents de difficultés financières.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Peut amortir un choc pendant un temps court et permettre de continuer à fonctionner <span class="cite">(Lazarus, 1983)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Prolongé, il bloque l'action : pas de soins, pas d'aide, et le problème s'aggrave en silence <span class="cite">(Lazarus, 1983)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-dis">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="w" d="M20 56v-8c-5-4-8-9-8-16 0-11 9-19 20-19 10 0 18 7 19 16l4 7-4 2v5c0 3-2 5-5 5h-4v8z"/><path class="l" d="M20 56v-8c-5-4-8-9-8-16 0-11 9-19 20-19 10 0 18 7 19 16l4 7-4 2v5c0 3-2 5-5 5h-4v8"/><path class="al" d="M37.5 31a7.5 7.5 0 1 1-3-6"/><path class="al" d="M35 20.5l-.5 4.5 4.5.8"/></svg></span>
+                                <div>
+                                    <h4>Rumination</h4>
+                                    <p class="strat__def">Penser de façon répétée et passive à sa détresse, à ses causes et à ses conséquences, sans avancer vers une solution <span class="cite">(Nolen-Hoeksema et al., 2008)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Ressasser sans fin une dispute.</li><li>Se demander en boucle « pourquoi moi ? » après un échec.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Donne l'impression de travailler sur le problème, ce qui la rend tentante ; cette impression est trompeuse <span class="cite">(Nolen-Hoeksema et al., 2008)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>C'est la stratégie la plus liée aux troubles psychiques dans la méta-analyse d'Aldao et al. (2010). Elle prolonge l'humeur négative et favorise la dépression <span class="cite">(Nolen-Hoeksema et al., 2008)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-dis">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="24" cy="22" r="7"/><circle class="l" cx="24" cy="22" r="7"/><path class="w" d="M10 56c0-9 6-15 14-15s14 6 14 15z"/><path class="l" d="M10 56c0-9 6-15 14-15s14 6 14 15"/><path class="al" d="M44 10c10 4 13 18 4 28-2 2-5 4-9 5"/><path class="al" d="M42.5 38.5l-4 4.5 5.5 2.5"/></svg></span>
+                                <div>
+                                    <h4>Auto-accusation</h4>
+                                    <p class="strat__def">S'attribuer la faute de façon excessive. On distingue le blâme comportemental, « j'ai mal agi », du blâme caractérologique, « je suis nul » <span class="cite">(Janoff-Bulman, 1979)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>« C'est entièrement de ma faute, je suis nul » (caractérologique).</li><li>« J'aurais dû mieux me préparer » (comportemental).</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Janoff-Bulman (1979) pensait que le blâme comportemental préservait un sentiment de contrôle. Ce qui aide vraiment, c'est le contrôle sur le présent : ce que je peux faire maintenant <span class="cite">(Frazier, 2003)</span>.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Les études suivantes n'ont pas confirmé cette idée : les deux formes de blâme sont associées à plus de dépression <span class="cite">(Anderson et al., 1994)</span> et de détresse <span class="cite">(Frazier, 2003)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                        <article class="strat tone-dis">
+                            <div class="strat__top">
+                                <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="a" d="M20 34h24l-2 20H22z"/><path class="l" d="M18 14h28l-4 40H22zM20 34h24"/><circle class="l" cx="29" cy="27" r="1.6"/><circle class="l" cx="36" cy="22" r="1.6"/></svg></span>
+                                <div>
+                                    <h4>Consommation de substances</h4>
+                                    <p class="strat__def">Utiliser l'alcool, le tabac ou d'autres drogues pour atténuer ou fuir la détresse <span class="cite">(Carver et al., 1989)</span>.</p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Exemples, intérêts et limites</summary>
+                                <div class="strat__body">
+                                    <div><h5>Exemples</h5><ul><li>Boire un verre après une journée stressante pour « décompresser ».</li><li>Fumer une cigarette pour calmer son anxiété.</li></ul></div>
+                                    <div class="pm">
+                                        <div class="plus"><h5>Intérêts</h5><p>Effet immédiat, d'où un fort renforcement à court terme.</p></div>
+                                        <div class="minus"><h5>Limites</h5><p>Ne règle rien et crée d'autres problèmes : santé, dépendance, vie sociale. L'usage répété modifie les circuits du stress et de la récompense <span class="cite">(Volkow et al., 2016)</span>.</p></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <p class="classif-note">Ce classement simplifie : une même stratégie peut aider ou nuire selon la situation, et certains chercheurs recommandent d'abandonner ces grandes oppositions <span class="cite">(Skinner et al., 2003)</span>. La rumination et l'auto-accusation ne sont pas de l'évitement au sens strict ; elles sont rangées ici parce qu'elles sont associées à plus de détresse.</p>
+        </section>
+
+        <section id="goodness-of-fit" class="cope-section" aria-labelledby="fit-titre">
+            <div class="cope-head">
+                <h2 id="fit-titre">L'hypothèse de l'adéquation</h2>
+                <p>L'efficacité d'une stratégie n'est pas absolue : elle dépend de ce qu'on peut changer à la situation <span class="cite">(Forsythe & Compas, 1987)</span>.</p>
+            </div>
+            <div class="fork">
+                <div class="fork__q">Puis-je changer la situation ?</div>
+                <div class="fork__ways">
+                    <article class="way tone-eng">
+                        <div class="way__head">
+                            <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="32" cy="34" r="20"/><circle class="l" cx="32" cy="34" r="20"/><path class="l" d="M32 9v4M53 34h-4M15 34h-4M46.8 19.2l-2.8 2.8M17.2 19.2l2.8 2.8"/><path class="al" d="M32 34l10-10"/><circle class="a" cx="32" cy="34" r="4"/></svg></span>
+                            <div><span class="way__tag">Oui : situation contrôlable</span><h3>Agir sur le problème</h3></div>
+                        </div>
+                        <p>Le coping centré sur le problème est en général le plus adapté : analyser, planifier, agir <span class="cite">(Forsythe & Compas, 1987)</span>. On y recourt d'ailleurs davantage quand la situation paraît modifiable <span class="cite">(Folkman & Lazarus, 1980)</span>.</p>
+                        <ul><li>Résolution de problèmes</li><li>Soutien instrumental</li></ul>
+                    </article>
+                    <article class="way tone-emo">
+                        <div class="way__head">
+                            <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="w" d="M15 38h31a9 9 0 0 0 0-18 12 12 0 0 0-23-2 10 10 0 0 0-8 20z"/><path class="l" d="M15 38h31a9 9 0 0 0 0-18 12 12 0 0 0-23-2 10 10 0 0 0-8 20z"/><path class="al" d="M21 45l-3 7M32 45l-3 7M43 45l-3 7"/></svg></span>
+                            <div><span class="way__tag">Non : situation incontrôlable</span><h3>Agir sur l'émotion</h3></div>
+                        </div>
+                        <p>Quand on ne peut pas changer la situation, mieux vaut agir sur sa réaction émotionnelle <span class="cite">(Forsythe & Compas, 1987)</span>.</p>
+                        <ul><li>Acceptation</li><li>Réévaluation positive</li><li>Soutien émotionnel</li></ul>
+                    </article>
+                </div>
+                <div class="flex-band">
+                    <span class="medal tone-eng"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="al" d="M12 24h34M39 16l8 8-8 8"/><path class="l" d="M52 42H18M25 34l-8 8 8 8"/></svg></span>
+                    <div>
+                        <h3>Le plus utile : la flexibilité</h3>
+                        <p>Les études soutiennent cette idée d'ajustement, avec des effets modérés <span class="cite">(Cheng et al., 2014)</span>. Elle se prolonge dans la flexibilité : savoir abandonner une stratégie qui ne marche pas et en essayer une autre <span class="cite">(Kato, 2012)</span>.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section Débats -->
-        <section id="debates" style="margin-bottom: 3rem; scroll-margin-top: 5rem; max-width: 900px; margin-left: auto; margin-right: auto;">
-            <h2 style="font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 2rem; color: var(--color-text-primary); border-bottom: 3px solid #0ea5e9; width: fit-content; margin-left: auto; margin-right: auto; padding-bottom: 0.5rem;">
-                Limites & Débats Scientifiques
-            </h2>
-            <div id="accordion-debates" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                <!-- Debates Accordion items injected by JS -->
+        <section id="debates" class="cope-section" aria-labelledby="debats-titre">
+            <div class="cope-head">
+                <h2 id="debats-titre">Limites et débats scientifiques</h2>
+            </div>
+            <div class="debates">
+                    <details>
+                        <summary>La subjectivité de l'efficacité</summary>
+                        <p>Une stratégie efficace pour l'un ne l'est pas forcément pour l'autre : tout dépend des buts et des valeurs de la personne <span class="cite">(Folkman & Moskowitz, 2004)</span>.</p>
+                    </details>
+                    <details>
+                        <summary>Les variations culturelles</summary>
+                        <p>Les théories du coping viennent surtout de cultures occidentales individualistes. Dans des cultures plus collectivistes, s'ajuster à la situation (contrôle secondaire) est davantage valorisé <span class="cite">(Heppner et al., 2006 ; Han et al., 2022)</span>, et demander explicitement de l'aide l'est moins <span class="cite">(Kim et al., 2008)</span>.</p>
+                    </details>
+                    <details>
+                        <summary>Les limites des outils de mesure</summary>
+                        <p>Les questionnaires de coping reposent sur des souvenirs, avec des biais de mémoire et de désirabilité sociale, et leur structure varie d'une population à l'autre <span class="cite">(Parker & Endler, 1992)</span>. Les grandes catégories elles-mêmes, problème ou émotion, approche ou évitement, sont discutées <span class="cite">(Skinner et al., 2003)</span>.</p>
+                    </details>
+                    <details>
+                        <summary>Le chevauchement avec la personnalité</summary>
+                        <p>Il est difficile de séparer une stratégie, choisie face à une situation, d'un trait stable. Le névrosisme prédit par exemple plus de pensée magique et de retrait, et moins de résolution de problèmes <span class="cite">(Connor-Smith & Flachsbart, 2007)</span>.</p>
+                    </details>
             </div>
         </section>
 
-        <!-- Section Références -->
-        <section id="références" class="glass-card" style="scroll-margin-top: 5rem; max-width: 900px; margin-left: auto; margin-right: auto;">
-            <h2 style="font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 2rem; color: var(--color-text-primary); border-bottom: 3px solid #0ea5e9; width: fit-content; margin-left: auto; margin-right: auto; padding-bottom: 0.5rem;">
-                Références
-            </h2>
-            <div id="références-list" style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.875rem; color: var(--color-text-secondary);">
-                <!-- References injected by JS -->
+        <section id="références" class="cope-section" aria-labelledby="refs-titre">
+            <div class="cope-head">
+                <h2 id="refs-titre">Références</h2>
+            </div>
+            <div class="refs">
+                <ol>
+                        <li>Aldao, A., Nolen-Hoeksema, S., & Schweizer, S. (2010). Emotion-regulation strategies across psychopathology: A meta-analytic review. <em>Clinical Psychology Review, 30</em>(2), 217–237.</li>
+                        <li>Algorani, E. B., & Gupta, V. (2023). Coping mechanisms. In <em>StatPearls</em>. StatPearls Publishing.</li>
+                        <li>Anderson, C. A., Miller, R. S., Riger, A. L., Dill, J. C., & Sedikides, C. (1994). Behavioral and characterological attributional styles as predictors of depression and loneliness: Review, refinement, and test. <em>Journal of Personality and Social Psychology, 66</em>(3), 549–558.</li>
+                        <li>Carver, C. S., & Connor-Smith, J. (2010). Personality and coping. <em>Annual Review of Psychology, 61</em>, 679–704.</li>
+                        <li>Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping strategies: A theoretically based approach. <em>Journal of Personality and Social Psychology, 56</em>(2), 267–283.</li>
+                        <li>Cheng, C., Lau, H.-P. B., & Chan, M.-P. S. (2014). Coping flexibility and psychological adjustment to stressful life changes: A meta-analytic review. <em>Psychological Bulletin, 140</em>(6), 1582–1607.</li>
+                        <li>Cohen, S., & Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. <em>Psychological Bulletin, 98</em>(2), 310–357.</li>
+                        <li>Connor-Smith, J. K., & Flachsbart, C. (2007). Relations between personality and coping: A meta-analysis. <em>Journal of Personality and Social Psychology, 93</em>(6), 1080–1107.</li>
+                        <li>D'Zurilla, T. J., & Nezu, A. M. (2007). <em>Problem-solving therapy: A positive approach to clinical intervention</em> (3rd ed.). Springer.</li>
+                        <li>Folkman, S., & Lazarus, R. S. (1980). An analysis of coping in a middle-aged community sample. <em>Journal of Health and Social Behavior, 21</em>(3), 219–239.</li>
+                        <li>Folkman, S., & Moskowitz, J. T. (2004). Coping: Pitfalls and promise. <em>Annual Review of Psychology, 55</em>, 745–774.</li>
+                        <li>Forsythe, C. J., & Compas, B. E. (1987). Interaction of cognitive appraisals of stressful events and coping: Testing the goodness of fit hypothesis. <em>Cognitive Therapy and Research, 11</em>(4), 473–485.</li>
+                        <li>Frazier, P. A. (2003). Perceived control and distress following sexual assault: A longitudinal test of a new model. <em>Journal of Personality and Social Psychology, 84</em>(6), 1257–1269.</li>
+                        <li>Han, J. Y., Lee, H., Ohtsubo, Y., & Masuda, T. (2022). Culture and stress coping: Cultural variations in the endorsement of primary and secondary control coping for daily stress across European Canadians, East Asian Canadians, and the Japanese. <em>Japanese Psychological Research, 64</em>(2), 141–155.</li>
+                        <li>Hayes, S. C. (2004). Acceptance and commitment therapy, relational frame theory, and the third wave of behavioral and cognitive therapies. <em>Behavior Therapy, 35</em>(4), 639–665.</li>
+                        <li>Heppner, P. P., Heppner, M. J., Lee, D. G., Wang, Y. W., Park, H. J., & Wang, L. F. (2006). Development and validation of a Collectivist Coping Styles Inventory. <em>Journal of Counseling Psychology, 53</em>(1), 107–125.</li>
+                        <li>Holahan, C. J., Moos, R. H., Holahan, C. K., Brennan, P. L., & Schutte, K. K. (2005). Stress generation, avoidance coping, and depressive symptoms: A 10-year model. <em>Journal of Consulting and Clinical Psychology, 73</em>(4), 658–666.</li>
+                        <li>Janoff-Bulman, R. (1979). Characterological versus behavioral self-blame: Inquiries into depression and rape. <em>Journal of Personality and Social Psychology, 37</em>(10), 1798–1809.</li>
+                        <li>Kato, T. (2012). Development of the Coping Flexibility Scale: Evidence for the coping flexibility hypothesis. <em>Journal of Counseling Psychology, 59</em>(2), 262–273.</li>
+                        <li>Kim, H. S., Sherman, D. K., & Taylor, S. E. (2008). Culture and social support. <em>American Psychologist, 63</em>(6), 518–526.</li>
+                        <li>Lazarus, R. S. (1983). The costs and benefits of denial. In S. Breznitz (Ed.), <em>The denial of stress</em> (pp. 1–30). International Universities Press.</li>
+                        <li>Lazarus, R. S., & Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</li>
+                        <li>Martin, R. A. (2001). Humor, laughter, and physical health: Methodological issues and research findings. <em>Psychological Bulletin, 127</em>(4), 504–519.</li>
+                        <li>Martin, R. A., Kuiper, N. A., Olinger, L. J., & Dance, K. A. (1993). Humor, coping with stress, self-concept, and psychological well-being. <em>Humor: International Journal of Humor Research, 6</em>(1), 89–104.</li>
+                        <li>Mesmer-Magnus, J., Glew, D. J., & Viswesvaran, C. (2012). A meta-analysis of positive humor in the workplace. <em>Journal of Managerial Psychology, 27</em>(2), 155–190.</li>
+                        <li>Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008). Rethinking rumination. <em>Perspectives on Psychological Science, 3</em>(5), 400–424.</li>
+                        <li>Parker, J. D. A., & Endler, N. S. (1992). Coping with coping assessment: A critical review. <em>European Journal of Personality, 6</em>(5), 321–344.</li>
+                        <li>Penley, J. A., Tomaka, J., & Wiebe, J. S. (2002). The association of coping to physical and psychological health outcomes: A meta-analytic review. <em>Journal of Behavioral Medicine, 25</em>(6), 551–603.</li>
+                        <li>Schwarzer, R., & Leppin, A. (1991). Social support and health: A theoretical and empirical overview. <em>Journal of Social and Personal Relationships, 8</em>(1), 99–127.</li>
+                        <li>Skinner, E. A., Edge, K., Altman, J., & Sherwood, H. (2003). Searching for the structure of coping: A review and critique of category systems for classifying ways of coping. <em>Psychological Bulletin, 129</em>(2), 216–269.</li>
+                        <li>Troy, A. S., Wilhelm, F. H., Shallcross, A. J., & Mauss, I. B. (2010). Seeing the silver lining: Cognitive reappraisal ability moderates the relationship between stress and depressive symptoms. <em>Emotion, 10</em>(6), 783–795.</li>
+                        <li>Volkow, N. D., Koob, G. F., & McLellan, A. T. (2016). Neurobiologic advances from the brain disease model of addiction. <em>New England Journal of Medicine, 374</em>(4), 363–371.</li>
+                </ol>
             </div>
         </section>
     </main>
@@ -211,313 +724,18 @@
     </footer>
 
     <script>
-    const data = {
-        stratégies: {
-            resolution: {
-                title: 'Résolution de problèmes',
-                type: 'approche',
-                definition: "Ensemble d'efforts cognitifs et comportementaux délibérés visant à analyser une situation stressante, à générer des solutions, et à mettre en œuvre un plan d'action pour modifier la source du stress <span class='citation'>(D'Zurilla & Nezu, 2007)</span>.",
-                examples: ["Décomposer un projet intimidant en tâches gérables.", "Rechercher des informations (auprès d'un expérimenté, sur internet, réseau social ou collègues...).", "Planifier une conversation pour résoudre un conflit."],
-                advantages: "Favorise un sentiment de contrôle et d'auto-efficacité. Associée à une réduction du stress et à une meilleure santé mentale, particulièrement dans les situations où une action est possible <span class='citation'>(Richardson & Rothstein, 2008)</span>.",
-                risks: "Inefficace et frustrante dans les situations incontrôlables. Une application rigide peut mener à l'épuisement si le problème ne peut être résolu, ignorant la nécessité de gérer l'émotion <span class='citation'>(Forsythe & Compas, 1987)</span>."
-            },
-            soutien: {
-                title: 'Recherche de soutien social',
-                type: 'approche',
-                definition: "Se tourner vers son réseau pour obtenir une aide concrète (instrumentale) ou du réconfort et de l'empathie (émotionnelle) <span class='citation'>(Algorani & Gupta, 2023)</span>.",
-                examples: ["Demander de l'aide pour un déménagement (soutien instrumental).", "Se confier à un ami après une rupture (soutien émotionnel)."],
-                advantages: "Réduit le sentiment de solitude et validé les émotions. Fournit des ressources concrètes et un réconfort, agissant comme un tampon contre le stress <span class='citation'>(Schwarzer & Leppin, 1991)</span>.",
-                risks: "Peut mener à une dépendance excessive. Un soutien non sollicité ou critique peut être contre-productif. La recherche de soutien peut aussi être perçue comme un fardeau dans certaines dynamiques relationnelles ou culturelles <span class='citation'>(Kim, Sherman, & Taylor, 2008)</span>."
-            },
-            reevaluation: {
-                title: 'Réévaluation cognitive positive',
-                type: 'approche',
-                definition: "Modifier intentionnellement la signification d'une situation pour la rendre moins menaçante ou en identifier les aspects bénéfiques (croissance personnelle, leçons apprises) <span class='citation'>(Swinton, 2024; Troy et al., 2010)</span>.",
-                examples: ["Voir un licenciement comme une opportunité de changer de carrière.", "Trouver des aspects positifs dans une convalescence (ex: plus de temps pour lire)."],
-                advantages: "Permet de trouver du sens et de favoriser la croissance personnelle face à l'adversité. Augmente la résilience et les émotions positives, même lorsque la situation elle-même ne peut être changée <span class='citation'>(Troy et al., 2010)</span>.",
-                risks: "Risque de devenir une 'positivité toxique' qui invalide ou réprime des émotions négatives légitimes. Peut être une forme de déni si elle empêche de reconnaître la gravité réelle d'un problème."
-            },
-            acceptation: {
-                title: 'Acceptation',
-                type: 'approche',
-                definition: "Reconnaître et admettre la réalité d'une situation stressante incontrôlable, sans résignation passive. C'est abandonner la lutte contre ce qui ne peut être changé pour concentrer son énergie ailleurs <span class='citation'>(Carver et al., 1989)</span>.",
-                examples: ["Accepter un diagnostic de maladie chronique pour se concentrer sur la gestion des symptômes.", "Admettre la fin d'une relation pour commencer le processus de deuil."],
-                advantages: "Libère des ressources mentales en cessant une lutte inutile contre l'incontrôlable. Réduit la souffrance et la frustration, et permet de réorienter son énergie vers des actions porteuses de sens <span class='citation'>(Hayes, 2004)</span>.",
-                risks: "Peut être confondue avec la résignation passive ou l'impuissance si elle n'est pas comprise comme une étape active. Difficile à mettre en œuvre, car elle va à l'encontre de l'instinct de vouloir 'tout' contrôler."
-            },
-            humour: {
-                title: 'Humour',
-                type: 'approche',
-                definition: "Utiliser l'humour pour désamorcer la tension, prendre de la distance ou recadrer une situation pour la rendre moins aversive <span class='citation'>(Mesmer-Magnus et al., 2012)</span>.",
-                examples: ["Faire une blague sur sa propre maladresse.", "Utiliser l'ironie pour commenter une frustration."],
-                advantages: "Crée une distance psychologique avec le stresseur, réduit la tension et change la perspective. Facilite les liens sociaux et peut déclencher des réponses physiologiques positives <span class='citation'>(Martin et al., 1993)</span>.",
-                risks: "Peut être perçu comme inapproprié ou insensible selon le contexte. Un humour auto-dépréciatif excessif peut nuire à l'estime de soi. Peut aussi être utilisé comme une forme d'évitement pour ne pas aborder des émotions profondes."
-            },
-            évitement: {
-                title: 'Évitement / Échappement',
-                type: 'évitement',
-                definition: "Tentatives cognitives ou comportementales pour fuir ou ignorer un stresseur et les émotions désagréables qu'il suscite <span class='citation'>(Holahan et al., 2005)</span>.",
-                examples: ["Procrastiner avant une échéance.", "Se plonger dans des séries pour ne pas penser à ses problèmes.", "Éviter les conversations difficiles."],
-                advantages: "Procure un soulagement temporaire et immédiat de l'anxiété. Permet de 'mettre de côté' un problème pour un court instant afin de se ressourcer, si c'est une pause délibérée et non une fuite chronique.",
-                risks: "Augmente l'anxiété à long terme en empêchant l'apprentissage et l'adaptation. Le problème initial s'aggrave souvent. Érode la confiance en sa capacité à faire face et maintient les troubles psychologiques <span class='citation'>(Holahan et al., 2005)</span>."
-            },
-            deni: {
-                title: 'Déni',
-                type: 'évitement',
-                definition: "Refus de reconnaître ou d'accepter la réalité d'une situation stressante ou de ses implications. C'est une forme d'évitement extrême <span class='citation'>(Gold, 2024)</span>.",
-                examples: ["Un patient qui refuse de croire à son diagnostic et ne cherche pas de traitement.", "Ignorer des signes évidents de problèmes financiers."],
-                advantages: "Peut agir comme un 'fusible' psychologique temporaire face à un choc traumatique, permettant à l'individu de continuer à fonctionner à un niveau minimal <span class='citation'>(Gold, 2024)</span>.",
-                risks: "Devient extrêmement dangereux s'il persiste, car il bloque toute action constructive (recherche d'aide, traitement). Mène à une confrontation brutale avec la réalité lorsque celle-ci ne peut plus être ignorée."
-            },
-            rumination: {
-                title: 'Rumination mentale',
-                type: 'évitement',
-                definition: "Penser de manière répétitive, passive et circulaire aux causes et conséquences de sa détresse, sans jamais progresser vers une solution <span class='citation'>(Nolen-Hoeksema et al., 2008)</span>.",
-                examples: ["Ressasser sans fin une dispute.", "Se demander en boucle 'Pourquoi moi ?' après un échec."],
-                advantages: "Donne la fausse impression de 'travailler' sur le problème ou de chercher à le comprendre. Cette illusion d'effort peut être temporairement rassurante, mais elle est un piège cognitif.",
-                risks: "Identifiée comme l'une des stratégies les plus nocives. Amplifie et prolonge les émotions négatives, paralyse la résolution de problèmes et est un facteur de risque et de maintien majeur de la dépression <span class='citation'>(Nolen-Hoeksema et al., 2008)</span>."
-            },
-             'auto-accusation': {
-                title: 'Auto-accusation',
-                type: 'évitement',
-                definition: "S'attribuer la responsabilité d'un événement négatif de manière excessive. On distingue le blâme comportemental (sur une action) du blâme caractérologique (sur soi en tant que personne) <span class='citation'>(Janoff-Bulman, 1979)</span>.",
-                examples: ["'C'est entièrement de ma faute, je suis nul' (caractérologique).", "'J'aurais dû mieux me préparer' (comportemental)."],
-                advantages: "Le blâme <strong>comportemental</strong> ('j'ai mal agi') peut être utile car il préserve un sentiment de contrôle et suggère des pistes d'amélioration pour l'avenir <span class='citation'>(Janoff-Bulman, 1979)</span>.",
-                risks: "Le blâme <strong>caractérologique</strong> ('je suis nul') est destructeur. Il diminue l'estime de soi, génère un sentiment d'impuissance et de honte, et est fortement lié à la dépression <span class='citation'>(Anderson et al., 1994)</span>."
-            },
-            substances: {
-                title: 'Consommation de substances',
-                type: 'évitement',
-                definition: "Utiliser l'alcool, le tabac ou d'autres drogues pour tenter d'atténuer ou de fuir la détresse émotionnelle <span class='citation'>(Lazarus & Folkman, 1984)</span>.",
-                examples: ["Boire de l'alcool après une journée stressante pour 'décompresser'.", "Fumer une cigarette pour calmer son anxiété."],
-                advantages: "Fournit une évasion rapide et une anesthésie temporaire des émotions douloureuses. L'effet est immédiat, ce qui rend la stratégie très renforçante à court terme.",
-                risks: "Ne résout aucun problème et en crée de nombreux autres (santé, dépendance, problèmes sociaux). Installe un cycle de renforcement négatif qui 'détourne' les circuits cérébraux du stress et de la récompense <span class='citation'>(Volkow et al., 2016)</span>."
-            }
-        },
-        fit: {
-            controllable: {
-                title: "Pour une situation CONTRÔLABLE",
-                color: 'sky',
-                text: "L'approche la plus efficace est le <strong>coping centré sur le problème</strong>. Il est plus adaptatif de concentrer vos efforts sur l'analyse de la situation et la mise en place d'actions concrètes pour la changer ou la résoudre <span class='citation'>(Forsythe & Compas, 1987)</span>."
-            },
-            uncontrollable: {
-                title: "Pour une situation INCONTRÔLABLE",
-                color: 'amber',
-                text: "L'approche la plus efficace est le <strong>coping centré sur l'émotion</strong>. Puisque vous ne pouvez pas changer la situation, il est plus adaptatif de gérer votre réponse émotionnelle via l'acceptation, la réévaluation positive ou la recherche de soutien <span class='citation'>(Forsythe & Compas, 1987)</span>."
-            }
-        },
-        debates: [
-            {
-                title: "La subjectivité de l'efficacité",
-                content: "Une stratégie jugée adaptative par une personne peut être vue comme inefficace par une autre. L'efficacité dépend des objectifs et des valeurs de l'individu, pas seulement de critères objectifs <span class='citation'>(Folkman & Moskowitz, 2004)</span>."
-            },
-            {
-                title: "Les variations culturelles",
-                content: "Les théories du coping sont souvent issues de cultures occidentales individualistes. Dans les cultures collectivistes, des stratégies comme l'adaptation de soi à la situation (contrôle secondaire) peuvent être plus valorisées que la confrontation directe <span class='citation'>(Heppner et al., 2006; Han et al., 2022)</span>."
-            },
-            {
-                title: "Les limites des outils de mesure",
-                content: "Les questionnaires de coping (ex: WCQ) sont critiqués pour leur instabilité statistique à travers différentes populations, leurs biais de mémoire (nature rétrospective) et de désirabilité sociale <span class='citation'>(Parker & Endler, 1992; Kato, 2012)</span>."
-            },
-            {
-                title: "Le chevauchement avec la personnalité",
-                content: "Il est difficile de distinguer une stratégie de coping (état situationnel) d'un trait de personnalité (disposition stable). Le neuroticisme, par exemple, est fortement lié à l'utilisation de la rumination ou de l'évitement <span class='citation'>(Folkman & Moskowitz, 2004)</span>."
-            }
-        ],
-        références: [
-            "Aldao, A., Nolen-Hoeksema, S., & Schweizer, S. (2010). Emotion-regulation stratégies across psychopathology: A meta-analytic review. <em>Clinical Psychology Review, 30</em>(2), 217–237.",
-            "Algorani, E. B., & Gupta, V. (2023). Coping Mechanisms. In <em>StatPearls</em>. StatPearls Publishing.",
-            "Anderson, C. A., Miller, R. S., Riger, A. L., Dill, J. C., & Sedikides, C. (1994). Behavioral and characterological styles of attribution and dépression. <em>Psychological Bulletin, 116</em>(2), 321–333.",
-            "Brady, K. T., & Sinha, R. (2005). Co-occurring mental and substance use disorders: the neurobiological effects of chronic stress. <em>The American Journal of Psychiatry, 162</em>(8), 1483–1493.",
-            "Carver, C. S., Scheier, M. F., & Weintraub, J. K. (1989). Assessing coping stratégies: A theoretically based approach. <em>Journal of Personality and Social Psychology, 56</em>(2), 267–283.",
-            "D'Zurilla, T. J., & Nezu, A. M. (2007). <em>Problem-solving therapy: A positive approach to clinical intervention</em> (3rd ed.). Springer.",
-            "Folkman, S., & Lazarus, R. S. (1980). An analysis of coping in a middle-aged community sample. <em>Journal of Health and Social Behavior, 21</em>(3), 219–239.",
-            "Folkman, S., & Moskowitz, J. T. (2004). Coping: Pitfalls and promise. <em>Annual Review of Psychology, 55</em>, 745–774.",
-            "Forsythe, C. J., & Compas, B. E. (1987). Interaction of stress and coping: A test of the goodness of fit hypothesis. <em>Cognitive Therapy and Research, 11</em>(4), 473-485.",
-            "Gold, J. (2024). Denial as a cognitive mechanism. <em>EBSCO Research Starters</em>.",
-            "Han, J. Y., Ishii, K., & Takemura, K. (2022). Culture and stress coping: Cultural variations in the endorsement of primary and secondary control coping for daily stress across European Canadians, East Asian Canadians, and the Japanese. <em>Japanese Psychological Research, 64</em>(2), 141–155.",
-            "Hayes, S. C. (2004). Acceptance and commitment therapy, relational frame theory, and the third wave of behavioral and cognitive therapies. <em>Behavior Therapy, 35</em>(4), 639–665.",
-            "Heppner, P. P., Heppner, M. J., Lee, D. G., Wang, Y. W., Park, H. J., & Wang, L. F. (2006). Development and validation of a Collectivistic Coping Styles Inventory. <em>Journal of Counseling Psychology, 53</em>(1), 107–125.",
-            "Holahan, C. J., Moos, R. H., Holahan, C. K., & Brennan, P. L. (2005). Avoidance coping, life stressors, and changes in dépressive symptoms: A 10-year model. <em>Journal of Consulting and Clinical Psychology, 73</em>(4), 658–666.",
-            "Janoff-Bulman, R. (1979). Characterological versus behavioral self-blame: Inquiries into dépression and rape. <em>Journal of Personality and Social Psychology, 37</em>(10), 1798–1809.",
-            "Kato, T. (2012). Development and validation of the Coping Flexibility Scale: Evidence for a new concept of coping. <em>Journal of Counseling Psychology, 59</em>(3), 335–351.",
-            "Kim, H. S., Sherman, D. K., & Taylor, S. E. (2008). Culture and social support. <em>American Psychologist, 63</em>(6), 518–526.",
-            "Lazarus, R. S., & Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.",
-            "Martin, R. A., Kuiper, N. A., Olinger, L. J., & Dance, K. A. (1993). Humor, coping with stress, self-concept, and psychological well-being. <em>Humor: International Journal of Humor Research, 6</em>(1), 89-104.",
-            "Mesmer-Magnus, J., Glew, D. J., & Viswesvaran, C. (2012). A meta-analysis of positive humor in the workplace. <em>Journal of Managerial Psychology, 27</em>(2), 155-190.",
-            "Nakamura, Y. M., & Orth, U. (2005). Acceptance as a coping reaction: Adaptive or not? <em>Swiss Journal of Psychology, 64</em>(4), 281–292.",
-            "Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008). Rethinking rumination. <em>Perspectives on Psychological Science, 3</em>(5), 400–424.",
-            "Olatunji, B. O., Naragon-Gainey, K., & Wolitzky-Taylor, K. B. (2013). Specificity of rumination in anxiety and dépression: A multimodal meta-analysis. <em>Clinical Psychology: Science and Practice, 20</em>(3), 225–257.",
-            "Parker, J. D. A., & Endler, N. S. (1992). Coping with coping assessment: A critical review. <em>European Journal of Personality, 6</em>(5), 321-344.",
-            "Richardson, K. M., & Rothstein, H. R. (2008). Effects of occupational stress management intervention programs: a meta-analysis. <em>Journal of occupational health psychology, 13</em>(1), 69.",
-            "Schwarzer, R., & Leppin, A. (1991). Social support and health: A theoretical and empirical overview. <em>Journal of Social and Personal Relationships, 8</em>(1), 99-127.",
-            "Swinton, K. (2024). Positive reframing/rethinking: the simple, effective strategy for tutorials. <em>Journal of Learning Development in Higher Education, 30</em>.",
-            "Troy, A. S., Wilhelm, F. H., Shallcross, A. J., & Mauss, I. B. (2010). Seeing the silver lining: cognitive reappraisal ability moderates the relationship between stress and dépressive symptoms. <em>Emotion, 10</em>(6), 783–795.",
-            "Volkow, N. D., Koob, G. F., & McLellan, A. T. (2016). Neurobiologic advances from the brain disease model of addiction. <em>New England Journal of Medicine, 374</em>(4), 363-371."
-        ]
-    };
-
-    let activeAccordionItem = null;
-
-    function buildAccordionItem(key, details) {
-        let examplesHtml = details.examples.map(ex => `<li style="color: var(--color-text-secondary);">${ex}</li>`).join('');
-
-        const itemDiv = document.createElement('div');
-        itemDiv.className = 'accordion-item';
-        itemDiv.innerHTML = `
-            <button type="button" class="accordion-header" data-key="${key}" aria-expanded="false" aria-controls="acc-panel-${key}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 1rem; font-weight: 600; color: var(--color-text-primary); background: transparent; border: none; cursor: pointer;">
-                <span>${details.title}</span>
-                <i class="fas fa-chevron-down" style="transition: transform 0.3s;" aria-hidden="true"></i>
-            </button>
-            <div class="accordion-content" id="acc-panel-${key}">
-                <div style="padding: 0 1rem 1.5rem 1rem;">
-                    <div class="accordion-detail-card" style="margin-bottom: 1rem;">
-                        <h4 style="font-weight: 600; font-size: 1.1rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Définition</h4>
-                        <p style="color: var(--color-text-secondary);">${details.definition}</p>
-                    </div>
-                    <div class="accordion-detail-card" style="margin-bottom: 1rem;">
-                        <h4 style="font-weight: 600; font-size: 1.1rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Exemples concrets</h4>
-                        <ul style="list-style: disc; padding-left: 1.25rem;">${examplesHtml}</ul>
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem;">
-                        <div class="accordion-detail-card advantage-card">
-                            <h4 style="font-weight: 600; font-size: 1.1rem; color: #047857; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                                <i class="fas fa-check-circle" aria-hidden="true"></i> Intérêts / Avantages
-                            </h4>
-                            <p style="color: var(--color-text-secondary); font-size: 0.9rem;">${details.advantages}</p>
-                        </div>
-                        <div class="accordion-detail-card risk-card">
-                            <h4 style="font-weight: 600; font-size: 1.1rem; color: #b91c1c; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                                <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Limites / Risques
-                            </h4>
-                            <p style="color: var(--color-text-secondary); font-size: 0.9rem;">${details.risks}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-        return itemDiv;
-    }
-
-    function setupStrategyAccordions() {
-        const approcheContainer = document.getElementById('accordion-approche');
-        const evitementContainer = document.getElementById('accordion-évitement');
-
-        Object.keys(data.stratégies).forEach(key => {
-            const details = data.stratégies[key];
-            const item = buildAccordionItem(key, details);
-            if (details.type === 'approche') {
-                approcheContainer.appendChild(item);
-            } else {
-                evitementContainer.appendChild(item);
-            }
-        });
-
-        const allAccordions = document.getElementById('classification');
-        allAccordions.addEventListener('click', (e) => {
-            const button = e.target.closest('button.accordion-header');
-            if (!button) return;
-
-            const content = button.nextElementSibling;
-            const isOpening = !content.classList.contains('is-open');
-
-            if (activeAccordionItem && activeAccordionItem.button !== button) {
-                activeAccordionItem.content.classList.remove('is-open');
-                activeAccordionItem.button.classList.remove('active');
-                activeAccordionItem.button.setAttribute('aria-expanded', 'false');
-                activeAccordionItem.button.querySelector('i').style.transform = 'rotate(0deg)';
-            }
-
-            if (isOpening) {
-                button.classList.add('active');
-                button.setAttribute('aria-expanded', 'true');
-                content.classList.add('is-open');
-                button.querySelector('i').style.transform = 'rotate(180deg)';
-                activeAccordionItem = { button, content };
-            } else {
-                content.classList.remove('is-open');
-                button.classList.remove('active');
-                button.setAttribute('aria-expanded', 'false');
-                button.querySelector('i').style.transform = 'rotate(0deg)';
-                activeAccordionItem = null;
-            }
-        });
-    }
-
-    function setupGoodnessOfFit() {
-        const resultDiv = document.getElementById('fit-result');
-        document.getElementById('btn-controllable').addEventListener('click', () => {
-            const fitData = data.fit.controllable;
-            resultDiv.innerHTML = `<div style="text-align: left;"><h4 style="font-weight: 700; color: #0369a1;">${fitData.title}</h4><p style="margin-top: 0.5rem; color: var(--color-text-secondary);">${fitData.text}</p></div>`;
-            resultDiv.style.background = 'rgba(14, 165, 233, 0.1)';
-            resultDiv.style.borderColor = 'rgba(14, 165, 233, 0.3)';
-        });
-        document.getElementById('btn-uncontrollable').addEventListener('click', () => {
-            const fitData = data.fit.uncontrollable;
-            resultDiv.innerHTML = `<div style="text-align: left;"><h4 style="font-weight: 700; color: #b45309;">${fitData.title}</h4><p style="margin-top: 0.5rem; color: var(--color-text-secondary);">${fitData.text}</p></div>`;
-            resultDiv.style.background = 'rgba(245, 158, 11, 0.1)';
-            resultDiv.style.borderColor = 'rgba(245, 158, 11, 0.3)';
-        });
-    }
-
-    function setupDebatesAccordion() {
-        const container = document.getElementById('accordion-debates');
-        let activeDebateItem = null;
-        data.debates.forEach((item, index) => {
-            const itemDiv = document.createElement('div');
-            itemDiv.className = 'accordion-item';
-            itemDiv.innerHTML = `
-                <button type="button" aria-expanded="false" aria-controls="debate-panel-${index}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 1rem; font-weight: 600; color: var(--color-text-primary); background: transparent; border: none; cursor: pointer;">
-                    <span>${item.title}</span>
-                    <i class="fas fa-chevron-down" style="transition: transform 0.3s;" aria-hidden="true"></i>
-                </button>
-                <div class="accordion-content" id="debate-panel-${index}">
-                    <div style="padding: 0 1rem 1rem 1rem; color: var(--color-text-secondary);">${item.content}</div>
-                </div>
-            `;
-            container.appendChild(itemDiv);
-        });
-
-        container.addEventListener('click', (e) => {
-            const button = e.target.closest('button');
-            if (!button) return;
-
-            const content = button.nextElementSibling;
-            const icon = button.querySelector('i');
-            const isOpening = !content.classList.contains('is-open');
-
-            if (activeDebateItem && activeDebateItem.button !== button) {
-                activeDebateItem.content.classList.remove('is-open');
-                activeDebateItem.button.setAttribute('aria-expanded', 'false');
-                activeDebateItem.button.querySelector('i').style.transform = 'rotate(0deg)';
-            }
-
-            if (isOpening) {
-                content.classList.add('is-open');
-                button.setAttribute('aria-expanded', 'true');
-                icon.style.transform = 'rotate(180deg)';
-                activeDebateItem = { button, content };
-            } else {
-                content.classList.remove('is-open');
-                button.setAttribute('aria-expanded', 'false');
-                icon.style.transform = 'rotate(0deg)';
-                activeDebateItem = null;
-            }
-        });
-    }
-
-    function populateReferences() {
-        const container = document.getElementById('références-list');
-        const referencesHtml = data.références.map(ref => `<p style="line-height: 1.6;">${ref}</p>`).join('');
-        container.innerHTML = referencesHtml;
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        setupStrategyAccordions();
-        setupGoodnessOfFit();
-        setupDebatesAccordion();
-        populateReferences();
-    });
+        // Impression : les <details> fermés s'ouvrent, puis se referment.
+        (function () {
+            let ouverts = [];
+            window.addEventListener('beforeprint', () => {
+                ouverts = [...document.querySelectorAll('details:not([open])')];
+                ouverts.forEach(d => { d.open = true; });
+            });
+            window.addEventListener('afterprint', () => {
+                ouverts.forEach(d => { d.open = false; });
+                ouverts = [];
+            });
+        })();
     </script>
 </body>
 </html>
