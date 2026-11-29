@@ -78,9 +78,11 @@
     --neo-shadow-dark: rgba(0, 0, 0, 0.5);
     --neo-shadow-light: rgba(255, 255, 255, 0.05);
     --neo-radius: 12px;
-    --neo-raised: 5px 5px 10px var(--neo-shadow-dark), -5px -5px 10px var(--neo-shadow-light);
-    --neo-raised-lg: 8px 8px 16px var(--neo-shadow-dark), -8px -8px 16px var(--neo-shadow-light);
-    --neo-pressed: inset 4px 4px 8px var(--neo-shadow-dark), inset -4px -4px 8px var(--neo-shadow-light);
+    /* Anciennes ombres néomorphiques : remplacées par les hauteurs --elev-*
+       (section « Matière et profondeur », en fin de fichier) */
+    --neo-raised: var(--elev-1);
+    --neo-raised-lg: var(--elev-2);
+    --neo-pressed: var(--elev-pressed);
 
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
@@ -348,7 +350,7 @@ a:hover {
 }
 
 .btn-primary:hover {
-    box-shadow: 7px 7px 14px var(--neo-shadow-dark), -7px -7px 14px var(--neo-shadow-light), 0 0 15px rgba(14, 165, 233, 0.2);
+    box-shadow: var(--elev-2), 0 0 15px rgba(14, 165, 233, 0.2);
     transform: translateY(-2px);
     color: white;
     background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
@@ -830,7 +832,7 @@ summary:focus-visible,
 }
 
 .question-card:hover {
-    box-shadow: 10px 10px 20px var(--neo-shadow-dark), -10px -10px 20px var(--neo-shadow-light);
+    box-shadow: var(--neo-raised-lg); /* posée haut, sans soulèvement : la carte ne se clique pas */
 }
 
 .question-card.answered {
@@ -911,7 +913,7 @@ summary:focus-visible,
 
 .option-btn:hover,
 .answer-btn:hover {
-    box-shadow: 7px 7px 14px var(--neo-shadow-dark), -7px -7px 14px var(--neo-shadow-light);
+    box-shadow: var(--elev-2);
     color: var(--color-text-secondary);
     transform: translateY(-1px);
 }
@@ -1463,7 +1465,7 @@ button[type="submit"],
 button[type="submit"]:hover,
 .btn-calculate:hover {
     transform: translateY(-2px);
-    box-shadow: 7px 7px 14px var(--neo-shadow-dark), -7px -7px 14px var(--neo-shadow-light), 0 0 15px rgba(14, 165, 233, 0.2);
+    box-shadow: var(--elev-2), 0 0 15px rgba(14, 165, 233, 0.2);
     background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
     color: white;
 }
@@ -1513,7 +1515,7 @@ button[type="submit"]:active {
 .binary-options label:hover,
 .radio-options label:hover,
 .likert-options label:hover {
-    box-shadow: 7px 7px 14px var(--neo-shadow-dark), -7px -7px 14px var(--neo-shadow-light);
+    box-shadow: var(--elev-2);
     transform: translateY(-1px);
     color: var(--color-text-secondary);
 }
@@ -2085,6 +2087,127 @@ label.answer-btn {
 }
 
 /* ==========================================================================
+   MATIÈRE ET PROFONDEUR (v2)
+   --------------------------------------------------------------------------
+   1. Trois hauteurs en jetons, plus « enfoncé » pour un choix fait. Chaque
+      hauteur associe un liseré de lumière sur l'arête haute, une ombre de
+      contact nette et une ombre d'ambiance large. Les anciennes ombres
+      néomorphiques (une ombre sombre en bas à droite, une claire en haut à
+      gauche) donnaient un halo boueux sur fond sombre : les jetons --neo-*
+      pointent désormais sur ces hauteurs, toutes les pages en profitent.
+   2. Un grain très léger sur le fond (images/textures/grain.png, régénéré
+      par make_grain.py) : papier sur les pages claires, craie sur l'ardoise
+      des pages sombres. Il sert aussi de tramage : les grands dégradés
+      sombres ne montrent plus de paliers. Les cartes restent lisses.
+   3. Le quadrillage ne couvre plus tout l'écran : il occupe le haut de la
+      page et s'efface vers le bas, puis défile avec elle.
+   Ce bloc reste avant @media print, qui doit être le dernier du fichier.
+   ========================================================================== */
+:root {
+    --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(2, 6, 23, 0.45), 0 6px 16px -4px rgba(2, 6, 23, 0.35);
+    --elev-2: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 4px rgba(2, 6, 23, 0.45), 0 18px 40px -8px rgba(2, 6, 23, 0.55);
+    --elev-3: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(2, 6, 23, 0.45), 0 30px 70px -10px rgba(2, 6, 23, 0.65);
+    --elev-pressed: inset 0 2px 5px rgba(2, 6, 23, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --grain: url('../images/textures/grain.png');
+    --grain-opacity: 1;
+}
+
+/* Quadrillage : haut de page seulement, fondu vers le bas, sous le contenu */
+body::before {
+    position: absolute;
+    height: min(100vh, 900px);
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+}
+
+/* Grain : sur le fond seulement, sous toutes les pièces */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 96px 96px;
+    opacity: var(--grain-opacity);
+}
+@media (min-resolution: 2dppx) {
+    body::after { background-size: 48px 48px; }
+}
+
+/* Bandeau d'en-tête : halo plus large et plus doux, tramé par le grain
+   (il est au-dessus du fond, le grain du fond ne l'atteint pas) */
+.header-glow::before {
+    top: -140px;
+    width: min(1100px, 150%);
+    height: 460px;
+    background:
+        radial-gradient(closest-side, rgba(14, 165, 233, 0.17), rgba(14, 165, 233, 0.06) 55%, transparent 100%);
+}
+.header-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 96px 96px;
+    opacity: var(--grain-opacity);
+}
+
+@media (max-width: 600px) {
+    .header-glow { padding: 2.5rem 1rem 2.25rem; }
+}
+
+/* Barre de navigation : une seule ligne sur téléphone. Le titre tient sur deux
+   lignes au plus, la pastille de rubrique s'efface sous 480 px (le titre et le
+   bouton Accueil suffisent à se situer) : la barre collante ne mange plus un
+   quart de l'écran. */
+.navigation-bar {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 8px 24px -12px rgba(2, 6, 23, 0.6);
+}
+@media (max-width: 768px) {
+    .navigation-bar {
+        flex-wrap: nowrap;
+        gap: 0.6rem;
+        padding: 0.6rem 0.75rem;
+    }
+    .navigation-bar h1,
+    .navigation-bar .nav-title {
+        order: 0;
+        width: auto;
+        min-width: 0;
+        margin-top: 0;
+        font-size: 1rem;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+    .navigation-bar .nav-buttons { flex: none; }
+}
+@media (max-width: 480px) {
+    .navigation-bar > .badge { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .navigation-bar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #0f172a;
+    }
+}
+
+/* Contraste renforcé : ni grain ni quadrillage, rien qui brouille le texte */
+@media (prefers-contrast: more) {
+    body::before,
+    body::after,
+    .header-glow::after { display: none; }
+}
+
+/* ==========================================================================
    IMPRESSION : thème papier
    --------------------------------------------------------------------------
    Principe : on ne surcharge pas composant par composant, on remappe les
@@ -2210,6 +2333,13 @@ label.answer-btn {
         --neo-raised: none;
         --neo-raised-lg: none;
         --neo-pressed: none;
+        /* Ombre nulle plutôt que none : les listes qui combinent une hauteur
+           et un filet (« 0 0 0 2px teal, var(--elev-1) ») restent valides, le
+           filet s'imprime */
+        --elev-1: 0 0 0 0 transparent;
+        --elev-2: 0 0 0 0 transparent;
+        --elev-3: 0 0 0 0 transparent;
+        --elev-pressed: 0 0 0 0 transparent;
         --neo-radius: 4pt;
     }
 
@@ -2232,6 +2362,7 @@ label.answer-btn {
 
     /* Grille décorative en position fixed : se répéterait sur chaque page */
     body::before { display: none !important; }
+    body::after, .header-glow::after { display: none !important; }
 
     /* Bandeau d'en-tête : 4 rem de padding et un halo radial, soit une bande
        vide ou un aplat bleu nuit selon le réglage du navigateur */

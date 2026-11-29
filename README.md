@@ -117,6 +117,13 @@ Personnalisez facilement les couleurs dans `css/styles.css` :
 }
 ```
 
+## Matière et profondeur
+
+- **Hauteurs** : `--elev-1` (posé), `--elev-2` (soulevé), `--elev-3` (flottant) et `--elev-pressed` (choix fait, enfoncé). Chacune associe un liseré de lumière, une ombre de contact nette et une ombre d'ambiance large ; les pages claires en ont leur version dans `questionnaire-light.css`. Les anciens jetons `--neo-*` pointent sur ces hauteurs.
+- **Grain** : une tuile très légère (`images/textures/grain.png`, régénérée par `python3 make_grain.py`) sur le fond seulement, papier en clair, craie en sombre ; elle évite aussi les paliers dans les grands dégradés. Les cartes restent lisses. Retirée en contraste renforcé et à l'impression.
+- **Quadrillage** : limité au haut de la page, il s'efface vers le bas.
+- **Barre de navigation** : une seule ligne sur téléphone, titre sur deux lignes au plus.
+
 ## 📝 License
 
 Basé sur le design de IT Cheatsheets - Dr FENOHASINA Toto Jean Felicien
