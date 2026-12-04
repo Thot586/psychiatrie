@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="BIS - Birchwood Insight Scale — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="BIS (Birchwood Insight Scale) : notice. Cet outil est protégé par le droit d'auteur et n'est pas reproduit sur ce site.">
     <title>BIS - Birchwood Insight Scale</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -15,35 +15,11 @@
             --cat-rgb: 6, 182, 212;
             --cat-readable: #0e7490;
         }
-        .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
-        .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
-        .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
-        .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
-        .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
-        .likert-options input[type="radio"]:checked + label,
-        .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
-
-        /* Le h1 était suivi de h3 : les titres de section remontent en h2 et
-           les cartes de sous-score en h3. Aucune règle partagée ne cale ces
-           deux blocs, on y rétablit les tailles d'avant la promotion. */
-        .alert-content h2 {
-            font-size: var(--font-size-lg);
-            margin-bottom: 0.5rem;
-        }
-        .subscale-card h3 {
-            font-size: var(--font-size-xl);
-            margin-bottom: 0.5rem;
-        }
     </style>
-
 </head>
 <body class="light-questionnaire">
+    <!-- notice-droits : page écrite par droits/notices.py à partir de droits/registre.json -->
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
@@ -54,247 +30,33 @@
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
-        <header class="page-header">
-            <h1 class="page-title">Birchwood Insight Scale</h1>
-            <p class="page-subtitle">Évaluation de la conscience du trouble en 8 items</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Birchwood Insight Scale</h1>
+            <p class="page-subtitle">BIS : notice. Cet outil n'est pas reproduit sur ce site.</p>
         </header>
 
-        <div class="alert alert-info">
-            <div class="alert-icon">
-                <i class="fas fa-info-circle" aria-hidden="true"></i>
-            </div>
-            <div class="alert-content">
-                <h2>Instructions</h2>
-                <p>Lisez chaque affirmation et indiquez si vous êtes <strong>D'accord</strong>, <strong>Incertain(e)</strong>, ou <strong>Pas d'accord</strong>. Répondez selon ce que vous pensez réellement.</p>
-            </div>
-        </div>
+        <section class="info-box notice-apropos">
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de cet outil</h2>
+            <p>Échelle de conscience du trouble en 8 items. Évalue 3 dimensions : conscience de la maladie, réattribution des symptômes, nécessité du traitement.</p>
+            <p>Auteurs : Birchwood M et collègues (1994).</p>
+        </section>
 
-        <!-- Questions -->
-        <div id="questionsContainer"></div>
+        <section class="warning-box notice-droits">
+            <h2><i class="fas fa-lock" aria-hidden="true"></i> Pourquoi il n'est pas reproduit</h2>
+            <p>Cet outil est protégé par le droit d'auteur. Le reproduire, même en partie, demande l'autorisation de ses auteurs ou une licence de son éditeur.</p>
+            <p>Ses conditions d'utilisation n'ont pas encore été lues pour ce site. Par précaution, son contenu a été retiré.</p>
+            <p>Pour l'utiliser, adressez-vous à ses auteurs ou à son éditeur.</p>
+        </section>
 
-        <!-- Submit Button -->
-        <div style="text-align: center; margin: 2rem 0;">
-            <button id="calculateBtn" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;" disabled>
-                <i class="fas fa-eye" style="margin-right: 0.5rem;" aria-hidden="true"></i>Voir mes résultats
-            </button>
-            <p id="warningText" style="color: var(--color-warning); font-size: var(--font-size-sm); margin-top: 0.5rem;">Veuillez répondre à toutes les questions</p>
-        </div>
-
-        <!-- Results Section -->
-        <div id="resultsSection" class="results-section">
-            <div class="score-display">
-                <div class="total-score" id="totalScore" aria-label="Score total">0</div>
-                <div class="score-label">Score total / 12</div>
-                <div class="insight-meter">
-                    <div class="insight-fill" id="insightFill" style="width: 0%; background: linear-gradient(90deg, #ef4444, #fbbf24, #22c55e);"></div>
-                </div>
-                <div class="insight-labels">
-                    <span>Insight faible</span>
-                    <span>Insight élevé</span>
-                </div>
-            </div>
-
-            <div id="interpretationBox" class="interpretation">
-                <h2 id="interpretationTitle" tabindex="-1"></h2>
-                <p id="interpretationText"></p>
-            </div>
-            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
-
-            <div class="glass-card">
-                <h2 style="margin-bottom: 1rem;"><i class="fas fa-layer-group" style="color: #ec4899; margin-right: 0.5rem;" aria-hidden="true"></i>Scores par dimension</h2>
-                <div class="subscale-grid" id="subscaleGrid"></div>
-            </div>
-
-            <div class="alert alert-info" style="margin-top: 1.5rem;">
-                <div class="alert-icon">
-                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
-                </div>
-                <div class="alert-content">
-                    <h2>A propos de l'insight</h2>
-                    <p>L'insight (conscience du trouble) est un élément important du rétablissement. Un meilleur insight est souvent associe a une meilleure adherence au traitement et a de meilleurs résultats. Cependant, le développement de l'insight est un processus graduel qui doit etre accompagne avec bienveillance.</p>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 1.5rem;">
-                <button onclick="location.reload()" class="btn-secondary">
-                    <i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer le questionnaire
-                </button>
-            </div>
-        </div>
+        <p class="notice-retour"><a href="Page_d_accueil.html">Retour à la liste des outils</a></p>
     </main>
 
     <footer class="footer">
-        <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
-        <p>&copy; 2025 - Centre Ressource de Réhabilitation</p>
-        <p class="license">Licence CC BY-NC-SA 4.0</p>
-        <p style="font-size: var(--font-size-xs); margin-top: 0.5rem;">Référence : Birchwood M, et al. (1994). Br J Psychiatry.</p>
+        <p><strong>BIS : Birchwood Insight Scale</strong></p>
+        <p>Birchwood M et collègues (1994)</p>
+        <p>Notice : Dr FENOHASINA | Psychiatre</p>
     </footer>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-    const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-
-    // BIS Questions - based on Birchwood et al. (1994)
-    const questions = [
-        { id: 1, text: "Certains de mes symptômes sont dus a une maladie ou un problème de santé mentale", subscale: "awareness", subscaleName: "Conscience de la maladie", reverse: false },
-        { id: 2, text: "Je n'ai pas de problème de santé mentale", subscale: "awareness", subscaleName: "Conscience de la maladie", reverse: true },
-        { id: 3, text: "Certaines de mes expériences inhabituelles sont dues à une maladie", subscale: "relabeling", subscaleName: "Réattribution des symptômes", reverse: false },
-        { id: 4, text: "Mes expériences inhabituelles sont causées par d'autres personnes ou par des forces extérieures", subscale: "relabeling", subscaleName: "Réattribution des symptômes", reverse: true },
-        { id: 5, text: "Certaines de mes difficultés à penser clairement sont dues à une maladie", subscale: "relabeling", subscaleName: "Réattribution des symptômes", reverse: false },
-        { id: 6, text: "J'ai besoin d'un traitement pour mes problèmes", subscale: "treatment", subscaleName: "Nécessité du traitement", reverse: false },
-        { id: 7, text: "Mon séjour à l'hôpital (ou mon suivi) est nécessaire", subscale: "treatment", subscaleName: "Nécessité du traitement", reverse: false },
-        { id: 8, text: "Le médecin a raison de me prescrire des médicaments", subscale: "treatment", subscaleName: "Nécessité du traitement", reverse: false }
-    ];
-
-    const options = [
-        { value: "agree", label: "D'accord", icon: "fa-check" },
-        { value: "unsure", label: "Incertain(e)", icon: "fa-question" },
-        { value: "disagree", label: "Pas d'accord", icon: "fa-times" }
-    ];
-
-    const answers = {};
-
-    // Generate questions
-    const container = document.getElementById('questionsContainer');
-    questions.forEach((q, index) => {
-        const card = document.createElement('div');
-        card.className = 'question-card';
-        card.id = `question-${q.id}`;
-        card.innerHTML = `
-            <span class="subscale-badge">${q.subscaleName}</span>
-            <div class="question-text" id="q${q.id}-text">
-                <span class="question-number" aria-hidden="true">${index + 1}</span>
-                <span>${q.text}</span>
-            </div>
-            <div class="options-container" role="radiogroup" aria-labelledby="q${q.id}-text">
-                ${options.map(opt => `
-                    <button type="button" class="option-btn" role="radio" aria-checked="false" data-question="${q.id}" data-value="${opt.value}">
-                        <i class="fas ${opt.icon}" style="margin-right: 0.5rem;" aria-hidden="true"></i>${opt.label}
-                    </button>
-                `).join('')}
-            </div>
-        `;
-        container.appendChild(card);
-    });
-
-    // Handle option selection
-    document.querySelectorAll('.option-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const questionId = this.dataset.question;
-            const value = this.dataset.value;
-
-            // Update selection
-            document.querySelectorAll(`[data-question="${questionId}"]`).forEach(b => {
-                b.classList.remove('selected');
-                b.setAttribute('aria-checked', 'false');
-            });
-            this.classList.add('selected');
-            this.setAttribute('aria-checked', 'true');
-
-            // Store answer
-            answers[questionId] = value;
-
-            // Mark card as answered
-            document.getElementById(`question-${questionId}`).classList.add('answered');
-
-            // Check if all answered
-            checkCompletion();
-        });
-    });
-
-    function checkCompletion() {
-        const answered = Object.keys(answers).length;
-        const total = questions.length;
-
-        const calculateBtn = document.getElementById('calculateBtn');
-        const warningText = document.getElementById('warningText');
-
-        if (answered === total) {
-            calculateBtn.disabled = false;
-            warningText.style.display = 'none';
-        } else {
-            calculateBtn.disabled = true;
-            warningText.style.display = 'block';
-        }
-    }
-
-    // Calculate results
-    document.getElementById('calculateBtn').addEventListener('click', function() {
-        const subscales = {
-            awareness: { name: "Conscience de la maladie", score: 0, max: 4 },
-            relabeling: { name: "Réattribution des symptômes", score: 0, max: 6 },
-            treatment: { name: "Nécessité du traitement", score: 0, max: 6 }
-        };
-
-        let totalScore = 0;
-
-        questions.forEach(q => {
-            const answer = answers[q.id];
-            let points = 0;
-
-            // Scoring: Agree=2, Unsure=1, Disagree=0 (reversed for negative items)
-            if (q.reverse) {
-                if (answer === 'disagree') points = 2;
-                else if (answer === 'unsure') points = 1;
-                else points = 0;
-            } else {
-                if (answer === 'agree') points = 2;
-                else if (answer === 'unsure') points = 1;
-                else points = 0;
-            }
-
-            subscales[q.subscale].score += points;
-            totalScore += points;
-        });
-
-        // Update max values based on actual items
-        subscales.awareness.max = 4; // 2 items * 2 points
-        subscales.relabeling.max = 6; // 3 items * 2 points
-        subscales.treatment.max = 6; // 3 items * 2 points
-
-        // Display results
-        document.getElementById('totalScore').textContent = totalScore;
-        document.getElementById('insightFill').style.width = `${(totalScore / 12) * 100}%`;
-
-        // Subscale scores
-        const subscaleGrid = document.getElementById('subscaleGrid');
-        subscaleGrid.innerHTML = Object.values(subscales).map(s => `
-            <div class="subscale-card">
-                <h3>${s.name}</h3>
-                <div class="score">${s.score}</div>
-                <div class="max">/ ${s.max}</div>
-            </div>
-        `).join('');
-
-        // Interprétation
-        const interpretationBox = document.getElementById('interpretationBox');
-        const interpretationTitle = document.getElementById('interpretationTitle');
-        const interpretationText = document.getElementById('interpretationText');
-
-        if (totalScore >= 9) {
-            interpretationBox.className = 'interpretation high';
-            interpretationTitle.innerHTML = '<i class="fas fa-check-circle" style="color: #15803d; margin-right: 0.5rem;" aria-hidden="true"></i>Insight élevé';
-            interpretationText.textContent = "Votre score suggere une bonne conscience de votre état de santé et de la nécessité des soins. C'est un atout important pour votre rétablissement.";
-        } else if (totalScore >= 5) {
-            interpretationBox.className = 'interpretation moderate';
-            interpretationTitle.innerHTML = '<i class="fas fa-exclamation-circle" style="color: #b45309; margin-right: 0.5rem;" aria-hidden="true"></i>Insight modere';
-            interpretationText.textContent = "Votre score suggere une conscience partielle de votre situation. Certains aspects de votre état de santé ou du traitement peuvent encore etre explores avec votre équipe soignante.";
-        } else {
-            interpretationBox.className = 'interpretation low';
-            interpretationTitle.innerHTML = '<i class="fas fa-info-circle" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Insight limite';
-            interpretationText.textContent = "Votre score suggere des difficultés a reconnaître certains aspects de votre situation. Cela est courant et peut evoluer avec le temps et le dialogue avec votre équipe soignante.";
-        }
-
-        // Show results
-        document.getElementById('resultsSection').classList.add('visible');
-        document.getElementById('resultSummary').textContent =
-            `Score total : ${totalScore} sur 12. ${interpretationTitle.textContent}`;
-        interpretationTitle.focus();
-        interpretationTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    });
-});
-</script>
-
+    <script src="../js/app.js" defer></script>
 </body>
 </html>

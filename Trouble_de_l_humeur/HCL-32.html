@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Questionnaire HCL-32 - Dépistage des symptômes hypomaniaques — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="HCL-32 (Hypomania Checklist-32) : notice. Cet outil est protégé par le droit d'auteur et n'est pas reproduit sur ce site.">
     <title>Questionnaire HCL-32 - Dépistage des symptômes hypomaniaques</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -15,21 +15,10 @@
             --cat-rgb: 59, 130, 246;
             --cat-readable: #2563eb;
         }
-        .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
-        .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
-        .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
-        .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
-        .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
-        .likert-options input[type="radio"]:checked + label,
-        .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
     </style>
-
 </head>
 <body class="light-questionnaire">
+    <!-- notice-droits : page écrite par droits/notices.py à partir de droits/registre.json -->
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
     <nav class="navigation-bar">
         <div class="nav-buttons">
@@ -41,417 +30,33 @@
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
-        <div class="glass-card page-header" style="text-align: center; margin-bottom: 2rem;">
-            <h1 class="page-title" style="margin-bottom: 0.5rem;">Questionnaire HCL-32</h1>
-            <p class="page-subtitle" style="margin: 0;">Dépistage des symptômes d'hypomanie</p>
-        </div>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Hypomania Checklist-32</h1>
+            <p class="page-subtitle">HCL-32 : notice. Cet outil n'est pas reproduit sur ce site.</p>
+        </header>
 
-        <div class="glass-card">
-            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h2>
-            <p style="line-height: 1.6;">
-                L'échelle HCL-32 (Hypomania Checklist-32) est un outil de dépistage conçu pour aider a identifier les personnes qui ont pu connaître des épisodes d'hypomanie, un symptôme cle des troubles du spectre bipolaire. Répondez aux questions en pensant aux périodes ou vous vous sentiez "au top", plein(e) d'énergie.
-            </p>
-            <div class="warning-box" style="margin-top: 1.5rem;">
-                <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
-                <ul>
-                    <li>Cet auto-questionnaire est un outil de dépistage et <strong>ne constitue pas un diagnostic</strong>.</li>
-                    <li>Il ne remplace en aucun cas une évaluation par un professionnel de santé qualifie (médecin, psychiatre).</li>
-                    <li>Les résultats doivent etre interpretes avec prudence et discutes avec un professionnel.</li>
-                    <li>En cas de détresse psychologique ou de pensées suicidaires, contactez le <strong>3114</strong> (gratuit, 24h/7j).</li>
-                </ul>
-            </div>
-        </div>
+        <section class="info-box notice-apropos">
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de cet outil</h2>
+            <p>Questionnaire sensible pour détecter l'hypomanie, particulièrement utile pour identifier le trouble bipolaire de type II.</p>
+            <p>Auteurs : Jules Angst et collègues (2005).</p>
+        </section>
 
-        <div class="glass-card">
-            <div class="control-buttons">
-                <button class="btn btn-primary" onclick="importData()"><i class="fas fa-file-import" aria-hidden="true"></i> Importer un questionnaire</button>
-                <button class="btn btn-secondary" onclick="resetForm()"><i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser</button>
-            </div>
-            <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
-        </div>
+        <section class="warning-box notice-droits">
+            <h2><i class="fas fa-lock" aria-hidden="true"></i> Pourquoi il n'est pas reproduit</h2>
+            <p>Cet outil est protégé par le droit d'auteur. Le reproduire, même en partie, demande l'autorisation de ses auteurs ou une licence de son éditeur.</p>
+            <p>Ses conditions d'utilisation n'ont pas encore été lues pour ce site. Par précaution, son contenu a été retiré.</p>
+            <p>Pour l'utiliser, adressez-vous à ses auteurs ou à son éditeur.</p>
+        </section>
 
-        <!-- Part 1 -->
-        <div class="glass-card">
-            <h2 class="part-title"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Partie 1 : Symptomes</h2>
-            <p style="margin-bottom: 1.5rem;">Les questions suivantes concernent les périodes ou vous etiez "au top", plein(e) d'énergie. Cochez "Oui" si l'affirmation s'applique a vous pendant ces périodes.</p>
-            <div id="part1-questions"></div>
-        </div>
-
-        <!-- Part 2 -->
-        <div class="glass-card">
-            <h2 class="part-title"><i class="fas fa-chart-line" aria-hidden="true"></i> Partie 2 : Impact et consequences</h2>
-            <p style="margin-bottom: 1.5rem;">Ces questions portent sur l'impact global de ces périodes "au top" sur votre vie.</p>
-            <div id="part2-questions"></div>
-        </div>
-
-        <!-- Results -->
-        <div id="results" class="results-section glass-card" style="display: none;">
-            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-bar" aria-hidden="true"></i> Résultats de votre évaluation</h2>
-
-            <p id="resultSummary" class="sr-only" aria-live="polite"></p>
-
-            <div class="score-display" style="text-align: center;">
-                <div class="score-circle">
-                    <span class="score-number" id="totalScore" aria-label="Score total">0</span>
-                    <span class="score-label">sur 32</span>
-                </div>
-            </div>
-
-            <div id="interpretationBox" class="interpretation"></div>
-            <div id="part2Summary" class="details-content show" style="margin-top: 1.5rem;"></div>
-
-            <button class="details-toggle" onclick="toggleDetails()">
-                <i class="fas fa-clipboard-list" aria-hidden="true"></i> Voir les pistes diagnostiques differentielles <span id="toggleIcon">&#9660;</span>
-            </button>
-
-            <div id="detailsContent" class="details-content"></div>
-
-            <div style="margin-top: 2rem;">
-                <h3><i class="fas fa-save" aria-hidden="true"></i> Exporter les résultats</h3>
-                <div class="consent-box">
-                    <label>
-                        <input type="checkbox" id="exportConsent">
-                        <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je m'engage à les conserver de façon sécurisée et à ne les partager qu'avec un professionnel de santé de mon choix.</strong> Aucune donnée n'est transmise à un serveur.</span>
-                    </label>
-                </div>
-                <div class="export-buttons">
-                    <button class="btn btn-primary" onclick="exportData()"><i class="fas fa-download" aria-hidden="true"></i> Exporter en JSON</button>
-                    <button class="btn-print" onclick="printResults()"><i class="fas fa-print" aria-hidden="true"></i> Imprimer</button>
-                </div>
-            </div>
-        </div>
-
+        <p class="notice-retour"><a href="Page_d_accueil.html">Retour à la liste des outils</a></p>
     </main>
 
-        <footer class="footer">
-            <p><strong>HCL-32 - Hypomania Checklist-32</strong></p>
-            <p><strong>Auteurs originaux :</strong> Jules Angst, et al. (2005). The HCL-32: towards a self-assessment tool for hypomanic symptoms in outpatients. <em>Journal of Affective Disorders, 88</em>(2), 217-233.</p>
-            <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
-            <small>&copy; 2025 - Tous droits reserves</small>
-        </footer>
+    <footer class="footer">
+        <p><strong>HCL-32 : Hypomania Checklist-32</strong></p>
+        <p>Jules Angst et collègues (2005)</p>
+        <p>Notice : Dr FENOHASINA | Psychiatre</p>
+    </footer>
 
-<script>
-    // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-    window.scrollBehavior = window.scrollBehavior || function () {
-        return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    };
-
-    const part1Questions = [
-        "Je dors moins.",
-        "J'ai plus d'énergie et je suis plus actif(ve).",
-        "Je suis plus sûr(e) de moi.",
-        "J'apprécie plus mon travail.",
-        "Je suis plus sociable (plus d'appels téléphoniques, je sors plus).",
-        "Je veux voyager et je voyage plus.",
-        "J'ai tendance à conduire plus vite.",
-        "Je dépense plus d'argent ou trop d'argent.",
-        "Je prends plus de risques dans ma vie quotidienne.",
-        "Je suis physiquement plus actif(ve) (sport, etc.).",
-        "Je planifie plus d'activités.",
-        "J'ai plus d'idées, je suis plus créatif(ve).",
-        "Je suis moins timide ou inhibé(e).",
-        "Je porte des vêtements plus colorés et plus extravagants.",
-        "Je veux rencontrer et faire connaissance avec plus de gens.",
-        "Je suis plus intéressé(e) par le sexe ou j'ai plus d'activités sexuelles.",
-        "Je flirte plus ou je suis plus familier(e) avec les autres.",
-        "Je parle plus.",
-        "Je pense plus vite.",
-        "Je prends des décisions plus facilement.",
-        "Mes pensées sautent d'un sujet à l'autre.",
-        "Je suis plus impatient(e) et/ou je m'énerve plus facilement.",
-        "Je me dispute plus facilement.",
-        "Mon humeur est meilleure, plus optimiste.",
-        "Je bois plus de café.",
-        "Je fume plus de cigarettes.",
-        "Je bois plus d'alcool.",
-        "Je prends plus de médicaments (sédatifs, anxiolytiques, stimulants).",
-        "Je suis de meilleure humeur le matin.",
-        "Mes sens sont plus vifs (odorat, goût, ouïe).",
-        "Je suis plus facilement distrait(e).",
-        "Mon humeur change rapidement et je deviens irritable."
-    ];
-
-    const part2Questions = [
-        {
-            id: 'impact',
-            text: "Globalement, quel a été l'impact de ces périodes sur votre vie ?",
-            options: ["Aucun problème", "Problemes mineurs", "Problemes moderes", "Problemes serieux"]
-        },
-        {
-            id: 'reaction',
-            text: "Comment les autres ont-ils reagi a ces périodes ?",
-            options: ["Pas de reaction", "Amuses / positifs", "Inquiets", "Enerves / négatifs"]
-        },
-        {
-            id: 'duration',
-            text: "En moyenne, combien de temps durait une de ces périodes ?",
-            options: ["1 jour", "2-3 jours", "4-7 jours", "> 1 semaine"]
-        },
-        {
-            id: 'feeling',
-            text: "Compare a votre état habituel, comment vous sentiez-vous pendant ces périodes ?",
-            options: ["Mieux que d'habitude", "Pareil", "Moins bien"]
-        }
-    ];
-
-    let answersPart1 = new Array(32).fill(null);
-    let answersPart2 = {};
-
-    function initializeForm() {
-        const containerP1 = document.getElementById('part1-questions');
-        containerP1.innerHTML = '';
-        part1Questions.forEach((q, i) => {
-            containerP1.innerHTML += `
-                <div class="question-card question-card-binary" id="question-card-p1-${i}">
-                    <div class="question-text" id="q${i}-text"><span class="question-number" aria-hidden="true">${i + 1}</span> ${q}</div>
-                    <div class="options-group" role="radiogroup" aria-labelledby="q${i}-text">
-                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q${i}_opt1" onclick="selectAnswerPart1(${i}, 1)">Oui</button>
-                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q${i}_opt0" onclick="selectAnswerPart1(${i}, 0)">Non</button>
-                    </div>
-                </div>
-            `;
-        });
-
-        const containerP2 = document.getElementById('part2-questions');
-        containerP2.innerHTML = '';
-        part2Questions.forEach(q => {
-            containerP2.innerHTML += `
-                <div class="question-card" id="question-card-p2-${q.id}">
-                    <div class="question-text" id="q2-${q.id}-text">${q.text}</div>
-                    <div class="options-grid" id="options_${q.id}" role="radiogroup" aria-labelledby="q2-${q.id}-text">
-                        ${q.options.map((opt, i) => `
-                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q2_${q.id}_opt${i}" onclick="selectAnswerPart2('${q.id}', ${i}, ${q.options.length})">${opt}</button>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    function selectAnswerPart1(index, value) {
-        answersPart1[index] = value;
-        [1, 0].forEach(v => {
-            const btn = document.getElementById(`q${index}_opt${v}`);
-            btn.classList.toggle('selected', value === v);
-            btn.setAttribute('aria-checked', value === v);
-        });
-
-        const card = document.getElementById(`question-card-p1-${index}`);
-        if (card) card.classList.add('answered');
-
-        checkCompletion();
-    }
-
-    function selectAnswerPart2(id, value, numOptions) {
-        answersPart2[id] = part2Questions.find(q => q.id === id).options[value];
-        for(let i=0; i < numOptions; i++) {
-            const btn = document.getElementById(`q2_${id}_opt${i}`);
-            btn.classList.toggle('selected', i === value);
-            btn.setAttribute('aria-checked', i === value);
-        }
-
-        const card = document.getElementById(`question-card-p2-${id}`);
-        if (card) card.classList.add('answered');
-
-        checkCompletion();
-    }
-
-    function checkCompletion() {
-        const part1Complete = answersPart1.every(a => a !== null);
-        const part2Complete = Object.keys(answersPart2).length === part2Questions.length;
-
-        if (part1Complete && part2Complete) {
-            const results = document.getElementById('results');
-            // Le renvoi du focus ne vaut qu'au premier affichage : recorriger une
-            // réponse ensuite ne doit pas arracher le focus de la question.
-            const wasHidden = !results.classList.contains('show');
-            results.classList.add('show');
-            updateResults();
-            if (wasHidden) {
-                const resultsTitle = document.getElementById('resultsTitle');
-                resultsTitle.focus();
-                resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-            }
-        }
-    }
-
-    function calculateScore() {
-        return answersPart1.reduce((sum, val) => sum + (val || 0), 0);
-    }
-
-    function getInterpretation(score) {
-        if (score >= 14) {
-            return {
-                level: "Positif",
-                className: "positive",
-                description: "Le score suggere la présence possible d'épisodes d'hypomanie passes. Cela ne constitue pas un diagnostic, mais indique qu'une évaluation par un professionnel de la santé est fortement recommandée pour explorer davantage ces symptômes."
-            };
-        }
-        return {
-            level: "Negatif",
-            className: "negative",
-            description: "Le score ne suggere pas de symptômes significatifs d'hypomanie passee. Continuez a surveiller votre humeur et consultez un professionnel si vous avez des inquietudes."
-        };
-    }
-
-    function getDifferentials(score) {
-        if (score < 14) return [];
-        return [
-            { name: "Trouble bipolaire de type II", description: "Caracterise par au moins un épisode hypomaniaque et un épisode dépressif majeur. L'HCL-32 est spécifiquement conçu pour dépister ce trouble." },
-            { name: "Cyclothymie", description: "Nombreux épisodes hypomaniaques et dépressifs qui ne remplissent pas les critères complets d'un épisode majeur, sur une duree d'au moins 2 ans." },
-            { name: "TDAH (Trouble du deficit de l'attention avec hyperactivite)", description: "Peut présenter des symptômes de distractibilite, d'impulsivite et d'hyperactivite qui peuvent chevaucher ceux de l'hypomanie, mais le TDAH est un état plus chronique et moins episodique." },
-            { name: "Trouble de la personnalité borderline", description: "Caracterise par une instabilite de l'humeur, des relations et de l'image de soi. Les changements d'humeur sont souvent plus rapides et reactifs aux événements interpersonnels." },
-            { name: "Trouble de la personnalité narcissique", description: "Peut inclure une confiance en soi élevée et une diminution du besoin de sommeil, mais est généralement associee a un besoin d'admiration et a un manque d'empathie." },
-            { name: "Trouble lie à l'usage de substances", description: "L'intoxication ou le sevrage de certaines substances (ex: stimulants, alcool) peut mimer des symptômes hypomaniaques." }
-        ];
-    }
-
-    function updateResults() {
-        const score = calculateScore();
-        const interpretation = getInterpretation(score);
-        const differentials = getDifferentials(score);
-
-        document.getElementById('totalScore').textContent = score;
-
-        const interpretationBox = document.getElementById('interpretationBox');
-        interpretationBox.className = `interpretation ${interpretation.className}`;
-        interpretationBox.innerHTML = `
-            <h3 style="margin-bottom: 0.75rem;">Dépistage ${interpretation.level}</h3>
-            <p>${interpretation.description}</p>
-        `;
-
-        document.getElementById('resultSummary').textContent =
-            `Score total : ${score} sur 32. Dépistage ${interpretation.level}`;
-
-        const summaryContainer = document.getElementById('part2Summary');
-        summaryContainer.innerHTML = `<h3 style="margin-bottom: 1rem; text-align: center;">Resume de l'impact</h3>`;
-        part2Questions.forEach(q => {
-            const answer = answersPart2[q.id] || "Non repondu";
-            summaryContainer.innerHTML += `
-                <div class="part2-summary-item">
-                    <p><strong>${q.text}</strong><br>${answer}</p>
-                </div>
-            `;
-        });
-
-        const detailsContent = document.getElementById('detailsContent');
-        if (differentials.length > 0) {
-            detailsContent.innerHTML = `
-                <h3 style="margin-bottom: 1.5rem;">Pistes diagnostiques differentielles a explorer avec un professionnel :</h3>
-                ${differentials.map(diff => `
-                    <div class="differential-item">
-                        <h4>${diff.name}</h4>
-                        <p>${diff.description}</p>
-                    </div>
-                `).join('')}
-            `;
-            document.querySelector('.details-toggle').style.display = 'flex';
-        } else {
-            document.querySelector('.details-toggle').style.display = 'none';
-        }
-    }
-
-    function toggleDetails() {
-        const content = document.getElementById('detailsContent');
-        const icon = document.getElementById('toggleIcon');
-        const isShown = content.classList.toggle('show');
-        icon.innerHTML = isShown ? '&#9650;' : '&#9660;';
-    }
-
-    function resetForm() {
-        answersPart1.fill(null);
-        answersPart2 = {};
-
-        document.querySelectorAll('.option-btn').forEach(btn => {
-            btn.classList.remove('selected');
-            btn.setAttribute('aria-checked', 'false');
-        });
-        document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
-        document.getElementById('results').classList.remove('show');
-        document.getElementById('detailsContent').classList.remove('show');
-        document.getElementById('exportConsent').checked = false;
-        window.scrollTo({ top: 0, behavior: scrollBehavior() });
-    }
-
-    function importData() {
-        document.getElementById('fileInput').click();
-    }
-
-    function loadFile(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            try {
-                const data = JSON.parse(e.target.result);
-                if (data.questionnaire === "HCL-32" && data.answersPart1 && data.answersPart2) {
-                    resetForm(); // Reset before loading new data
-
-                    answersPart1 = data.answersPart1;
-                    answersPart2 = data.answersPart2;
-
-                    // Update UI
-                    answersPart1.forEach((val, i) => { if(val !== null) selectAnswerPart1(i, val); });
-                    Object.keys(answersPart2).forEach(key => {
-                        const question = part2Questions.find(q => q.id === key);
-                        if (question) {
-                            const optionIndex = question.options.indexOf(answersPart2[key]);
-                            if (optionIndex > -1) {
-                                selectAnswerPart2(key, optionIndex, question.options.length);
-                            }
-                        }
-                    });
-                } else {
-                    alert("Le fichier ne semble pas etre un questionnaire HCL-32 validé.");
-                }
-            } catch (error) {
-                alert("Erreur lors de la lecture du fichier. Assurez-vous qu'il est au format JSON correct.");
-            }
-        };
-        reader.readAsText(file);
-    }
-
-    function exportData() {
-        if (!document.getElementById('exportConsent').checked) {
-            alert("Veuillez cocher la case de consentement avant d''exporter.");
-            return;
-        }
-
-        const score = calculateScore();
-        const interpretation = getInterpretation(score);
-
-        const data = {
-            questionnaire: "HCL-32",
-            date: new Date().toISOString(),
-            answersPart1: answersPart1,
-            answersPart2: answersPart2,
-            score: score,
-            interpretation: interpretation.level
-        };
-
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `HCL32_${new Date().toISOString().split('T')[0]}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }
-
-    // Fonction d'impression
-    function printResults() {
-        // Le CSS d'impression déplie tout le reste. Seul l'attribut open des
-        // <details> échappe au CSS, on le pose puis on le retire.
-        const ouverts = [];
-        document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; ouverts.push(d); });
-        window.print();
-        ouverts.forEach(d => { d.open = false; });
-    }
-
-    document.addEventListener('DOMContentLoaded', initializeForm);
-</script>
+    <script src="../js/app.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MDQ - Dépistage des Troubles de l'Humeur — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="MDQ (Mood Disorder Questionnaire) : notice. Cet outil est protégé par le droit d'auteur et n'est pas reproduit sur ce site.">
     <title>MDQ - Dépistage des Troubles de l'Humeur</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -15,23 +15,11 @@
             --cat-rgb: 59, 130, 246;
             --cat-readable: #2563eb;
         }
-        .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
-        .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
-        .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
-        .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
-        .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
-        .likert-options input[type="radio"]:checked + label,
-        .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
     </style>
-
 </head>
 <body class="light-questionnaire">
+    <!-- notice-droits : page écrite par droits/notices.py à partir de droits/registre.json -->
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
@@ -46,342 +34,33 @@
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
-        <header class="header-glow" style="text-align: center; margin-bottom: 2rem;">
-            <h1><i class="fas fa-balance-scale" aria-hidden="true"></i> Questionnaire MDQ</h1>
-            <p class="subtitle">Dépistage des Troubles de l'Humeur (Bipolaire)</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Mood Disorder Questionnaire</h1>
+            <p class="page-subtitle">MDQ : notice. Cet outil n'est pas reproduit sur ce site.</p>
         </header>
 
-        <section class="glass-card info-box">
-            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos</h2>
-            <p>Le MDQ (Mood Disorder Questionnaire) est un outil de dépistage validé pour reconnaître les symptômes d'un trouble bipolaire (type I et II) sur la vie entière. Il évalue les symptômes maniaques/hypomaniaques, leur simultanéité et l'impact fonctionnel.</p>
+        <section class="info-box notice-apropos">
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de cet outil</h2>
+            <p>Outil de dépistage du trouble bipolaire. Explore les antécédents d'épisodes maniaques ou hypomaniaques.</p>
+            <p>Auteurs : Hirschfeld et collègues (2000) ; version française de Weber Rouget et collègues (2005).</p>
         </section>
 
-        <section class="glass-card warning-box">
-            <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements</h3>
-            <ul>
-                <li>Cet auto-questionnaire est un outil de dépistage et <strong>ne constitue pas un diagnostic</strong></li>
-                <li>Il ne remplace pas une évaluation par un professionnel de santé</li>
-                <li>En cas de détresse, contactez le <strong>3114</strong> (gratuit, 24h/7j)</li>
-            </ul>
+        <section class="warning-box notice-droits">
+            <h2><i class="fas fa-lock" aria-hidden="true"></i> Pourquoi il n'est pas reproduit</h2>
+            <p>Cet outil est protégé par le droit d'auteur. Le reproduire, même en partie, demande l'autorisation de ses auteurs ou une licence de son éditeur.</p>
+            <p>Ses conditions d'utilisation n'ont pas encore été lues pour ce site. Par précaution, son contenu a été retiré.</p>
+            <p>Pour l'utiliser, adressez-vous à ses auteurs ou à son éditeur.</p>
         </section>
 
-        <section class="glass-card">
-            <div class="control-buttons">
-                <button class="btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer
-                </button>
-                <button class="btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
-                </button>
-            </div>
-            <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
-        </section>
-
-        <!-- Partie 1 -->
-        <section class="glass-card">
-            <h2><i class="fas fa-list-ol" aria-hidden="true"></i> Partie 1 : Périodes d'humeur "élevée"</h2>
-            <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Est-ce qu'il y a déjà eu une période au cours de laquelle vous n'étiez pas vraiment vous-même et où...</p>
-            <div id="part1-questions"></div>
-        </section>
-
-        <!-- Partie 2 -->
-        <section id="part2-card" class="glass-card" style="display: none;">
-            <h2><i class="fas fa-sync-alt" aria-hidden="true"></i> Partie 2 : Simultanéité</h2>
-            <div id="part2-question"></div>
-        </section>
-
-        <!-- Partie 3 -->
-        <section id="part3-card" class="glass-card" style="display: none;">
-            <h2><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Partie 3 : Impact sur votre vie</h2>
-            <div id="part3-question"></div>
-        </section>
-
-        <!-- Résultats -->
-        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
-
-        <section id="results" class="glass-card results-section" style="display: none;">
-            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats</h2>
-
-            <div id="criteriaSummary" class="criteria-summary"></div>
-            <div id="interpretationBox" class="interpretation"></div>
-
-            <button type="button" class="btn-primary" onclick="toggleDetails()" id="detailsToggle" aria-expanded="false" aria-controls="detailsContent" style="width: 100%; margin-top: 1rem;">
-                <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les pistes diagnostiques différentielles
-                <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
-            </button>
-            <div id="detailsContent" class="details-content" style="display: none;"></div>
-
-            <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
-                <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter</h3>
-                <div class="consent-box">
-                    <label>
-                        <input type="checkbox" id="exportConsent">
-                        <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je m'engage à les conserver de façon sécurisée et à ne les partager qu'avec un professionnel de santé de mon choix.</strong> Aucune donnée n'est transmise à un serveur.</span>
-                    </label>
-                </div>
-                <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()">
-                        <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
-                    </button>
-                    <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
-                    </button>
-                </div>
-            </div>
-        </section>
+        <p class="notice-retour"><a href="Page_d_accueil.html">Retour à la liste des outils</a></p>
     </main>
 
     <footer class="footer">
-        <p><strong>MDQ - Mood Disorder Questionnaire</strong></p>
-        <p style="margin: 0.5rem 0;"><strong>Auteurs :</strong> Hirschfeld et al. (2000) - Weber Rouget et al. (2005) pour la version française</p>
-        <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre</p>
-        <small>Licence CC BY-NC-SA 4.0</small>
+        <p><strong>MDQ : Mood Disorder Questionnaire</strong></p>
+        <p>Hirschfeld et collègues (2000) ; version française de Weber Rouget et collègues (2005)</p>
+        <p>Notice : Dr FENOHASINA | Psychiatre</p>
     </footer>
 
     <script src="../js/app.js" defer></script>
-    <script>
-        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-        window.scrollBehavior = window.scrollBehavior || function () {
-            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        };
-
-        const part1Questions = [
-            "...vous vous sentiez tellement bien ou accéléré(e), au point que d'autres personnes pensaient que vous n'étiez pas dans votre état habituel ou que le fait d'être tellement accéléré(e) vous attira des ennuis ?",
-            "...vous vous sentiez tellement irritable que vous avez insulté des gens ou que vous avez déclenché des bagarres ou des disputes ?",
-            "...vous vous sentiez beaucoup plus sûr(e) de vous que d'habitude ?",
-            "...vous dormiez beaucoup moins que d'habitude et vous trouviez que cela ne vous manquait pas vraiment ?",
-            "...vous étiez beaucoup plus loquace ou parliez plus vite que d'habitude ?",
-            "...les pensées défilaient rapidement dans votre tête ou vous ne pouviez pas ralentir le cours de votre pensée ?",
-            "...vous étiez si facilement distrait(e) par tout ce qui se passait autour de vous, au point d'avoir de la peine à vous concentrer ou à rester sur une idée ?",
-            "...vous aviez beaucoup plus d'énergie que d'habitude ?",
-            "...vous étiez beaucoup plus actif(ve) ou faisiez bien plus de choses que d'habitude ?",
-            "...vous étiez beaucoup plus sociable ou ouvert(e) que d'habitude, par exemple, vous téléphoniez à des amis au milieu de la nuit ?",
-            "...vous étiez beaucoup plus intéressé(e) par la sexualité que d'habitude ?",
-            "...vous faisiez des choses inhabituelles pour vous ou que d'autres personnes auraient pu considérer comme excessives, stupides ou risquées ?",
-            "...les dépenses que vous avez faites ont causé des problèmes à vous ou à votre famille ?"
-        ];
-
-        const part2Question = "Si vous avez coché « Oui » à plus d'une question ci-dessus, plusieurs d'entre elles sont-elles survenues au cours de la même période ?";
-        const part3Question = "À quel point ceci vous a-t-il causé des problèmes ?";
-        const part3Options = ["Aucun problème", "Problème mineur", "Problème modéré", "Problème sévère"];
-
-        let answersPart1 = new Array(part1Questions.length).fill(null);
-        let answerPart2 = null;
-        let answerPart3 = null;
-
-        function initializeForm() {
-            const containerP1 = document.getElementById('part1-questions');
-            containerP1.innerHTML = '';
-            part1Questions.forEach((q, i) => {
-                containerP1.innerHTML += `
-                    <div class="question-card">
-                        <div class="question-head">
-                            <span class="question-number" aria-hidden="true">${i + 1}</span>
-                            <div class="question-text" id="q1_${i}_text">${q}</div>
-                        </div>
-                        <div class="options-binary" role="radiogroup" aria-labelledby="q1_${i}_text">
-                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q1_${i}_opt1" onclick="selectAnswerPart1(${i}, 1)">Oui</button>
-                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q1_${i}_opt0" onclick="selectAnswerPart1(${i}, 0)">Non</button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            document.getElementById('part2-question').innerHTML = `
-                <div class="question-card">
-                    <div class="question-text" id="q2_text">${part2Question}</div>
-                    <div class="options-binary" role="radiogroup" aria-labelledby="q2_text">
-                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q2_opt1" onclick="selectAnswerPart2(1)">Oui</button>
-                        <button type="button" class="option-btn" role="radio" aria-checked="false" id="q2_opt0" onclick="selectAnswerPart2(0)">Non</button>
-                    </div>
-                </div>`;
-
-            document.getElementById('part3-question').innerHTML = `
-                <div class="question-card">
-                    <div class="question-text" id="q3_text">${part3Question}</div>
-                    <div class="options-grid" role="radiogroup" aria-labelledby="q3_text">
-                        ${part3Options.map((opt, i) => `
-                            <button type="button" class="option-btn" role="radio" aria-checked="false" id="q3_opt${i}" onclick="selectAnswerPart3(${i})">${opt}</button>
-                        `).join('')}
-                    </div>
-                </div>`;
-        }
-
-        function selectAnswerPart1(index, value) {
-            answersPart1[index] = value;
-            const btnYes = document.getElementById(`q1_${index}_opt1`);
-            const btnNo = document.getElementById(`q1_${index}_opt0`);
-            btnYes.classList.toggle('selected', value === 1);
-            btnYes.setAttribute('aria-checked', value === 1 ? 'true' : 'false');
-            btnNo.classList.toggle('selected', value === 0);
-            btnNo.setAttribute('aria-checked', value === 0 ? 'true' : 'false');
-
-            if (answersPart1.filter(a => a !== null).length === part1Questions.length) {
-                document.getElementById('part2-card').style.display = 'block';
-            }
-            checkCompletion();
-        }
-
-        function selectAnswerPart2(value) {
-            answerPart2 = value;
-            const p2Yes = document.getElementById('q2_opt1');
-            const p2No = document.getElementById('q2_opt0');
-            p2Yes.classList.toggle('selected', value === 1);
-            p2Yes.setAttribute('aria-checked', value === 1 ? 'true' : 'false');
-            p2No.classList.toggle('selected', value === 0);
-            p2No.setAttribute('aria-checked', value === 0 ? 'true' : 'false');
-            document.getElementById('part3-card').style.display = 'block';
-            checkCompletion();
-        }
-
-        function selectAnswerPart3(value) {
-            answerPart3 = value;
-            part3Options.forEach((_, i) => {
-                const btn = document.getElementById(`q3_opt${i}`);
-                btn.classList.toggle('selected', i === value);
-                btn.setAttribute('aria-checked', i === value ? 'true' : 'false');
-            });
-            checkCompletion();
-        }
-
-        function checkCompletion() {
-            if (answersPart1.every(a => a !== null) && answerPart2 !== null && answerPart3 !== null) {
-                const results = document.getElementById('results');
-                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
-                const firstReveal = results.style.display === 'none';
-                results.style.display = 'block';
-                updateResults();
-                if (firstReveal) {
-                    const resultsTitle = document.getElementById('resultsTitle');
-                    resultsTitle.focus();
-                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-                }
-            }
-        }
-
-        function updateResults() {
-            const score = answersPart1.reduce((sum, val) => sum + (val || 0), 0);
-            const isPart1Positive = score >= 7;
-            const isPart2Positive = answerPart2 === 1;
-            const isPart3PositiveClassic = answerPart3 >= 2;
-            const isScreeningPositive = isPart1Positive && isPart2Positive && isPart3PositiveClassic;
-
-            document.getElementById('criteriaSummary').innerHTML = `
-                <div class="criteria-item ${isPart1Positive ? 'met' : 'not-met'}">
-                    <span class="value">${score}/13</span>
-                    <span class="label">Symptômes (≥7)</span>
-                </div>
-                <div class="criteria-item ${isPart2Positive ? 'met' : 'not-met'}">
-                    <span class="value">${answerPart2 === 1 ? 'Oui' : 'Non'}</span>
-                    <span class="label">Simultanéité</span>
-                </div>
-                <div class="criteria-item ${isPart3PositiveClassic ? 'met' : 'not-met'}">
-                    <span class="value">${part3Options[answerPart3]}</span>
-                    <span class="label">Impact (≥Modéré)</span>
-                </div>
-            `;
-
-            const interpretationBox = document.getElementById('interpretationBox');
-            if (isScreeningPositive) {
-                interpretationBox.className = 'interpretation high';
-                interpretationBox.innerHTML = `<h3>Dépistage Positif</h3><p>Vos réponses suggèrent la possibilité d'un trouble bipolaire. Ce n'est pas un diagnostic. Consultez un professionnel.</p>`;
-                updateDifferentials(true);
-            } else {
-                interpretationBox.className = 'interpretation low';
-                interpretationBox.innerHTML = `<h3>Dépistage Négatif</h3><p>Vos réponses ne suggèrent pas un trouble bipolaire. Si vous avez des inquiétudes, parlez-en à un professionnel.</p>`;
-                updateDifferentials(false);
-            }
-            document.getElementById('resultSummary').textContent =
-                `Symptomes : ${score} sur 13. Dépistage ${isScreeningPositive ? 'positif' : 'négatif'}.`;
-        }
-
-        function updateDifferentials(show) {
-            const detailsContent = document.getElementById('detailsContent');
-            if (!show) { detailsContent.innerHTML = ''; return; }
-            const differentials = [
-                { name: "Trouble bipolaire de type I ou II", description: "Épisodes d'humeur élevée (manie ou hypomanie)." },
-                { name: "Cyclothymie", description: "Épisodes hypomaniaques et dépressifs légers sur 2 ans minimum." },
-                { name: "TDAH", description: "Distractibilité et impulsivité chroniques (pas épisodiques)." },
-                { name: "Trouble de la personnalité borderline", description: "Instabilité de l'humeur rapide et réactive." },
-                { name: "Trouble lié à l'usage de substances", description: "Intoxication ou sevrage mimant des symptômes maniaques." }
-            ];
-            detailsContent.innerHTML = `
-                <h3>Pistes diagnostiques différentielles :</h3>
-                ${differentials.map(d => `<div class="differential-item"><h4>${d.name}</h4><p>${d.description}</p></div>`).join('')}
-            `;
-        }
-
-        function toggleDetails() {
-            const content = document.getElementById('detailsContent');
-            const icon = document.getElementById('toggleIcon');
-            const isVisible = content.style.display !== 'none';
-            content.style.display = isVisible ? 'none' : 'block';
-            document.getElementById('detailsToggle').setAttribute('aria-expanded', String(!isVisible));
-            icon.innerHTML = isVisible ? '<i class="fas fa-chevron-down" aria-hidden="true"></i>' : '<i class="fas fa-chevron-up" aria-hidden="true"></i>';
-        }
-
-        function resetForm() {
-            answersPart1.fill(null);
-            answerPart2 = null;
-            answerPart3 = null;
-            document.querySelectorAll('.option-btn').forEach(btn => {
-                btn.classList.remove('selected');
-                btn.setAttribute('aria-checked', 'false');
-            });
-            document.getElementById('part2-card').style.display = 'none';
-            document.getElementById('part3-card').style.display = 'none';
-            document.getElementById('results').style.display = 'none';
-            document.getElementById('resultSummary').textContent = '';
-            document.getElementById('detailsContent').style.display = 'none';
-            document.getElementById('detailsToggle').setAttribute('aria-expanded', 'false');
-            document.getElementById('exportConsent').checked = false;
-            window.scrollTo({ top: 0, behavior: scrollBehavior() });
-        }
-
-        function importData() { document.getElementById('fileInput').click(); }
-
-        function loadFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    if (data.questionnaire === "MDQ" && data.answersPart1) {
-                        resetForm();
-                        answersPart1 = data.answersPart1;
-                        answersPart1.forEach((val, i) => { if (val !== null) selectAnswerPart1(i, val); });
-                        selectAnswerPart2(data.answerPart2);
-                        selectAnswerPart3(data.answerPart3);
-                    }
-                } catch { alert("Fichier invalide."); }
-            };
-            reader.readAsText(file);
-        }
-
-        function exportData() {
-            if (!document.getElementById('exportConsent').checked) {
-                alert("Veuillez cocher la case de consentement avant d''exporter.");
-                return;
-            }
-            const data = {
-                questionnaire: "MDQ",
-                date: new Date().toISOString(),
-                answersPart1: answersPart1,
-                answerPart2: answerPart2,
-                answerPart3: answerPart3,
-                score: answersPart1.reduce((sum, val) => sum + (val || 0), 0)
-            };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `MDQ_${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        document.addEventListener('DOMContentLoaded', initializeForm);
-    </script>
 </body>
 </html>

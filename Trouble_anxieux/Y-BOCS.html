@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Questionnaire Y-BOCS - Évaluation du Trouble Obsessionnel-Compulsif — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="Y-BOCS (Yale-Brown Obsessive Compulsive Scale) : notice. Cet outil est protégé par le droit d'auteur et n'est pas reproduit sur ce site.">
     <title>Questionnaire Y-BOCS - Évaluation du Trouble Obsessionnel-Compulsif</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -15,23 +15,11 @@
             --cat-rgb: 16, 185, 129;
             --cat-readable: #047857;
         }
-        .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
-        .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
-        .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
-        .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
-        .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
-        .likert-options input[type="radio"]:checked + label,
-        .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
     </style>
-
 </head>
 <body class="light-questionnaire">
+    <!-- notice-droits : page écrite par droits/notices.py à partir de droits/registre.json -->
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
@@ -42,386 +30,33 @@
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
-        <header class="glass-card page-header" style="text-align: center; margin-bottom: 2rem;">
-            <h1 class="page-title" style="margin-bottom: 0.5rem;">Questionnaire Y-BOCS</h1>
-            <p class="page-subtitle" style="margin: 0;">Échelle d'obsessions-compulsions de Yale-Brown (auto-évaluation)</p>
+        <header class="glass-card page-header" style="text-align: center; margin-bottom: 1.5rem;">
+            <h1 class="gradient-text page-title">Yale-Brown Obsessive Compulsive Scale</h1>
+            <p class="page-subtitle">Y-BOCS : notice. Cet outil n'est pas reproduit sur ce site.</p>
         </header>
 
-        <div class="glass-card">
-            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> A propos de ce questionnaire</h2>
-            <p style="line-height: 1.6;">
-                L'échelle Y-BOCS (Goodman et al., 1989) est l'un des outils de référence pour évaluer la sévérité des symptômes du Trouble Obsessionnel-Compulsif (TOC). Elle mesure l'impact des obsessions (pensées envahissantes) et des compulsions (comportements repetitifs) sur votre vie au cours de la <strong>semaine écoulée</strong>.
-            </p>
+        <section class="info-box notice-apropos">
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de cet outil</h2>
+            <p>Échelle de référence pour évaluer la sévérité des symptômes obsessionnels et compulsifs dans le TOC.</p>
+            <p>Auteurs : Goodman WK, Price LH, Rasmussen SA et collègues (1989).</p>
+        </section>
 
-            <div class="control-buttons" style="margin-top: 1.5rem;">
-                <button class="btn btn-primary" onclick="importData()">
-                    <i class="fas fa-file-import" aria-hidden="true"></i> Importer un questionnaire
-                </button>
-                <button class="btn btn-secondary" onclick="resetForm()">
-                    <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
-                </button>
-            </div>
-            <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
+        <section class="warning-box notice-droits">
+            <h2><i class="fas fa-lock" aria-hidden="true"></i> Pourquoi il n'est pas reproduit</h2>
+            <p>Cet outil est protégé par le droit d'auteur. Le reproduire, même en partie, demande l'autorisation de ses auteurs ou une licence de son éditeur.</p>
+            <p><strong>Ce que dit la source.</strong> © Wayne K. Goodman et collègues (1986). Sa diffusion demande une autorisation. <a href="https://camcops.readthedocs.io/en/latest/tasks/ybocs.html" rel="noopener">Source</a>, lue le 5 décembre 2026.</p>
+            <p>Pour l'utiliser, adressez-vous à ses auteurs ou à son éditeur.</p>
+        </section>
 
-            <div class="warning-box" style="margin-top: 1.5rem;">
-                <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissement important</h2>
-                <ul>
-                    <li>Cet auto-questionnaire est un outil d'information et de sensibilisation, <strong>il ne constitue pas un diagnostic</strong>.</li>
-                    <li>Seul un professionnel de santé qualifie (médecin, psychiatre, psychologue) peut poser un diagnostic.</li>
-                    <li>Les résultats sont indicatifs. Une interprétation clinique par un professionnel est nécessaire.</li>
-                    <li>Si vous êtes en détresse, n'hesitez pas a chercher de l'aide. <strong>Numero national de prévention du suicide : 3114</strong> (gratuit, 24h/7j).</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="glass-card">
-            <h2><i class="fas fa-lightbulb" aria-hidden="true"></i> Pour vous aider a identifier vos symptômes</h2>
-            <p style="margin-bottom: 1rem;">Le TOC peut se manifester de nombreuses facons. Voici des exemples courants d'obsessions et de compulsions pour vous aider a réfléchir a vos propres experiences avant de répondre.</p>
-            <details>
-                <summary>Exemples d'obsessions (pensées)</summary>
-                <ul>
-                    <li><strong>Contamination :</strong> Peur des microbes, de la saleté, des produits chimiques, de contaminer les autres.</li>
-                    <li><strong>Agressivite :</strong> Peur de se faire du mal ou de faire du mal aux autres (physiquement, verbalement), images violentes.</li>
-                    <li><strong>Symétrie et exactitude :</strong> Besoin imperieux que les choses soient parfaitement alignees, ordonnees, ou "justes".</li>
-                    <li><strong>Religieuses (scrupules) :</strong> Inquiétude excessive sur le blasphème, la moralite, le bien et le mal.</li>
-                    <li><strong>Sexuelles :</strong> Pensees, images ou impulsions sexuelles non désirées, perçues comme perverses ou interdites.</li>
-                    <li><strong>Somatiques :</strong> Inquiétude excessive concernant une maladie ou une partie du corps.</li>
-                </ul>
-            </details>
-            <details>
-                <summary>Exemples de compulsions (comportements)</summary>
-                <ul>
-                    <li><strong>Lavage / Nettoyage :</strong> Se laver les mains de maniere excessive, nettoyer son environnement de facon ritualisee.</li>
-                    <li><strong>Vérification :</strong> Verifier a de multiples reprises les serrures, les appareils menagers, que l'on n'a blesse personne.</li>
-                    <li><strong>Repetition / Comptage :</strong> Repeter une action un certain nombre de fois, compter des objets ou dans sa tete.</li>
-                    <li><strong>Ordre / Arrangement :</strong> Ranger, aligner ou organiser les objets jusqu'a ce que cela semble "parfait".</li>
-                    <li><strong>Rituels mentaux :</strong> Se repeter des mots ou des prieres en silence, neutraliser une "mauvaise" pensee par une "bonne".</li>
-                    <li><strong>Accumulation :</strong> Difficulte a jeter des objets inutiles, conduisant a un encombrement.</li>
-                </ul>
-            </details>
-        </div>
-
-        <div class="glass-card">
-            <h2 style="margin-bottom: 1.5rem;">Veuillez cocher la case correspondant le mieux a votre état, en moyenne, dans la semaine écoulée.</h2>
-            <div id="questions"></div>
-        </div>
-
-        <p id="resultSummary" class="sr-only" aria-live="polite"></p>
-
-        <div id="results" class="results-section glass-card" style="display: none;">
-            <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-bar" aria-hidden="true"></i> Vos Résultats</h2>
-
-            <div class="score-display" style="text-align: center;">
-                <div class="score-circle">
-                    <span id="totalScore" class="score-number">0</span>
-                    <span class="score-label">sur 40</span>
-                </div>
-                <div class="sub-scores-display">
-                    <div class="sub-score-box">
-                        <h3>Sévérité des Obsessions</h3>
-                        <div id="obsessionScore" class="sub-score-value">0 <span>/ 20</span></div>
-                    </div>
-                    <div class="sub-score-box">
-                        <h3>Sévérité des Compulsions</h3>
-                        <div id="compulsionScore" class="sub-score-value">0 <span>/ 20</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="interpretationBox" class="interpretation"></div>
-
-            <div style="margin-top: 2rem;">
-                <h3><i class="fas fa-save" aria-hidden="true"></i> Exporter les résultats</h3>
-                <div class="consent-box">
-                    <label>
-                        <input type="checkbox" id="exportConsent">
-                        <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je m'engage à les conserver de façon sécurisée et à ne les partager qu'avec un professionnel de santé de mon choix.</strong> Aucune donnée n'est transmise à un serveur.</span>
-                    </label>
-                </div>
-                <div class="export-buttons">
-                    <button class="btn btn-primary" onclick="exportData()">
-                        <i class="fas fa-download" aria-hidden="true"></i> Exporter en JSON
-                    </button>
-                    <button class="btn-print" onclick="printResults()">
-                        <i class="fas fa-print" aria-hidden="true"></i> Imprimer
-                    </button>
-                </div>
-            </div>
-        </div>
-
+        <p class="notice-retour"><a href="Page_d_accueil.html">Retour à la liste des outils</a></p>
     </main>
 
     <footer class="footer">
-        <p><strong>Y-BOCS - Yale-Brown Obsessive Compulsive Scale</strong></p>
-        <p><strong>Auteurs originaux :</strong> Goodman, W.K., Price, L.H., Rasmussen, S.A., et al. (1989).</p>
-        <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
-        <small>&copy; 2025 - Tous droits reserves</small>
+        <p><strong>Y-BOCS : Yale-Brown Obsessive Compulsive Scale</strong></p>
+        <p>Goodman WK, Price LH, Rasmussen SA et collègues (1989)</p>
+        <p>Notice : Dr FENOHASINA | Psychiatre</p>
     </footer>
 
-    <!-- Scripts -->
     <script src="../js/app.js" defer></script>
-
-    <script>
-        // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-        window.scrollBehavior = window.scrollBehavior || function () {
-            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        };
-
-        const questions = [
-            // Obsessions
-            { type: 'obsession', text: "Combien de temps vos pensées obsédantes occupent-elles votre esprit ? (Combien de temps gagneriez-vous si vous n'aviez pas ces pensées ?)" },
-            { type: 'obsession', text: "Dans quelle mesure vos pensées obsédantes vous gênent-elles dans votre vie sociale, professionnelle, ou vos études ?" },
-            { type: 'obsession', text: "Quel niveau d'angoisse, d'anxiété ou de détresse ces pensées obsédantes créent-elles en vous ?" },
-            { type: 'obsession', text: "Quel effort faites-vous pour resister a ces pensées obsédantes (les ignorer, les chasser) ?" },
-            { type: 'obsession', text: "Quel controle avez-vous sur vos pensées obsédantes ? (A quel point parvenez-vous à les stopper ou à les détourner ?)" },
-            // Compulsions
-            { type: 'compulsion', text: "Combien de temps passez-vous a accomplir des rituels (comportements compulsifs) ? (Combien de temps de plus que les autres pour les activités quotidiennes ?)" },
-            { type: 'compulsion', text: "Dans quelle mesure vos rituels vous gênent-ils dans votre vie sociale, professionnelle ou vos études ? Y a-t-il des choses que vous ne faites pas à cause d'eux ?" },
-            { type: 'compulsion', text: "Comment vous sentiriez-vous si on vous empêchait de faire vos rituels ? Quel serait votre degre d'anxiété ?" },
-            { type: 'compulsion', text: "Quel effort faites-vous pour resister a vos compulsions ?" },
-            { type: 'compulsion', text: "Quel controle avez-vous sur vos rituels ? (Vous sentez-vous contraint(e) de les accomplir ?)" }
-        ];
-
-        const options = [
-            // Options pour les items 1, 2, 3, 6, 7, 8
-            [
-                { value: 0, label: "Nul / Aucune" },
-                { value: 1, label: "Léger / Faible (ex: < 1h/jour)" },
-                { value: 2, label: "Moyen / Net (ex: 1 a 3h/jour)" },
-                { value: 3, label: "Important / Sévère (ex: 3 a 8h/jour)" },
-                { value: 4, label: "Extrême / Invalidant (ex: > 8h/jour)" }
-            ],
-            // Options pour les items 4, 9 (Resistance)
-            [
-                { value: 0, label: "J'essaie toujours de resister" },
-                { value: 1, label: "J'essaie de resister la plupart du temps" },
-                { value: 2, label: "Je fais quelques efforts pour resister" },
-                { value: 3, label: "Je cède sans essayer de contrôler, mais a contrecoeur" },
-                { value: 4, label: "Je cède complètement et volontiers a tout" }
-            ],
-            // Options pour les items 5, 10 (Controle)
-            [
-                { value: 0, label: "Controle total" },
-                { value: 1, label: "Beaucoup de controle (j'y arrive avec un peu d'effort)" },
-                { value: 2, label: "Controle moyen (j'y arrive parfois, avec difficulté)" },
-                { value: 3, label: "Peu de controle (j'arrive rarement à les stopper)" },
-                { value: 4, label: "Aucun controle (je suis totalement dépourvu de volonte face à elles)" }
-            ]
-        ];
-
-        let answers = new Array(10).fill(null);
-
-        function getOptionsForQuestion(index) {
-            if (index === 3 || index === 8) return options[1]; // Resistance
-            if (index === 4 || index === 9) return options[2]; // Controle
-            return options[0]; // Duree, Gene, Angoisse
-        }
-
-        function initializeQuestions() {
-            const container = document.getElementById('questions');
-            container.innerHTML = '';
-
-            let obsessionHeader = `<h3 class="section-header"><i class="fas fa-brain" aria-hidden="true"></i> Partie 1 : Vos Obsessions (Pensees)</h3>`;
-            let compulsionHeader = `<h3 class="section-header compulsion"><i class="fas fa-sync-alt" aria-hidden="true"></i> Partie 2 : Vos Compulsions (Comportements)</h3>`;
-
-            questions.forEach((q, index) => {
-                if (index === 0) container.innerHTML += obsessionHeader;
-                if (index === 5) container.innerHTML += compulsionHeader;
-
-                const qDiv = document.createElement('div');
-                qDiv.className = 'question-card';
-                qDiv.id = `question-card-${index}`;
-                const currentOptions = getOptionsForQuestion(index);
-
-                qDiv.innerHTML = `
-                    <div class="question-text" id="q${index}_text"><span class="question-number" aria-hidden="true">${index + 1}</span> ${q.text}</div>
-                    <div class="options-grid" role="radiogroup" aria-labelledby="q${index}_text" style="flex-direction: column;">
-                        ${currentOptions.map(opt => `
-                            <button type="button" class="option-btn" role="radio" aria-checked="false" onclick="selectAnswer(${index}, ${opt.value})" id="q${index}_opt${opt.value}">
-                                ${opt.label}
-                            </button>
-                        `).join('')}
-                    </div>
-                `;
-                container.appendChild(qDiv);
-            });
-        }
-
-        function selectAnswer(qIndex, value) {
-            answers[qIndex] = value;
-            const currentOptions = getOptionsForQuestion(qIndex);
-            const card = document.getElementById(`question-card-${qIndex}`);
-
-            currentOptions.forEach(opt => {
-                const btn = document.getElementById(`q${qIndex}_opt${opt.value}`);
-                if (opt.value === value) {
-                    btn.classList.add('selected');
-                    btn.setAttribute('aria-checked', 'true');
-                } else {
-                    btn.classList.remove('selected');
-                    btn.setAttribute('aria-checked', 'false');
-                }
-            });
-
-            if (card) {
-                card.classList.add('answered');
-            }
-
-            checkCompletion();
-        }
-
-        function checkCompletion() {
-            const allAnswered = answers.every(a => a !== null);
-            if (allAnswered) {
-                const resultsSection = document.getElementById('results');
-                // Le focus ne se déplace qu'au premier affichage, pas à chaque correction de réponse.
-                const firstReveal = !resultsSection.classList.contains('show');
-                updateResults();
-                resultsSection.classList.add('show');
-                if (firstReveal) {
-                    const resultsTitle = document.getElementById('resultsTitle');
-                    resultsTitle.focus();
-                    resultsTitle.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-                }
-            }
-        }
-
-        function calculateScores() {
-            const obsessionScore = answers.slice(0, 5).reduce((sum, val) => sum + val, 0);
-            const compulsionScore = answers.slice(5, 10).reduce((sum, val) => sum + val, 0);
-            const totalScore = obsessionScore + compulsionScore;
-            return { totalScore, obsessionScore, compulsionScore };
-        }
-
-        function getInterpretation(score) {
-            if (score <= 7) return {
-                level: "Subclinique", className: "subclinical",
-                description: "Les symptômes rapportes sont minimes et n'atteignent probablement pas un seuil cliniquement significatif."
-            };
-            if (score <= 15) return {
-                level: "Léger", className: "mild",
-                description: "Les symptômes sont présents et peuvent causer une certaine gene, mais leur impact sur le quotidien reste limite."
-            };
-            if (score <= 23) return {
-                level: "Modéré", className: "moderate",
-                description: "Les symptômes sont clairement présents, fréquents, et entraînent une interférence notable dans la vie quotidienne. Un seuil de 16 est souvent utilisé dans les études pour identifier un TOC cliniquement significatif."
-            };
-            if (score <= 31) return {
-                level: "Sévère", className: "sévère",
-                description: "Les symptômes sont envahissants, causent une détresse importante et perturbent considerablement le fonctionnement social, professionnel ou personnel."
-            };
-            return {
-                level: "Extrême", className: "extrême",
-                description: "Les symptômes sont presque constants, extremement invalidants et dominent la quasi-totalite de la vie de la personne."
-            };
-        }
-
-        function updateResults() {
-            const { totalScore, obsessionScore, compulsionScore } = calculateScores();
-            const interpretation = getInterpretation(totalScore);
-
-            document.getElementById('totalScore').textContent = totalScore;
-            document.getElementById('obsessionScore').innerHTML = `${obsessionScore} <span>/ 20</span>`;
-            document.getElementById('compulsionScore').innerHTML = `${compulsionScore} <span>/ 20</span>`;
-            document.getElementById('resultSummary').textContent =
-                `Score total : ${totalScore} sur 40. Sévérité du TOC : ${interpretation.level}.`;
-
-            const interpretationBox = document.getElementById('interpretationBox');
-            interpretationBox.className = `interpretation ${interpretation.className}`;
-            interpretationBox.innerHTML = `
-                <h3 style="margin-bottom: 0.75rem;">Sévérité du TOC : ${interpretation.level}</h3>
-                <p style="margin-bottom: 1rem;">${interpretation.description}</p>
-                <p style="font-weight: bold;">Il est fortement recommandé de discuter de ces résultats avec un professionnel de santé pour une évaluation complete.</p>
-            `;
-        }
-
-        function resetForm() {
-            answers.fill(null);
-            document.querySelectorAll('.option-btn').forEach(btn => {
-                btn.classList.remove('selected');
-                btn.setAttribute('aria-checked', 'false');
-            });
-            document.querySelectorAll('.question-card').forEach(card => card.classList.remove('answered'));
-            document.getElementById('results').classList.remove('show');
-            document.getElementById('resultSummary').textContent = '';
-            document.getElementById('exportConsent').checked = false;
-            document.getElementById('fileInput').value = ''; // Reset file input
-            window.scrollTo({ top: 0, behavior: scrollBehavior() });
-        }
-
-        function importData() {
-            document.getElementById('fileInput').click();
-        }
-
-        function loadFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    if (data.questionnaire === "Y-BOCS" && Array.isArray(data.answers) && data.answers.length === 10) {
-                        resetForm(); // Clear current state before loading
-                        answers = data.answers;
-
-                        // Update UI based on loaded data
-                        answers.forEach((value, index) => {
-                            if (value !== null) {
-                                selectAnswer(index, value);
-                            }
-                        });
-                    } else {
-                        alert("Le fichier JSON n'est pas validé ou ne correspond pas au format Y-BOCS.");
-                    }
-                } catch (error) {
-                    alert("Erreur lors de la lecture du fichier. Assurez-vous qu'il s'agit d'un fichier JSON validé.");
-                    console.error("JSON Parse Error:", error);
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function exportData() {
-            if (!document.getElementById('exportConsent').checked) {
-                alert("Veuillez cocher la case de consentement avant d''exporter.");
-                return;
-            }
-            if (!answers.every(a => a !== null)) {
-                alert("Veuillez répondre à toutes les questions avant d'exporter.");
-                return;
-            }
-
-            const { totalScore, obsessionScore, compulsionScore } = calculateScores();
-            const interpretation = getInterpretation(totalScore);
-
-            const dataToExport = {
-                questionnaire: "Y-BOCS",
-                date: new Date().toISOString(),
-                answers: answers,
-                scores: {
-                    total: totalScore,
-                    obsessions: obsessionScore,
-                    compulsions: compulsionScore
-                },
-                interpretation: {
-                    level: interpretation.level,
-                    description: interpretation.description
-                }
-            };
-
-            const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Y-BOCS_Resultats_${new Date().toISOString().split('T')[0]}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        document.addEventListener('DOMContentLoaded', initializeQuestions);
-    </script>
 </body>
 </html>
