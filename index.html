@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Questionnaires et ressources en psychiatrie - Outils de dépistage et guides éducatifs pour les professionnels de santé mentale.">
+    <title>Questionnaires et Ressources en Psychiatrie</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Annuaire des rubriques : cartes horizontales (pictogramme à gauche, texte
+           aligné à gauche) pour lire la liste d'un coup d'œil ; surface ardoise lisse
+           éclairée par le haut, posée sur le fond grainé ; tuile du pictogramme en
+           relief, teintée par la couleur de la rubrique (--hue). */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .category-card {
+            --hue: #64748b;
+            position: relative;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            grid-template-rows: auto 1fr auto;
+            column-gap: 1.1rem;
+            align-items: start;
+            padding: 1.3rem 1.35rem 1.2rem;
+            border-radius: 18px;
+            text-decoration: none;
+            text-align: left;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 45%),
+                #141d2f;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: var(--elev-1);
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+        }
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--elev-2);
+            border-color: rgba(148, 163, 184, 0.24);
+            border-color: color-mix(in srgb, var(--hue) 45%, rgba(148, 163, 184, 0.2));
+        }
+        .category-card:active {
+            transform: translateY(-1px) scale(0.99);
+            box-shadow: var(--elev-1);
+            transition-duration: 0.08s;
+        }
+        .category-icon {
+            grid-row: 1 / span 3;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 8px 18px -6px rgba(0, 0, 0, 0.5);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 8px 18px -6px color-mix(in srgb, var(--hue) 70%, transparent);
+            transition: transform 0.2s ease-out;
+        }
+        .category-card:hover .category-icon {
+            transform: translateY(-2px);
+        }
+        .category-title {
+            font-family: 'Lexend', 'Inter', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+            color: #f8fafc;
+            margin: 0.1rem 0 0.3rem;
+        }
+        .category-description {
+            color: #a9b6c6;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin: 0 0 0.85rem;
+        }
+        .category-count {
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 999px;
+            color: #d5dde8;
+            font-size: 0.8rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .category-count i { opacity: 0.7; }
+        @media (max-width: 480px) {
+            .category-card { padding: 1.1rem 1.1rem 1rem; column-gap: 0.9rem; }
+            .category-icon { width: 48px; height: 48px; border-radius: 14px; font-size: 1.2rem; }
+        }
+        /* Grand écran (dès 1700 px, et les écrans géants agrandis) : quatre colonnes,
+           la liste tient en moins de hauteur */
+        @media (min-width: 1700px) {
+            #main-content { max-width: 1480px !important; }
+            .category-grid { max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        /* Très petit écran : le pictogramme passe au-dessus, le texte prend toute la largeur */
+        @media (max-width: 360px) {
+            .category-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 0; }
+            .category-icon { grid-row: auto; width: 44px; height: 44px; border-radius: 13px; font-size: 1.1rem; margin-bottom: 0.7rem; }
+            .category-title { font-size: 1.05rem; }
+        }
+
+        /* Titre : Lexend, comme les titres des questionnaires ; dégradé éclairé
+           par le haut plutôt qu'un reflet métallique au milieu du mot */
+        .header-glow h1.gradient-text {
+            font-family: 'Lexend', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+            background: linear-gradient(180deg, #f8fafc 35%, #b9c6d8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        /* Encadré posé, opaque : le grain du fond ne transparaît pas */
+        .warning-box {
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)), #131b2c;
+            box-shadow: var(--elev-1);
+        }
+
+        /* Couleurs par catégorie : Design System v1 (9 hue families, no collisions) */
+        .cat-tnd .category-icon { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }            /* violet */
+        .cat-tnd { --hue: #8b5cf6; }
+        .cat-psychose .category-icon { background: linear-gradient(135deg, #6d28d9, #5b21b6); }       /* indigo-deep : shifted from violet */
+        .cat-psychose { --hue: #6d28d9; }
+        .cat-humeur .category-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }         /* blue */
+        .cat-humeur { --hue: #3b82f6; }
+        .cat-rehab .category-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }          /* cyan : shifted from sky-blue (was colliding with Humeur) */
+        .cat-rehab { --hue: #06b6d4; }
+        .cat-trauma .category-icon { background: linear-gradient(135deg, #6366f1, #4f46e5); }         /* indigo */
+        .cat-trauma { --hue: #6366f1; }
+        .cat-crise .category-icon { background: linear-gradient(135deg, #5b7fa6, #3e6b99); }          /* slate-blue */
+        .cat-crise { --hue: #5b7fa6; }
+        .cat-anxiété .category-icon { background: linear-gradient(135deg, #10b981, #059669); }        /* green */
+        .cat-anxiété { --hue: #10b981; }
+        .cat-enfant .category-icon { background: linear-gradient(135deg, #14b8a6, #0d9488); }         /* teal */
+        .cat-enfant { --hue: #14b8a6; }
+        .cat-personnalité .category-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }   /* amber */
+        .cat-personnalité { --hue: #f59e0b; }
+        .cat-clinique .category-icon { background: linear-gradient(135deg, #c2410c, #9a3412); }       /* terracotta : shifted from amber (was colliding with Personnalité) */
+        .cat-clinique { --hue: #c2410c; }
+        .cat-substance .category-icon { background: linear-gradient(135deg, #ec4899, #db2777); }      /* pink */
+        .cat-substance { --hue: #ec4899; }
+        .cat-transculturelle .category-icon { background: linear-gradient(135deg, #be185d, #9d174d); }/* rose-soft : shifted from pink (was colliding with Substance) */
+        .cat-transculturelle { --hue: #be185d; }
+        .cat-guides .category-icon { background: linear-gradient(135deg, #64748b, #475569); }         /* slate */
+        .cat-guides { --hue: #64748b; }
+        .cat-ressources .category-icon { background: linear-gradient(135deg, #475569, #334155); }     /* steel : shifted darker (distinct from Guides) */
+        .cat-ressources { --hue: #475569; }
+        .cat-recherche .category-icon { background: linear-gradient(135deg, #10b981, #059669); }      /* green : kept (legacy) */
+        .cat-recherche { --hue: #10b981; }
+        .cat-design .category-icon { background: linear-gradient(135deg, #c14a3a, #92281a); }         /* coral : design system accent */
+        .cat-design { --hue: #c14a3a; }
+
+        /* L'encadré d'avertissement passe en h2 (le h1 était suivi d'un h3 :
+           saut de niveau). La feuille partagée ne cale que .warning-box h3 :
+           on reporte ici sa taille et sa couleur sur le h2. */
+        .warning-box h2 {
+            color: #fef3c7;
+            font-size: var(--font-size-lg);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <header class="header-glow">
+        <div class="max-w-xl mx-auto text-center relative z-10">
+            <span class="badge badge-primary mb-4" style="display: inline-block; margin-bottom: 1.5rem;">
+                CENTRE HOSPITALIER LE VINATIER
+            </span>
+            <h1 class="gradient-text" style="margin-bottom: 1rem;">
+                Questionnaires et Ressources en Psychiatrie
+            </h1>
+            <p style="font-size: 1.125rem; max-width: 700px; margin: 0 auto;">
+                Outils de dépistage, questionnaires psychométriques et guides éducatifs pour les professionnels de santé mentale.
+            </p>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" style="max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem;" class="relative z-10">
+
+        <section class="warning-box" style="margin-bottom: 3rem;">
+            <h2><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Avertissement important</h2>
+            <ul style="margin: 0; padding-left: 1.5rem;">
+                <li>Ces questionnaires sont des outils d'aide au dépistage et ne remplacent pas un diagnostic médical.</li>
+                <li>Consultez un professionnel de santé pour toute interprétation des résultats.</li>
+                <li>Les données restent sur votre appareil et ne sont pas transmises à un serveur.</li>
+            </ul>
+        </section>
+
+        <section class="category-grid">
+
+            <a href="TND/Page_d_accueil.html" class="category-card cat-tnd">
+                <div class="category-icon">
+                    <i class="fas fa-brain" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Troubles Neurodéveloppementaux</h2>
+                <p class="category-description">Autisme, TDAH, et autres troubles du développement neurologique.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 8 questionnaires</span>
+            </a>
+
+            <a href="Trouble_de_l_humeur/Page_d_accueil.html" class="category-card cat-humeur">
+                <div class="category-icon">
+                    <i class="fas fa-cloud-rain" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Troubles de l'Humeur</h2>
+                <p class="category-description">Dépression, bipolarité, hypomanie et variations de l'humeur.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 9 questionnaires</span>
+            </a>
+
+            <a href="Trouble_anxieux/Page_d_accueil.html" class="category-card cat-anxiété">
+                <div class="category-icon">
+                    <i class="fas fa-wind" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Troubles Anxieux</h2>
+                <p class="category-description">Anxiété généralisée, TOC, phobie sociale, panique et troubles anxieux.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 6 questionnaires</span>
+            </a>
+
+            <a href="Trouble_de_la_personnalite/Page_d_accueil.html" class="category-card cat-personnalité">
+                <div class="category-icon">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Troubles de la Personnalité</h2>
+                <p class="category-description">Dépistage dimensionnel, trouble borderline, schémas de Young et thérapie dialectique.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 9 ressources</span>
+            </a>
+
+            <a href="Trouble_d_usage_substance/Page_d_accueil.html" class="category-card cat-substance">
+                <div class="category-icon">
+                    <i class="fas fa-wine-glass-alt" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Troubles d'Usage de Substance</h2>
+                <p class="category-description">Alcool, cannabis, drogues, tabac, adolescents : dépistage et ressources cliniques.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 11 ressources</span>
+            </a>
+
+            <a href="Trauma/Page_d_accueil.html" class="category-card cat-trauma">
+                <div class="category-icon">
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Trauma</h2>
+                <p class="category-description">Stress post-traumatique, trauma complexe et séquelles psychotraumatiques.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 3 questionnaires</span>
+            </a>
+
+            <a href="Crise_suicidaire/Page_d_accueil.html" class="category-card cat-crise">
+                <div class="category-icon">
+                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Crise Suicidaire</h2>
+                <p class="category-description">Évaluation du risque suicidaire et conduite à tenir.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 3 ressources</span>
+            </a>
+
+            <!-- Enfant/Ado -->
+            <a href="Enfant_ado/Page_d_accueil.html" class="category-card cat-enfant">
+                <div class="category-icon">
+                    <i class="fas fa-child" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Enfant & Adolescent</h2>
+                <p class="category-description">Questionnaires enfant/ado, guidance parentale, dépression, anxiété, écrans.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 8 ressources</span>
+            </a>
+
+            <a href="Rehab/Page_d_accueil.html" class="category-card cat-rehab">
+                <div class="category-icon">
+                    <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Réhabilitation</h2>
+                <p class="category-description">PSI, cognition, qualité de vie, insight, fonctionnement social, empowerment.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 13 ressources</span>
+            </a>
+
+            <a href="Guides/Page_d_accueil.html" class="category-card cat-guides">
+                <div class="category-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Guides & Ressources</h2>
+                <p class="category-description">Sommeil, coping, burnout, psychiatrie transculturelle, outils de recherche.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 7 ressources</span>
+            </a>
+
+            <a href="Cas_Cliniques/Page_d_accueil.html" class="category-card cat-clinique">
+                <div class="category-icon">
+                    <i class="fas fa-user-md" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Cas Cliniques</h2>
+                <p class="category-description">Vignettes cliniques interactives pour la formation pratique en psychiatrie.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 4 cas</span>
+            </a>
+
+            <a href="Psychose/Page_d_accueil.html" class="category-card cat-psychose">
+                <div class="category-icon">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Psychose</h2>
+                <p class="category-description">Dépistage prodrome, suivi des symptômes psychotiques, impression clinique.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 4 questionnaires</span>
+            </a>
+
+            <a href="Transculturelle/Page_d_accueil.html" class="category-card cat-transculturelle">
+                <div class="category-icon">
+                    <i class="fas fa-globe-americas" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Psychiatrie Transculturelle</h2>
+                <p class="category-description">Approches transculturelles et intégratives, effets contextuels en psychiatrie.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 2 ressources</span>
+            </a>
+
+            <a href="Ressources_Formation/Page_d_accueil.html" class="category-card cat-ressources">
+                <div class="category-icon">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                </div>
+                <h2 class="category-title">Ressources & Formation</h2>
+                <p class="category-description">Outils de recherche clinique et testeur de questionnaires.</p>
+                <span class="category-count"><i class="fas fa-file-alt" aria-hidden="true"></i> 2 ressources</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logos">
+            <a href="https://www.ch-le-vinatier.fr" target="_blank" rel="noopener noreferrer" class="footer-logo-link">
+                <img src="images/logos/vinatier.png" alt="Logo Centre Hospitalier Le Vinatier">
+                <span>Centre Hospitalier Le Vinatier</span>
+            </a>
+            <a href="https://centre-ressource-réhabilitation.org" target="_blank" rel="noopener noreferrer" class="footer-logo-link">
+                <img src="images/logos/crr.jpg" alt="Logo Centre Ressource Réhabilitation">
+                <span>Centre Ressource Réhabilitation</span>
+            </a>
+            <a href="https://www.facebook.com/Psykozy?locale=fr_FR" target="_blank" rel="noopener noreferrer" class="footer-logo-link">
+                <img src="images/logos/psykozy.png" alt="Logo Psy-kôzy">
+                <span>Psy-kôzy</span>
+            </a>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <p><strong>Développeur</strong></p>
+            <p>Dr FENOHASINA T.J. Félicien (Psychiatre - Analyste de données - Développeur d'application Web)</p>
+        </div>
+        <div class="flex justify-center items-center gap-2" style="margin-bottom: 0.5rem;">
+            <img style="height: 20px; width: auto;" src="images/icons/cc-by-nc-sa.png" alt="Icône Creative Commons BY-NC-SA">
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">
+                Licence CC BY-NC-SA 4.0
+            </a>
+        </div>
+        <p>Centre Ressource de Réhabilitation • Dernière mise à jour : Février 2026</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

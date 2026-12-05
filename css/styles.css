@@ -1,0 +1,2987 @@
+/* ========================================
+   Dark Theme Template - Design System
+   ======================================== */
+
+/* Polices et icônes vendorisées localement (hors-ligne) — voir /vendor */
+@import url('../vendor/fonts/fonts.css');
+@import url('../vendor/font-awesome/css/all.min.css');
+
+/* ========================================
+   Variables CSS - Palette & Tokens
+   ======================================== */
+:root {
+    --color-primary: #0ea5e9;
+    --color-primary-dark: #0284c7;
+    --color-primary-light: #38bdf8;
+    --color-primary-glow: rgba(56, 189, 248, 0.15);
+
+    /* Marque : teal institutionnel, utilisé notamment comme accent papier
+       et comme repli quand la page ne définit pas de --cat-main */
+    --brand-teal: #0d7c72;
+    --brand-teal-2: #0d9488;
+    --brand-teal-dark: #065f56;
+    --brand-teal-light: #14b8a6;
+
+    --color-bg-dark: #0f172a;
+    --color-bg-dark-secondary: #1e293b;
+    --color-bg-card: rgba(30, 41, 59, 0.9);
+    --color-bg-card-hover: rgba(51, 65, 85, 0.8);
+
+    /* Surface backgrounds — component level */
+    --surface-card: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+    --surface-card-solid: rgba(30, 41, 59, 0.9);
+    --surface-input: rgba(30, 41, 59, 0.8);
+    --surface-overlay: rgba(30, 41, 59, 0.6);
+    --surface-table: rgba(30, 41, 59, 0.5);
+    --surface-table-header: rgba(15, 23, 42, 0.8);
+    --surface-inset: rgba(15, 23, 42, 0.5);
+    --surface-section-a: rgba(15, 23, 42, 0.3);
+    --surface-section-b: rgba(30, 41, 59, 0.3);
+
+    /* Semantic accent colors — for colored text in boxes */
+    --accent-amber: #fbbf24;
+    --accent-red: #f87171;
+    --accent-green: #4ade80;
+    --accent-yellow: #facc15;
+    --accent-orange: #fb923c;
+    --accent-teal: #2dd4bf;
+
+    /* Colored box backgrounds */
+    --surface-amber: linear-gradient(145deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+    --surface-red: linear-gradient(145deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+    --surface-green: linear-gradient(145deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
+    --surface-yellow: linear-gradient(145deg, rgba(234, 179, 8, 0.15), rgba(234, 179, 8, 0.05));
+    --surface-orange: linear-gradient(145deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05));
+
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #e2e8f0;
+    --color-text-muted: #b0bec9;
+    --color-text-dimmed: #a0aec0; /* a11y: bumped from #8896a7 → AA at 14px (design system v1) */
+
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-hover: rgba(255, 255, 255, 0.2);
+    --color-border-active: rgba(56, 189, 248, 0.3);
+
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-info: #3b82f6;
+
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.1);
+    --shadow-glow-strong: 0 0 60px rgba(56, 189, 248, 0.2);
+
+    --neo-bg: #1e293b;
+    --neo-bg-light: #243347;
+    --neo-shadow-dark: rgba(0, 0, 0, 0.5);
+    --neo-shadow-light: rgba(255, 255, 255, 0.05);
+    --neo-radius: 12px;
+    /* Anciennes ombres néomorphiques : remplacées par les hauteurs --elev-*
+       (section « Matière et profondeur », en fin de fichier) */
+    --neo-raised: var(--elev-1);
+    --neo-raised-lg: var(--elev-2);
+    --neo-pressed: var(--elev-pressed);
+
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.2s ease;
+    --transition-slow: 0.3s ease;
+
+    --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+
+    /* ========================================
+       Tier 2 — Semantic tokens (design system v1)
+       Additive layer on top of primitives. Components should
+       gradually migrate to use these instead of primitives.
+       ======================================== */
+
+    /* Surfaces */
+    --surface-page:     var(--color-bg-dark);
+    --surface-raised:   var(--color-bg-card);
+    --surface-sunken:   var(--neo-bg);
+    --surface-overlay-strong: var(--surface-card-solid);
+
+    /* Text */
+    --text-strong:   var(--color-text-primary);
+    --text-default:  var(--color-text-secondary);
+    --text-muted:    var(--color-text-muted);
+    --text-subtle:   var(--color-text-dimmed);
+
+    /* Action */
+    --action-primary:       var(--color-primary);
+    --action-primary-hover: var(--color-primary-light);
+    --action-primary-press: var(--color-primary-dark);
+
+    /* Feedback */
+    --feedback-ok:    var(--color-success);
+    --feedback-warn:  var(--color-warning);
+    --feedback-error: var(--color-danger);
+    --feedback-info:  var(--color-info);
+
+    /* Borders */
+    --border-default: var(--color-border);
+    --border-strong:  var(--color-border-hover);
+    --border-focus:   var(--color-border-active);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-bg-dark-secondary) 50%, var(--color-bg-dark) 100%);
+    color: var(--color-text-secondary);
+    min-height: calc(100vh / var(--z, 1));
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Grid pattern overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========================================
+   Touch targets (a11y · design system v1)
+   Hard rule: never below 44×44 for any tap target.
+   Promoted from mobile-only to global.
+   ======================================== */
+button,
+.btn-primary,
+.btn-secondary,
+.btn-back,
+.btn-print,
+.btn-export,
+.btn-home,
+.option-btn,
+.answer-btn,
+.scale-btn,
+.binary-options label,
+.radio-options label,
+.likert-options label,
+input[type="radio"] + label,
+input[type="checkbox"] + label,
+.accordion-button,
+.step-btn,
+.case-tab,
+.quiz-option,
+.decision-option,
+.tab-btn,
+.filter-btn {
+    min-height: 44px;
+}
+
+/* ========================================
+   Skip link (a11y · design system v1)
+   Visible only when focused via keyboard.
+   ======================================== */
+.skip-link {
+    position: absolute;
+    /* -64px et non -40px : la pastille mesure 44 px de haut une fois la cible
+       tactile respectée, elle dépassait donc du haut de page au repos. */
+    top: -64px;
+    left: 8px;
+    z-index: 10000;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    background: #0c4a6e;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: top var(--transition-fast);
+}
+/* Anneau blanc encadré de deux fois le bleu du fond : l'indicateur contraste
+   alors avec le bouton comme avec la page, en thème clair comme en sombre.
+   Un anneau bleu sur ce fond bleu nuit ne donnait que 1,6:1. */
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 8px;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0c4a6e;
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 1rem 0;
+}
+
+/* Titre de page fluide : aucune règle mobile n'existait pour h1, un titre long
+   en 2.25rem débordait à 360 px. La borne haute reste le jeton du système. */
+h1 { font-size: clamp(1.5rem, 1.1rem + 2vw, var(--font-size-4xl)); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+
+p {
+    color: var(--color-text-muted);
+    margin: 0 0 1rem 0;
+}
+
+a {
+    color: var(--color-primary-light);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+/* Gradient text effect */
+.gradient-text {
+    background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #f8fafc 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========================================
+   Glass Morphism Cards
+   ======================================== */
+.glass-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: all var(--transition-slow);
+}
+
+.glass-card:hover {
+    border-color: var(--color-border-active);
+    transform: translateY(-4px);
+}
+
+/* Card with glow effect */
+.card-glow:hover {
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(56, 189, 248, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Shine effect on hover */
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.05),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.shine-effect:hover::before {
+    left: 100%;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+/* Primary button - Neomorphism */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--neo-bg);
+    color: var(--color-primary-light);
+    border: 2px solid var(--color-primary);
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--neo-radius);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: var(--neo-raised);
+}
+
+.btn-primary:hover {
+    box-shadow: var(--elev-2), 0 0 15px rgba(14, 165, 233, 0.2);
+    transform: translateY(-2px);
+    color: white;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
+
+.btn-primary:active {
+    box-shadow: var(--neo-pressed);
+    transform: translateY(0);
+}
+
+/* Secondary button - ghost */
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-bg-card);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+    color: var(--color-text-secondary);
+}
+
+/* Icon button */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    color: var(--color-text-dimmed);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-icon:hover {
+    color: var(--color-primary-light);
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+/* Ghost button */
+.btn-ghost {
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-ghost:hover {
+    color: var(--color-primary-light);
+    background: rgba(56, 189, 248, 0.1);
+}
+
+/* ========================================
+   Filter Buttons (Tags/Pills)
+   ======================================== */
+.filter-btn {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+    color: var(--color-text-secondary);
+    transform: translateY(-1px);
+}
+
+.filter-btn:hover::before {
+    left: 100%;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    transform: translateY(-1px);
+}
+
+.filter-btn.active:hover {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+}
+
+/* ========================================
+   Form Inputs
+   ======================================== */
+.input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-normal);
+}
+
+.input::placeholder {
+    color: var(--color-text-dimmed);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--color-border-active);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon .input {
+    padding-left: 2.5rem;
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-dimmed);
+}
+
+/* ========================================
+   Badges & Tags
+   ======================================== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-primary {
+    background: rgba(14, 165, 233, 0.15);
+    color: #7dd3fc;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.badge-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #a7f3d0;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fef3c7;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ========================================
+   Category Badges — Navigation bar
+   Design System v1: 9 distinct hue families, no collisions.
+   White text on solid colored backgrounds (WCAG AA ≥ 4.5:1 for all)
+   ======================================== */
+.badge-cat-tnd            { background: #7c3aed; color: #ffffff; border: none; }  /* violet */
+.badge-cat-psychose       { background: #5b21b6; color: #ffffff; border: none; }  /* indigo-deep */
+.badge-cat-humeur         { background: #2563eb; color: #ffffff; border: none; }  /* blue */
+.badge-cat-rehab          { background: #0e7490; color: #ffffff; border: none; }  /* cyan-700 (AA: blanc ≥4.5) */
+.badge-cat-trauma         { background: #4f46e5; color: #ffffff; border: none; }  /* indigo */
+.badge-cat-crise          { background: #3e6b99; color: #ffffff; border: none; }  /* slate-blue */
+.badge-cat-anxiete        { background: #047857; color: #ffffff; border: none; }  /* green */
+.badge-cat-anxiété        { background: #047857; color: #ffffff; border: none; }  /* alias accentué (7 pages anxiété) */
+.badge-cat-enfant         { background: #0d7c72; color: #ffffff; border: none; }  /* teal */
+.badge-cat-perso          { background: #b45309; color: #ffffff; border: none; }  /* amber */
+.badge-cat-clinique       { background: #9a3412; color: #ffffff; border: none; }  /* terracotta (was #92400e) */
+.badge-cat-substance      { background: #be185d; color: #ffffff; border: none; }  /* pink-700 (AA: blanc ≥4.5) */
+.badge-cat-transculturelle{ background: #9d174d; color: #ffffff; border: none; }  /* rose-soft */
+.badge-cat-guides         { background: #64748b; color: #ffffff; border: none; }  /* slate */
+.badge-cat-ressources     { background: #475569; color: #ffffff; border: none; }  /* steel */
+.badge-cat-recherche      { background: #475569; color: #ffffff; border: none; }  /* steel (alias) */
+.badge-cat-design         { background: #c14a3a; color: #ffffff; border: none; }  /* coral — design system */
+
+/* ========================================
+   Modal
+   ======================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+.modal-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, var(--color-bg-dark-secondary), var(--color-bg-dark));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    max-width: 90vw;
+    max-height: calc(90vh / var(--z, 1));
+    overflow: auto;
+    animation: modalSlideIn 0.25s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ========================================
+   Header with Glow
+   ======================================== */
+.header-glow {
+    position: relative;
+    background: rgba(15, 23, 42, 0.5);
+    border-bottom: 1px solid var(--color-border);
+    padding: 4rem 1rem;
+    overflow: hidden;
+}
+
+.header-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.5);
+}
+
+/* ========================================
+   Selection
+   ======================================== */
+::selection {
+    background-color: rgba(14, 165, 233, 0.3);
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Focus Accessibility
+   ======================================== */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.relative { position: relative; }
+.z-10 { z-index: 10; }
+.text-center { text-align: center; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.w-full { width: 100%; }
+.max-w-xl { max-width: 36rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ========================================
+   Navigation Bar
+   ======================================== */
+.navigation-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.navigation-bar h1,
+.navigation-bar .nav-title {
+    font-size: var(--font-size-xl);
+    margin: 0;
+    flex: 1;
+    color: #f8fafc;
+    font-weight: 700;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+}
+
+.back-button:hover {
+    background: var(--color-bg-card-hover);
+    border-color: var(--color-border-hover);
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Container
+   ======================================== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* ========================================
+   Info & Warning Boxes
+   ======================================== */
+.info-box {
+    background: linear-gradient(145deg, rgba(14, 165, 233, 0.1), rgba(14, 165, 233, 0.05));
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-box h3 {
+    color: #7dd3fc;
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.5rem;
+}
+
+.info-box p, .info-box li {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.warning-box {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.warning-box h3 {
+    color: #fef3c7;
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.5rem;
+}
+
+.warning-box p, .warning-box li {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.danger-box {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.danger-box h3 {
+    color: #fecaca;
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   Question Cards - Neomorphism
+   ======================================== */
+.question-card {
+    background: var(--neo-bg);
+    border: none;
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--neo-raised-lg);
+    position: relative;
+}
+
+.question-card:hover {
+    box-shadow: var(--neo-raised-lg); /* posée haut, sans soulèvement : la carte ne se clique pas */
+}
+
+.question-card.answered {
+    box-shadow: var(--neo-pressed);
+    border: none;
+}
+
+.question-card.answered::after {
+    content: '\2713';
+    position: absolute;
+    top: 0.85rem;
+    right: 1rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-success);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    animation: checkIn 0.3s ease;
+}
+
+@keyframes checkIn {
+    from { opacity: 0; transform: scale(0) rotate(-45deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.question-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: var(--radius-full);
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin-right: 0.75rem;
+}
+
+.question-text {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   Answer Buttons - Neomorphism
+   ======================================== */
+.options-grid,
+.answer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.option-btn,
+.answer-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.85rem 1.1rem;
+    background: var(--neo-bg);
+    border: 2px solid transparent;
+    border-radius: var(--neo-radius);
+    color: #cbd5e1;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+    box-shadow: var(--neo-raised);
+}
+
+.option-btn:hover,
+.answer-btn:hover {
+    box-shadow: var(--elev-2);
+    color: var(--color-text-secondary);
+    transform: translateY(-1px);
+}
+
+.option-btn:active,
+.answer-btn:active {
+    box-shadow: var(--neo-pressed);
+    transform: translateY(0);
+}
+
+.option-btn.selected,
+.answer-btn.selected {
+    box-shadow: var(--neo-pressed);
+    background: var(--neo-bg);
+    color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    animation: neoPulse 0.2s ease;
+}
+
+@keyframes neoPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.97); }
+    100% { transform: scale(1); }
+}
+
+/* Binary options (Oui/Non) - Neomorphism */
+.binary-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+.binary-options .option-btn.yes:hover {
+    border-color: rgba(34, 197, 94, 0.5);
+    color: var(--color-success);
+}
+
+.binary-options .option-btn.no:hover {
+    border-color: rgba(239, 68, 68, 0.5);
+    color: var(--color-danger);
+}
+
+.binary-options .option-btn.yes.selected {
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(34, 197, 94, 0.2);
+    border-color: var(--color-success);
+    color: var(--color-success);
+    background: var(--neo-bg);
+}
+
+.binary-options .option-btn.no.selected {
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(239, 68, 68, 0.2);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+    background: var(--neo-bg);
+}
+
+/* ========================================
+   Results Section
+   ======================================== */
+.results-section {
+    /* Masquée tant que le score n'existe pas. Vérification exhaustive avant
+       ajout : les 7 pages qui ne portent pas style="display:none" en ligne
+       révèlent toutes leur panneau par .show ou .visible (Rehab/BIS, MoCA,
+       PSI(QS), S-QoL, SFS, STORI, Ressources_Formation/Testeur_Question).
+       Aucune autre voie de révélation n'existe dans le dépôt. */
+    display: none;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    margin-top: 2rem;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Contrat d'affichage des blocs de résultats.
+   Plusieurs pages appellent classList.add('show') sur leur section de résultats
+   une fois le score calculé, mais cette classe n'était définie nulle part : la
+   section restait donc visible dès le chargement, avec un score de 0, à l'écran
+   comme à l'impression. La règle ci-dessous donne enfin un sens à ce marqueur.
+   Le !important est ici volontaire et sûr : il ne lève le masquage que lorsque
+   le JavaScript a posé .show, c'est-à-dire lorsque le score existe. */
+.results-section.show,
+.results-section.is-scored,
+.results-section.visible {
+    display: block !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.score-display {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.score-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-full);
+    background: var(--neo-bg);
+    box-shadow: var(--neo-pressed), 0 0 30px rgba(14, 165, 233, 0.2);
+    border: 3px solid var(--color-primary);
+    margin-bottom: 1rem;
+    animation: scoreReveal 0.5s ease;
+}
+
+@keyframes scoreReveal {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.score-value,
+.score-number {
+    animation: countUp 0.4s ease 0.3s both;
+}
+
+/* .score-number était employée par 23 pages sans qu'aucune règle de taille
+   n'existe : le score sortait en 16 px non gras au centre d'un cercle de
+   120 px. */
+.score-value,
+.score-number {
+    color: var(--color-primary-light);
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+}
+
+.score-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Interpretation levels */
+.interpretation {
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem;
+}
+
+.interpretation.low {
+    background: linear-gradient(145deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.interpretation.low h3 {
+    color: #86efac;
+}
+
+.interpretation.moderate {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.interpretation.moderate h3 {
+    color: #fef3c7;
+}
+
+.interpretation.high {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.interpretation.high h3 {
+    color: #fecaca;
+}
+
+.interpretation.critical {
+    background: linear-gradient(145deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.1));
+    border: 2px solid rgba(239, 68, 68, 0.5);
+}
+
+.interpretation.critical h3 {
+    color: #fca5a5;
+}
+
+/* ========================================
+   Control Buttons (Import/Export/Reset)
+   ======================================== */
+.control-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.control-buttons .btn-secondary {
+    flex: 1;
+    min-width: 140px;
+}
+
+/* ========================================
+   Progress Bar
+   ======================================== */
+.progress-container {
+    margin-bottom: 1.5rem;
+    position: sticky;
+    top: 60px;
+    z-index: 50;
+    background: var(--neo-bg);
+    padding: 0.5rem 0;
+    border-radius: var(--radius-md);
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--neo-bg);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    box-shadow: var(--neo-pressed);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease-out;
+    box-shadow: 0 0 8px rgba(14, 165, 233, 0.4);
+}
+
+.progress-text {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    border-top: 1px solid var(--color-border);
+    margin-top: 3rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.footer p {
+    color: var(--color-text-dimmed);
+    font-size: var(--font-size-sm);
+    margin-bottom: 0.5rem;
+}
+
+.footer a {
+    color: var(--color-primary-light);
+}
+
+.footer-logos {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-logos img {
+    height: 80px;
+    width: 160px;
+    object-fit: contain;
+    object-position: center;
+    background-color: white;
+    border-radius: 8px;
+    opacity: 1;
+    transition: opacity var(--transition-normal);
+}
+
+.footer-logos img:hover {
+    opacity: 0.9;
+}
+
+.footer-logo-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.footer-logo-link span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-align: center;
+    max-width: 130px;
+}
+
+.footer-logo-link:hover span {
+    color: #cbd5e1;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    .navigation-bar {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+
+    .navigation-bar h1,
+    .navigation-bar .nav-title {
+        font-size: var(--font-size-lg);
+        width: 100%;
+        order: 2;
+        margin-top: 0.5rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .question-card {
+        padding: 1rem;
+    }
+
+    .options-grid,
+    .answer-buttons {
+        flex-direction: column;
+    }
+
+    .option-btn,
+    .answer-btn {
+        min-width: 100%;
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+        min-height: 48px;
+    }
+
+    .binary-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .binary-options label,
+    .radio-options label,
+    .likert-options label {
+        min-height: 48px;
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    .score-circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .score-value {
+        font-size: var(--font-size-3xl);
+    }
+
+    .control-buttons {
+        flex-direction: column;
+    }
+
+    .control-buttons .btn-secondary {
+        width: 100%;
+    }
+
+    .footer-logos {
+        gap: 1rem;
+    }
+
+    .footer-logos img {
+        height: 55px;
+        width: 110px;
+    }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s ease forwards;
+}
+
+/* Staggered animations for question cards */
+.question-card:nth-child(1) { animation-delay: 0.1s; }
+.question-card:nth-child(2) { animation-delay: 0.15s; }
+.question-card:nth-child(3) { animation-delay: 0.2s; }
+.question-card:nth-child(4) { animation-delay: 0.25s; }
+.question-card:nth-child(5) { animation-delay: 0.3s; }
+
+/* ========================================
+   Navigation Buttons - Glass Morphism
+   ======================================== */
+
+/* Groupe de boutons de navigation */
+.nav-buttons {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Bouton Home carré - Glass Morphism */
+.btn-home {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+    text-decoration: none;
+    transition: all var(--transition-slow);
+}
+
+.btn-home:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    color: var(--color-text-primary);
+}
+
+/* Bouton Retour - Glass Morphism */
+.btn-back {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-slow);
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Bouton Imprimer - Glass Morphism */
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-slow);
+}
+
+.btn-print:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Groupe de boutons export/print */
+.export-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.export-buttons .btn-primary,
+.export-buttons .btn-print {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* ========================================
+   BPQ Style Buttons + Glass Morphism
+   ======================================== */
+
+/* Variables pour les boutons BPQ */
+:root {
+    --btn-primary-color: #8b7bb8;
+    --btn-primary-light: #b4a5d4;
+    --btn-primary-dark: #6d5f94;
+    --btn-accent: #d4a5c4;
+}
+
+/* ===== Style de base pour TOUS les boutons ===== */
+.btn,
+.btn-action,
+button:not(.btn-home):not(.btn-back):not(.btn-print) {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ===== Bouton Principal (CTA) - Neomorphism ===== */
+.btn-action,
+.btn-submit,
+button[type="submit"],
+.btn-calculate {
+    background: var(--neo-bg);
+    color: var(--color-primary-light);
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--neo-raised);
+}
+
+.btn-action:hover,
+.btn-submit:hover,
+button[type="submit"]:hover,
+.btn-calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elev-2), 0 0 15px rgba(14, 165, 233, 0.2);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+}
+
+.btn-action:active,
+.btn-submit:active,
+button[type="submit"]:active {
+    box-shadow: var(--neo-pressed);
+    transform: translateY(0);
+}
+
+/* ===== Boutons Binaires (Vrai/Faux, Oui/Non) - Neomorphism ===== */
+.binary-options,
+.radio-options,
+.likert-options {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.binary-options input[type="radio"],
+.radio-options input[type="radio"],
+.likert-options input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.binary-options label,
+.radio-options label,
+.likert-options label {
+    flex: 1;
+    padding: 0.85rem 1.25rem;
+    border: 2px solid transparent;
+    border-radius: var(--neo-radius);
+    background: var(--neo-bg);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: var(--color-text-muted);
+    box-shadow: var(--neo-raised);
+}
+
+/* Hover - Neomorphic lift */
+.binary-options label:hover,
+.radio-options label:hover,
+.likert-options label:hover {
+    box-shadow: var(--elev-2);
+    transform: translateY(-1px);
+    color: var(--color-text-secondary);
+}
+
+/* État sélectionné - Neomorphic inset */
+.binary-options input[type="radio"]:checked + label,
+.radio-options input[type="radio"]:checked + label,
+.likert-options input[type="radio"]:checked + label {
+    box-shadow: var(--neo-pressed);
+    background: var(--neo-bg);
+    color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    animation: neoPulse 0.2s ease;
+}
+
+/* ===== Variantes de couleur par catégorie - Neomorphism ===== */
+/* Bleu (Humeur) */
+.btn-blue,
+.category-blue .btn-action,
+.category-blue input:checked + label {
+    border-color: #3b82f6 !important;
+    color: #60a5fa !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(59, 130, 246, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Vert (Anxiété) */
+.btn-green,
+.category-green .btn-action,
+.category-green input:checked + label {
+    border-color: #10b981 !important;
+    color: #34d399 !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(16, 185, 129, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Bleu ardoise (Crise) */
+.btn-red,
+.category-red .btn-action,
+.category-red input:checked + label {
+    border-color: #5b7fa6 !important;
+    color: #7da3c9 !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(91, 127, 166, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Orange (Personnalité) */
+.btn-orange,
+.category-orange .btn-action,
+.category-orange input:checked + label {
+    border-color: #f59e0b !important;
+    color: #fbbf24 !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(245, 158, 11, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Violet (TND/Psychose) */
+.btn-purple,
+.category-purple .btn-action,
+.category-purple input:checked + label {
+    border-color: #8b5cf6 !important;
+    color: #a78bfa !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(139, 92, 246, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Teal (Enfant) */
+.btn-teal,
+.category-teal .btn-action,
+.category-teal input:checked + label {
+    border-color: #14b8a6 !important;
+    color: #2dd4bf !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(20, 184, 166, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Rose (Substance) */
+.btn-pink,
+.category-pink .btn-action,
+.category-pink input:checked + label {
+    border-color: #ec4899 !important;
+    color: #f472b6 !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(236, 72, 153, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Indigo (Trauma) */
+.btn-indigo,
+.category-indigo .btn-action,
+.category-indigo input:checked + label {
+    border-color: #6366f1 !important;
+    color: #818cf8 !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(99, 102, 241, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* Cyan (Réhab) */
+.btn-cyan,
+.category-cyan .btn-action,
+.category-cyan input:checked + label {
+    border-color: #0ea5e9 !important;
+    color: #38bdf8 !important;
+    box-shadow: var(--neo-pressed), 0 0 15px rgba(14, 165, 233, 0.2) !important;
+    background: var(--neo-bg) !important;
+}
+
+/* ===== Bouton Exporter - Glass Morphism ===== */
+.btn-export {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--color-text-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-export:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Bouton désactivé ===== */
+button:disabled,
+.btn:disabled,
+.btn-action:disabled {
+    opacity: 0.7;
+    filter: grayscale(30%);
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ===== Échelles Likert multiples (0-1-2-3-4) ===== */
+.likert-scale {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.likert-scale label {
+    min-width: 60px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* Gradient de sévérité visuel pour les options Likert */
+.likert-options label:nth-child(2),
+.likert-scale label:nth-child(2),
+.options-grid .option-btn:first-child {
+    border-left: 3px solid rgba(148, 163, 184, 0.2);
+}
+.likert-options label:nth-child(4),
+.likert-scale label:nth-child(4) {
+    border-left: 3px solid rgba(var(--severity-color, 148, 163, 184), 0.15);
+}
+.likert-options label:nth-child(6),
+.likert-scale label:nth-child(6) {
+    border-left: 3px solid rgba(var(--severity-color, 148, 163, 184), 0.3);
+}
+.likert-options label:nth-child(8),
+.likert-scale label:nth-child(8) {
+    border-left: 3px solid rgba(var(--severity-color, 148, 163, 184), 0.5);
+}
+.likert-options label:nth-child(10),
+.likert-scale label:nth-child(10) {
+    border-left: 3px solid rgba(var(--severity-color, 148, 163, 184), 0.7);
+}
+
+/* Responsive pour les boutons */
+@media (max-width: 768px) {
+    .binary-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .radio-options {
+        flex-direction: column;
+    }
+
+    .binary-options label,
+    .radio-options label {
+        width: 100%;
+    }
+
+    .likert-scale {
+        justify-content: center;
+    }
+
+    .likert-scale label {
+        min-width: 50px;
+        padding: 0.5rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ========================================
+   Small mobile (≤480px)
+   ======================================== */
+@media (max-width: 480px) {
+    /* Le nombre de colonnes n'est plus fixé ici : la grille de base en
+       auto-fit (bloc A11Y-1) descend d'elle-même à 4 colonnes à cette
+       largeur. Sept colonnes tombaient à 30,6 px de large, sous les 44 px
+       exigés. Seul le calibrage typographique reste utile. */
+    .options-scale {
+        gap: 0.35rem;
+    }
+    .options-scale .option-btn,
+    .options-scale .scale-btn {
+        min-width: 0;
+        padding: 0.6rem 0.25rem;
+        font-size: 0.85rem;
+        min-height: 44px;
+    }
+
+    .scale-options {
+        gap: 0.35rem;
+    }
+    .scale-options .option-btn {
+        min-width: 0;
+        padding: 0.5rem 0.25rem;
+        font-size: 0.7rem;
+        min-height: 44px;
+    }
+
+    .binary-options {
+        grid-template-columns: 1fr 1fr;
+    }
+    .binary-options label,
+    .radio-options label {
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Responsive pour boutons de navigation */
+@media (max-width: 768px) {
+    .nav-buttons {
+        gap: 0.375rem;
+    }
+
+    /* 40 px passait sous le minimum de 44 px exigé pour une cible tactile,
+       sur mobile précisément. La règle globale min-height ramenait la hauteur
+       à 44 sans corriger la largeur : le bouton rendait un rectangle 40 x 44
+       au lieu d'un carré. On garde la déclaration comme garde-fou. */
+    .btn-home {
+        width: 44px;
+        height: 44px;
+    }
+
+    .btn-back {
+        padding: 0.625rem 1rem;
+        font-size: var(--font-size-xs);
+    }
+
+    .btn-back span {
+        display: none;
+    }
+
+    .export-buttons {
+        flex-direction: column;
+    }
+
+    .export-buttons .btn-primary,
+    .export-buttons .btn-print {
+        width: 100%;
+    }
+}
+
+/* ===== Réduction des mouvements (accessibilité) =====
+   Principe : on ramène les durées et les délais à zéro, on ne supprime JAMAIS
+   l'animation ni la transition. Un `animation: none` laisserait figés à leur
+   état initial les éléments révélés par une animation (opacity 0 de départ),
+   et un `transition: none` casserait les accordéons qui ouvrent par max-height.
+   Avec une durée quasi nulle, l'état final est atteint immédiatement : le
+   contenu apparaît, sans mouvement.
+   Les deux ajouts par rapport à la version précédente sont les délais :
+   .score-value porte `countUp 0.4s ease 0.3s both`, l'élément restait donc à
+   opacity 0 pendant 300 ms ; et le motif `transition: max-height .5s,
+   visibility 0s linear .5s` retardait la réapparition d'un panneau replié.
+   Vérifié : aucun écouteur transitionend ni animationend dans le dépôt, rien
+   ne dépend de la durée. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: -1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========================================
+   Fade-in animation utility
+   ======================================== */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   A11Y-1 : socle partagé accessibilité et responsive
+   --------------------------------------------------------------------------
+   Bloc unique regroupant les règles introduites par la spécification v1.
+   Il est placé après toutes les règles de composant et avant @media print,
+   qui doit rester le dernier bloc du fichier.
+   ========================================================================== */
+
+/* ========================================
+   En-tête de contenu (titre de page)
+   .page-header, .page-title et .page-subtitle étaient employées par 25 pages
+   sans être définies nulle part : elles sont désormais le motif unique.
+   ======================================== */
+.page-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.page-title {
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    max-width: 68ch;
+    margin: 0 auto;
+}
+
+/* Un h1 posé dans la barre de navigation serait une erreur de landmark.
+   La règle .navigation-bar h1 conserve la mise en forme des pages
+   existantes, mais aucune nouvelle page ne doit s'appuyer dessus. */
+
+/* La cible du lien d'évitement est focalisable par programme uniquement.
+   Elle n'est pas un contrôle : on neutralise l'anneau sur cette cible
+   précise, nulle part ailleurs. */
+#main-content:focus {
+    outline: none;
+}
+
+/* ========================================
+   Focus reporté sur le label des radios masqués
+   Les radios de .binary-options, .radio-options et .likert-options sont
+   masqués par opacity: 0 : ils restent focalisables, mais l'anneau se
+   peignait sur un élément invisible. On le reporte sur le label voisin,
+   seul élément réellement visible. Le bleu #0369a1 est celui déjà retenu
+   pour le thème clair, où se trouvent les 63 pages concernées.
+   ======================================== */
+.binary-options input[type="radio"]:focus-visible + label,
+.radio-options input[type="radio"]:focus-visible + label,
+.likert-options input[type="radio"]:focus-visible + label,
+.options-grid input[type="radio"]:focus-visible + label,
+.options-scale input[type="radio"]:focus-visible + label,
+.scale-options input[type="radio"]:focus-visible + label {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+}
+
+/* Même report sur les pages restées en thème sombre, où ce bleu serait trop
+   proche du fond. */
+body:not(.light-questionnaire) .binary-options input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .radio-options input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .likert-options input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .options-grid input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .options-scale input[type="radio"]:focus-visible + label,
+body:not(.light-questionnaire) .scale-options input[type="radio"]:focus-visible + label {
+    outline-color: var(--color-primary);
+}
+
+/* ========================================
+   Utilitaire lecteur d'écran
+   Réservé aux légendes de groupes de réponses et aux résumés de résultat.
+   Interdit sur un h1 : le titre de page doit rester visible.
+   ======================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ========================================
+   Ancrage sous la barre collante
+   .navigation-bar est sticky : environ 77 px, davantage sous 768 px où elle
+   passe en flex-wrap. Aucune déclaration scroll-padding n'existait, le haut
+   des résultats passait sous la barre.
+   ======================================== */
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 8rem; }
+}
+
+/* ========================================
+   Boutons d'option construits sur un label
+   min-height et min-width ne s'appliquent pas à un élément inline non
+   remplacé : chevauchement mesuré entre options sur IES-R et PCL-5.
+   Restreint aux label : les 82 usages sur <button> sont déjà des blocs et
+   passer leur contenu en flex casserait le retour à la ligne des libellés.
+   ======================================== */
+label.option-btn,
+label.answer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+/* ========================================
+   Grille de cotation : règle de base, absente jusqu'ici
+   .scale-options n'était stylée que sous 480 px : entre 481 et 768 px les
+   boutons s'empilaient bord à bord.
+   auto-fit plutôt qu'un nombre fixe de colonnes : ces conteneurs portent
+   7 modalités sur BPRS, PANSS et CAT-Q mais 4 sur LSAS, où un repeat(7, 1fr)
+   laisserait trois pistes vides et des cibles de 1/7 de la largeur.
+   ======================================== */
+.scale-options,
+.options-scale {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 72px), 1fr));
+    gap: 0.5rem;
+}
+
+/* .option-btn porte min-width: 120px pour son usage en flex ; dans une
+   grille ce minimum déborde la piste. */
+.scale-options > .option-btn,
+.scale-options > .scale-btn,
+.options-scale > .option-btn,
+.options-scale > .scale-btn {
+    min-width: 0;
+}
+
+/* Bouton de cotation : le chiffre en tête, le libellé dessous, sur une ou
+   deux lignes, jamais coupé au milieu d'un mot (« Absen-t », « Sévèr-e »).
+   Le rembourrage latéral des boutons ordinaires (1,5 rem de chaque côté) ne
+   laissait que 28 px au texte dans une piste de 76 px : il est réduit ici.
+   Le sélecteur égale la spécificité de button:not(.btn-home)... (bloc BPQ)
+   et vient après lui. */
+:is(.scale-options, .options-scale) > button:is(.option-btn, .scale-btn):not(.btn-home) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.6rem 0.35rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+}
+/* Quatre modalités (LSAS) : deux par deux sur téléphone, une rangée de
+   quatre dès que la place le permet, jamais 3 + 1.
+   Échelle de chiffres seuls (CAT-Q, 1 à 7) : 4 + 3 plutôt que 3 + 3 + 1. */
+.scale-options:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+}
+.options-scale {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 52px), 1fr));
+}
+:is(.scale-options, .options-scale) > button:is(.option-btn, .scale-btn) strong {
+    font-size: 1.05em;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+    :is(.scale-options, .options-scale) > button:is(.option-btn, .scale-btn):not(.btn-home) {
+        font-size: 0.82rem;
+        padding: 0.55rem 0.25rem;
+    }
+}
+
+/* ========================================
+   Bandeau collant : compensation alignée sur le padding réel du conteneur
+   .container passe à 1rem sous 768 px alors que les pages compensent
+   -1.5rem : 8 px de débordement de chaque côté, mesurés sur 5 fichiers.
+   La surcharge par body est délibérée, les pages déclarent .sticky-header
+   dans leur <style> local, chargé après cette feuille.
+   Restreint à `screen` : la zone imprimable A4 déclenche aussi 768 px, et
+   le conteneur y perd son padding, la marge négative sortirait le bandeau
+   de la zone imprimable.
+   ======================================== */
+@media screen and (max-width: 768px) {
+    body .sticky-header {
+        margin: 0 -1rem;
+        padding: 1rem;
+    }
+    /* Bandeau posé directement dans <body>, hors conteneur : rien à compenser */
+    body > .sticky-header {
+        margin: 0;
+    }
+}
+
+/* ========================================
+   Tableaux : conteneur de défilement
+   Scopé à `screen` : sur papier un overflow: auto tronquerait un tableau
+   plus large que la zone imprimable au lieu de le laisser se réduire.
+   ======================================== */
+@media screen {
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+    }
+}
+
+/* ========================================
+   Longueur de ligne
+   Les conteneurs élargis en style en ligne (1100 et 1200 px) combinés à des
+   polices de 12 et 14 px produisent des lignes de 119 à 139 caractères.
+   ======================================== */
+.prose,
+.prose p,
+.prose li {
+    max-width: 68ch;
+}
+
+/* ========================================
+   En-tête d'item : numéro et énoncé sur une même ligne
+   Motif cible du balisage des questionnaires.
+   ======================================== */
+.question-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+/* ========================================
+   Alias de classes employées dans le balisage et définies nulle part.
+   Corriger la feuille coûte une ligne, corriger les pages en coûte autant
+   qu'il y a de pages.
+   ======================================== */
+.binary {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.subscale-grid,
+.subs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 1rem;
+}
+
+.scale-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.panel {
+    background: var(--surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.toolbar,
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.section-header {
+    border-left: 4px solid var(--cat-readable, var(--color-primary));
+    padding: 0.5rem 0 0.5rem 0.85rem;
+    margin: 2rem 0 1rem;
+}
+
+.subscale-score {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--cat-readable, var(--color-primary));
+}
+
+.note,
+.license {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-dimmed);
+}
+
+/* ==========================================================================
+   MATIÈRE ET PROFONDEUR (v2)
+   --------------------------------------------------------------------------
+   1. Trois hauteurs en jetons, plus « enfoncé » pour un choix fait. Chaque
+      hauteur associe un liseré de lumière sur l'arête haute, une ombre de
+      contact nette et une ombre d'ambiance large. Les anciennes ombres
+      néomorphiques (une ombre sombre en bas à droite, une claire en haut à
+      gauche) donnaient un halo boueux sur fond sombre : les jetons --neo-*
+      pointent désormais sur ces hauteurs, toutes les pages en profitent.
+   2. Un grain très léger sur le fond (images/textures/grain.png, régénéré
+      par make_grain.py) : papier sur les pages claires, craie sur l'ardoise
+      des pages sombres. Il sert aussi de tramage : les grands dégradés
+      sombres ne montrent plus de paliers. Les cartes restent lisses.
+   3. Le quadrillage ne couvre plus tout l'écran : il occupe le haut de la
+      page et s'efface vers le bas, puis défile avec elle.
+   Ce bloc reste avant @media print, qui doit être le dernier du fichier.
+   ========================================================================== */
+:root {
+    --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(2, 6, 23, 0.45), 0 6px 16px -4px rgba(2, 6, 23, 0.35);
+    --elev-2: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 4px rgba(2, 6, 23, 0.45), 0 18px 40px -8px rgba(2, 6, 23, 0.55);
+    --elev-3: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(2, 6, 23, 0.45), 0 30px 70px -10px rgba(2, 6, 23, 0.65);
+    --elev-pressed: inset 0 2px 5px rgba(2, 6, 23, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --grain: url('../images/textures/grain.png');
+    --grain-opacity: 1;
+}
+
+/* Quadrillage : haut de page seulement, fondu vers le bas, sous le contenu */
+body::before {
+    position: absolute;
+    height: min((100vh / var(--z, 1)), 900px);
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+}
+
+/* Grain : sur le fond seulement, sous toutes les pièces */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 96px 96px;
+    opacity: var(--grain-opacity);
+}
+@media (min-resolution: 2dppx) {
+    body::after { background-size: 48px 48px; }
+}
+
+/* Bandeau d'en-tête : halo plus large et plus doux, tramé par le grain
+   (il est au-dessus du fond, le grain du fond ne l'atteint pas) */
+.header-glow::before {
+    top: -140px;
+    width: min(1100px, 150%);
+    height: 460px;
+    background:
+        radial-gradient(closest-side, rgba(14, 165, 233, 0.17), rgba(14, 165, 233, 0.06) 55%, transparent 100%);
+}
+.header-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 96px 96px;
+    opacity: var(--grain-opacity);
+}
+
+@media (max-width: 600px) {
+    .header-glow { padding: 2.5rem 1rem 2.25rem; }
+}
+
+/* Barre de navigation : une seule ligne sur téléphone. Le titre tient sur deux
+   lignes au plus, la pastille de rubrique s'efface sous 480 px (le titre et le
+   bouton Accueil suffisent à se situer) : la barre collante ne mange plus un
+   quart de l'écran. */
+.navigation-bar {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 8px 24px -12px rgba(2, 6, 23, 0.6);
+}
+@media (max-width: 768px) {
+    .navigation-bar {
+        flex-wrap: nowrap;
+        gap: 0.6rem;
+        padding: 0.6rem 0.75rem;
+    }
+    .navigation-bar h1,
+    .navigation-bar .nav-title {
+        order: 0;
+        width: auto;
+        min-width: 0;
+        margin-top: 0;
+        font-size: 1rem;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+    .navigation-bar .nav-buttons { flex: none; }
+}
+@media (max-width: 480px) {
+    .navigation-bar > .badge { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .navigation-bar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #0f172a;
+    }
+}
+
+/* Contraste renforcé : ni grain ni quadrillage, rien qui brouille le texte */
+@media (prefers-contrast: more) {
+    body::before,
+    body::after,
+    .header-glow::after { display: none; }
+}
+
+/* ==========================================================================
+   DU TRÈS PETIT ÉCRAN À L'ÉCRAN GÉANT
+   --------------------------------------------------------------------------
+   Très petits écrans (jusqu'à 280 px, téléphone plié) : aucun élément ne
+   doit dépasser la largeur de l'écran. Les médias et les champs ne
+   dépassent jamais leur colonne, les mots très longs (« Neurodéveloppe-
+   mentaux ») se coupent au lieu de pousser la page vers la droite.
+   Écrans géants (4K et au-delà à 100 %) : toute l'interface est agrandie
+   d'un bloc (zoom), comme si l'on zoomait dans le navigateur, pour que le
+   texte garde une taille lisible et que la page n'occupe pas un tiers de
+   l'écran. --z vaut ce facteur : les hauteurs exprimées en vh le divisent
+   (calc(100vh / var(--z, 1))), sinon elles seraient agrandies elles aussi
+   et dépasseraient l'écran. Un écran 4K réglé à 150 ou 200 % n'est pas
+   concerné : sa largeur utile reste celle d'un écran ordinaire.
+   ========================================================================== */
+img,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+select,
+input,
+textarea {
+    max-width: 100%;
+}
+@media (max-width: 480px) {
+    /* Hérité partout : un mot trop long pour sa boîte passe à la ligne */
+    body { overflow-wrap: break-word; }
+    /* Texte courant : césure française quand la colonne est étroite */
+    p, li, dd, td, blockquote, figcaption {
+        overflow-wrap: anywhere;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+    /* Titres : jamais de césure (« obser-vée »). Un mot n'est coupé que s'il
+       ne tient pas du tout dans sa ligne ; « anywhere » laisse aussi le titre
+       rétrécir dans une rangée flexible au lieu de pousser la page. */
+    h1, h2, h3, h4, h5, h6, dt, th, legend, summary {
+        overflow-wrap: anywhere;
+        hyphens: manual;
+        -webkit-hyphens: manual;
+    }
+    /* Libellés de réponse : ni césure ni coupure au milieu d'un mot tant
+       qu'il tient dans sa boîte */
+    label {
+        overflow-wrap: break-word;
+        hyphens: manual;
+        -webkit-hyphens: manual;
+    }
+}
+@media (max-width: 360px) {
+    .navigation-bar { gap: 0.4rem; padding: 0.5rem 0.6rem; }
+    .navigation-bar .nav-buttons { gap: 0.3rem; }
+    .navigation-bar h1,
+    .navigation-bar .nav-title { font-size: 0.92rem; }
+}
+
+@media (min-width: 2800px) and (min-height: 1500px) {
+    html { --z: 1.5; zoom: 1.5; }
+}
+@media (min-width: 3400px) and (min-height: 1900px) {
+    html { --z: 1.75; zoom: 1.75; }
+}
+@media (min-width: 4800px) and (min-height: 2600px) {
+    html { --z: 2.25; zoom: 2.25; }
+}
+
+/* ==========================================================================
+   IMPRESSION : thème papier
+   --------------------------------------------------------------------------
+   Principe : on ne surcharge pas composant par composant, on remappe les
+   tokens du design system. La mise en page, la hiérarchie et les accents de
+   marque sont conservés ; l'imprimé suit automatiquement l'évolution des
+   pages.
+   Ce bloc doit rester le DERNIER bloc du fichier : la zone imprimable A4
+   (environ 688 px) déclenche aussi @media (max-width: 768px), qui gagnerait
+   sinon les conflits de spécificité égale.
+   ========================================================================== */
+@media print {
+
+    /* ----------------------------------------------------------------------
+       A. Format de page
+       ---------------------------------------------------------------------- */
+    @page { size: A4 portrait; margin: 15mm 14mm 16mm 14mm; }
+    @page :first { margin-top: 12mm; }
+
+    /* ----------------------------------------------------------------------
+       B. Rendu des couleurs
+       Sans cette règle les navigateurs impriment en mode économie et
+       suppriment TOUS les fonds : le code couleur de sévérité, information
+       clinique centrale, sortirait en blanc uniforme.
+       La règle universelle est obligatoire : coches, badges et pseudo
+       éléments ne sont pas couverts par le seul héritage.
+       ---------------------------------------------------------------------- */
+    html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    *, *::before, *::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        /* Jamais rendus sur papier, sources d'artefacts et de captures de
+           graphiques en cours d'animation */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        animation: none !important;
+        transition: none !important;
+        text-shadow: none !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       C. Remapping des tokens : le thème papier
+       La liste inclut html body.light-questionnaire pour passer devant
+       questionnaire-light.css (spécificité 0-1-2 contre 0-1-1), ce fichier
+       étant chargé après styles.css.
+       ---------------------------------------------------------------------- */
+    :root,
+    html body,
+    html body.light-questionnaire {
+        /* Accent papier : couleur de la catégorie de la page, repli teal marque */
+        --print-accent: var(--cat-main, var(--brand-teal));
+        --print-accent-readable: var(--cat-readable, var(--brand-teal));
+        --print-ink: #0f172a;
+        --print-rule: #cbd5e1;
+
+        /* Fonds */
+        --color-bg-dark: #ffffff;
+        --color-bg-dark-secondary: #ffffff;
+        --color-bg-card: #ffffff;
+        --color-bg-card-hover: #ffffff;
+        --surface-card: #ffffff;
+        --surface-card-solid: #ffffff;
+        --surface-input: #ffffff;
+        --surface-overlay: #f8fafc;
+        --surface-table: #ffffff;
+        --surface-table-header: #f1f5f9;
+        --surface-inset: #f8fafc;
+        --surface-section-a: #ffffff;
+        --surface-section-b: #ffffff;
+
+        /* Fonds sémantiques : aplats clairs, lisibles à l'encre */
+        --surface-amber:  #fffbeb;
+        --surface-red:    #fef2f2;
+        --surface-green:  #f0fdf4;
+        --surface-yellow: #fefce8;
+        --surface-orange: #fff7ed;
+
+        /* Accents de texte : versions foncées, AA sur blanc */
+        --accent-amber:  #b45309;
+        --accent-red:    #b91c1c;
+        --accent-green:  #15803d;
+        --accent-yellow: #a16207;
+        --accent-orange: #c2410c;
+        --accent-teal:   #0f766e;
+
+        /* Texte */
+        --color-text-primary:   #0f172a;
+        --color-text-secondary: #1f2937;
+        --color-text-muted:     #475569;
+        --color-text-dimmed:    #64748b;
+
+        /* Bordures */
+        --color-border:        #cbd5e1;
+        --color-border-hover:  #94a3b8;
+        --color-border-active: var(--print-accent);
+
+        /* Actions et retours : versions imprimables */
+        --color-primary:       #0369a1;
+        --color-primary-dark:  #075985;
+        --color-primary-light: #0369a1;
+        --color-primary-glow:  transparent;
+        --color-success: #15803d;
+        --color-warning: #b45309;
+        --color-danger:  #b91c1c;
+        --color-info:    #1d4ed8;
+
+        /* Ombres : neutralisées, la profondeur passe par les bordures */
+        --shadow-sm: none;
+        --shadow-md: none;
+        --shadow-lg: none;
+        --shadow-glow: none;
+        --shadow-glow-strong: none;
+
+        /* Néomorphisme : les ombres portées et inset rendent en aplats gris
+           sales sur papier, ou disparaissent purement et simplement */
+        --neo-bg: #ffffff;
+        --neo-bg-light: #ffffff;
+        --neo-shadow-dark: transparent;
+        --neo-shadow-light: transparent;
+        --neo-raised: none;
+        --neo-raised-lg: none;
+        --neo-pressed: none;
+        /* Ombre nulle plutôt que none : les listes qui combinent une hauteur
+           et un filet (« 0 0 0 2px teal, var(--elev-1) ») restent valides, le
+           filet s'imprime */
+        --elev-1: 0 0 0 0 transparent;
+        --elev-2: 0 0 0 0 transparent;
+        --elev-3: 0 0 0 0 transparent;
+        --elev-pressed: 0 0 0 0 transparent;
+        --neo-radius: 4pt;
+    }
+
+    /* ----------------------------------------------------------------------
+       D. Structure de page
+       .container fait 900 px, soit 23,8 cm pour une zone imprimable A4
+       d'environ 18 cm : shrink-to-fit sous Chrome, troncature ailleurs.
+       ---------------------------------------------------------------------- */
+    html, body {
+        background: #ffffff !important;
+        color: var(--print-ink) !important;
+    }
+
+    body, .container, .main-container, main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: auto !important;
+    }
+
+    /* Grille décorative en position fixed : se répéterait sur chaque page */
+    body::before { display: none !important; }
+    body::after, .header-glow::after { display: none !important; }
+
+    /* Bandeau d'en-tête : 4 rem de padding et un halo radial, soit une bande
+       vide ou un aplat bleu nuit selon le réglage du navigateur */
+    .header-glow {
+        background: none !important;
+        padding: 0 0 8pt !important;
+        border-bottom: 2pt solid var(--print-accent) !important;
+    }
+    .header-glow::before { display: none !important; }
+
+    /* En-têtes collants : figés en haut du flux, jamais masqués, ils portent
+       le <h1> sur plusieurs pages */
+    .sticky-header, .sticky-nav {
+        position: static !important;
+        box-shadow: none !important;
+        background: none !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       E. Cartouche d'en-tête imprimé
+       La majorité des pages n'a AUCUN <h1> : leur seul titre est le
+       .nav-title de la barre de navigation. On masque ses boutons, jamais
+       son titre ni son badge de catégorie.
+       ---------------------------------------------------------------------- */
+    .navigation-bar {
+        display: flex !important;
+        position: static !important;
+        background: none !important;
+        border-bottom: 2pt solid var(--print-accent) !important;
+        padding: 0 0 6pt !important;
+        margin: 0 0 10pt !important;
+        gap: 8pt;
+        align-items: baseline;
+    }
+
+    .navigation-bar h1,
+    .navigation-bar .nav-title {
+        color: var(--print-accent-readable) !important;
+        font-size: 16pt !important;
+        font-weight: 700 !important;
+    }
+
+    /* Badge de catégorie : aplat conservé, c'est le repère de famille du
+       document (rendu garanti par la règle B) */
+    .badge {
+        border: 0.5pt solid rgba(0, 0, 0, 0.15) !important;
+        padding: 1pt 5pt !important;
+        font-size: 8pt !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       F. Liste FERMÉE des éléments masqués
+       Contrôles d'interface, surcouches et décor uniquement.
+       Ne jamais y ajouter footer, .warning-box, .info-box, .navigation-bar,
+       .interpretation, .radar-section ni .interactive-quiz.
+       Les onglets et les flèches d'accordéon ne sont masqués QUE parce que
+       tous les panneaux sont dépliés en section M.
+       .btn-back n'a pas à y figurer : il est enfant de .nav-buttons.
+       Pas de .fab nu : c'est aussi la famille Brands de Font Awesome, le
+       masquer effacerait les logos de marque (voir fab fa-google dans
+       Ressources_Formation/Page_d_accueil.html). Les FAB du projet portent
+       tous un modificateur, listé ci-dessous.
+       Pas de .toolkit-section : « Ma Boîte à outils » (TCD.html) est du
+       contenu saisi par l'utilisateur, pas un contrôle. Seul son bouton
+       d'action, .toolkit-clear, est masqué.
+       ---------------------------------------------------------------------- */
+
+    /* Une carte dont tout le contenu est un groupe de contrôles sortirait en
+       cadre vide sur le papier. Vérifié sur Psychose/PANSS.html, où une
+       <section class="glass-card"> ne contient que .control-buttons et un
+       input masqué. Les moteurs sans :has() retombent sur le cadre vide,
+       défaut cosmétique et non bloquant. */
+    .glass-card:has(> .control-buttons):not(:has(> :is(p, h1, h2, h3, h4, ul, ol, table, .question-card, .interpretation, .results-section))) {
+        display: none !important;
+    }
+
+    .nav-buttons,
+    .control-buttons,
+    .consent-box,
+    .btn-print,
+    .btn-primary[onclick*="export"],
+    .export-buttons,
+    .skip-link,
+    .progress-container,
+    .modal-overlay,
+    .modal-container,
+    .modal,
+    .fab-container, .fab-btn, .fab-scroll, .fab-next,
+    .sticky-cta, .sticky-cta-inner, .sticky-cta-btn,
+    [role="tablist"],
+    .tab-btn, .tab-button,
+    .result-tabs, .framework-tab-button, .profile-tab,
+    .vignette-buttons,
+    .accordion-arrow,
+    .fav-btn,
+    .toolkit-clear,
+    .footer-logos {
+        display: none !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       G. Typographie : échelle absolue en points
+       Aucune règle de couleur ne cible span : ce sont les <span> qui portent
+       la quasi totalité des accents sémantiques inline des pages.
+       Les titres ne sont jamais forcés en noir : les couleurs de sévérité
+       sont déjà des teintes foncées conformes AA sur blanc.
+       ---------------------------------------------------------------------- */
+    body, p, li { font-size: 10.5pt; line-height: 1.4; }
+    p, li { color: #1f2937; }
+
+    h1 { font-size: 18pt;   color: var(--print-accent-readable); }
+    h2 { font-size: 15pt;   color: var(--print-accent-readable); }
+    h3 { font-size: 12.5pt; color: var(--print-ink); }
+    h4 { font-size: 11.5pt; color: var(--print-ink); }
+    h5, h6 { font-size: 10.5pt; color: var(--print-ink); }
+
+    .subtitle, .caption, small, .footer p { font-size: 8.5pt; color: #475569; }
+
+    /* ----------------------------------------------------------------------
+       H. Cartes : fonds et bordures de marque conservés, ombres
+       néomorphiques remplacées par un filet de la couleur de catégorie.
+       Les ombres ne portent plus aucune information sur papier : la
+       profondeur perdue est rendue par la bordure gauche épaisse.
+       ---------------------------------------------------------------------- */
+    .glass-card,
+    .question-card,
+    .results-section,
+    .subscale-card,
+    .accordion-item,
+    .accordion-card,
+    .case-card,
+    .guide-card,
+    .key-takeaway,
+    .glossary-item,
+    .efficacy-card {
+        background: #ffffff !important;
+        border: 0.5pt solid var(--print-rule) !important;
+        border-left: 3pt solid var(--print-accent) !important;
+        border-radius: 4pt !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+        margin-bottom: 8pt !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       I. Encadrés d'avertissement
+       Clauses de non diagnostic, plan d'action, seuils d'interprétation.
+       La feuille imprimée circule sans le contexte du site : c'est le
+       support où l'avertissement est le plus nécessaire.
+       Aucune règle de display ici, uniquement l'habillage. Ces encadrés
+       sont visibles par défaut, il suffit de ne pas les masquer. Forcer
+       display imprimerait aussi ceux que le JS garde cachés, par exemple
+       #criticalAlert.danger-box de Trouble_de_la_personnalite/BSL-23.html,
+       et afficherait une alerte critique à qui ne l'a pas déclenchée.
+       ---------------------------------------------------------------------- */
+    .warning-box {
+        background: #fffbeb !important;
+        border: 0.5pt solid #f59e0b !important;
+        border-left: 3pt solid #b45309 !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+    .warning-box h3, .warning-box h4 { color: #92400e !important; }
+
+    .info-box {
+        background: #eff6ff !important;
+        border: 0.5pt solid #93c5fd !important;
+        border-left: 3pt solid #1d4ed8 !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+    .info-box h3, .info-box h4 { color: #1e40af !important; }
+
+    .danger-box {
+        background: #fef2f2 !important;
+        border: 0.5pt solid #fca5a5 !important;
+        border-left: 3pt solid #b91c1c !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+    .danger-box h3, .danger-box h4 { color: #991b1b !important; }
+
+    .warning-box p, .warning-box li,
+    .info-box p, .info-box li,
+    .danger-box p, .danger-box li { color: #1f2937 !important; }
+
+    /* ----------------------------------------------------------------------
+       J. Interprétation et codage de sévérité
+       Le sélecteur accentué est un filet transitoire : la classe canonique
+       est .interpretation, sans accent (migration en cours du markup).
+       La sévérité est doublée par une bordure gauche épaisse, pour rester
+       lisible si l'utilisateur imprime sans les fonds.
+       ---------------------------------------------------------------------- */
+    .interpretation, .interprétation {
+        background: #f8fafc !important;
+        border: 0.5pt solid var(--print-rule) !important;
+        border-left: 4pt solid #64748b !important;
+        border-radius: 4pt !important;
+        box-shadow: none !important;
+        padding: 8pt 10pt !important;
+    }
+
+    .interpretation.low, .interprétation.low {
+        background: #f0fdf4 !important;
+        border-color: #86efac !important;
+        border-left-color: #15803d !important;
+    }
+    .interpretation.low h3, .interprétation.low h3 { color: #15803d !important; }
+
+    .interpretation.moderate, .interprétation.moderate {
+        background: #fffbeb !important;
+        border-color: #fcd34d !important;
+        border-left-color: #b45309 !important;
+    }
+    .interpretation.moderate h3, .interprétation.moderate h3 { color: #b45309 !important; }
+
+    .interpretation.high, .interpretation.severe, .interpretation.critical,
+    .interprétation.high, .interprétation.severe, .interprétation.critical {
+        background: #fef2f2 !important;
+        border-color: #fca5a5 !important;
+        border-left-color: #b91c1c !important;
+    }
+    .interpretation.high h3, .interpretation.severe h3, .interpretation.critical h3,
+    .interprétation.high h3, .interprétation.severe h3, .interprétation.critical h3 {
+        color: #b91c1c !important;
+    }
+
+    .interpretation p, .interpretation li,
+    .interprétation p, .interprétation li { color: #1f2937 !important; }
+
+    /* ----------------------------------------------------------------------
+       K. Score, jauges, sous échelles
+       Cercle en contour plutôt qu'en aplat : reste lisible même si
+       l'utilisateur décoche « Graphiques d'arrière-plan ».
+       ---------------------------------------------------------------------- */
+    .score-circle {
+        background: #ffffff !important;
+        border: 3pt solid var(--print-accent) !important;
+        box-shadow: none !important;
+    }
+    .score-circle .score-value,
+    .score-circle .score-number { color: var(--print-accent-readable) !important; }
+
+    /* Défaut sûr : .score-number existe aussi hors du cercle (sous échelles,
+       tableaux récapitulatifs), où du blanc serait invisible */
+    .score-value, .score-number { color: var(--print-ink) !important; }
+
+    /* La barre de progression globale reste volontairement masquée (F).
+       Ces règles ne concernent que les jauges de sous échelles. */
+    .subscale-card .progress-bar {
+        background: #e5e7eb !important;
+        border: 0.25pt solid var(--print-rule) !important;
+    }
+    .subscale-card .progress-fill { background: var(--print-accent) !important; }
+
+    /* ----------------------------------------------------------------------
+       L. Questionnaire : items et réponses
+       L'état « sélectionné » n'est signalé à l'écran que par une ombre inset,
+       jamais imprimée : sans ces règles on imprime un questionnaire dont on
+       ne peut pas lire les réponses. L'état est re-signifié par le fond,
+       la bordure et la graisse, donc lisible aussi en noir et blanc.
+       Le sélecteur est préfixé html body pour passer devant
+       questionnaire-light.css, qui pose un !important sur .question-number.
+       ---------------------------------------------------------------------- */
+    html body .question-number,
+    html body.light-questionnaire .question-number {
+        background: var(--print-accent) !important;
+        color: #ffffff !important;
+        border-radius: 50% !important;
+    }
+
+    .question-card.answered::after {
+        background: #15803d !important;
+        color: #ffffff !important;
+    }
+
+    .option-btn, .answer-btn {
+        background: #ffffff !important;
+        color: #475569 !important;
+        border: 0.5pt solid var(--print-rule) !important;
+        border-radius: 3pt !important;
+        box-shadow: none !important;
+        padding: 3pt 6pt !important;
+        font-size: 9.5pt !important;
+    }
+
+    .option-btn.selected, .answer-btn.selected {
+        background: #e0f2fe !important;
+        color: var(--print-ink) !important;
+        border: 1.5pt solid var(--print-accent) !important;
+        font-weight: 700 !important;
+    }
+
+    .binary-options .option-btn.yes.selected {
+        background: #f0fdf4 !important;
+        border-color: #15803d !important;
+    }
+    .binary-options .option-btn.no.selected {
+        background: #fef2f2 !important;
+        border-color: #b91c1c !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       M. Dépliage : aucun contenu ne reste derrière un pli
+       Rappel : un accordéon en max-height:0 ne se déplie PAS avec
+       display:block, et un <details> ne s'ouvre PAS avec display:block.
+       Le !important sur max-height est obligatoire : le JS d'accordéon
+       écrit style.maxHeight en inline.
+       ---------------------------------------------------------------------- */
+    .accordion-content,
+    .accordion-content-inner,
+    .accordion-inner,
+    .case-content,
+    .step-content,
+    .stage-content,
+    .chime-content,
+    .outil-content,
+    .risk-row-details,
+    .ysq-domain-body,
+    .details-content,
+    #detailsContent,
+    .top-profile-details-body,
+    .references-list,
+    .technique-detail,
+    [class*="accordion-content"],
+    [class*="collapsible"] {
+        display: block !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        padding-top: 4pt !important;
+        padding-bottom: 4pt !important;
+    }
+
+    /* <details> natif : display:block n'ouvre PAS un <details>.
+       Les moteurs récents replient le contenu via le pseudo élément
+       ::details-content en content-visibility: hidden, d'où la règle
+       dédiée ci-dessous. Sur les moteurs qui ignorent ce pseudo élément,
+       la règle est simplement écartée et c'est le gestionnaire beforeprint
+       de js/app.js qui pose l'attribut open. */
+    details { display: block !important; }
+    details > *:not(summary) { display: block !important; }
+    summary { list-style: none; cursor: auto; font-weight: 700; }
+
+    /* list-style ne suffit pas à retirer le triangle : WebKit passe par un
+       pseudo élément propriétaire, les moteurs récents par ::marker */
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { content: ""; }
+
+    details::details-content {
+        content-visibility: visible !important;
+        block-size: auto !important;
+    }
+
+    /* Onglets : tous les panneaux s'impriment à la suite.
+       La portée reste limitée aux panneaux nommément listés : jamais de
+       règle globale [hidden] { display: block }. */
+    [role="tabpanel"],
+    [role="tabpanel"][hidden],
+    .tab-panel,
+    .tab-panel[hidden],
+    .tab-content,
+    .tab-content[hidden],
+    .framework-tab-content,
+    .framework-tab-content[hidden],
+    .result-tab-content,
+    .result-tab-content[hidden],
+    .profile-content,
+    .profile-content[hidden] {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    /* Titre de panneau rendu uniquement si la page fournit l'attribut, sans
+       quoi les panneaux dépliés s'enchaînent en blocs anonymes. À ce jour
+       seul Guides/profil_pro.html le pose. */
+    [data-print-label]::before {
+        content: attr(data-print-label);
+        display: block;
+        font-weight: 700;
+        font-size: 11.5pt;
+        color: var(--print-accent-readable);
+        border-bottom: 0.5pt solid var(--print-rule);
+        margin: 8pt 0 4pt;
+    }
+
+    /* Cartes retournables (Mythes / Réalités) : les deux faces l'une sous
+       l'autre plutôt qu'une face cachée par transformation 3D */
+    .card-face, .card-back, .myth-card-face, .myth-card-back {
+        position: static !important;
+        transform: none !important;
+        backface-visibility: visible !important;
+        height: auto !important;
+    }
+
+    /* Pas de break-before ici : un saut forcé produirait une première page
+       vide sur les pages où les résultats ouvrent le document.
+
+       RÈGLE ABSOLUE : ne jamais forcer le display d'une section que le
+       JavaScript masque par style inline. 53 pages déclarent
+       <section id="results" style="display: none;"> et ne la révèlent
+       qu'une fois le score calculé. Forcer son affichage ferait sortir un
+       questionnaire vierge avec un score de 0, sur un document à usage
+       clinique. Ces sections sont déjà visibles quand elles ont du sens :
+       il suffit de ne pas les masquer. Même raisonnement que pour
+       .warning-box, .info-box et .danger-box. */
+    .results-section, #results {
+        margin-top: 0 !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       N. Tableaux : en-tête répété sur chaque page
+       Un tableau de posologie qui déborde perd sinon ses libellés de
+       colonne (Protocoles_sevrage.html en compte six).
+       ---------------------------------------------------------------------- */
+    table { width: 100% !important; border-collapse: collapse !important; page-break-inside: auto; }
+    thead { display: table-header-group; }
+    tfoot { display: table-footer-group; }
+    th, td {
+        border: 0.5pt solid #94a3b8 !important;
+        padding: 3pt 5pt !important;
+        font-size: 9.5pt !important;
+        color: #1f2937 !important;
+    }
+    th { background: #f1f5f9 !important; color: var(--print-ink) !important; font-weight: 700; }
+
+    /* ----------------------------------------------------------------------
+       O. Graphiques Chart.js
+       ---------------------------------------------------------------------- */
+    canvas { max-width: 100% !important; height: auto !important; }
+    .chart-container { height: 280px !important; max-width: 440px !important; }
+
+    /* ----------------------------------------------------------------------
+       P. Liens : la destination doit survivre au papier
+       Les liens de licence et de référence deviennent sinon du texte mort.
+       ---------------------------------------------------------------------- */
+    a { color: #0c4a6e !important; text-decoration: underline !important; }
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 8pt;
+        color: #64748b;
+        word-break: break-all;
+    }
+    /* Boutons d'icône nommément listés. Ne pas revenir à a[aria-label] :
+       ce sélecteur supprimerait aussi l'URL des liens de référence dont
+       l'intitulé est décrit pour les lecteurs d'écran. */
+    a[href^="#"]::after,
+    a[href^="javascript"]::after,
+    .btn-home::after,
+    .btn-back::after,
+    .fav-btn::after,
+    .footer-logo-link::after { content: "" !important; }
+
+    /* ----------------------------------------------------------------------
+       Q. Pied de page : paternité, date et licence
+       Un imprimé sans auteur ni licence est un document orphelin, non
+       citable et impossible à rattacher à sa source. Les en-têtes et pieds
+       système du navigateur n'étant pas pilotables en CSS, la traçabilité
+       repose entièrement sur ce <footer>.
+       ---------------------------------------------------------------------- */
+    footer, .footer {
+        display: block !important;
+        border-top: 0.5pt solid var(--print-rule) !important;
+        margin-top: 12pt !important;
+        padding: 6pt 0 0 !important;
+        text-align: left !important;
+        color: #475569 !important;
+    }
+    footer a, .footer a { color: #0c4a6e !important; }
+
+    /* ----------------------------------------------------------------------
+       R. Sauts de page
+       break-inside d'abord, page-break-inside en repli.
+       Ne JAMAIS appliquer avoid à <section> : une section plus haute qu'une
+       page produit des pages blanches. La cohésion des sections passe par
+       break-after: avoid sur les titres.
+       ---------------------------------------------------------------------- */
+    .glass-card, .question-card, .info-box, .warning-box, .danger-box,
+    .interpretation, .interprétation, .subscale-card, .accordion-item,
+    .accordion-card, .case-card, .guide-card, .safety-plan, .key-takeaway,
+    .glossary-item, .efficacy-card, .score-circle, .chart-container,
+    figure, blockquote, tr, img {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    p, li, blockquote { orphans: 3; widows: 3; }
+}
+
+/* Outils non reproduits : notice et mention des droits */
+.notice-apropos h2,
+.notice-droits h2 {
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.5rem;
+}
+.notice-apropos h2 { color: #7dd3fc; }
+.notice-droits h2 { color: #fef3c7; }
+.notice-apropos p + p,
+.notice-droits p + p { margin-top: 0.5rem; }
+.notice-retour {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+.card-droits {
+    margin: 0.75rem 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}

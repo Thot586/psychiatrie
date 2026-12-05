@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprendre le Syndrome d'Épuisement Professionnel (Burnout) : outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <title>Comprendre le Syndrome d'Épuisement Professionnel (Burnout)</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/questionnaire-light.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Flip Cards */
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-flip-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip.is-flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+        .card-face, .card-back {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Accordion
+           visibility retire le panneau replie du parcours clavier et du
+           lecteur d'ecran ; le delai la synchronise sur la fin du repli. */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            visibility: hidden;
+            transition: max-height 0.5s ease-in-out, visibility 0s linear 0.5s;
+        }
+        .accordion-content.is-open {
+            visibility: visible;
+            transition: max-height 0.5s ease-in-out, visibility 0s;
+        }
+        .accordion-item {
+            background: var(--surface-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.5rem;
+        }
+        .accordion-toggle {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            padding: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .accordion-toggle:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .accordion-icon {
+            font-size: 1.5rem;
+            color: var(--color-text-muted);
+            transition: transform 0.3s;
+        }
+
+        /* Référence Items */
+        .référence-item {
+            -webkit-column-break-inside: avoid;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* Section styling */
+        .section {
+            padding: 4rem 1rem;
+            position: relative;
+            z-index: 10;
+        }
+        .section-alt {
+            background: var(--surface-section-b);
+        }
+
+        /* Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Myth Cards - Dark Theme */
+        .myth-card-face {
+            background: var(--surface-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+        .myth-card-back {
+            background: linear-gradient(135deg, #0d7d6e, #065f56);
+            border-radius: var(--radius-lg);
+        }
+
+        /* References Section */
+        .références-container {
+            column-count: 1;
+            column-gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .références-container {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .références-container {
+                column-count: 3;
+            }
+        }
+
+        /* Grid layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Link styling */
+        .link-teal {
+            color: #0f766e;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .link-teal:hover {
+            color: #0f766e;
+            text-decoration: underline;
+        }
+
+        /* Pill button for prévention links */
+        .pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #0f766e;
+            background: rgba(20, 184, 166, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
+        }
+        .pill-link:hover {
+            background: rgba(20, 184, 166, 0.2);
+            color: #0f766e;
+        }
+
+        /* Sommaire d'ancres et retour en haut : la page est un guide long
+           decoupe en sept sections, sans aucun moyen de circuler entre elles. */
+        .guide-toc {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 0;
+        }
+        .guide-toc a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 9999px;
+            background: var(--surface-card);
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .guide-toc a:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+        .back-to-top {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 60;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 9999px;
+            background: var(--surface-card);
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .back-to-top.is-visible {
+            display: inline-flex;
+        }
+
+        /* Print : specificites de cette page.
+           Le theme papier vit dans le bloc @media print de css/styles.css. */
+        @media print {
+            .guide-toc,
+            .back-to-top { display: none !important; }
+
+            /* Bouton Imprimer propre a la page, pose dans la barre de
+               navigation (la barre elle-meme porte le titre : on garde). */
+            .navigation-bar .btn-secondary { display: none !important; }
+            .accordion-icon { display: none !important; }
+
+            /* La page est batie en sections plein ecran : 4 rem de padding
+               vertical font pres de 5 cm de blanc par section sur A4. */
+            .section { padding: 10pt 0 !important; }
+            .content-container { max-width: none !important; padding: 0 !important; }
+
+            /* Cartes Mythe / Realite : le CSS partage empile les deux faces,
+               encore faut-il liberer la hauteur fixe posee en inline par le
+               JS, sinon la reponse est tronquee. */
+            .card-flip, .card-flip-inner {
+                height: auto !important;
+                perspective: none !important;
+                transform: none !important;
+            }
+            /* La face « Realite » est un aplat teal a texte blanc : illisible
+               si l'utilisateur imprime sans les fonds. On l'eclaircit et on
+               force l'encre, le texte etant colore en inline. */
+            .myth-card-back {
+                background: #f0fdfa !important;
+                border: 0.5pt solid var(--print-rule) !important;
+                border-left: 3pt solid var(--print-accent) !important;
+            }
+            .myth-card-back p { color: #0f172a !important; }
+
+            .accordion-item, .card-flip {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+    <style id="illustrations">
+        /* ==========================================================
+           Illustrations : direction artistique de la page
+           Trait encre 2,25 px aux bouts arrondis, aplats teintés, une
+           seule couleur porteuse de sens par illustration :
+             braise  : l'épuisement, ses signaux et ses risques
+             teal    : l'organisation du travail (prévention primaire)
+             bleu    : les relations (prévention secondaire)
+             violet  : la personne (prise en charge, tertiaire)
+           Les libellés sont dans le dessin ; le texte qui explique est
+           à côté de l'illustration (à droite sur ordinateur, dessous sur
+           téléphone), jamais derrière un clic.
+           ========================================================== */
+        main {
+            --ink: #1e293b;
+            --ink-soft: #64748b;
+            --ink-faint: #cbd5e1;
+            --braise: #c2410c;
+            --braise-tint: #fff1e6;
+            --braise-mid: #fdba74;
+            --orga: #0f766e;
+            --orga-tint: #e3f5f1;
+            --inter: #0369a1;
+            --inter-tint: #e6f2fb;
+            --indiv: #6d28d9;
+            --indiv-tint: #f0eafe;
+        }
+
+        /* --- Pictogrammes : un même gabarit 64 x 64 --- */
+        .picto { display: block; width: 100%; height: 100%; overflow: visible; }
+        .picto .l { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+        .picto .l-soft { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 4; }
+        .picto .w { fill: #ffffff; }
+        .picto .a { fill: var(--accent, var(--braise)); }
+        .picto .al { fill: none; stroke: var(--accent, var(--braise)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Médaillon : pastille teintée qui porte le pictogramme */
+        .medal {
+            --accent: var(--braise);
+            --tint: var(--braise-tint);
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 4.5rem;
+            height: 4.5rem;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 35%, #ffffff 0, var(--tint) 70%);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 6px 16px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+        }
+        .medal .picto { width: 2.9rem; height: 2.9rem; }
+        .medal--orga { --accent: var(--orga); --tint: var(--orga-tint); }
+        .medal--inter { --accent: var(--inter); --tint: var(--inter-tint); }
+        .medal--indiv { --accent: var(--indiv); --tint: var(--indiv-tint); }
+
+        /* --- Les trois dimensions --- */
+        .definition-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: #ffffff;
+            border: 0;
+            border-radius: 18px;
+            box-shadow: var(--elev-1);
+            padding: 1.75rem 1.5rem 1.5rem;
+        }
+        .definition-card:hover { transform: none; box-shadow: var(--elev-1); }
+        .definition-card .medal { width: 5rem; height: 5rem; margin-bottom: 1rem; }
+        .definition-card .medal .picto { width: 3.2rem; height: 3.2rem; }
+        @media (max-width: 640px) {
+            .definition-card {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                column-gap: 0.9rem;
+                align-items: center;
+                text-align: left;
+                padding: 1.25rem;
+            }
+            .definition-card .medal { width: 3.4rem; height: 3.4rem; margin: 0; }
+            .definition-card .medal .picto { width: 2.2rem; height: 2.2rem; }
+            .definition-card p { grid-column: 1 / -1; margin-top: 0.85rem !important; }
+        }
+        .definition-card h2 { letter-spacing: -0.01em; }
+
+        /* --- Les racines : cercles d'influence et leur contenu --- */
+        .roots {
+            display: grid;
+            gap: 2rem;
+            align-items: start;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        @media (min-width: 900px) {
+            .roots { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 3rem; }
+            .roots__figure { position: sticky; top: 6rem; }
+        }
+        .roots__figure { margin: 0 auto; width: min(100%, 400px); }
+        .roots__figure svg { display: block; width: 100%; height: auto; }
+        .roots__figure figcaption {
+            margin-top: 0.75rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+        }
+        .ring { transition: opacity 0.25s ease, stroke-width 0.25s ease; }
+        .ring-label { font-weight: 700; letter-spacing: 0.12em; transition: opacity 0.25s ease; }
+        .roots__figure[data-hot] .ring,
+        .roots__figure[data-hot] .ring-label { opacity: 0.38; }
+        .roots__figure[data-hot="orga"] .ring--orga,
+        .roots__figure[data-hot="orga"] .ring-label--orga,
+        .roots__figure[data-hot="inter"] .ring--inter,
+        .roots__figure[data-hot="inter"] .ring-label--inter,
+        .roots__figure[data-hot="indiv"] .ring--indiv,
+        .roots__figure[data-hot="indiv"] .ring-label--indiv { opacity: 1; }
+        .roots__figure[data-hot] .ring--person { opacity: 1; }
+
+        .roots__levels { display: grid; gap: 1rem; }
+        .level {
+            --accent: var(--orga);
+            --tint: var(--orga-tint);
+            position: relative;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.25rem 1.4rem 1.1rem 1.4rem;
+            box-shadow: var(--elev-1);
+            transition: box-shadow 0.25s ease;
+        }
+        .level--inter { --accent: var(--inter); --tint: var(--inter-tint); }
+        .level--indiv { --accent: var(--indiv); --tint: var(--indiv-tint); }
+        .level.is-hot { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent), var(--elev-2); }
+        .level__head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.85rem; }
+        .level__rings { flex: none; width: 2.6rem; height: 2.6rem; }
+        .level__title {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--ink);
+        }
+        .level__tag {
+            display: inline-block;
+            margin-top: 0.2rem;
+            padding: 0.1rem 0.55rem;
+            border-radius: 6px;
+            background: var(--tint);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .level ul,
+        .signs ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 0.55rem;
+        }
+        .level li,
+        .signs li {
+            position: relative;
+            padding-left: 1.1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.45;
+        }
+        .level li::before,
+        .signs li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: var(--accent, var(--braise));
+        }
+        .level li cite,
+        .signs li cite {
+            display: block;
+            font-style: normal;
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+        }
+        .roots__levels { container-type: inline-size; }
+        @container (min-width: 540px) {
+            .level--orga ul { grid-template-columns: 1fr 1fr; column-gap: 1.75rem; }
+        }
+
+        /* --- Les signaux : quatre familles visibles d'un coup --- */
+        .signs {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .sign {
+            --accent: var(--braise);
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            grid-template-areas: "m t" "l l";
+            column-gap: 0.9rem;
+            align-items: center;
+            align-content: start;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.25rem 1.35rem 1.35rem;
+            box-shadow: var(--elev-1);
+        }
+        .sign .medal { grid-area: m; width: 3.4rem; height: 3.4rem; }
+        .sign .medal .picto { width: 2.2rem; height: 2.2rem; }
+        .sign h4 {
+            grid-area: t;
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 650;
+            color: var(--ink);
+        }
+        .sign ul { grid-area: l; margin-top: 1rem; }
+
+        /* --- Les risques : rapports de cotes, barre partant de « × 1 » --- */
+        .risk {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 1.25rem;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: var(--elev-1);
+        }
+        .risk__title {
+            margin: 0 0 1.25rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .risk__grid {
+            --label-w: 15rem;
+            --value-w: 5.5rem;
+            display: grid;
+            row-gap: 0.9rem;
+        }
+        .risk__scale,
+        .risk__row {
+            display: grid;
+            grid-template-columns: var(--label-w) minmax(0, 1fr) var(--value-w);
+            column-gap: 1rem;
+            align-items: center;
+        }
+        .risk__ticks { position: relative; height: 1.2rem; }
+        .risk__ticks span {
+            position: absolute;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .risk__ticks span:first-child { transform: none; }
+        .risk__label { font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+        .risk__track {
+            position: relative;
+            height: 1.6rem;
+            border-left: 2px solid var(--ink);
+        }
+        .risk__gridline {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--ink-faint);
+        }
+        .risk__ci {
+            position: absolute;
+            top: 50%;
+            height: 2px;
+            margin-top: -1px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: opacity 0.3s ease 0.6s;
+        }
+        .risk__ci::before,
+        .risk__ci::after {
+            content: "";
+            position: absolute;
+            top: -4px;
+            width: 2px;
+            height: 10px;
+            border-radius: 2px;
+            background: var(--ink);
+        }
+        .risk__ci::before { left: -1px; }
+        .risk__ci::after { right: -1px; }
+        .risk.is-waiting .risk__ci { opacity: 0; }
+        .risk__label small,
+        .risk__value small {
+            display: block;
+            margin-top: 0.1rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+        .risk__bar {
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            bottom: 0.2rem;
+            width: calc(var(--v) * 100%);
+            border-radius: 0 6px 6px 0;
+            background: linear-gradient(180deg, #d9541a, var(--braise));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transform-origin: left center;
+        }
+        .risk.is-waiting .risk__bar { transform: scaleX(0); }
+        .risk.is-shown .risk__bar { transform: scaleX(1); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+        .risk__row:nth-child(3) .risk__bar { transition-delay: 0.08s; }
+        .risk__data { overflow-x: auto; }
+        .risk__row:nth-child(4) .risk__bar { transition-delay: 0.16s; }
+        .risk__value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--braise);
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+        .risk__note,
+        .risk__source { margin: 1rem 0 0; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+        .risk__source { margin-top: 0.35rem; }
+        .risk__data { margin-top: 0.75rem; font-size: 0.85rem; }
+        .risk__data summary { cursor: pointer; color: var(--orga); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+        .risk__data table { border-collapse: collapse; width: 100%; margin-top: 0.4rem; }
+        .risk__data th,
+        .risk__data td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--color-border); }
+        .risk__data td:last-child,
+        .risk__data th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+        @media (max-width: 640px) {
+            .risk { padding: 1.25rem 1rem 1rem; }
+            /* Téléphone : nom et valeur sur une ligne, la barre dessous sur toute la largeur */
+            .risk__scale,
+            .risk__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.4rem; align-items: start; }
+            .risk__scale > span:not(.risk__ticks) { display: none; }
+            .risk__ticks { grid-column: 1 / -1; }
+            .risk__label { grid-column: 1; grid-row: 1; }
+            .risk__value { grid-column: 2; grid-row: 1; }
+            .risk__track { grid-column: 1 / -1; grid-row: 2; }
+        }
+
+        /* --- La prévention : de l'amont à l'aval --- */
+        .flow {
+            display: none;
+            list-style: none;
+            margin: 0 auto 1rem;
+            padding: 0;
+            max-width: 1200px;
+        }
+        @media (min-width: 768px) {
+            .flow {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+                position: relative;
+            }
+            .flow::before {
+                content: "";
+                position: absolute;
+                left: 16.66%;
+                right: 16.66%;
+                top: 0.55rem;
+                height: 3px;
+                border-radius: 3px;
+                background: linear-gradient(90deg, var(--orga), var(--inter), var(--indiv));
+            }
+            .flow::after {
+                content: "";
+                position: absolute;
+                right: calc(16.66% - 0.35rem);
+                top: 0.18rem;
+                border: 0.4rem solid transparent;
+                border-left: 0.55rem solid var(--indiv);
+                border-right: 0;
+            }
+        }
+        .flow li { position: relative; display: grid; justify-items: center; gap: 0.6rem; text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+        .flow li::before {
+            content: "";
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: inset 0 0 0 3px var(--accent), 0 2px 6px rgba(15, 23, 42, 0.12);
+            position: relative;
+            z-index: 1;
+        }
+        .flow li:nth-child(1) { --accent: var(--orga); }
+        .flow li:nth-child(2) { --accent: var(--inter); }
+        .flow li:nth-child(3) { --accent: var(--indiv); }
+        .prévention-card {
+            background: #ffffff;
+            border: 0;
+            border-top: 0 !important;
+            border-radius: 18px;
+            box-shadow: var(--elev-1);
+            padding: 1.5rem;
+        }
+        .prévention-card:hover { transform: none; box-shadow: var(--elev-1); }
+        .prévention-card .medal { margin-bottom: 0.9rem; }
+        .prévention-card h3 { letter-spacing: -0.01em; font-size: 1.25rem !important; margin: 0.6rem 0 0; }
+        .prévention-badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 6px;
+            background: var(--tint);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        .prev-steps { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+        .prev-steps li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem 0.6rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 12px;
+            background: var(--tint, #f1f5f9);
+            color: var(--ink);
+            font-size: 0.92rem;
+            line-height: 1.35;
+        }
+        .prévention-card.primary { --accent: var(--orga); --tint: var(--orga-tint); }
+        .prévention-card.secondary { --accent: var(--inter); --tint: var(--inter-tint); }
+        .prévention-card.tertiary { --accent: var(--indiv); --tint: var(--indiv-tint); }
+        .prev-effect {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-left: 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--orga);
+        }
+
+        /* --- Très petits écrans (280 à 360 px) --- */
+        .risk__grid { container-type: inline-size; }
+        @container (max-width: 330px) {
+            .risk__ticks span:nth-child(2),
+            .risk__ticks span:nth-child(4) { display: none; }
+        }
+        @container (max-width: 300px) {
+            .level { padding: 1.1rem 1rem 1rem; }
+            .level__head { gap: 0.6rem; }
+            .level__rings { width: 2rem; height: 2rem; }
+            .level__title { font-size: 1.02rem; }
+        }
+        @media (max-width: 360px) {
+            .section .text-center > h2 { font-size: 1.6rem !important; }
+            .section h1 { font-size: 1.75rem !important; }
+            .definition-card { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
+            .definition-card h2 { font-size: 1.1rem !important; }
+            .definition-card p { margin-top: 0 !important; }
+            .sign, .level, .prévention-card { padding-left: 1rem; padding-right: 1rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .risk.is-waiting .risk__bar { transform: none; }
+        }
+        @media print {
+            .roots__figure { position: static; }
+            .risk.is-waiting .risk__bar { transform: none; }
+            .level, .sign, .risk, .definition-card, .prévention-card { box-shadow: none !important; border: 0.75pt solid #cbd5e1 !important; break-inside: avoid; }
+            .flow { display: none !important; }
+            .risk__data { display: none; }
+        }
+    </style>
+</head>
+<body class="light-questionnaire">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <nav class="navigation-bar">
+        <div class="nav-buttons">
+            <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+        </div>
+        <span class="nav-title">Burnout</span>
+        <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem;">
+            <i class="fas fa-print" aria-hidden="true"></i> Imprimer
+        </button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+        <nav class="guide-toc" aria-label="Sommaire du guide">
+            <a href="#mythes">Mythes vs. Réalités</a>
+            <a href="#causes">Origines et Signaux d'Alerte</a>
+            <a href="#impact">Conséquences sur la Santé</a>
+            <a href="#prévention">Stratégies de Prévention</a>
+            <a href="#debat">Points de Débat Scientifique</a>
+            <a href="#références">Références</a>
+        </nav>
+
+        <!-- Section Definition -->
+        <section id="definition" class="section">
+            <div class="content-container text-center">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Le syndrome d'épuisement professionnel</h1>
+                <p style="max-width: 800px; margin: 0 auto 3rem; font-size: 1.125rem; color: var(--color-text-muted);">Un « phénomène lié au travail » qui résulte d'un stress chronique au travail qui n'a pas été géré avec succès. L'OMS ne le classe pas comme une maladie (World Health Organization, 2019).</p>
+                <div class="grid-3">
+                    <div class="definition-card">
+                        <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="w" x="7" y="20" width="44" height="24" rx="6"/><rect class="l" x="7" y="20" width="44" height="24" rx="6"/><path class="l" d="M55 28v8"/><rect class="a" x="12" y="25" width="9" height="14" rx="2.5"/><rect class="l-soft" x="25" y="25" width="9" height="14" rx="2.5"/><rect class="l-soft" x="38" y="25" width="8.5" height="14" rx="2.5"/></svg></span>
+                        <h2 style="font-size: 1.25rem; color: var(--color-text-primary);">Épuisement émotionnel</h2>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Sentiment d'être vidé de son énergie et de ses ressources émotionnelles. C'est la dimension centrale du syndrome (Maslach et al., 2001).</p>
+                    </div>
+                    <div class="definition-card">
+                        <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="17" cy="22" r="7"/><circle class="l" cx="17" cy="22" r="7"/><path class="w" d="M6 50c0-7 5-12 11-12s11 5 11 12z"/><path class="l" d="M6 50c0-7 5-12 11-12s11 5 11 12"/><circle class="l-soft" cx="47" cy="22" r="7"/><path class="l-soft" d="M36 50c0-7 5-12 11-12s11 5 11 12"/><path class="al" d="M32 9v46"/></svg></span>
+                        <h2 style="font-size: 1.25rem; color: var(--color-text-primary);">Dépersonnalisation, cynisme</h2>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Distance mentale vis-à-vis de son travail, attitude négative ou cynique envers lui et envers les personnes qu'on y côtoie (Maslach et al., 2001 ; World Health Organization, 2019).</p>
+                    </div>
+                    <div class="definition-card">
+                        <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="l" d="M8 52h48"/><rect class="w" x="12" y="16" width="10" height="36" rx="2.5"/><rect class="l" x="12" y="16" width="10" height="36" rx="2.5"/><rect class="w" x="27" y="27" width="10" height="25" rx="2.5"/><rect class="l" x="27" y="27" width="10" height="25" rx="2.5"/><rect class="a" x="42" y="40" width="10" height="12" rx="2.5"/><path class="al" d="M47 16v14M42.5 25.5 47 30l4.5-4.5"/></svg></span>
+                        <h2 style="font-size: 1.25rem; color: var(--color-text-primary);">Accomplissement réduit</h2>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Sentiment d'inefficacité et de baisse de ses compétences au travail (Maslach & Jackson, 1981).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Mythes -->
+        <section id="mythes" class="section section-alt">
+            <div class="content-container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem;">Mythes vs. Réalités</h2>
+                    <p style="max-width: 700px; margin: 0.75rem auto 0; color: var(--color-text-muted);">Le burnout est souvent mal compris. Cliquez sur chaque mythe pour découvrir la réalité scientifique.</p>
+                </div>
+                <div id="myths-container" class="grid-2">
+                    <!-- Les cartes de mythes seront injectées ici par JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Causes & Signes -->
+        <section id="causes" class="section">
+            <div class="content-container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h2 style="font-size: 2rem;">Origines et Signaux d'Alerte</h2>
+                    <p style="max-width: 800px; margin: 0.75rem auto 0; color: var(--color-text-muted);">Le burnout est multifactoriel, résultant d'un déséquilibre entre les demandes du travail et les ressources disponibles (Demerouti et al., 2001). Explorez ses causes et apprenez à reconnaître les signaux.</p>
+                </div>
+
+                <!-- Causes : cercles d'influence, contenu toujours visible à côté -->
+                <div style="margin-bottom: 5rem;">
+                    <h3 style="font-size: 1.5rem; text-align: center; margin-bottom: 0.5rem; color: var(--color-text-primary);">Les Racines du Burnout</h3>
+                    <p style="max-width: 640px; margin: 0 auto 2.5rem; text-align: center; color: var(--color-text-muted);">Trois cercles de facteurs entourent la personne. Le plus large, l'organisation du travail, est aussi celui qui pèse le plus (Maslach & Leiter, 2016).</p>
+                    <div class="roots">
+                        <figure class="roots__figure" id="roots-figure">
+                            <svg viewBox="0 0 400 400" role="img" aria-labelledby="roots-title roots-desc">
+                                <title id="roots-title">Les trois cercles de facteurs du burnout</title>
+                                <desc id="roots-desc">Trois cercles emboîtés : l'organisation du travail à l'extérieur, les relations au travail au milieu, la personne au centre. Plus le cercle est large, plus son poids dans le burnout est grand.</desc>
+                                <defs>
+                                    <radialGradient id="g-orga" cx="50%" cy="50%" r="50%"><stop offset="68%" stop-color="#d3efe9"/><stop offset="100%" stop-color="#bfe6dd"/></radialGradient>
+                                    <radialGradient id="g-inter" cx="50%" cy="50%" r="50%"><stop offset="60%" stop-color="#d7eaf8"/><stop offset="100%" stop-color="#c3def3"/></radialGradient>
+                                    <radialGradient id="g-indiv" cx="50%" cy="38%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e6dcfd"/></radialGradient>
+                                    <path id="arc-orga" d="M 38 200 A 162 162 0 0 1 362 200"/>
+                                    <path id="arc-inter" d="M 90 200 A 110 110 0 0 1 310 200"/>
+                                    <filter id="ring-shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+                                </defs>
+                                <g filter="url(#ring-shadow)">
+                                    <circle class="ring ring--orga" cx="200" cy="200" r="190" fill="url(#g-orga)" stroke="#0f766e" stroke-width="2"/>
+                                    <circle class="ring ring--inter" cx="200" cy="200" r="136" fill="url(#g-inter)" stroke="#0369a1" stroke-width="2"/>
+                                    <circle class="ring ring--indiv" cx="200" cy="200" r="84" fill="url(#g-indiv)" stroke="#6d28d9" stroke-width="2"/>
+                                </g>
+                                <text class="ring-label ring-label--orga" font-size="15" fill="#0f766e" dy="5"><textPath href="#arc-orga" startOffset="50%" text-anchor="middle">ORGANISATION</textPath></text>
+                                <text class="ring-label ring-label--inter" font-size="15" fill="#0369a1" dy="5"><textPath href="#arc-inter" startOffset="50%" text-anchor="middle">RELATIONS</textPath></text>
+                                <g class="ring ring--person" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round">
+                                    <circle cx="200" cy="168" r="17" fill="#ffffff"/>
+                                    <path d="M166 232c0-20 15-32 34-32s34 12 34 32" fill="#ffffff"/>
+                                </g>
+                                <text class="ring-label ring-label--indiv" x="200" y="258" font-size="13" fill="#6d28d9" text-anchor="middle">PERSONNE</text>
+                                <g class="ring ring--orga" fill="#0f766e">
+                                    <path d="M200 14l7 9h-14z" transform="rotate(45 200 200) rotate(180 200 18.5)"/>
+                                    <path d="M200 14l7 9h-14z" transform="rotate(135 200 200) rotate(180 200 18.5)"/>
+                                    <path d="M200 14l7 9h-14z" transform="rotate(225 200 200) rotate(180 200 18.5)"/>
+                                    <path d="M200 14l7 9h-14z" transform="rotate(315 200 200) rotate(180 200 18.5)"/>
+                                </g>
+                            </svg>
+                            <figcaption>Du facteur le plus déterminant, à l'extérieur, au plus personnel, au centre.</figcaption>
+                        </figure>
+                        <div class="roots__levels">
+                        <article class="level level--orga" data-ring="orga">
+                            <div class="level__head">
+                                <svg class="level__rings" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="var(--tint)"/><g fill="none" stroke="#cbd5e1" stroke-width="1.25"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="7"/></g><circle cx="20" cy="20" r="15.25" fill="none" stroke="var(--accent)" stroke-width="5.5"/></svg>
+                                <div>
+                                    <h4 class="level__title">Facteurs organisationnels</h4>
+                                    <span class="level__tag">Les plus déterminants</span>
+                                </div>
+                            </div>
+                            <ul>
+                                <li>Charge de travail excessive<cite>Alarcon, 2011 ; Aronsson et al., 2017</cite></li><li>Faible contrôle sur son travail<cite>Aronsson et al., 2017</cite></li><li>Reconnaissance et récompenses insuffisantes<cite>Aronsson et al., 2017</cite></li><li>Manque de justice organisationnelle<cite>Aronsson et al., 2017</cite></li><li>Insécurité de l'emploi<cite>Aronsson et al., 2017</cite></li><li>Conflits de valeurs avec l'organisation<cite>Maslach & Leiter, 2016</cite></li>
+                            </ul>
+                        </article>
+                        <article class="level level--inter" data-ring="inter">
+                            <div class="level__head">
+                                <svg class="level__rings" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="var(--tint)"/><g fill="none" stroke="#cbd5e1" stroke-width="1.25"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="7"/></g><circle cx="20" cy="20" r="9.75" fill="none" stroke="var(--accent)" stroke-width="5.5"/></svg>
+                                <div>
+                                    <h4 class="level__title">Facteurs interpersonnels</h4>
+                                    <span class="level__tag">Le climat relationnel</span>
+                                </div>
+                            </div>
+                            <ul>
+                                <li>Conflits avec les collègues, la hiérarchie ou le public<cite>Danauskė et al., 2023</cite></li><li>Harcèlement moral<cite>Nielsen & Einarsen, 2012</cite></li><li>Faible soutien des collègues et de l'encadrement<cite>Aronsson et al., 2017 ; Bakker et al., 2005</cite></li>
+                            </ul>
+                        </article>
+                        <article class="level level--indiv" data-ring="indiv">
+                            <div class="level__head">
+                                <svg class="level__rings" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="var(--tint)"/><g fill="none" stroke="#cbd5e1" stroke-width="1.25"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="7"/></g><circle cx="20" cy="20" r="7" fill="var(--accent)"/></svg>
+                                <div>
+                                    <h4 class="level__title">Facteurs individuels</h4>
+                                    <span class="level__tag">Ils modulent le risque</span>
+                                </div>
+                            </div>
+                            <ul>
+                                <li>Traits de personnalité : faible stabilité émotionnelle, faible estime de soi, pessimisme<cite>Alarcon et al., 2009</cite></li><li>Coping peu efficace ; à l'inverse, un coping adaptatif protège<cite>Shoman et al., 2021</cite></li><li>Conflit entre vie professionnelle et vie familiale<cite>Travis et al., 2016</cite></li>
+                            </ul>
+                        </article>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signes : quatre familles visibles d'un coup -->
+                <div>
+                    <h3 style="font-size: 1.5rem; text-align: center; margin-bottom: 2rem; color: var(--color-text-primary);">Les 4 Dimensions des Symptômes</h3>
+                    <div class="signs">
+                        <article class="sign">
+                            <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="32" cy="15" r="7.5"/><circle class="l" cx="32" cy="15" r="7.5"/><path class="w" d="M16 54V41c0-8 7-13 16-13s16 5 16 13v13z"/><path class="l" d="M16 54V41c0-8 7-13 16-13s16 5 16 13v13"/><circle class="a" cx="23.5" cy="34" r="3"/><circle class="a" cx="40.5" cy="34" r="3"/><path class="al" d="M26 45l2.5-2.5 2.5 2.5 2.5-2.5 2.5 2.5 2.5-2.5"/></svg></span>
+                            <h4>Physiques</h4>
+                            <ul>
+                                <li>Fatigue prolongée</li><li>Insomnie, troubles du sommeil</li><li>Douleurs musculo-squelettiques</li><li>Maux de tête</li><li>Troubles gastro-intestinaux</li><li>Problèmes respiratoires<cite>Salvagioni et al., 2017</cite></li>
+                            </ul>
+                        </article>
+                        <article class="sign">
+                            <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="27" cy="39" r="15"/><circle class="l" cx="27" cy="39" r="15"/><circle cx="22" cy="36" r="1.8" fill="#1e293b"/><circle cx="32" cy="36" r="1.8" fill="#1e293b"/><path class="l" d="M21.5 46h11"/><path class="a" d="M41 23h12.5a4.5 4.5 0 0 0 .6-9 6.5 6.5 0 0 0-12.4-1.6A5.3 5.3 0 0 0 41 23z"/><path class="al" d="M45 27.5v3.5M51 27.5v3.5"/></svg></span>
+                            <h4>Émotionnels</h4>
+                            <ul>
+                                <li>Irritabilité, colère facile<cite>Freudenberger, 1974</cite></li><li>Anxiété, humeur triste<cite>Koutsimani et al., 2019</cite></li><li>Émoussement affectif, sentiment de vide</li><li>Symptômes dépressifs<cite>Salvagioni et al., 2017</cite></li>
+                            </ul>
+                        </article>
+                        <article class="sign">
+                            <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="w" d="M20 54v-8c-5-4-8-9-8-16 0-11 9-19 20-19 10 0 18 7 19 16l4 7-4 2v5c0 3-2 5-5 5h-4v8z"/><path class="l" d="M20 54v-8c-5-4-8-9-8-16 0-11 9-19 20-19 10 0 18 7 19 16l4 7-4 2v5c0 3-2 5-5 5h-4v8"/><path class="al" d="M18 26c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 7.5 0"/><path class="al" d="M20 34c2.5-2 5-2 7.5 0s5 2 7.5 0"/></svg></span>
+                            <h4>Cognitifs</h4>
+                            <ul>
+                                <li>Difficultés d'attention et de concentration</li><li>Troubles de la mémoire, dont la mémoire de travail</li><li>Fonctions exécutives : planifier, organiser, décider</li><li>Ralentissement du traitement de l'information<cite>Gavelin et al., 2022</cite></li>
+                            </ul>
+                        </article>
+                        <article class="sign">
+                            <span class="medal"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="24" cy="21" r="5.5"/><circle class="l" cx="24" cy="21" r="5.5"/><path class="w" d="M15 44c0-6 4-9.5 9-9.5s9 3.5 9 9.5z"/><path class="l" d="M15 44c0-6 4-9.5 9-9.5s9 3.5 9 9.5"/><circle class="w" cx="12" cy="25" r="5.5"/><circle class="l" cx="12" cy="25" r="5.5"/><path class="w" d="M3 48c0-6 4-9.5 9-9.5s9 3.5 9 9.5z"/><path class="l" d="M3 48c0-6 4-9.5 9-9.5s9 3.5 9 9.5"/><path class="l-soft" d="M37 36h7"/><circle class="a" cx="53" cy="25" r="5.5"/><path class="a" d="M44 48c0-6 4-9.5 9-9.5s9 3.5 9 9.5z"/></svg></span>
+                            <h4>Comportementaux</h4>
+                            <ul>
+                                <li>Baisse de motivation</li><li>Retrait, isolement</li><li>Distance et cynisme envers le travail et les autres<cite>Maslach et al., 2001</cite></li><li>Recours accru aux médicaments psychotropes</li><li>Absentéisme ou présentéisme<cite>Salvagioni et al., 2017</cite></li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Impact -->
+        <section id="impact" class="section section-alt">
+            <div class="content-container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem;">Conséquences sur la Santé</h2>
+                    <p style="max-width: 800px; margin: 0.75rem auto 0; color: var(--color-text-muted);">Le burnout précède l'apparition de plusieurs problèmes de santé. Le graphique reprend trois études prospectives recensées par une revue systématique (Salvagioni et al., 2017).</p>
+                </div>
+                <figure class="risk" id="risk-chart" style="margin: 0 auto;">
+                    <figcaption class="risk__title">Un burnout élevé précède un risque accru de diabète et de maladie coronarienne</figcaption>
+                    <div class="risk__grid">
+                        <div class="risk__scale" aria-hidden="true">
+                            <span></span>
+                            <span class="risk__ticks"><span style="left: 0.00%">× 1</span><span style="left: 23.81%">× 1,5</span><span style="left: 47.62%">× 2</span><span style="left: 71.43%">× 2,5</span><span style="left: 95.24%">× 3</span></span>
+                            <span></span>
+                        </div>
+                        <div class="risk__row" title="Diabète de type 2 : rapport de cotes 1,84 (IC 95 % 1,19 à 2,85), Melamed et al., 2006">
+                            <span class="risk__label">Diabète de type 2<small>Melamed et al., 2006 · 677 salariés · 17 cas</small></span>
+                            <span class="risk__track" aria-hidden="true"><i class="risk__gridline" style="left: 23.81%"></i><i class="risk__gridline" style="left: 47.62%"></i><i class="risk__gridline" style="left: 71.43%"></i><i class="risk__gridline" style="left: 95.24%"></i><span class="risk__bar" style="--v: 0.4000"></span><span class="risk__ci" style="left: 9.05%; right: calc(100% - 88.10%)"></span></span>
+                            <span class="risk__value">× 1,84<small>1,19 à 2,85</small></span>
+                        </div>
+                        <div class="risk__row" title="Maladie coronarienne : rapport de risques 1,79 (IC 95 % 1,05 à 3,04), Toker et al., 2012">
+                            <span class="risk__label">Maladie coronarienne<small>Toker et al., 2012 · 8 838 salariés · burnout élevé</small></span>
+                            <span class="risk__track" aria-hidden="true"><i class="risk__gridline" style="left: 23.81%"></i><i class="risk__gridline" style="left: 47.62%"></i><i class="risk__gridline" style="left: 71.43%"></i><i class="risk__gridline" style="left: 95.24%"></i><span class="risk__bar" style="--v: 0.3762"></span><span class="risk__ci" style="left: 2.38%; right: calc(100% - 97.14%)"></span></span>
+                            <span class="risk__value">× 1,79<small>1,05 à 3,04</small></span>
+                        </div>
+                        <div class="risk__row" title="Hospitalisation pour troubles mentaux : rapport de risques 1,37 (IC 95 % 1,18 à 1,58), Toppinen-Tanner et al., 2009">
+                            <span class="risk__label">Hospitalisation pour troubles mentaux<small>Toppinen-Tanner et al., 2009 · 7 897 salariés · par point de score</small></span>
+                            <span class="risk__track" aria-hidden="true"><i class="risk__gridline" style="left: 23.81%"></i><i class="risk__gridline" style="left: 47.62%"></i><i class="risk__gridline" style="left: 71.43%"></i><i class="risk__gridline" style="left: 95.24%"></i><span class="risk__bar" style="--v: 0.1762"></span><span class="risk__ci" style="left: 8.57%; right: calc(100% - 27.62%)"></span></span>
+                            <span class="risk__value">× 1,37<small>1,18 à 1,58</small></span>
+                        </div>
+                    </div>
+                    <p class="risk__note">Chaque ligne vient d'une étude de cohorte différente. Les valeurs sont des rapports de cotes (OR) ou de risques (HR) par rapport aux personnes moins touchées, ajustés sur l'âge, le sexe et d'autres facteurs : elles montrent une association, pas une preuve de cause. La barre part de × 1 (« aucune différence ») ; le trait fin couvre l'intervalle de confiance à 95 %.</p>
+                    <p class="risk__source">Études recensées par Salvagioni et al. (2017) : Melamed et al. (2006) ; Toker et al. (2012) ; Toppinen-Tanner et al. (2009)</p>
+                    <details class="risk__data">
+                        <summary>Voir les valeurs en tableau</summary>
+                        <table><thead><tr><th scope="col">Conséquence</th><th scope="col">Mesure</th><th scope="col">Valeur</th><th scope="col">IC 95 %</th><th scope="col">Étude</th></tr></thead><tbody><tr><td>Diabète de type 2</td><td>OR</td><td>1,84</td><td>1,19 à 2,85</td><td>Melamed et al., 2006</td></tr><tr><td>Maladie coronarienne</td><td>HR</td><td>1,79</td><td>1,05 à 3,04</td><td>Toker et al., 2012</td></tr><tr><td>Hospitalisation pour troubles mentaux</td><td>HR</td><td>1,37</td><td>1,18 à 1,58</td><td>Toppinen-Tanner et al., 2009</td></tr></tbody></table>
+                    </details>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Section Prévention -->
+        <section id="prévention" class="section">
+            <div class="content-container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem;">Stratégies de Prévention</h2>
+                    <p style="max-width: 800px; margin: 0.75rem auto 0; color: var(--color-text-muted);">Agir contre le burnout est possible à trois niveaux. Chez les médecins, les interventions sur l'organisation réduisent davantage le burnout que celles centrées sur la personne, avec des effets modestes dans les deux cas (Panagioti et al., 2017).</p>
+                </div>
+                <ol class="flow" aria-label="Les trois niveaux, de l'amont à l'aval">
+                    <li>En amont : supprimer les causes</li>
+                    <li>Pendant : renforcer les ressources</li>
+                    <li>En aval : soigner et réintégrer</li>
+                </ol>
+                <div id="prévention-container" class="grid-3">
+                    <article class="prévention-card primary">
+                        <span class="medal medal--orga"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="w" x="7" y="13" width="27" height="41" rx="3"/><rect class="l" x="7" y="13" width="27" height="41" rx="3"/><path class="l" d="M14 21h4M23 21h4M14 29h4M23 29h4M14 37h4M23 37h4M17.5 54v-7h6v7"/><path class="l" d="M45 12v42M55 12v42"/><circle class="a" cx="45" cy="38" r="4.5"/><circle class="a" cx="55" cy="23" r="4.5"/></svg></span>
+                        <div><span class="prévention-badge">Prévention primaire</span><span class="prev-effect">Effet le plus net</span></div>
+                        <h3>Action sur l'organisation</h3>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Vise à réduire les risques à la source. La charge, le contrôle et le soutien pèsent fortement sur l'épuisement (Aronsson et al., 2017) ; c'est ici que les interventions ont l'effet le plus net (Panagioti et al., 2017).</p>
+                        <ul class="prev-steps"><li>Ajuster la charge de travail</li><li>Renforcer l'autonomie et le contrôle</li><li>Reconnaître le travail accompli</li><li>Former les managers au soutien</li></ul>
+                    </article>
+                    <article class="prévention-card secondary">
+                        <span class="medal medal--inter"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="w" cx="21" cy="20" r="7"/><circle class="l" cx="21" cy="20" r="7"/><path class="w" d="M7 53c0-9 6-15 14-15s14 6 14 15z"/><path class="l" d="M7 53c0-9 6-15 14-15s14 6 14 15"/><path class="a" d="M47 20l11 4v9c0 8-5 13-11 16-6-3-11-8-11-16v-9z"/><path d="M42.5 33.5l3.2 3.2 6.3-6.7" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <div><span class="prévention-badge">Prévention secondaire</span></div>
+                        <h3>Action sur l'individu et le groupe</h3>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Vise à outiller les personnes pour mieux faire face au stress. L'effet est réel mais plus faible que celui des actions sur l'organisation (Panagioti et al., 2017).</p>
+                        <ul class="prev-steps"><li>Formation à la gestion du stress (pleine conscience)</li><li>Améliorer les stratégies de coping<a href="Strategies_coping.html" target="_blank" rel="noopener noreferrer" class="pill-link">En savoir plus <i class="fas fa-external-link-alt" style="font-size: 0.75rem;" aria-hidden="true"></i></a></li><li>Groupes de parole</li></ul>
+                    </article>
+                    <article class="prévention-card tertiary">
+                        <span class="medal medal--indiv"><svg class="picto" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="a" d="M32 44S15 34.5 15 23a8.5 8.5 0 0 1 17-3.5A8.5 8.5 0 0 1 49 23c0 11.5-17 21-17 21z"/><path d="M32 24v10M27 29h10" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/><path class="l" d="M9 47c7 5 15 8 23 8s16-3 23-8"/><path class="l" d="M9 47l-2-4M55 47l2-4"/></svg></span>
+                        <div><span class="prévention-badge">Prévention tertiaire</span></div>
+                        <h3>Prise en charge et réparation</h3>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-muted);">Vise à accompagner les personnes déjà en burnout. Les interventions qui combinent la personne et l'organisation facilitent le retour au travail, selon des études encore peu nombreuses (Pijpker et al., 2020).</p>
+                        <ul class="prev-steps"><li>Soutien psychologique et médical</li><li>Aménagement du poste</li><li>Retour au travail progressif et accompagné</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Debat -->
+        <section id="debat" class="section section-alt">
+            <div class="content-container" style="max-width: 900px;">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem;">Points de Débat Scientifique</h2>
+                    <p style="max-width: 800px; margin: 0.75rem auto 0; color: var(--color-text-muted);">Le concept de burnout continue d'évoluer et fait l'objet de débats importants dans la communauté scientifique.</p>
+                </div>
+                <div id="accordion-container">
+                    <!-- L'accordéon sera injecté ici -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section References -->
+        <section id="références" class="section">
+            <div class="content-container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2 style="font-size: 2rem;">Références</h2>
+                    <p style="max-width: 800px; margin: 0.75rem auto 0; color: var(--color-text-muted);">Liste des sources scientifiques citées dans cette application.</p>
+                </div>
+                <div id="références-container" class="références-container" style="font-size: 0.875rem; color: var(--color-text-muted);">
+                    <!-- Les références seront injectées ici -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <button type="button" id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i> Retour en haut
+    </button>
+
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+            <div style="flex: 1; min-width: 250px;">
+                <p>Dr FENOHASINA T.J. Félicien (Psychiatre)</p>
+                <p>ASSOCIATION PSY-KOZY - MADAGASCAR</p>
+                <p>CENTRE RESSOURCE DE RÉHABILITATION</p>
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                    <img style="height: 1.25rem; width: auto;" src="../images/icons/cc-by-nc-sa.png" alt="Icône Creative Commons BY-NC-SA">
+                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer" class="link-teal">Licence CC BY-NC-SA 4.0</a> -
+                    Dernière mise à jour : 05 juillet 2025.
+                </div>
+            </div>
+            <div class="footer-logos">
+                <a href="https://www.facebook.com/Psykozy?locale=fr_FR" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/logos/psykozy.png" alt="Logo Psy-kozy">
+                </a>
+                <a href="https://centre-ressource-réhabilitation.org" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/logos/crr.jpg" alt="Logo Centre Ressource Réhabilitation">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Défilement : respecte prefers-reduced-motion (voir js/app.js)
+            const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+            const appData = {
+                myths: [
+                    {
+                        myth: "Ce n'est que de la fatigue ou du stress.",
+                        reality: "Faux. Le burnout ne se résume pas à la fatigue : il associe l'épuisement, une distance cynique envers le travail et un sentiment d'inefficacité (Maslach et al., 2001)."
+                    },
+                    {
+                        myth: "C'est un aveu de faiblesse individuelle.",
+                        reality: "Faux. Le burnout naît surtout d'un décalage entre la personne et son travail : charge, contrôle, reconnaissance, collectif, équité, valeurs. La recherche donne le premier rôle aux facteurs de situation (Maslach & Leiter, 2016)."
+                    },
+                    {
+                        myth: "Seules les professions d'aide sont touchées.",
+                        reality: "Faux. Décrit d'abord chez les soignants et les travailleurs sociaux, le burnout a ensuite été étudié dans de nombreux autres métiers (Maslach et al., 2001 ; Schaufeli, 2017)."
+                    },
+                    {
+                        myth: "De longues vacances suffisent pour guérir.",
+                        reality: "Faux. Les vacances améliorent la santé et le bien-être, mais l'effet s'estompe peu après la reprise (de Bloom et al., 2009). Sans changement des conditions de travail, l'épuisement revient."
+                    }
+                ],
+                debates: [
+                     {
+                        title: "Burnout ou Dépression ?",
+                        content: "C'est la controverse majeure. Une méta-analyse trouve une corrélation de r = 0,52 entre burnout et dépression et conclut à deux notions distinctes (Koutsimani et al., 2019). D'autres études trouvent un chevauchement bien plus fort : r = 0,77 (0,84 après correction) chez 1 386 enseignants (Schonfeld & Bianchi, 2016). La distinction repose surtout sur le lien au travail, que certains chercheurs jugent artificiel."
+                    },
+                    {
+                        title: "Un 'phénomène' ou une 'maladie' ?",
+                        content: "L'OMS ne le classe pas comme une maladie : la CIM-11 le range parmi les facteurs qui influencent l'état de santé, et seulement dans le contexte du travail (World Health Organization, 2019). Pour certains chercheurs, le burnout serait plutôt une forme de dépression (Bianchi et al., 2015) ; pour d'autres, il lui est lié mais reste distinct (Maslach & Leiter, 2016)."
+                    },
+                    {
+                        title: "La fiabilité des outils de mesure",
+                        content: "Le questionnaire de référence, le MBI, donne trois scores séparés, sans seuil diagnostique validé. Résultat : chez les médecins, au moins 142 définitions différentes du burnout et des prévalences allant de 0 % à 80,5 % (Rotenstein et al., 2018). Certains auteurs contestent même que le MBI mesure bien le burnout (Bianchi et al., 2024)."
+                    },
+                    {
+                        title: "Le risque de 'psychologisation'",
+                        content: "Une critique pointe le risque de transformer un problème d'organisation (management, charge de travail) en défaillance individuelle. Maslach et Leiter (2016) relèvent que les solutions proposées restent surtout individuelles, alors que la recherche donne le premier rôle aux facteurs de situation."
+                    }
+                ],
+                références: [
+                    "Alarcon, G. M. (2011). A meta-analysis of burnout with job demands, resources, and attitudes. *Journal of Vocational Behavior, 79*(2), 549-562. https://doi.org/10.1016/j.jvb.2011.03.007",
+                    "Alarcon, G., Eschleman, K. J., & Bowling, N. A. (2009). Relationships between personality variables and burnout: A meta-analysis. *Work & Stress, 23*(3), 244-263. https://doi.org/10.1080/02678370903282600",
+                    "Aronsson, G., Theorell, T., Grape, T., Hammarström, A., Hogstedt, C., Marteinsdottir, I., Skoog, I., Träskman-Bendz, L., & Hall, C. (2017). A systematic review including meta-analysis of work environment and burnout symptoms. *BMC Public Health, 17*(1), 264. https://doi.org/10.1186/s12889-017-4153-7",
+                    "Bakker, A. B., Demerouti, E., & Euwema, M. C. (2005). Job resources buffer the impact of job demands on burnout. *Journal of Occupational Health Psychology, 10*(2), 170-180. https://doi.org/10.1037/1076-8998.10.2.170",
+                    "Bianchi, R., Schonfeld, I. S., & Laurent, E. (2015). Is it time to consider the \"burnout syndrome\" a distinct illness? *Frontiers in Public Health, 3*, 158. https://doi.org/10.3389/fpubh.2015.00158",
+                    "Bianchi, R., Swingler, G., & Schonfeld, I. S. (2024). The Maslach Burnout Inventory is not a measure of burnout. *Work, 79*(3), 1525-1527. https://doi.org/10.3233/WOR-240095",
+                    "Danauskė, E., Raišienė, A. G., & Korsakienė, R. (2023). Coping with burnout? Measuring the links between workplace conflicts, work-related stress, and burnout. *Business: Theory and Practice, 24*(1), 58-69. https://doi.org/10.3846/btp.2023.16953",
+                    "de Bloom, J., Kompier, M., Geurts, S., de Weerth, C., Taris, T., & Sonnentag, S. (2009). Do we recover from vacation? Meta-analysis of vacation effects on health and well-being. *Journal of Occupational Health, 51*(1), 13-25. https://doi.org/10.1539/joh.K8004",
+                    "Demerouti, E., Bakker, A. B., Nachreiner, F., & Schaufeli, W. B. (2001). The job demands-resources model of burnout. *Journal of Applied Psychology, 86*(3), 499-512. https://doi.org/10.1037/0021-9010.86.3.499",
+                    "Freudenberger, H. J. (1974). Staff burn-out. *Journal of Social Issues, 30*(1), 159-165. https://doi.org/10.1111/j.1540-4560.1974.tb00706.x",
+                    "Gavelin, H. M., Domellöf, M. E., Åström, E., Nelson, A., Launder, N. H., Neely, A. S., & Lampit, A. (2022). Cognitive function in clinical burnout: A systematic review and meta-analysis. *Work & Stress, 36*(1), 86-104. https://doi.org/10.1080/02678373.2021.2002972",
+                    "Koutsimani, P., Montgomery, A., & Georganta, K. (2019). The relationship between burnout, depression, and anxiety: A systematic review and meta-analysis. *Frontiers in Psychology, 10*, 284. https://doi.org/10.3389/fpsyg.2019.00284",
+                    "Maslach, C., & Jackson, S. E. (1981). The measurement of experienced burnout. *Journal of Occupational Behaviour, 2*(2), 99-113. https://doi.org/10.1002/job.4030020205",
+                    "Maslach, C., & Leiter, M. P. (2016). Understanding the burnout experience: Recent research and its implications for psychiatry. *World Psychiatry, 15*(2), 103-111. https://doi.org/10.1002/wps.20311",
+                    "Maslach, C., Schaufeli, W. B., & Leiter, M. P. (2001). Job burnout. *Annual Review of Psychology, 52*, 397-422. https://doi.org/10.1146/annurev.psych.52.1.397",
+                    "Melamed, S., Shirom, A., Toker, S., & Shapira, I. (2006). Burnout and risk of type 2 diabetes: A prospective study of apparently healthy employed persons. *Psychosomatic Medicine, 68*(6), 863-869. https://doi.org/10.1097/01.psy.0000242860.24009.f0",
+                    "Nielsen, M. B., & Einarsen, S. (2012). Outcomes of exposure to workplace bullying: A meta-analytic review. *Work & Stress, 26*(4), 309-332. https://doi.org/10.1080/02678373.2012.734709",
+                    "Panagioti, M., Panagopoulou, E., Bower, P., Lewith, G., Kontopantelis, E., Chew-Graham, C., Dawson, S., van Marwijk, H., Geraghty, K., & Esmail, A. (2017). Controlled interventions to reduce burnout in physicians: A systematic review and meta-analysis. *JAMA Internal Medicine, 177*(2), 195-205. https://doi.org/10.1001/jamainternmed.2016.7674",
+                    "Pijpker, R., Vaandrager, L., Veen, E. J., & Koelen, M. A. (2020). Combined interventions to reduce burnout complaints and promote return to work: A systematic review of effectiveness and mediators of change. *International Journal of Environmental Research and Public Health, 17*(1), 55. https://doi.org/10.3390/ijerph17010055",
+                    "Rotenstein, L. S., Torre, M., Ramos, M. A., Rosales, R. C., Guille, C., Sen, S., & Mata, D. A. (2018). Prevalence of burnout among physicians: A systematic review. *JAMA, 320*(11), 1131-1150. https://doi.org/10.1001/jama.2018.12777",
+                    "Salvagioni, D. A. J., Melanda, F. N., Mesas, A. E., González, A. D., Gabani, F. L., & de Andrade, S. M. (2017). Physical, psychological and occupational consequences of job burnout: A systematic review of prospective studies. *PLoS ONE, 12*(10), e0185781. https://doi.org/10.1371/journal.pone.0185781",
+                    "Schaufeli, W. B. (2017). Burnout: A short socio-cultural history. In S. Neckel, A. K. Schaffner, & G. Wagner (Eds.), *Burnout, fatigue, exhaustion: An interdisciplinary perspective on a modern affliction* (pp. 105-127). Palgrave Macmillan.",
+                    "Schonfeld, I. S., & Bianchi, R. (2016). Burnout and depression: Two entities or one? *Journal of Clinical Psychology, 72*(1), 22-37. https://doi.org/10.1002/jclp.22229",
+                    "Shoman, Y., El May, E., Marca, S. C., Wild, P., Bianchi, R., Bugge, M. D., Caglayan, C., Cheptea, D., Gnesi, M., Godderis, L., Kiran, S., McElvenny, D. M., Mediouni, Z., Mesot, O., Minov, J., Nena, E., Otelea, M., Pranjic, N., Mehlum, I. S., van der Molen, H. F., & Guseva Canu, I. (2021). Predictors of occupational burnout: A systematic review. *International Journal of Environmental Research and Public Health, 18*(17), 9188. https://doi.org/10.3390/ijerph18179188",
+                    "Toker, S., Melamed, S., Berliner, S., Zeltser, D., & Shapira, I. (2012). Burnout and risk of coronary heart disease: A prospective study of 8838 employees. *Psychosomatic Medicine, 74*(8), 840-847. https://doi.org/10.1097/PSY.0b013e31826c3174",
+                    "Toppinen-Tanner, S., Ahola, K., Koskinen, A., & Väänänen, A. (2009). Burnout predicts hospitalization for mental and cardiovascular disorders: 10-year prospective results from industrial sector. *Stress and Health, 25*(4), 287-296. https://doi.org/10.1002/smi.1282",
+                    "Travis, D. J., Lizano, E. L., & Mor Barak, M. E. (2016). 'I'm so stressed!': A longitudinal model of stress, burnout and engagement among social workers in child welfare settings. *British Journal of Social Work, 46*(4), 1076-1095. https://doi.org/10.1093/bjsw/bct205",
+                    "World Health Organization. (2019, May 28). *Burn-out an \"occupational phenomenon\": International Classification of Diseases*. https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"
+                ]
+            };
+
+            // Render Myths
+            const mythsContainer = document.getElementById('myths-container');
+            appData.myths.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card-flip cursor-pointer';
+                // role/tabindex plutot qu'un <button> : la carte contient des <p>,
+                // contenu de flux interdit dans un bouton.
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-pressed', 'false');
+                card.style.cssText = 'height: 13rem;';
+                card.innerHTML = `
+                    <div class="card-flip-inner" style="position: relative; width: 100%; height: 100%;">
+                        <div class="card-face myth-card-face" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; text-align: center;">
+                            <p style="font-weight: 600; font-size: 0.75rem; color: #0f766e; letter-spacing: 0.1em; text-transform: uppercase;">MYTHE</p>
+                            <p style="margin-top: 0.5rem; font-size: 1.125rem; font-weight: 700; color: var(--color-text-primary);">${item.myth}</p>
+                        </div>
+                        <div class="card-back myth-card-back" style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; text-align: center;">
+                            <p style="font-weight: 600; font-size: 0.75rem; color: rgba(255,255,255,0.8); letter-spacing: 0.1em; text-transform: uppercase;">RÉALITÉ</p>
+                            <p style="margin-top: 0.5rem; font-size: 1rem; font-weight: 500; color: white;">${item.reality}</p>
+                        </div>
+                    </div>
+                `;
+                mythsContainer.appendChild(card);
+            });
+
+            document.querySelectorAll('.card-flip').forEach(card => {
+                const flip = () => {
+                    card.classList.toggle('is-flipped');
+                    card.setAttribute('aria-pressed', String(card.classList.contains('is-flipped')));
+                };
+                card.addEventListener('click', flip);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        flip();
+                    }
+                });
+            });
+
+            // Racines : survol d'une carte <-> mise en avant de son cercle
+            const rootsFigure = document.getElementById('roots-figure');
+            const levelCards = document.querySelectorAll('.level[data-ring]');
+            const setHot = (key) => {
+                if (key) rootsFigure.dataset.hot = key; else delete rootsFigure.dataset.hot;
+                levelCards.forEach(c => c.classList.toggle('is-hot', c.dataset.ring === key));
+            };
+            levelCards.forEach(card => {
+                card.addEventListener('pointerenter', () => setHot(card.dataset.ring));
+                card.addEventListener('pointerleave', () => setHot(null));
+            });
+
+            // Risques : les barres se déploient une fois, à l'arrivée à l'écran
+            const risk = document.getElementById('risk-chart');
+            const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!calme && 'IntersectionObserver' in window) {
+                risk.classList.add('is-waiting');
+                const io = new IntersectionObserver((entries) => {
+                    if (entries.some(e => e.isIntersecting)) {
+                        risk.classList.add('is-shown');
+                        risk.classList.remove('is-waiting');
+                        io.disconnect();
+                    }
+                }, { threshold: 0.35 });
+                io.observe(risk);
+            }
+
+            // Render Debates Accordion
+            const accordionContainer = document.getElementById('accordion-container');
+            appData.debates.forEach((item, index) => {
+                const accordionItem = document.createElement('div');
+                accordionItem.className = 'accordion-item';
+                accordionItem.innerHTML = `
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="debat-panel-${index}">
+                        <span>${item.title}</span>
+                        <span class="accordion-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="accordion-content" id="debat-panel-${index}">
+                        <div style="padding: 0 1.25rem 1.25rem; color: var(--color-text-muted);">
+                           <p>${item.content}</p>
+                        </div>
+                    </div>
+                `;
+                accordionContainer.appendChild(accordionItem);
+            });
+
+            accordionContainer.addEventListener('click', (e) => {
+                const toggle = e.target.closest('.accordion-toggle');
+                if (toggle) {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('.accordion-icon');
+                    const isOpening = !content.style.maxHeight || content.style.maxHeight === "0px";
+
+                    document.querySelectorAll('.accordion-content').forEach(c => {
+                        c.style.maxHeight = null;
+                        c.classList.remove('is-open');
+                    });
+                    document.querySelectorAll('.accordion-icon').forEach(i => {
+                        i.textContent = '+';
+                    });
+                    document.querySelectorAll('.accordion-toggle').forEach(t => t.setAttribute('aria-expanded', 'false'));
+
+                    if (isOpening) {
+                        content.classList.add('is-open');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.textContent = "−";
+                        toggle.setAttribute('aria-expanded', 'true');
+                    }
+                }
+            });
+
+            // Render References
+            const referencesContainer = document.getElementById('références-container');
+            appData.références.forEach(ref => {
+                const p = document.createElement('p');
+                p.className = 'référence-item';
+                p.style.marginBottom = '1rem';
+                // Replace asterisks with <i> tags for italics
+                let formattedRef = ref.replace(/\*([^*]+)\*/g, '<i>$1</i>');
+                // Make URLs clickable
+                formattedRef = formattedRef.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" class="link-teal" style="word-break: break-all;">$1</a>');
+                p.innerHTML = formattedRef;
+                referencesContainer.appendChild(p);
+            });
+
+            // Retour en haut : le focus repart en tete de <main>, pas seulement le scroll.
+            const backToTop = document.getElementById('back-to-top');
+            const mainContent = document.getElementById('main-content');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('is-visible', window.scrollY > 600);
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: scrollBehavior() });
+                mainContent.focus();
+            });
+        });
+    </script>
+</body>
+</html>
