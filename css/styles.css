@@ -2319,6 +2319,88 @@ textarea {
 }
 
 /* ==========================================================================
+   REPÉRAGE ET MATIÈRE
+   --------------------------------------------------------------------------
+   1. La barre de navigation est opaque, sans flou. Elle se retire quand on
+      descend et revient dès qu'on remonte (js/app.js, html[data-entete]).
+      En haut de page elle est posée, sans ombre ; en cours de page elle
+      porte une ombre douce.
+   2. Un trait de feutre sous le titre de la page, tracé de gauche à droite.
+   3. Les chiffres des pastilles rondes se centrent sur la ligne.
+   ========================================================================== */
+.navigation-bar,
+body.light-questionnaire .navigation-bar {
+    background: #0f172a;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+html[data-entete="cachee"] .navigation-bar {
+    transform: translateY(calc(-100% - 2px));
+}
+html[data-defile="oui"][data-entete="visible"] .navigation-bar {
+    box-shadow: 0 8px 24px -12px rgba(2, 6, 23, 0.7);
+}
+
+.page-title::after,
+main > header > h1::after,
+.container > header > h1::after,
+.header-glow h1::after {
+    content: "";
+    display: block;
+    width: 7.5rem;
+    height: 0.9rem;
+    margin: 0.35rem auto 0;
+    background: var(--color-primary-light);
+    -webkit-mask: url('../images/textures/trait.svg') center / 100% 100% no-repeat;
+    mask: url('../images/textures/trait.svg') center / 100% 100% no-repeat;
+    transform-origin: left center;
+    animation: trace 0.3s ease-out 0.1s both;
+}
+@keyframes trace {
+    from { transform: scaleX(0); }
+    to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-title::after,
+    main > header > h1::after,
+    .container > header > h1::after,
+    .header-glow h1::after { animation: none; }
+    .navigation-bar { transition: none; }
+}
+@media (prefers-contrast: more) {
+    .page-title::after,
+    main > header > h1::after,
+    .container > header > h1::after,
+    .header-glow h1::after { display: none; }
+}
+
+.question-number,
+.step-btn .step-number,
+.category-count {
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Le doigt ne garde pas le survol : il vit dans (hover: hover). L'appui rentre
+   de quelques pourcents. */
+.btn-home:active,
+.btn-back:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+}
+@media (hover: none) {
+    .btn-home:hover,
+    .btn-back:hover {
+        transform: none;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+}
+
+/* ==========================================================================
    IMPRESSION : thème papier
    --------------------------------------------------------------------------
    Principe : on ne surcharge pas composant par composant, on remappe les
@@ -2330,6 +2412,8 @@ textarea {
    sinon les conflits de spécificité égale.
    ========================================================================== */
 @media print {
+    .navigation-bar { transform: none !important; box-shadow: none !important; }
+    .page-title::after, main > header > h1::after, .container > header > h1::after, .header-glow h1::after { display: none !important; }
 
     /* ----------------------------------------------------------------------
        A. Format de page
