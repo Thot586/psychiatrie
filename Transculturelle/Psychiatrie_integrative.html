@@ -1791,12 +1791,12 @@
                 }
 
                 // Add external link and back-link buttons
-                const doiMatch = text.match(/https:\/\/doi\.org\/[^\s<]+/);
+                const doiMatch = text.match(/https:\/\/doi\.org\/([^\s<]+)/);
                 const actions = document.createElement('span');
                 actions.className = 'ref-actions';
                 const addAction = (href, title, icon) => {
                     const link = document.createElement('a');
-                    link.href = href;
+                    link.setAttribute('href', href);
                     link.className = 'ref-action-btn';
                     link.title = title;
                     const i = document.createElement('i');
@@ -1807,7 +1807,7 @@
                     return link;
                 };
                 if (doiMatch) {
-                    const article = addAction(doiMatch[0], "Voir l'article", 'fa-external-link-alt');
+                    const article = addAction('https://doi.org/' + doiMatch[1], "Voir l'article", 'fa-external-link-alt');
                     article.target = '_blank';
                     article.rel = 'noopener';
                 }
