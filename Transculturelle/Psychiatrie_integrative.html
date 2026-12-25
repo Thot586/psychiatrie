@@ -1792,13 +1792,29 @@
 
                 // Add external link and back-link buttons
                 const doiMatch = text.match(/https:\/\/doi\.org\/[^\s<]+/);
-                let actionsHtml = '<span class="ref-actions">';
+                const actions = document.createElement('span');
+                actions.className = 'ref-actions';
+                const addAction = (href, title, icon) => {
+                    const link = document.createElement('a');
+                    link.href = href;
+                    link.className = 'ref-action-btn';
+                    link.title = title;
+                    const i = document.createElement('i');
+                    i.className = `fas ${icon}`;
+                    i.setAttribute('aria-hidden', 'true');
+                    link.append(i);
+                    actions.append(link);
+                    return link;
+                };
                 if (doiMatch) {
-                    actionsHtml += `<a href="${doiMatch[0]}" target="_blank" rel="noopener" class="ref-action-btn" title="Voir l'article"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>`;
+                    const article = addAction(doiMatch[0], "Voir l'article", 'fa-external-link-alt');
+                    article.target = '_blank';
+                    article.rel = 'noopener';
                 }
-                actionsHtml += `<a href="#" class="ref-action-btn back-to-cite" data-ref="${refId}" title="Retour à la citation"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>`;
-                actionsHtml += '</span>';
-                item.innerHTML = item.innerHTML + actionsHtml;
+                const back = addAction('#', 'Retour à la citation', 'fa-arrow-up');
+                back.classList.add('back-to-cite');
+                back.dataset.ref = refId;
+                item.append(actions);
             });
 
             // Now find and transform inline citations in the document
@@ -1834,7 +1850,7 @@
 
                 const text = node.textContent;
                 // Match citation patterns like (Author, Year) or (Author et al., Year) or (Author & Other, Year)
-                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,\s*[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
+                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
 
                 if (citationRegex.test(text)) {
                     nodesToReplace.push(node);
@@ -1843,7 +1859,7 @@
 
             nodesToReplace.forEach(node => {
                 const text = node.textContent;
-                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,\s*[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
+                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
 
                 const fragment = document.createDocumentFragment();
                 let lastIndex = 0;
