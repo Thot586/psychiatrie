@@ -138,7 +138,7 @@
                             </div>
                             <div class="progress-stat">
                                 <div class="stat-value" id="completedTasks">0</div>
-                                <div class="stat-label">Completes</div>
+                                <div class="stat-label">Complétés</div>
                             </div>
                             <div class="progress-stat">
                                 <div class="stat-value" id="progressPercent">0%</div>
@@ -185,7 +185,7 @@
 
                     <!-- Timeline Widget -->
                     <div class="timeline-widget">
-                        <h3 class="card-title"><i class="fas fa-clock" aria-hidden="true"></i> Prochaines echeances</h3>
+                        <h3 class="card-title"><i class="fas fa-clock" aria-hidden="true"></i> Prochaines échéances</h3>
                         <div id="upcomingDeadlines"></div>
                     </div>
 
@@ -212,7 +212,7 @@
         <div id="domainModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2 id="modalTitle" tabindex="-1">Details du domaine</h2>
+                    <h2 id="modalTitle" tabindex="-1">Détails du domaine</h2>
                     <button class="close-btn" onclick="closeModal()" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
                 </div>
                 <div id="modalBody"></div>
@@ -222,7 +222,7 @@
 
         <footer class="footer">
             <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
-            <small>2025 - Tous droits reserves</small>
+            <small>2025 - Tous droits réservés</small>
         </footer>
     </div>
 
@@ -312,9 +312,9 @@
                         processPSIData();
                         localStorage.setItem('monPSI_data', JSON.stringify(psiData));
                         showDashboard();
-                        showCelebration("PSI importe avec succes !");
+                        showCelebration("PSI importé avec succès !");
                     } else {
-                        alert("Ce fichier ne semble pas etre un PSI validé.");
+                        alert("Ce fichier ne semble pas être un PSI validé.");
                     }
                 } catch (error) {
                     alert("Erreur lors de la lecture du fichier : " + error.message);
@@ -594,7 +594,7 @@
             const upcomingDeadlines = allDeadlines.slice(0, 5);
 
             if (upcomingDeadlines.length === 0) {
-                timeline.innerHTML = '<p style="color: var(--color-text-muted); text-align: center;">Aucune echeance definie</p>';
+                timeline.innerHTML = '<p style="color: var(--color-text-muted); text-align: center;">Aucune échéance définie</p>';
                 return;
             }
 
@@ -635,12 +635,12 @@
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4><i class="fas fa-tools" aria-hidden="true"></i> Moyens proposes</h4>
+                    <h4><i class="fas fa-tools" aria-hidden="true"></i> Moyens proposés</h4>
                     <p style="background: rgba(253, 203, 110, 0.15) !important;">${domain.moyens || 'Non renseigne'}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4><i class="fas fa-tasks" aria-hidden="true"></i> Taches a accomplir</h4>
+                    <h4><i class="fas fa-tasks" aria-hidden="true"></i> Tâches à accomplir</h4>
                     <ul class="task-list">
             `;
 
@@ -659,7 +659,7 @@
                     `;
                 });
             } else {
-                content += '<li style="color: var(--color-text-muted);">Aucune tache definie</li>';
+                content += '<li style="color: var(--color-text-muted);">Aucune tâche définie</li>';
             }
 
             content += `
@@ -668,7 +668,7 @@
 
                 <div class="action-buttons">
                     <button class="btn btn-primary" onclick="addTask('${domain.id}')">
-                        <i class="fas fa-plus" aria-hidden="true"></i> Ajouter une tache
+                        <i class="fas fa-plus" aria-hidden="true"></i> Ajouter une tâche
                     </button>
                     <button class="btn btn-secondary" onclick="closeModal()">
                         Fermer
@@ -696,7 +696,7 @@
             if (isChecked) {
                 if (!domainProgress[domainId].completed.includes(taskId)) {
                     domainProgress[domainId].completed.push(taskId);
-                    showCelebration("Bravo ! Tache accomplie !");
+                    showCelebration("Bravo ! Tâche accomplie !");
                 }
             } else {
                 domainProgress[domainId].completed = domainProgress[domainId].completed.filter(id => id !== taskId);
@@ -712,7 +712,7 @@
         }
 
         function addTask(domainId) {
-            const taskText = prompt("Quelle tache souhaitez-vous ajouter ?");
+            const taskText = prompt("Quelle tâche souhaitez-vous ajouter ?");
             if (taskText && taskText.trim()) {
                 if (!domainProgress[domainId]) {
                     domainProgress[domainId] = { tasks: [], completed: [], progress: 0 };
@@ -764,7 +764,7 @@
             localStorage.setItem('monPSI_mood', JSON.stringify(moodHistory));
             updateMoodChart();
 
-            showCelebration("Humeur enregistree !");
+            showCelebration("Humeur enregistrée !");
         }
 
         function updateMoodChart() {
@@ -831,7 +831,7 @@
             document.getElementById('newNote').value = '';
             updateJournal();
 
-            showCelebration("Note ajoutee !");
+            showCelebration("Note ajoutée !");
         }
 
         function updateJournal() {
@@ -910,7 +910,7 @@
                 "Comment vous sentez-vous aujourd'hui ?",
                 "Avez-vous pris vos médicaments ?",
                 "Avez-vous bien dormi ?",
-                "Avez-vous fait une activite qui vous a fait du bien ?"
+                "Avez-vous fait une activité qui vous a fait du bien ?"
             ];
 
             let responses = [];
@@ -923,9 +923,9 @@
             const positiveCount = responses.filter(r => r).length;
 
             if (positiveCount === questions.length) {
-                showCelebration("Parfait ! Continuez comme ca !");
+                showCelebration("Parfait ! Continuez comme ça !");
             } else if (positiveCount >= questions.length / 2) {
-                showCelebration("Bien joue ! Chaque effort compte !");
+                showCelebration("Bien joué ! Chaque effort compte !");
             } else {
                 showCelebration("Courage, demain sera meilleur !");
             }
@@ -961,7 +961,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            showCelebration("Suivi exporte !");
+            showCelebration("Suivi exporté !");
         }
 
         function showHelp() {
@@ -969,10 +969,10 @@
 CONSEILS D'UTILISATION
 
 Journal : Notez vos pensées et progrès chaque jour
-Taches : Cochez les objectifs accomplis
+Tâches : Cochez les objectifs accomplis
 Humeur : Suivez votre moral quotidiennement
-Echeances : Respectez les dates importantes
-Streak : Maintenez votre serie de jours de suivi
+Échéances : Respectez les dates importantes
+Streak : Maintenez votre série de jours de suivi
 
 N'oubliez pas : Chaque petit pas compte !
             `);
@@ -989,7 +989,7 @@ N'oubliez pas : Chaque petit pas compte !
 
         function updateDateTime() {
             const now = new Date();
-            document.getElementById('lastUpdate').textContent = `Derniere mise a jour : ${formatDate(now)}`;
+            document.getElementById('lastUpdate').textContent = `Dernière mise à jour : ${formatDate(now)}`;
         }
     </script>
 </body>
