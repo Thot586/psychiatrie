@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Questionnaire de Satisfaction - Plan de Suivi Individualisé (PSI) — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="Questionnaire de Satisfaction - Plan de Suivi Individualisé (PSI) : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Questionnaire de Satisfaction - Plan de Suivi Individualisé (PSI)</title>
     <script src="../vendor/chartjs/chart.umd.min.js"></script>
     <link rel="stylesheet" href="../css/styles.css">
@@ -549,6 +549,14 @@
             <p>Plan de Suivi Individualisé (PSI)</p>
         </div>
 
+        <section class="danger-box" aria-labelledby="urgences-titre" style="margin-bottom: 1.5rem;">
+            <h2 id="urgences-titre" style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #991b1b;">Besoin d'aide maintenant ?</h2>
+            <ul style="margin: 0; padding-left: 1.2rem;">
+                <li><strong>France.</strong> Pour des idées de suicide, appelez le <a href="tel:3114">3114</a>. En cas de danger, appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</li>
+                <li><strong>Madagascar.</strong> Urgence médicale : appelez le <a href="tel:124">124</a>. Il sert surtout les grandes villes. Sinon, allez à l'hôpital le plus proche.</li>
+            </ul>
+        </section>
+
         <div class="glass-card">
             <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de ce questionnaire</h2>
             <p style="margin: 15px 0; line-height: 1.6; color: var(--color-text-muted);">
@@ -584,7 +592,7 @@
             <div class="question-card">
                 <div class="question-header">
                     <span class="question-number"><i class="fas fa-comment" aria-hidden="true"></i></span>
-                    <h3 class="question-text" id="senti_label">Comment vous êtes-vous senti pendant cet entretien ?</h3>
+                    <h3 class="question-text" id="senti_label">Comment vous êtes-vous senti(e) pendant cet entretien ?</h3>
                 </div>
                 <div class="satisfaction-scale" id="senti_scale" role="radiogroup" aria-labelledby="senti_label">
                     <button type="button" class="satisfaction-btn" role="radio" aria-checked="false" aria-label="Pas bien du tout" title="Pas bien du tout" onclick="selectEntretienSenti(1)">😞</button>
@@ -645,7 +653,7 @@
                 <div class="consent-box">
                     <label>
                         <input type="checkbox" id="exportConsent">
-                        <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé — je m'engage à les conserver de façon sécurisée et à ne les partager qu'avec un professionnel de santé de mon choix.</strong> Aucune donnée n'est transmise à un serveur.</span>
+                        <span>Je souhaite télécharger mes résultats (questionnaire, réponses, score et date) dans un fichier JSON sur mon appareil. <strong>Ces résultats constituent des données de santé : je m'engage à les conserver de façon sécurisée et à ne les partager qu'avec un professionnel de santé de mon choix.</strong> Aucune donnée n'est transmise à un serveur.</span>
                     </label>
                 </div>
                 <div class="export-buttons">
@@ -704,9 +712,9 @@
             { id: 'lieu_vie', title: 'Lieu de vie', prompt: "Êtes-vous satisfait(e) de votre lieu de vie ?" },
             { id: 'quotidien', title: 'Quotidien', prompt: "Êtes-vous satisfait(e) de la manière dont vous gérez l'entretien de votre logement et de vos affaires personnelles ?" },
             { id: 'argent_papiers', title: "Argent/Papiers", prompt: "Êtes-vous satisfait(e) de la manière dont vous gérez votre budget et les documents administratifs ?" },
-            { id: 'deplacements', title: 'Deplacements', prompt: "Êtes-vous satisfait(e) de vos moyens de déplacements et de votre autonomie ?" },
+            { id: 'deplacements', title: 'Deplacements', prompt: "Êtes-vous satisfait(e) de vos moyens de déplacement et de votre autonomie ?" },
             { id: 'santé', title: 'Santé', prompt: "Êtes-vous satisfait(e) de la manière dont vous gérez votre santé et vos traitements ?" },
-            { id: 'maladie_symptomes', title: 'Maladie/Symptomes', prompt: "Êtes-vous satisfait(e) de la manière de gérer votre maladie ?" },
+            { id: 'maladie_symptomes', title: 'Maladie/Symptomes', prompt: "Êtes-vous satisfait(e) de votre façon de gérer votre maladie ?" },
             { id: 'traitement', title: 'Traitement', prompt: "Êtes-vous satisfait(e) de vos traitements ?" },
             { id: 'addiction', title: 'Addiction', prompt: "Êtes-vous satisfait(e) de votre gestion de la consommation de substances (tabac, alcool, etc.) ?" },
             { id: 'cognitif', title: 'Cognition', prompt: "Êtes-vous satisfait(e) de vos capacités cognitives (attention, mémoire, organisation, etc.) ?" },
@@ -788,7 +796,9 @@
 
         function selectSubAnswer(qIndex, key, value) {
             answers[qIndex][key] = value;
-            const buttons = document.querySelectorAll(`#${key}_${qIndex} .option-btn`);
+            // La clé « évolution » porte un accent, pas l'identifiant du bloc.
+            const bloc = key === 'évolution' ? 'evolution' : key;
+            const buttons = document.querySelectorAll(`#${bloc}_${qIndex} .option-btn`);
             buttons.forEach(btn => {
                 const isYesButton = btn.classList.contains('yes');
                 btn.classList.toggle('selected', (isYesButton && value) || (!isYesButton && !value));
@@ -893,13 +903,13 @@
             const utileComment = document.getElementById('utileComment').value;
 
             feedbackSummary.innerHTML = `
-                <h4>Feedback sur l'entretien</h4>
+                <h4>Avis sur l'entretien</h4>
                 <div class="summary-details">
                     <div><strong>Ressenti :</strong> ${sentiText}</div>
                     <div><strong>Utilité perçue :</strong> ${utileText}</div>
                 </div>
                 ${sentiComment ? `<div class="comment"><strong>Commentaire (Ressenti) :</strong> ${sentiComment.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>` : ''}
-                ${utileComment ? `<div class="comment"><strong>Commentaire (Utilite) :</strong> ${utileComment.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>` : ''}
+                ${utileComment ? `<div class="comment"><strong>Commentaire (Utilité) :</strong> ${utileComment.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>` : ''}
             `;
             summaryContainer.appendChild(feedbackSummary);
 
@@ -1029,7 +1039,7 @@
         function exportData() {
             const consent = document.getElementById('exportConsent').checked;
             if (!consent) {
-                alert("Veuillez cocher la case de consentement avant d''exporter.");
+                alert("Veuillez cocher la case de consentement avant d'exporter.");
                 return;
             }
 

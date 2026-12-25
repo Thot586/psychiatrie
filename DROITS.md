@@ -48,25 +48,25 @@ Chaque outil de cette liste peut revenir si la lecture de ses droits l'autorise.
 
 | Outil | Nom | Auteurs | Éditeur indiqué |
 | --- | --- | --- | --- |
-| ADRS | Adolescent Depression Rating Scale | Anne Revah-Levy, Boris Birmaher, Isabelle Gasquet, Bruno Falissard |  |
-| SCARED | Screen for Child Anxiety Related Disorders | Birmaher et collègues (1997) |  |
+| ADRS | Adolescent Depression Rating Scale | Anne Revah-Levy, Boris Birmaher, Isabelle Gasquet, Bruno Falissard (2007) |  |
+| SCARED | Screen for Child Anxiety Related Disorders | Boris Birmaher et collègues (1997) ; version à 41 items : 1999 |  |
 | YSQ-L3 | Young Schema Questionnaire, forme longue | Jeffrey E. Young ; traduction française de Cousineau et Pascal (2005) |  |
 | PQ-16 | Prodromal Questionnaire-16 | Ising HK, Veling W, Loewy RL et collègues (2012) |  |
 | BIS | Birchwood Insight Scale | Birchwood M et collègues (1994) |  |
 | PSP | Personal and Social Performance Scale | Morosini PL, Magliano L, Brambilla L, Ugolini S, Pioli R (2000) |  |
 | RAS | Recovery Assessment Scale | Corrigan et collègues (1999) |  |
-| S-QoL 18 | Schizophrenia Quality of Life | Auquier P et collègues (2003) |  |
+| S-QoL 18 | Schizophrenia Quality of Life | Boyer L, Auquier P et collègues (2010) ; version longue à 41 items : Auquier P et collègues (2003) |  |
 | SFS | Social Functioning Scale | Birchwood M et collègues (1990) |  |
 | STORI | Stages of Recovery Instrument | Retta Andresen, Peter Caputi, Lindsay Oades (2006) ; traduction française de P. Galay et J. Favrod |  |
-| CAT-Q | Camouflaging Autistic Traits Questionnaire | Hull L, Mandy W, Lai MC et collègues (2018) |  |
+| CAT-Q | Camouflaging Autistic Traits Questionnaire | Hull L, Mandy W, Lai MC et collègues (2019) |  |
 | DIVA-5 | Diagnostic Interview for ADHD in Adults | J.J.S. Kooij et M.H. Francken (2019) | DIVA Foundation, La Haye |
 | RAADS-R | Ritvo Autism Asperger Diagnostic Scale-Revised | Ritvo RA, Ritvo ER, Guthrie D et collègues (2011) |  |
 | WURS-25 | Wender Utah Rating Scale | Ward MF, Wender PH, Reimherr FW (1993) |  |
 | BAI | Beck Anxiety Inventory | Aaron T. Beck et collègues (1988) |  |
 | LSAS | Liebowitz Social Anxiety Scale | Michael R. Liebowitz (1987) |  |
 | SPIN | Social Phobia Inventory | Connor KM et collègues (2000) |  |
-| CAST | Cannabis Abuse Screening Test | Legleye S et collègues (2003) |  |
-| Test de Fagerström | Fagerström Test for Nicotine Dependence | Karl-Olov Fagerström (1978, révisé en 1991) |  |
+| CAST | Cannabis Abuse Screening Test | Legleye S, Karila L, Beck F, Reynaud M (2007) |  |
+| Test de Fagerström | Fagerström Test for Nicotine Dependence | Heatherton TF, Kozlowski LT, Frecker RC, Fagerström KO (1991), d'après le questionnaire de Fagerström (1978) |  |
 | SDS | Severity of Dependence Scale | Gossop M et collègues (1995) |  |
 | Angst | Auto-questionnaire d'Angst, épisodes hypomaniaques | Jules Angst |  |
 | HCL-32 | Hypomania Checklist-32 | Jules Angst et collègues (2005) |  |
@@ -74,11 +74,11 @@ Chaque outil de cette liste peut revenir si la lecture de ses droits l'autorise.
 | MDQ | Mood Disorder Questionnaire | Hirschfeld et collègues (2000) ; version française de Weber Rouget et collègues (2005) |  |
 | YMRS | Young Mania Rating Scale | Young RC, Biggs JT, Ziegler VE, Meyer DA (1978) |  |
 | BPQ | Borderline Personality Questionnaire | Poreh et collègues (2006) |  |
-| BSL-23 | Borderline Symptom List-23 | Bohus M, Limberger MF, Frank U, Chapman AL, Kühler T, Stieglitz RD (2007) |  |
-| PBQ | Personality Belief Questionnaire | Beck AT, Beck JS (2001) |  |
+| BSL-23 | Borderline Symptom List-23 | Bohus M, Kleindienst N, Limberger MF et collègues (2009) |  |
+| PBQ | Personality Belief Questionnaire | Aaron T. Beck et Judith S. Beck ; étude de référence : Beck AT et collègues (2001) |  |
 | PID-5-BF | Personality Inventory for DSM-5, Brief Form | American Psychiatric Association (2013) |  |
 | SAPAS | Standardised Assessment of Personality, Abbreviated Scale | Moran P et collègues (2003) |  |
-| ZAN-BPD | Zanarini Rating Scale for Borderline Personality Disorder | Mary C. Zanarini, McLean Hospital, Harvard Medical School |  |
+| ZAN-BPD | Zanarini Rating Scale for Borderline Personality Disorder | Mary C. Zanarini et collègues (2003), McLean Hospital |  |
 | YSQ-L3 | Young Schema Questionnaire, forme longue | Jeffrey E. Young (1990, 2003) ; traduction française de Cousineau et Pascal (2005) |  |
 
 ## Notices pour une autre raison que les droits (2)
