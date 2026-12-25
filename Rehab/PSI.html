@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Plan de Suivi Individualisé (PSI) — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="Plan de Suivi Individualisé (PSI) : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Plan de Suivi Individualisé (PSI)</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -63,6 +63,7 @@
                     <i class="fas fa-sync-alt" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
+            <p style="font-size: 0.875rem; margin-top: 0.75rem;">Bouton « Dicter » : selon le navigateur, la voix peut être envoyée à un service en ligne. Ne dictez aucune information qui identifie la personne.</p>
             <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadFile(event)">
         </div>
 
@@ -204,7 +205,7 @@
         // Toggle recording function
         function toggleRecording(fieldId, domainTitle) {
             if (!isSpeechRecognitionSupported()) {
-                alert('La reconnaissance vocale n\'est pas supportée par votre navigateur. Utilisez Chrome ou Edge pour cette fonctionnalité.');
+                alert('La reconnaissance vocale n\'est pas prise en charge par votre navigateur. Utilisez Chrome ou Edge pour cette fonctionnalité.');
                 return;
             }
 
@@ -322,7 +323,7 @@
             // Disable dictation buttons if Web Speech API is not supported
             if (!isSpeechRecognitionSupported()) {
                 document.querySelectorAll('[id^="rec_"]').forEach(btn => {
-                    btn.title = 'Reconnaissance vocale non supportée par ce navigateur';
+                    btn.title = 'Reconnaissance vocale non prise en charge par ce navigateur';
                 });
             }
         }
@@ -377,7 +378,9 @@
             let needHelpCount = 0;
 
             data.responses.forEach(response => {
-                const domainObject = domains.find(d => d.title === response.domaine);
+                // Le questionnaire exporte certains titres sans accent : on compare sans les accents.
+                const sansAccent = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                const domainObject = domains.find(d => sansAccent(d.title) === sansAccent(response.domaine));
                 if (!domainObject) {
                     console.warn(`Domaine non trouvé pour "${response.domaine}"`);
                     return;
@@ -460,11 +463,11 @@
 
                     if (response.priorite) {
                         li.className = 'high-priority';
-                        li.innerHTML = `<span style="font-size: 1.5em;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></span> <strong>${response.domaine}</strong> - Priorité absolue`;
+                        li.innerHTML = `<span style="font-size: 1.5em;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></span> <strong>${domainObject.title}</strong> - Priorité absolue`;
                         priorityGoalsList.prepend(li); // Priorities go first
                     } else {
                         li.className = 'medium-priority';
-                        li.innerHTML = `<span style="font-size: 1.2em;"><i class="fas fa-lightbulb" aria-hidden="true"></i></span> ${response.domaine} - À travailler`;
+                        li.innerHTML = `<span style="font-size: 1.2em;"><i class="fas fa-lightbulb" aria-hidden="true"></i></span> ${domainObject.title} - À travailler`;
                         priorityGoalsList.appendChild(li);
                     }
                 }
@@ -482,7 +485,7 @@
                     document.getElementById('priorityGoals').classList.add('glow-text');
                 }
             } else {
-                priorityGoalsList.innerHTML = '<li style="color: #55efc4; font-weight: bold;"><i class="fas fa-check-circle" aria-hidden="true"></i> Excellente satisfaction générale - Aucun besoin d\'aide identifié!</li>';
+                priorityGoalsList.innerHTML = '<li style="color: #55efc4; font-weight: bold;"><i class="fas fa-check-circle" aria-hidden="true"></i> Excellente satisfaction générale - Aucun besoin d\'aide identifié !</li>';
             }
         }
 
@@ -494,7 +497,7 @@
             data.domains.forEach(domainData => {
                 const scoreElement = document.getElementById(`score_${domainData.id}`);
                 if (scoreElement) {
-                    scoreElement.innerHTML = domainData.satisfaction_score_text;
+                    scoreElement.textContent = domainData.satisfaction_score_text;
 
                     // Extract score number and apply styling
                     const scoreMatch = domainData.satisfaction_score_text.match(/(\d)\/5/);
@@ -554,7 +557,7 @@
         function exportPsiData() {
             const consent = document.getElementById('exportConsent').checked;
             if (!consent) {
-                alert("Veuillez cocher la case de consentement avant d''exporter.");
+                alert("Veuillez cocher la case de consentement avant d'exporter.");
                 return;
             }
 
@@ -585,7 +588,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            showImportStatus("<i class='fas fa-check-circle'></i> Export réussi! Le fichier a été téléchargé.", "success");
+            showImportStatus("<i class='fas fa-check-circle'></i> Export réussi ! Le fichier a été téléchargé.", "success");
         }
 
         function printResults() {

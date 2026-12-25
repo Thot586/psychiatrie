@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mon PSI - Mon Guide Personnel — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="Mon PSI - Mon Guide Personnel : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Mon PSI - Mon Guide Personnel</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -98,6 +98,15 @@
                 <i class="fas fa-fire" aria-hidden="true"></i> <span id="streakCount">0</span> jours de suivi
             </div>
         </div>
+
+        <section class="danger-box" aria-labelledby="urgences-titre" style="margin-bottom: 1.5rem;">
+            <h2 id="urgences-titre" style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #991b1b;">Besoin d'aide maintenant ?</h2>
+            <ul style="margin: 0; padding-left: 1.2rem;">
+                <li><strong>France.</strong> Pour des idées de suicide, appelez le <a href="tel:3114">3114</a>. En cas de danger, appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</li>
+                <li><strong>Madagascar.</strong> Urgence médicale : appelez le <a href="tel:124">124</a>. Il sert surtout les grandes villes. Sinon, allez à l'hôpital le plus proche.</li>
+            </ul>
+        </section>
+        <p style="font-size: 0.875rem; margin-bottom: 1rem;">Vos notes restent dans ce navigateur. Sur un appareil partagé, d'autres personnes peuvent les lire.</p>
 
         <!-- Import Section (shown initially) -->
         <div id="importSection" class="dashboard-card">
@@ -194,7 +203,7 @@
                         <h3 class="card-title"><i class="fas fa-bolt" aria-hidden="true"></i> Actions rapides</h3>
                         <div class="action-buttons" style="flex-direction: column;">
                             <button class="btn btn-success" onclick="showCheckIn()">
-                                <i class="fas fa-check-circle" aria-hidden="true"></i> Check-in quotidien
+                                <i class="fas fa-check-circle" aria-hidden="true"></i> Point du jour
                             </button>
                             <button class="btn btn-secondary" onclick="exportProgress()">
                                 <i class="fas fa-chart-bar" aria-hidden="true"></i> Exporter mon suivi
@@ -237,6 +246,15 @@
         let domainProgress = {};
         let lastFocusBeforeModal = null;
 
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // Identifiant placé dans un attribut : lettres, chiffres et _ seulement.
+        function cle(v) {
+            return String(v).replace(/[^\w\u00C0-\u00FF]/g, '');
+        }
+
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             loadFromLocalStorage();
@@ -250,11 +268,6 @@
             const savedMood = localStorage.getItem('monPSI_mood');
             const savedProgress = localStorage.getItem('monPSI_progress');
             const savedStreak = localStorage.getItem('monPSI_streak');
-
-            if (savedData) {
-                psiData = JSON.parse(savedData);
-                showDashboard();
-            }
 
             if (savedJournal) {
                 journalEntries = JSON.parse(savedJournal);
@@ -270,10 +283,21 @@
                 domainProgress = JSON.parse(savedProgress);
             }
 
+            // Le tableau de bord s'affiche après la relecture du suivi. Les dates
+            // gardées dans le navigateur sont du texte : on les retransforme.
+            if (savedData) {
+                psiData = JSON.parse(savedData);
+                psiData.domains.forEach(domain => {
+                    (domain.parsedDeadlines || []).forEach(d => { d.date = new Date(d.date); });
+                });
+                showDashboard();
+            }
+
             if (savedStreak) {
                 const lastVisit = new Date(savedStreak);
                 const today = new Date();
-                const diffDays = Math.floor((today - lastVisit) / (1000 * 60 * 60 * 24));
+                const jour = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+                const diffDays = Math.round((jour(today) - jour(lastVisit)) / (1000 * 60 * 60 * 24));
 
                 if (diffDays <= 1) {
                     streakDays = parseInt(localStorage.getItem('monPSI_streakCount') || 0);
@@ -292,6 +316,7 @@
                 localStorage.setItem('monPSI_streak', new Date().toISOString());
                 localStorage.setItem('monPSI_streakCount', 1);
                 streakDays = 1;
+                document.getElementById('streakCount').textContent = streakDays;
             }
         }
 
@@ -373,7 +398,8 @@
             if (matches) {
                 matches.forEach(match => {
                     const parts = match.split(/[\/-]/);
-                    const date = new Date(parts[2], parts[1] - 1, parts[0]);
+                    const annee = parts[2].length === 2 ? 2000 + Number(parts[2]) : Number(parts[2]);
+                    const date = new Date(annee, parts[1] - 1, parts[0]);
                     if (!isNaN(date)) {
                         deadlines.push({
                             date: date,
@@ -524,7 +550,7 @@
 
                 domainItem.innerHTML = `
                     <div class="domain-header">
-                        <span class="domain-name">${domain.title}</span>
+                        <span class="domain-name">${esc(domain.title)}</span>
                         <div class="domain-status">
                             ${domain.parsedDeadlines && domain.parsedDeadlines.length > 0 ?
                                 `<span class="deadline-badge ${getDeadlineClass(domain.parsedDeadlines[0].date)}">
@@ -535,7 +561,7 @@
                             </span>
                         </div>
                     </div>
-                    <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPercent}" aria-label="Progression du domaine ${domain.title}">
+                    <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPercent}" aria-label="Progression du domaine ${esc(domain.title)}">
                         <div class="progress-fill" style="width: ${progressPercent}%"></div>
                     </div>
                 `;
@@ -606,8 +632,8 @@
                         ${deadline.date.getDate()}/${deadline.date.getMonth() + 1}
                     </div>
                     <div class="timeline-content">
-                        <div class="timeline-title">${deadline.domain}</div>
-                        <div class="timeline-desc">${deadline.text}</div>
+                        <div class="timeline-title">${esc(deadline.domain)}</div>
+                        <div class="timeline-desc">${esc(deadline.text)}</div>
                     </div>
                 `;
                 timeline.appendChild(item);
@@ -626,17 +652,17 @@
             let content = `
                 <div style="margin-bottom: 20px;">
                     <h4><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Situation actuelle</h4>
-                    <p>${domain.situation_actuelle || 'Non renseigne'}</p>
+                    <p>${esc(domain.situation_actuelle || 'Non renseigné')}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
                     <h4><i class="fas fa-bullseye" aria-hidden="true"></i> Objectifs</h4>
-                    <p style="background: rgba(6, 182, 212, 0.1) !important;">${domain.situation_souhaitee || 'Non renseigne'}</p>
+                    <p style="background: rgba(6, 182, 212, 0.1) !important;">${esc(domain.situation_souhaitee || 'Non renseigné')}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
                     <h4><i class="fas fa-tools" aria-hidden="true"></i> Moyens proposés</h4>
-                    <p style="background: rgba(253, 203, 110, 0.15) !important;">${domain.moyens || 'Non renseigne'}</p>
+                    <p style="background: rgba(253, 203, 110, 0.15) !important;">${esc(domain.moyens || 'Non renseigné')}</p>
                 </div>
 
                 <div style="margin-bottom: 20px;">
@@ -652,8 +678,8 @@
                             <label>
                                 <input type="checkbox" class="task-checkbox"
                                     ${isCompleted ? 'checked' : ''}
-                                    onchange="toggleTask('${domain.id}', '${task.id}', this.checked)">
-                                <span style="${isCompleted ? 'text-decoration: line-through; color: var(--color-text-muted);' : ''}">${task.text}</span>
+                                    onchange="toggleTask('${cle(domain.id)}', '${cle(task.id)}', this.checked)">
+                                <span style="${isCompleted ? 'text-decoration: line-through; color: var(--color-text-muted);' : ''}">${esc(task.text)}</span>
                             </label>
                         </li>
                     `;
@@ -851,7 +877,7 @@
                 entryDiv.className = 'journal-entry';
                 entryDiv.innerHTML = `
                     <div class="journal-date">${formatDate(new Date(entry.date))}</div>
-                    <div class="journal-text">${entry.text}</div>
+                    <div class="journal-text">${esc(entry.text)}</div>
                 `;
                 container.appendChild(entryDiv);
             });
@@ -916,7 +942,7 @@
             let responses = [];
 
             questions.forEach(question => {
-                const response = confirm(question);
+                const response = confirm(question + "\n\nOK veut dire oui. Annuler veut dire non.");
                 responses.push(response);
             });
 
@@ -927,7 +953,7 @@
             } else if (positiveCount >= questions.length / 2) {
                 showCelebration("Bien joué ! Chaque effort compte !");
             } else {
-                showCelebration("Courage, demain sera meilleur !");
+                showCelebration("Courage. Si cela ne va pas, parlez-en à un proche ou à un soignant.");
             }
 
             // Save check-in
@@ -972,7 +998,7 @@ Journal : Notez vos pensées et progrès chaque jour
 Tâches : Cochez les objectifs accomplis
 Humeur : Suivez votre moral quotidiennement
 Échéances : Respectez les dates importantes
-Streak : Maintenez votre série de jours de suivi
+Série : vos jours de suivi à la suite
 
 N'oubliez pas : Chaque petit pas compte !
             `);
@@ -989,7 +1015,7 @@ N'oubliez pas : Chaque petit pas compte !
 
         function updateDateTime() {
             const now = new Date();
-            document.getElementById('lastUpdate').textContent = `Dernière mise à jour : ${formatDate(now)}`;
+            document.getElementById('lastUpdate').textContent = `Date du jour : ${formatDate(now)}`;
         }
     </script>
 </body>

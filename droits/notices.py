@@ -117,7 +117,8 @@ def notice(entry):
     <title>{title}</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
-{style}</head>
+{style}<script src="../js/entete.js" defer></script>
+</head>
 <body class="light-questionnaire">
     {MARK}
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>

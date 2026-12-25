@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Testeur de Question de Recherche — outil clinique interactif pour la psychiatrie et la santé mentale.">
+    <meta name="description" content="Testeur de Question de Recherche : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Testeur de Question de Recherche</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
@@ -485,6 +485,7 @@
                         <h3>Score Global</h3>
                         <p id="scoreDescription">Analyse en cours...</p>
                         <span id="scoreBadge" class="score-badge">-</span>
+                        <p style="margin-top: 0.75rem;">Ce score repère des mots-clés dans votre phrase. Il ne juge ni la pertinence, ni la faisabilité, ni la nouveauté de la question.</p>
                     </div>
                 </div>
 
@@ -530,6 +531,14 @@
                 </div>
             </div>
         </div>
+        <section class="glass-card" id="sources" style="overflow-wrap: anywhere; max-width: 900px; margin: 2rem auto 0;">
+            <h2><i class="fas fa-book" aria-hidden="true"></i> Sources</h2>
+            <ul style="padding-left: 1.5rem; color: var(--color-text-muted); font-size: var(--font-size-sm);">
+                <li>PICO : Richardson WS et al. The well-built clinical question. ACP J Club, 1995. <a href="https://doi.org/10.7326/acpjc-1995-123-3-a12" rel="noopener">DOI 10.7326/acpjc-1995-123-3-a12</a></li>
+                <li>SPIDER : Cooke A, Smith D, Booth A. Beyond PICO. Qual Health Res, 2012. <a href="https://doi.org/10.1177/1049732312452938" rel="noopener">DOI 10.1177/1049732312452938</a></li>
+            </ul>
+            <p>Relu le 25 décembre 2026.</p>
+        </section>
     </main>
 
     <footer class="footer">
@@ -547,17 +556,25 @@ function scrollBehavior() {
 document.addEventListener('DOMContentLoaded', function() {
     let selectedFramework = 'PICO';
 
-    // Pattern definitions for analysis
+    // Détection par mots-clés. Chaque motif dit :
+    //   fort  : l'élément est assez précis (sinon il compte comme « à préciser ») ;
+    //   texte : le passage repéré peut être repris dans la question reformulée.
+    // Les bornes (?<!\p{L}) et (?!\p{L}) remplacent \b, qui coupe les mots accentués.
+    const fort = re => ({ re: re, fort: true, texte: true });
+    const faible = re => ({ re: re, fort: false, texte: true });
+    const indice = re => ({ re: re, fort: false, texte: false });
+
     const PATTERNS = {
         PICO: {
             P: {
                 name: 'Population',
                 patterns: [
-                    /chez (les |des |l[ea]s? )?([^,]+)/i,
-                    /patients? (atteints?|souffrant|avec|diagnostiques?|ayant)/i,
-                    /adultes?|enfants?|adolescents?|personnes? agees?|sujets?|individus?/i,
-                    /([0-9]+)\s*(ans?|mois)/i,
-                    /hommes?|femmes?|hospitalis[eé]s?/i
+                    // « Chez ... » : borné par une virgule, ou placé en fin de question.
+                    fort(/(?<!\p{L})chez\s+[^,?;]{4,}(?=,)/iu),
+                    fort(/(?<=\S\s)chez\s+[^,?;]{4,}?(?=\s*[?;.]|$)/iu),
+                    fort(/(?<!\p{L})(patient(e)?s?|adultes?|enfants?|adolescent(e)?s?|personnes?|sujets?|hommes?|femmes?|étudiant(e)?s?)\s+(atteinte?s?|souffrant|avec|ayant|diagnostiquée?s?|hospitalisée?s?|[âa]gée?s?|de\s+\d)[^,?;]*/iu),
+                    faible(/(?<!\p{L})(patient(e)?s?|adultes?|enfants?|adolescent(e)?s?|personnes? [âa]gées?|sujets?|individus?|hommes?|femmes?|étudiant(e)?s?)(?!\p{L})/iu),
+                    indice(/\d+\s*ans(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Précisez la population cible (âge, sexe, pathologie, contexte)",
@@ -567,10 +584,10 @@ document.addEventListener('DOMContentLoaded', function() {
             I: {
                 name: 'Intervention',
                 patterns: [
-                    /th[ée]rapie|traitement|programme|intervention|m[ée]dicament|chirurgie/i,
-                    /TCC|EMDR|mindfulness|antid[ée]presseur|exercice|psychoth[ée]rapie/i,
-                    /administrer|recevoir|participer|suivre|bénéficier/i,
-                    /semaines?|mois|s[ée]ances?/i
+                    fort(/(?<!\p{L})(thérapie|psychothérapie|traitement|programme|intervention|médicament|chirurgie|remédiation|éducation|application|mentorat|formation|exercices?|activité physique|méditation)\s+(?!(est|sont|comparée?s?|versus|vs|a-t|améliore|réduit|diminue|augmente|permet)(?!\p{L}))[^,?;]+?(?=\s+(comparée?s?|comparativement|versus|vs|par rapport|améliore|réduit|diminue|augmente|modifie|permet|a-t-|est-)|\s*[,?;(]|$)/iu),
+                    fort(/(?<!\p{L})(TCC|EMDR|mindfulness|antidépresseurs?|antipsychotiques?)(?!\p{L})/iu),
+                    faible(/(?<!\p{L})(thérapie|psychothérapie|traitement|programme|intervention|médicament|chirurgie|remédiation|application|mentorat|formation|exercices?|méditation)(?!\p{L})/iu),
+                    indice(/(?<!\p{L})(administrer|recevoir|participer|suivre|bénéficier|semaines?|séances?)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Spécifiez l'intervention évaluée (traitement, programme, thérapie)",
@@ -580,11 +597,9 @@ document.addEventListener('DOMContentLoaded', function() {
             C: {
                 name: 'Comparison',
                 patterns: [
-                    /compar[ée][es]? [àa]/i,
-                    /versus|vs\.?|par rapport [àa]/i,
-                    /placebo|soins (habituels|standards)|absence|sans|liste d'attente/i,
-                    /traitement (standard|habituel|de référence)/i,
-                    /groupe (t[ée]moin|contr[ôo]le)/i
+                    fort(/(?<!\p{L})(comparée?s?\s+(à|a|au|aux|avec)|comparativement\s+(à|au|aux)|en comparaison\s+(à|avec|de)|par rapport\s+(à|au|aux)|versus|vs\.?)(?!\p{L})\s*[^,?;]+?(?=\s+(améliore|réduit|diminue|augmente|modifie|permet|a-t-|est-)|\s*[,?;(]|$)/iu),
+                    fort(/(?<!\p{L})(placebo|soins (habituels|courants|standards?)|traitement (standard|habituel|de référence)|liste d['’]attente|groupe (témoin|contrôle))(?!\p{L})/iu),
+                    indice(/(?<!\p{L})(sans|absence)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Ajoutez un comparateur explicite (placebo, soins habituels, autre intervention)",
@@ -594,11 +609,10 @@ document.addEventListener('DOMContentLoaded', function() {
             O: {
                 name: 'Outcome',
                 patterns: [
-                    /am[ée]liore|r[ée]duit|diminue|augmente|modifie|influence/i,
-                    /efficace|efficacit[ée]|effet|impact/i,
-                    /score|[ée]chelle|taux|niveau|fr[ée]quence|dur[ée]e/i,
-                    /anxi[ée]t[ée]|d[ée]pression|qualit[ée] de vie|douleur|fonctionnement/i,
-                    /EVA|WOMAC|HAD|BDI|PHQ|GAD/i
+                    fort(/(?<!\p{L})(qualité de vie|qualité du sommeil|anxiété|dépression|douleur|fonction physique|fonctionnement|mortalité|rechutes?|réhospitalisations?|symptômes?)(?!\p{L})/iu),
+                    fort(/(?<!\p{L})(EVA|WOMAC|HAD|HADS|BDI|PHQ(-\d+)?|GAD(-\d+)?|PSQI|MADRS|PANSS|HbA1c)(?!\p{L})/u),
+                    faible(/(?<!\p{L})(taux|scores?|échelle|niveau|fréquence|durée)(?!\p{L})[^,?;(]*/iu),
+                    indice(/(?<!\p{L})(amélior|rédui|diminu|augment|modifi|influenc)\p{L}*|(?<!\p{L})(efficace|efficacité|effet|impact)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Définissez un critère de jugement mesurable (score, échelle, taux)",
@@ -610,10 +624,12 @@ document.addEventListener('DOMContentLoaded', function() {
             S: {
                 name: 'Sample',
                 patterns: [
-                    /chez (les |des |l[ea]s? )?([^,]+)/i,
-                    /[ée]chantillon|participants?|r[ée]pondants?/i,
-                    /infirmi[èe]res?|m[ée]decins?|patients?|[ée]tudiants?|employ[ée]s?/i,
-                    /travailleurs?|professionnels?|soignants?/i
+                    // « Chez ... » : borné par une virgule, ou placé en fin de question.
+                    fort(/(?<!\p{L})chez\s+[^,?;]{4,}(?=,)/iu),
+                    fort(/(?<=\S\s)chez\s+[^,?;]{4,}?(?=\s*[?;.]|$)/iu),
+                    fort(/(?<!\p{L})(infirmi(er|ère)s?|médecins?|patient(e)?s?|étudiant(e)?s?|employée?s?|travailleurs?|travailleuses?|professionnel(le)?s?|soignant(e)?s?|aidant(e)?s?|parents?)\s+(?!(concernant|face|ont|vivent|perçoivent|décrivent)(?!\p{L}))[^,?;]+?(?=\s+(concernant|au sujet|à propos|face à|ont-|vivent|perçoivent|décrivent|sur)|\s*[,?;(]|$)/iu),
+                    faible(/(?<!\p{L})(infirmi(er|ère)s?|médecins?|patient(e)?s?|étudiant(e)?s?|employée?s?|travailleurs?|travailleuses?|professionnel(le)?s?|soignant(e)?s?|aidant(e)?s?|parents?|participant(e)?s?|répondant(e)?s?)(?!\p{L})/iu),
+                    indice(/(?<!\p{L})échantillon(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Précisez l'échantillon cible (profession, contexte, caractéristiques)",
@@ -623,10 +639,9 @@ document.addEventListener('DOMContentLoaded', function() {
             PI: {
                 name: 'Phenomenon of Interest',
                 patterns: [
-                    /exp[ée]riences?|perceptions?|v[ée]cu|ressenti/i,
-                    /comprendre|explorer|d[ée]crire|analyser/i,
-                    /processus|transition|adaptation|gestion/i,
-                    /concernant|[àa] propos de|face [àa]/i
+                    fort(/(?<!\p{L})(concernant|au sujet de|à propos de|face à)\s+[^,?;(]+/iu),
+                    fort(/(?<!\p{L})(transition|adaptation|gestion|expériences? de|vécu de)(?!\p{L})[^,?;(]+/iu),
+                    indice(/(?<!\p{L})(expériences?|perceptions?|vécu|ressenti|comprendre|explorer|décrire|analyser|processus)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Définissez clairement le phénomène d'intérêt (expérience, perception, processus)",
@@ -636,10 +651,7 @@ document.addEventListener('DOMContentLoaded', function() {
             D: {
                 name: 'Design',
                 patterns: [
-                    /entretiens?|interviews?|focus groups?/i,
-                    /ethnographie|ph[ée]nom[ée]nologie|grounded theory/i,
-                    /observation|journaux? de bord|r[ée]cits? de vie/i,
-                    /analyse th[ée]matique|analyse de contenu/i
+                    fort(/(?<!\p{L})(entretiens?|interviews?|focus groups?|groupes? de discussion|ethnographie|phénoménologie|théorie ancrée|grounded theory|observations?|journaux de bord|récits? de vie|analyse thématique|analyse de contenu)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Spécifiez le devis méthodologique (entretiens, focus groups, ethnographie)",
@@ -649,10 +661,9 @@ document.addEventListener('DOMContentLoaded', function() {
             E: {
                 name: 'Évaluation',
                 patterns: [
-                    /perceptions?|attitudes?|croyances?|opinions?/i,
-                    /points? de vue|perspectives?|significations?/i,
-                    /v[ée]cu|exp[ée]riences?|sentiments?/i,
-                    /barri[èe]res?|facilitateurs?|facteurs?/i
+                    fort(/(?<!\p{L})(perceptions?|attitudes?|croyances?|opinions?|points? de vue|perspectives?|significations?|vécu|expériences?|sentiments?|barrières?|facilitateurs?)(?!\p{L})/iu),
+                    faible(/(?<!\p{L})facteurs?(?!\p{L})/iu),
+                    indice(/(?<!\p{L})(perçu(e)?s?|perçoivent)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Précisez ce que vous évaluez (perceptions, attitudes, croyances)",
@@ -662,9 +673,7 @@ document.addEventListener('DOMContentLoaded', function() {
             R: {
                 name: 'Research Type',
                 patterns: [
-                    /qualitati[fv]e?s?|mixte/i,
-                    /[ée]tudes? qualitatives?/i,
-                    /recherche qualitative/i
+                    fort(/(?<!\p{L})(études? qualitatives?|recherches? qualitatives?|méthodes? mixtes?|études? mixtes?|qualitati(f|ve)s?|mixtes?)(?!\p{L})/iu)
                 ],
                 suggestions: [
                     "Spécifiez le type de recherche (qualitative, mixte)",
@@ -676,11 +685,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Quality issues patterns
     const QUALITY_ISSUES = [
-        { pattern: /est[- ]ce (que |qu')?[a-z]+ (bon|bien|efficace|utile)\??$/i, issue: "Question trop vague - évitez les termes comme 'bon', 'bien', 'efficace' sans précision" },
-        { pattern: /les gens|tout le monde|on/i, issue: "Population trop vague - précisez qui sont les sujets" },
-        { pattern: /\?.*\?/i, issue: "Double question détectée - focalisez sur une seule question" },
-        { pattern: /^[^?]+[^?]$/i, issue: "Format non interrogatif - reformulez sous forme de question" },
-        { pattern: /aide[nt]?[- ]?(t[- ]?ils?|elles?)?|marche[nt]?[- ]?(t[- ]?ils?|elles?)?/i, issue: "Outcome non mesurable - précisez comment vous mesurez le résultat" }
+        { pattern: /(?<!\p{L})(bon|bonne|bons|bonnes|bien)(?![\p{L}-])|(?<!\p{L})(efficaces?|utiles?)\s*\?\s*$/iu, issue: "Question trop vague : évitez 'bon', 'bien', 'efficace' ou 'utile' sans critère précis" },
+        { pattern: /(?<!\p{L})(les gens|tout le monde)(?!\p{L})/iu, issue: "Population trop vague : précisez qui sont les sujets" },
+        { pattern: /\?.*\?/, issue: "Double question détectée : gardez une seule question" },
+        { pattern: /^[^?]+$/, issue: "Format non interrogatif : reformulez sous forme de question" },
+        { pattern: /(?<!\p{L})(aide-t-(il|elle)|aident-(ils|elles)|marche-t-(il|elle)|marchent-(ils|elles)|ça (aide|marche))(?!\p{L})/iu, issue: "Résultat non mesurable : précisez comment vous mesurez 'aider' ou 'marcher'" }
     ];
 
     // Framework Selection
@@ -738,30 +747,46 @@ document.addEventListener('DOMContentLoaded', function() {
         const issues = [];
 
         // Analyze each component
+        const normalise = question.normalize('NFC');
+        let reste = normalise;
+        // Le comparateur est mis de côté : « kétamine comparée aux antidépresseurs »
+        // ne doit pas donner « antidépresseurs » comme intervention.
+        let sansComparateur = normalise;
+        if (patterns.C) {
+            for (const m of patterns.C.patterns.filter(x => x.fort)) {
+                const trouve = normalise.match(m.re);
+                if (trouve) { sansComparateur = normalise.replace(trouve[0], ' '); break; }
+            }
+        }
         for (const [key, config] of Object.entries(patterns)) {
-            let found = false;
-            let extract = null;
-            let isPartial = false;
+            let match = null;
+            let motif = null;
 
-            for (const pattern of config.patterns) {
-                const match = question.match(pattern);
-                if (match) {
-                    found = true;
-                    extract = match[0];
+            // Le critère de jugement se cherche hors de la population :
+            // « patients souffrant de dépression » ne dit pas ce qui est mesuré.
+            const texte = key === 'O' ? reste : key === 'I' ? sansComparateur : normalise;
 
-                    // Check if the match is too vague
-                    if (extract.length < 10 && !extract.match(/EVA|TCC|EMDR|PHQ|GAD|BDI/i)) {
-                        isPartial = true;
-                    }
-                    break;
+            for (const fortOuNon of [true, false]) {
+                if (match) break;
+                for (const m of config.patterns) {
+                    if (m.fort !== fortOuNon) continue;
+                    match = texte.match(m.re);
+                    if (match) { motif = m; break; }
                 }
+            }
+
+            const found = !!match;
+            const isPartial = found && !motif.fort;
+            // Retirée seulement si une virgule la termine : sinon ses bornes sont incertaines.
+            if (key === 'P' && found && normalise.charAt(match.index + match[0].length) === ',') {
+                reste = normalise.replace(match[0], ' ');
             }
 
             if (found && !isPartial) {
                 totalScore += 25;
             } else if (found && isPartial) {
                 totalScore += 15;
-                suggestions.push(`${config.name}: Détecté mais pourrait être plus précis`);
+                suggestions.push(`${config.name} : détecté mais à préciser`);
             } else {
                 suggestions.push(...config.suggestions);
             }
@@ -770,7 +795,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 name: config.name,
                 found: found,
                 partial: isPartial,
-                extract: extract
+                extract: found ? match[0].trim() : null,
+                reprise: found && motif.texte ? match[0].trim() : null
             };
         }
 
@@ -818,23 +844,28 @@ document.addEventListener('DOMContentLoaded', function() {
         const circumference = 314; // 2 * PI * 50
         const offset = circumference - (results.score / 100) * circumference;
 
-        let color, badge, description;
-        if (results.score >= 80) {
+        let color, badge, classe, description;
+        const manque = Object.values(results.components).some(c => !c.found);
+        if (results.score >= 80 && !manque) {
             color = '#4ade80';
             badge = 'Excellent';
-            description = 'Votre question est bien structurée et contient toutes les composantes essentielles.';
+            classe = 'excellent';
+            description = 'Toutes les composantes sont repérées. Vérifiez encore la pertinence et la faisabilité.';
         } else if (results.score >= 60) {
             color = '#38bdf8';
             badge = 'Bon';
-            description = 'Votre question est correcte mais pourrait être améliorée sur certains points.';
+            classe = 'good';
+            description = 'La plupart des composantes sont repérées. Certains points sont à préciser.';
         } else if (results.score >= 40) {
             color = '#fbbf24';
             badge = 'À améliorer';
-            description = 'Votre question nécessite des précisions sur plusieurs composantes.';
+            classe = 'fair';
+            description = 'Plusieurs composantes manquent ou restent à préciser.';
         } else {
             color = '#f87171';
             badge = 'À revoir';
-            description = 'Votre question est trop vague et doit être reformulée significativement.';
+            classe = 'poor';
+            description = 'Peu de composantes sont repérées. Reformulez la question.';
         }
 
         // Animate score
@@ -843,7 +874,7 @@ document.addEventListener('DOMContentLoaded', function() {
             scoreProgress.style.stroke = color;
             scoreValue.textContent = results.score + '%';
             scoreBadge.textContent = badge;
-            scoreBadge.className = 'score-badge ' + badge.toLowerCase().replace(' ', '-').replace('à', 'a');
+            scoreBadge.className = 'score-badge ' + classe;
             scoreDescription.textContent = description;
         }, 100);
 
@@ -865,7 +896,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="component-content">
                         <h4>${key} - ${comp.name}</h4>
                         <p>${statusText}</p>
-                        ${comp.extract ? `<div class="component-extract">"${comp.extract}"</div>` : ''}
+                        ${comp.extract ? `<div class="component-extract">"${echappe(comp.extract)}"</div>` : ''}
                     </div>
                 </div>
             `;
@@ -892,7 +923,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const reformulatedBox = document.getElementById('reformulatedBox');
         const reformulatedQuestion = document.getElementById('reformulatedQuestion');
 
-        if (results.score < 80) {
+        const incomplet = Object.values(results.components).some(c => !c.found);
+        if (results.score < 80 || incomplet) {
             reformulatedBox.style.display = 'block';
             reformulatedQuestion.innerHTML = generateReformulation(results);
         } else {
@@ -903,25 +935,39 @@ document.addEventListener('DOMContentLoaded', function() {
         resultsSection.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }
 
+    // Le texte saisi n'est jamais interprété comme du HTML.
+    function echappe(t) {
+        return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Trame à compléter. Les passages repris sont entre guillemets :
+    // la phrase reste correcte quels que soient leur genre et leur nombre.
     function generateReformulation(results) {
         const comps = results.components;
+        const champ = (cle, manque, nettoie) => {
+            let t = comps[cle].reprise;
+            if (t && nettoie) t = t.replace(nettoie, '');
+            return t
+                ? `«&nbsp;<span class="highlight">${echappe(t)}</span>&nbsp;»`
+                : `<span class="placeholder">[${manque}]</span>`;
+        };
 
         if (results.framework === 'PICO') {
-            const p = comps.P.extract ? `<span class="highlight">${comps.P.extract}</span>` : '<span class="placeholder">[Population à préciser]</span>';
-            const i = comps.I.extract ? `<span class="highlight">${comps.I.extract}</span>` : '<span class="placeholder">[Intervention à préciser]</span>';
-            const c = comps.C.extract ? `<span class="highlight">${comps.C.extract}</span>` : '<span class="placeholder">[Comparateur à préciser]</span>';
-            const o = comps.O.extract ? `<span class="highlight">${comps.O.extract}</span>` : '<span class="placeholder">[Outcome à préciser]</span>';
+            const p = champ('P', 'population à préciser', /^chez\s+/i);
+            const i = champ('I', 'intervention à préciser');
+            const c = champ('C', 'comparateur à préciser', /^(comparée?s?\s+(à|a|au|aux|avec)|comparativement\s+(à|au|aux)|en comparaison\s+(à|avec|de)|par rapport\s+(à|au|aux)|versus|vs\.?)\s+/i);
+            const o = champ('O', 'critère de jugement et outil de mesure à préciser');
 
-            return `Chez ${p}, ${i} comparé à ${c} ${comps.O.found ? 'améliore-t-elle' : '[effet attendu]'} ${o} ?`;
-        } else {
-            const s = comps.S.extract ? `<span class="highlight">${comps.S.extract}</span>` : '<span class="placeholder">[Échantillon à préciser]</span>';
-            const pi = comps.PI.extract ? `<span class="highlight">${comps.PI.extract}</span>` : '<span class="placeholder">[Phénomène d\'intérêt à préciser]</span>';
-            const d = comps.D.extract ? `<span class="highlight">${comps.D.extract}</span>` : '<span class="placeholder">[Devis à préciser]</span>';
-            const e = comps.E.extract ? `<span class="highlight">${comps.E.extract}</span>` : '<span class="placeholder">[Évaluation à préciser]</span>';
-            const r = comps.R.extract ? `<span class="highlight">${comps.R.extract}</span>` : '<span class="placeholder">études qualitatives</span>';
-
-            return `Quelles sont ${e} de ${s} concernant ${pi}, explorées via des ${r} utilisant ${d} ?`;
+            return `Dans la population ${p}, quel est l'effet de l'intervention ${i}, par rapport au comparateur ${c}, sur le critère ${o}&nbsp;?`;
         }
+
+        const s = champ('S', 'échantillon à préciser', /^chez\s+/i);
+        const pi = champ('PI', "phénomène d'intérêt à préciser", /^(concernant|au sujet de|à propos de|face à)\s+/i);
+        const d = champ('D', 'devis à préciser');
+        const e = champ('E', 'évaluation à préciser : perceptions, attitudes, vécu');
+        const r = champ('R', 'type de recherche à préciser : qualitative, mixte');
+
+        return `Que sait-on du phénomène ${pi} dans l'échantillon ${s}&nbsp;? Évaluation&nbsp;: ${e}. Devis&nbsp;: ${d}. Type de recherche&nbsp;: ${r}.`;
     }
 });
 </script>
