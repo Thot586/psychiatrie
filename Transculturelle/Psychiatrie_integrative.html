@@ -97,33 +97,6 @@
         }
 
         /* Risk table */
-        /* visibility retire le contenu replie du parcours clavier et des lecteurs
-           d'ecran ; max-height seul le laissait atteignable. Le delai sur
-           visibility laisse l'animation de repli se derouler. */
-        .risk-row-details {
-            max-height: 0;
-            overflow: hidden;
-            visibility: hidden;
-            transition: max-height 0.5s ease-in-out, visibility 0s linear 0.5s;
-        }
-
-        .risk-row.open + tr .risk-row-details {
-            max-height: 1000px;
-            visibility: visible;
-            transition: max-height 0.5s ease-in-out, visibility 0s linear 0s;
-        }
-
-        .risk-row-toggle {
-            background: none;
-            border: 0;
-            padding: 0.5rem;
-            min-width: 44px;
-            min-height: 44px;
-            color: inherit;
-            font: inherit;
-            cursor: pointer;
-        }
-
         .risk-table {
             width: 100%;
             border-collapse: collapse;
@@ -134,34 +107,29 @@
         }
 
         .risk-table th {
-            padding: 1rem;
+            padding: 0.75rem 1rem;
             text-align: left;
             color: var(--color-text-primary);
             font-weight: 600;
         }
 
-        .risk-table .risk-row {
-            border-bottom: 1px solid var(--color-border);
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .risk-table .risk-row:hover {
-            background: rgba(51, 65, 85, 0.5);
-        }
-
         .risk-table td {
-            padding: 1rem;
+            padding: 0.75rem 1rem;
             color: var(--color-text-secondary);
+            vertical-align: top;
         }
 
-        .risk-row-details {
-            background: var(--surface-input);
-            padding: 0;
+        .risk-table .risk-level {
+            width: 34%;
+            font-weight: 700;
         }
 
-        .risk-row-details > div {
-            padding: 1.5rem;
+        .risk-table .details-row {
+            border-bottom: 2px solid var(--color-border-hover);
+        }
+
+        .risk-table .details-row td {
+            padding-top: 0;
         }
 
         /* Risk level colors */
@@ -528,16 +496,18 @@
         @media print {
             /* Chrome propre a la page : sommaire lateral, son bouton
                d'ouverture, le bouton Imprimer loge dans la barre de navigation
-               (il ne porte pas la classe .btn-print), les champs de recherche
-               du glossaire et de la bibliographie, et le chevron d'ouverture
-               des lignes du tableau des risques */
+               (il ne porte pas la classe .btn-print) et les champs de
+               recherche du glossaire et de la bibliographie */
             .sidebar-nav,
-            .sidebar-toggle,
+            body.light-questionnaire .navigation-bar button.sidebar-toggle,
             .navigation-bar .btn-secondary,
-            .search-input,
-            .arrow-icon {
+            .search-input {
                 display: none !important;
             }
+
+            summary::after { display: none !important; }
+            .glossary-item, .ref-item { display: block !important; }
+            body.light-questionnaire a.link-btn { background: none !important; color: #1d4ed8 !important; }
 
             /* Le contenu est decale de 220 px par le sommaire lateral */
             main { margin-left: 0 !important; }
@@ -557,13 +527,6 @@
                 margin-top: 8pt;
                 padding-top: 8pt;
                 border-top: 0.5pt solid var(--print-rule);
-            }
-
-            /* Bibliographie : ascenseur de 24 rem a l'ecran (.max-h-96),
-               references tronquees sur papier */
-            #référence-list {
-                max-height: none !important;
-                overflow: visible !important;
             }
 
             /* Composants propres a la page : jamais coupes en deux pages.
@@ -640,17 +603,19 @@
             opacity: 1;
         }
 
-        .sidebar-toggle {
+        body.light-questionnaire .navigation-bar button.sidebar-toggle {
             display: none;
-            position: fixed;
-            left: 10px;
-            top: 70px;
-            z-index: 101;
-            background: var(--color-primary);
-            border: none;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            background: #1d4ed8;
+            border: 0;
             border-radius: var(--radius-md);
-            padding: 0.5rem 0.75rem;
             color: white;
+            font-size: 1.125rem;
             cursor: pointer;
         }
 
@@ -662,12 +627,21 @@
         @media (max-width: 1024px) {
             .sidebar-nav {
                 transform: translateX(-100%);
+                visibility: hidden;
+                background: #ffffff;
+                box-shadow: 8px 0 24px -12px rgba(2, 6, 23, 0.35);
+                top: var(--haut, 60px);
+                height: calc((100dvh / var(--z, 1)) - var(--haut, 60px));
+                width: min(280px, 85vw);
+                transition: transform 0.3s ease, visibility 0s linear 0.3s;
             }
             .sidebar-nav.open {
                 transform: translateX(0);
+                visibility: visible;
+                transition: transform 0.3s ease;
             }
-            .sidebar-toggle {
-                display: block;
+            body.light-questionnaire .navigation-bar button.sidebar-toggle {
+                display: flex;
             }
             main {
                 margin-left: 0;
@@ -748,6 +722,274 @@
         body.light-questionnaire { --color-primary-light: #1d4ed8; --accent-green: #15803d; }
         body.light-questionnaire a.link-btn { color: #ffffff; background: linear-gradient(135deg, #2563eb, #1d4ed8); }
         body.light-questionnaire a.cite-link { color: #1d4ed8; }
+
+        /* ---- Lecture : texte à gauche, sans césure ---- */
+        body.light-questionnaire { --color-text-muted: #475569; }
+        body.light-questionnaire .efficacy-card.green .marker { color: #166534; }
+        body.light-questionnaire .efficacy-card.blue .marker { color: #1d4ed8; }
+        body.light-questionnaire .efficacy-card.yellow .marker { color: #854d0e; }
+        body.light-questionnaire,
+        body.light-questionnaire :is(p, li, td, h1, h2, h3, h4, h5, summary, span) {
+            hyphens: manual;
+            -webkit-hyphens: manual;
+            overflow-wrap: break-word;
+        }
+        body.light-questionnaire main :is(p, li, td) { line-height: 1.55; }
+        body.light-questionnaire main .text-center,
+        body.light-questionnaire .footer { text-align: left; }
+        body.light-questionnaire main .justify-center { justify-content: flex-start; }
+        body.light-questionnaire main .container { max-width: 56rem; }
+        body.light-questionnaire main .mx-auto { max-width: 100%; }
+        body.light-questionnaire main .text-sm,
+        body.light-questionnaire main .glossary-item p,
+        body.light-questionnaire main .search-input,
+        body.light-questionnaire main a.link-btn,
+        body.light-questionnaire .footer p,
+        body.light-questionnaire .sidebar-nav a,
+        body.light-questionnaire .sidebar-nav a i { font-size: 1rem; }
+        body.light-questionnaire .navigation-bar button:not(.sidebar-toggle):not(.btn-home) { font-size: 1rem; }
+        main a.link-btn { display: inline-flex; align-items: center; min-height: 44px; }
+        body.light-questionnaire main :is(ul.list-disc, .risk-points) {
+            list-style: disc outside;
+            padding-left: 1.25rem;
+        }
+        .efficacy-card ul { list-style: none; padding-left: 0; }
+        .efficacy-card .marker { margin-right: 0.5rem; }
+        .risk-points li + li { margin-top: 0.5rem; }
+        main .grid.lg\:grid-cols-4 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        @media (min-width: 768px) {
+            main .grid.lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            main #glossary-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        main .grid > * { min-width: 0; }
+        .glossary-item h3 { color: var(--color-text-primary); font-size: 1.125rem; }
+
+        /* ---- Replis ---- */
+        /* 3 sélecteurs : questionnaire-light.css colore en bleu les summary ouverts et survolés */
+        body.light-questionnaire main details > summary,
+        body.light-questionnaire main details[open] > summary,
+        body.light-questionnaire main details > summary:hover {
+            transform: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-height: 44px;
+            margin: 0;
+            padding: 0.25rem 0;
+            background: none;
+            border: 0;
+            border-radius: var(--radius-sm);
+            box-shadow: none;
+            color: var(--color-text-primary);
+            list-style: none;
+            cursor: pointer;
+        }
+        main details > summary::-webkit-details-marker { display: none; }
+        main details > summary::after {
+            content: "";
+            flex: none;
+            width: 0.6rem;
+            height: 0.6rem;
+            margin-right: 0.35rem;
+            border-right: 2px solid #1d4ed8;
+            border-bottom: 2px solid #1d4ed8;
+            transform: rotate(45deg);
+            transition: transform 0.2s ease;
+        }
+        main details[open] > summary::after { transform: rotate(-135deg); }
+        body.light-questionnaire main details > summary:focus-visible {
+            outline: 3px solid #1d4ed8;
+            outline-offset: 2px;
+        }
+        main summary :is(h2, h4) { margin: 0; min-width: 0; }
+        main details[open] > summary { margin-bottom: 0.5rem; }
+        main details.facteur { padding: 0.5rem 1rem; }
+        main details.facteur[open] { padding-bottom: 1rem; }
+        main .space-y-4 > details.facteur + details.facteur { margin-top: 0.5rem; }
+        main details.repli-section > summary h2 { font-size: 1.875rem; }
+        .essentiel {
+            border-left: 4px solid var(--color-primary);
+            padding-left: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .cas { margin-top: 0.75rem; border-top: 1px solid var(--color-border-hover); padding-top: 0.5rem; }
+        body.light-questionnaire main .cas > summary { justify-content: flex-start; flex-wrap: wrap; position: relative; padding-right: 2rem; }
+        main .cas > summary::after { position: absolute; right: 0; top: 1rem; }
+        .cas > summary h4 { font-size: 1rem; flex: 0 0 100%; }
+        .cas > summary i { color: var(--color-text-dimmed); }
+        .cas-titre { font-weight: 600; }
+
+        /* ---- Triptyque : 3 vrais boutons côte à côte ---- */
+        .tri-boutons {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        body.light-questionnaire .tri-boutons :is(p, h3, button) { overflow-wrap: normal; }
+        .triptyque-card { position: relative; padding: 0.75rem 1rem; border-color: var(--color-border-hover); }
+        .triptyque-card.active { background: #eff6ff; border-color: #1d4ed8; }
+        .triptyque-card h3 { margin: 0; }
+        body.light-questionnaire main .triptyque-card h3 > button.tri-btn {
+            display: block;
+            width: 100%;
+            min-height: 0;
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            color: var(--color-text-primary);
+            font: inherit;
+            text-align: left;
+            transform: none;
+        }
+        /* toute la carte répond au clic */
+        main .triptyque-card button.tri-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+        }
+        main .triptyque-card button.tri-btn:focus-visible { outline: none; }
+        main .triptyque-card button.tri-btn:focus-visible::after {
+            outline: 3px solid #1d4ed8;
+            outline-offset: 3px;
+        }
+        body.light-questionnaire main .triptyque-card p { font-size: 1rem; line-height: 1.35; margin: 0.25rem 0 0; }
+        .tri-titre { margin: 0; }
+        .tri-exemples { font-size: 1.125rem; }
+
+        @media screen and (min-width: 1025px) {
+            body.light-questionnaire .footer { margin-left: 220px; }
+        }
+
+        /* ---- Téléphone ---- */
+        @media screen and (max-width: 47.99em) {
+            body.light-questionnaire main :is(p, li, td),
+            body.light-questionnaire main .glossary-item p,
+            body.light-questionnaire main .text-sm,
+            body.light-questionnaire main .cas-titre { font-size: 1.1875rem; }
+            body.light-questionnaire main .triptyque-card p { font-size: 1rem; }
+            body.light-questionnaire main h1 { font-size: 1.6rem; line-height: 1.25; }
+            body.light-questionnaire main h2,
+            body.light-questionnaire main details.repli-section > summary h2 { font-size: 1.5rem; line-height: 1.25; }
+            body.light-questionnaire main details.facteur h2 { font-size: 1.25rem; }
+            body.light-questionnaire main h3 { font-size: 1.3rem; line-height: 1.3; }
+            body.light-questionnaire main :is(h4, h5) { font-size: 1.2rem; line-height: 1.3; }
+
+            main section { padding: 2rem 0; }
+            body.light-questionnaire main .container { padding: 0 1rem; }
+            main .glass-card-main {
+                padding: 0;
+                background: none;
+                border: 0;
+                box-shadow: none;
+            }
+            main .mb-12 { margin-bottom: 1.5rem; }
+            main .mb-8 { margin-bottom: 1rem; }
+            main .mt-16 { margin-top: 2rem; }
+            main .pt-8 { padding-top: 1.25rem; }
+            main .gap-8 { gap: 1.5rem; }
+            main .gap-6 { gap: 0.75rem; }
+            main :is(.atout-box, .limite-box, .risque-box, .perspective-box, .key-takeaway, .définition-box) {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            main .intégrative-card,
+            main .efficacy-card { padding: 0.875rem; }
+            main details.facteur { padding: 0.375rem 0.75rem; }
+            main details.facteur[open] { padding-bottom: 0.75rem; }
+            main h3.flex { align-items: flex-start; }
+
+            .tri-boutons { gap: 0.35rem; grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
+            main .triptyque-card { padding: 0.6rem 0.25rem 0.6rem 0.4rem; }
+            body.light-questionnaire main .triptyque-card h3 { font-size: 1.1rem; }
+            main .triptyque-content { padding: 0.875rem 0.75rem; border-radius: var(--radius-lg); }
+            main #triptyque-content li { padding-left: 0.75rem; }
+
+            /* Le tableau des risques devient une carte par niveau */
+            main .overflow-x-auto { overflow: visible; }
+            .risk-table,
+            .risk-table tbody,
+            .risk-table tr,
+            .risk-table td { display: block; width: auto; }
+            .risk-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
+            .risk-table .risk-row,
+            .risk-table .details-row {
+                background: #ffffff;
+                border-style: solid;
+                border-width: 0 1px 0 6px;
+                border-right-color: var(--color-border-hover);
+            }
+            .risk-table .risk-row {
+                margin-top: 1rem;
+                padding-top: 0.5rem;
+                border-top: 1px solid var(--color-border-hover);
+                border-radius: var(--radius-md) var(--radius-md) 0 0;
+            }
+            .risk-table .details-row {
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid var(--color-border-hover);
+                border-radius: 0 0 var(--radius-md) var(--radius-md);
+            }
+            .risk-table .risk-row td,
+            .risk-table .details-row td { width: auto; padding: 0.25rem 0.75rem; }
+            .risk-table td[data-label]::before {
+                content: attr(data-label) " :";
+                display: block;
+                color: var(--color-text-muted);
+                font-size: 1rem;
+                font-weight: 600;
+            }
+
+            body.light-questionnaire .navigation-bar { flex-wrap: nowrap; }
+            body.light-questionnaire .navigation-bar .nav-title {
+                font-size: 1rem;
+                flex: 1 1 0;
+                width: auto;
+                order: 0;
+                margin: 0;
+            }
+            .navigation-bar :is(.btn-home, .btn-back, .btn-secondary) {
+                flex: none;
+                min-width: 44px;
+                min-height: 44px;
+                justify-content: center;
+            }
+            .navigation-bar .libelle-barre {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+            body.light-questionnaire .ref-item .ref-action-btn { width: 44px; height: 44px; }
+        }
+        @media screen and (hover: none) {
+            .ref-item .ref-actions { opacity: 1; }
+        }
+        .ref-item:focus-within .ref-actions { opacity: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+                scroll-behavior: auto !important;
+            }
+            .intégrative-card:hover { transform: none; }
+        }
     </style>
 <script src="../js/entete.js" defer></script>
 </head>
@@ -759,19 +1001,18 @@
     <nav class="navigation-bar">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span class="libelle-barre">Retour</span></button>
         </div>
         <span class="nav-title">Psychiatrie Intégrative</span>
         <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem;">
-            <i class="fas fa-print" aria-hidden="true"></i> Imprimer
+            <i class="fas fa-print" aria-hidden="true"></i> <span class="libelle-barre">Imprimer</span>
+        </button>
+        <button type="button" class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Sommaire" title="Sommaire" aria-expanded="false" aria-controls="sidebar">
+            <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
     </nav>
 
-    <button class="sidebar-toggle" onclick="toggleSidebar()" title="Menu" aria-expanded="false" aria-controls="sidebar">
-        <i class="fas fa-bars" aria-hidden="true"></i>
-    </button>
-
-    <nav class="sidebar-nav" id="sidebar">
+    <nav class="sidebar-nav" id="sidebar" aria-label="Sommaire">
         <ul>
             <li><a href="#introduction"><i class="fas fa-book-open" aria-hidden="true"></i> Introduction</a></li>
             <li><a href="#triptyque"><i class="fas fa-layer-group" aria-hidden="true"></i> Triptyque</a></li>
@@ -791,39 +1032,39 @@
             <div class="container">
                  <div class="glass-card-main max-w-4xl mx-auto">
                     <h1 class="text-3xl font-bold mb-6 text-center">PSYCHIATRIE INTÉGRATIVE : Du Bio-Psycho-Social au Bio-Psycho-Social-Culturel et Environnemental</h1>
-                    <div class="space-y-4 text-justify">
+                    <div class="space-y-4">
                         <p>En 1977, George L. Engel a initié une révolution paradigmatique en psychiatrie en proposant le modèle bio-psycho-social (BPS) comme une alternative au modèle biomédical alors hégémonique. Engel (1977) postulait que pour comprendre et traiter la maladie, il était impératif de considérer l'interaction dynamique entre les facteurs biologiques, psychologiques et sociaux, chacun étant défini comme une dimension interdépendante de l'expérience humaine et du processus pathologique.</p>
 
-                        <div class="définition-box">
-                            <h2 class="font-bold text-lg mb-2">Facteurs Biologiques</h2>
+                        <details class="définition-box facteur">
+                            <summary><h2 class="font-bold text-lg">Facteurs Biologiques</h2></summary>
                             <p>Les facteurs biologiques renvoient à l'ensemble des déterminants somatiques et neurophysiologiques impliqués dans la santé mentale. Cela inclut les prédispositions génétiques, les dysrégulations neurochimiques (ex. sérotonine, dopamine, GABA), les anomalies neurodéveloppementales, les processus inflammatoires ou endocriniens, et plus largement les perturbations de l'homéostasie corporelle. Ces éléments, bien que fondamentaux, ne suffisent pas à rendre compte de la variabilité interindividuelle dans la manifestation des troubles mentaux.</p>
-                        </div>
+                        </details>
 
-                        <div class="définition-box">
-                             <h2 class="font-bold text-lg mb-2">Facteurs Psychologiques</h2>
+                        <details class="définition-box facteur">
+                            <summary><h2 class="font-bold text-lg">Facteurs Psychologiques</h2></summary>
                             <p>Les facteurs psychologiques concernent les processus cognitifs, émotionnels et comportementaux par lesquels l'individu interprète, régule et réagit à son environnement. Cela inclut les mécanismes de défense, les schémas de pensée, l'histoire développementale, les styles d'attachement, la résilience psychique, et la capacité de mentalisation. Ces facteurs sont modelés par l'histoire de vie, en particulier les expériences précoces, les traumatismes, et les relations interpersonnelles significatives.</p>
-                        </div>
+                        </details>
 
-                         <div class="définition-box">
-                             <h2 class="font-bold text-lg mb-2">Facteurs Sociaux</h2>
-                            <p>Les facteurs sociaux englobent les influences de l'environnement immédiat et élargi de l'individu, conceptualisées selon le modèle écologique de <strong>Bronfenbrenner (1979)</strong> : le <em>microsystème</em> (famille, pairs, école), le <em>mesosystème</em> (interactions entre microsystèmes), l'<em>exosystème</em> (communauté, services, médias), le <em>macrosystème</em> (culture, politiques de santé, économie, législation) et le <em>chronosystème</em> (transitions de vie, événements historiques). Ces facteurs conditionnent non seulement le risque de survenue d'un trouble mental, mais aussi les modalités de reconnaissance du trouble et les possibilités concrètes de prise en charge.</p>
-                        </div>
+                         <details class="définition-box facteur">
+                            <summary><h2 class="font-bold text-lg">Facteurs Sociaux</h2></summary>
+                            <p>Les facteurs sociaux englobent les influences de l'environnement immédiat et élargi de l'individu, conceptualisées selon le modèle écologique de <strong>Bronfenbrenner (1979)</strong> : le <em>microsystème</em> (famille, pairs, école), le <em>mésosystème</em> (interactions entre microsystèmes), l'<em>exosystème</em> (communauté, services, médias), le <em>macrosystème</em> (culture, politiques de santé, économie, législation) et le <em>chronosystème</em> (transitions de vie, événements historiques). Ces facteurs conditionnent non seulement le risque de survenue d'un trouble mental, mais aussi les modalités de reconnaissance du trouble et les possibilités concrètes de prise en charge.</p>
+                        </details>
 
-                        <div class="définition-box">
-                             <h2 class="font-bold text-lg mb-2">Facteurs Culturels</h2>
+                        <details class="définition-box facteur">
+                            <summary><h2 class="font-bold text-lg">Facteurs Culturels</h2></summary>
                             <p>Dans sa définition anthropologique fondatrice, la <strong>culture</strong> est &laquo; ce tout complexe qui inclut les connaissances, les croyances, l'art, la morale, le droit, la coutume et toutes les autres capacités et habitudes acquises par l'homme en tant que membre d'une société &raquo; (Tylor, 1871). Cette culture façonne les catégories nosographiques, les scripts narratifs de la souffrance, les pratiques de soin, les attentes vis-à-vis de la thérapie, et oriente la manière dont les symptômes sont exprimés, perçus et validés socialement. Elle génère également des <em>syndromes culturels</em>, des <em>idiomes de détresse</em> et des <em>modèles explicatifs</em> spécifiques.</p>
-                        </div>
+                        </details>
 
-                        <div class="définition-box">
-                             <h2 class="font-bold text-lg mb-2">Facteurs Environnementaux</h2>
+                        <details class="définition-box facteur">
+                            <summary><h2 class="font-bold text-lg">Facteurs Environnementaux</h2></summary>
                             <p>Les facteurs environnementaux, dimension essentielle du modèle <strong>BPSCE</strong>, concernent l'impact de l'environnement physique sur la santé mentale. Cela inclut : l'<strong>environnement bâti</strong> (urbanisme, qualité du logement, densité, accès aux espaces verts), l'<strong>environnement naturel</strong> (contact avec la nature, biodiversité), les <strong>toxiques environnementaux</strong> (pollution atmosphérique, métaux lourds, perturbateurs endocriniens), et le <strong>changement climatique</strong> (éco-anxiété, catastrophes naturelles, migrations climatiques). Cette perspective s'inscrit dans le mouvement <em>Global Mental Health</em> qui souligne l'interdépendance entre santé planétaire et santé mentale (Patel et al., 2018 ; Berry et al., 2018).</p>
-                        </div>
+                        </details>
 
                         <p>Ce modèle a profondément humanisé la médecine, en replaçant le patient, dans sa complexité, au centre du soin. Il a permis de dépasser une lecture réductionniste et a ouvert la voie à des approches plus compréhensives et contextuelles de la souffrance psychique.</p>
 
                         <p>S'inspirant des travaux d'Engel, ce document propose d'étendre son modèle en théorisant un cadre d'analyse Bio-Psycho-Social-Culturel et Environnemental (BPSCE), qui intègre explicitement la dimension politico-économique comme une composante fondamentale des sphères sociale et culturelle. Dans sa définition anthropologique fondatrice, la <strong>culture</strong> est &laquo; ce tout complexe qui <strong>inclut les connaissances, les croyances, l'art, la morale, le droit, la coutume et toutes les autres capacités et habitudes acquises par l'homme en tant que membre d'une société &raquo;</strong> (Tylor, 1871, p. 1). Cette culture <strong>façonne les catégories nosographiques, les scripts narratifs de la souffrance, les pratiques de soin, et les attentes vis-à-vis de la thérapie</strong>. Elle <strong>oriente aussi la manière dont les symptômes sont exprimés, perçus et validés socialement</strong>.</p>
 
-                        <p>Cependant, la culture n'existe pas dans un vide politique. Les structures de pouvoir, les politiques de santé, les inégalités économiques et la discrimination systémique constituent les "causes des causes" des disparités en santé mentale (Marmot, 2005 ; Fassin, 2009). Ces déterminants structurels influencent ce qui est considéré comme pathologique, les ressources disponibles et les parcours de soin possibles. Le modèle BPSCE reconnaît ainsi que la psychiatrie est toujours située -- historiquement, politiquement, culturellement -- et que toute intervention clinique doit tenir compte de cette contextualité pour éviter les dérives normatives ou culturalistes.</p>
+                        <p>Cependant, la culture n'existe pas dans un vide politique. Les structures de pouvoir, les politiques de santé, les inégalités économiques et la discrimination systémique constituent les "causes des causes" des disparités en santé mentale (Marmot, 2005 ; Fassin, 2009). Ces déterminants structurels influencent ce qui est considéré comme pathologique, les ressources disponibles et les parcours de soin possibles. Le modèle BPSCE reconnaît ainsi que la psychiatrie est toujours située : historiquement, politiquement, culturellement, et que toute intervention clinique doit tenir compte de cette contextualité pour éviter les dérives normatives ou culturalistes.</p>
 
                         <div class="key-takeaway">
                             <h2 class="font-bold text-lg mb-2">Point Clé</h2>
@@ -831,7 +1072,7 @@
                         </div>
 
                         <h2 class="text-2xl font-semibold text-center mt-8 mb-4">Objectif</h2>
-                        <p>L'objectif de cette proposition est de démontrer l'intérêt de cette analyse intégrée pour affiner le diagnostic, renforcer l'alliance thérapeutique et améliorer les résultats cliniques. En nous appuyant sur la distinction séminale de l'anthropologie médicale entre disease (réalité biologique du trouble), illness (expérience subjective de la souffrance) et sickness (statut social conféré à lamaladie) (Eisenberg, 1977), explorons comment le modèle BPSCE permet de mieux articuler ces différentes facettes de la réalité clinique.</p>
+                        <p>L'objectif de cette proposition est de démontrer l'intérêt de cette analyse intégrée pour affiner le diagnostic, renforcer l'alliance thérapeutique et améliorer les résultats cliniques. En nous appuyant sur la distinction séminale de l'anthropologie médicale entre disease (réalité biologique du trouble), illness (expérience subjective de la souffrance) et sickness (statut social conféré à la maladie) (Eisenberg, 1977), explorons comment le modèle BPSCE permet de mieux articuler ces différentes facettes de la réalité clinique.</p>
                     </div>
                 </div>
             </div>
@@ -843,18 +1084,18 @@
                     <h2 class="text-3xl font-bold">Le Triptyque Fondamental de l'Anthropologie Médicale</h2>
                     <p class="mt-2 max-w-2xl mx-auto">La maladie n'est pas une réalité unique. L'anthropologie médicale la décompose en trois dimensions distinctes mais interconnectées (Eisenberg, 1977). Le modèle BPSCE permet de les articuler.</p>
                 </div>
-                <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div class="tri-boutons">
                     <div id="btn-disease" class="triptyque-card">
-                        <h3 class="text-xl font-bold text-center">Disease</h3>
-                        <p class="text-center mt-1">La pathologie objective</p>
+                        <h3 class="text-xl font-bold"><button type="button" class="tri-btn" aria-pressed="false" aria-controls="content-disease" aria-describedby="sub-disease">Disease</button></h3>
+                        <p id="sub-disease">La pathologie objective</p>
                     </div>
                     <div id="btn-illness" class="triptyque-card">
-                        <h3 class="text-xl font-bold text-center">Illness</h3>
-                        <p class="text-center mt-1">L'expérience subjective</p>
+                        <h3 class="text-xl font-bold"><button type="button" class="tri-btn" aria-pressed="false" aria-controls="content-illness" aria-describedby="sub-illness">Illness</button></h3>
+                        <p id="sub-illness">L'expérience subjective</p>
                     </div>
                     <div id="btn-sickness" class="triptyque-card">
-                        <h3 class="text-xl font-bold text-center">Sickness</h3>
-                        <p class="text-center mt-1">Le rôle social</p>
+                        <h3 class="text-xl font-bold"><button type="button" class="tri-btn" aria-pressed="false" aria-controls="content-sickness" aria-describedby="sub-sickness">Sickness</button></h3>
+                        <p id="sub-sickness">Le rôle social</p>
                     </div>
                 </div>
                 <div id="triptyque-content" class="triptyque-content">
@@ -968,16 +1209,25 @@
                     <p class="text-center mb-8 max-w-3xl mx-auto">Une approche intégrative se construit sur la reconnaissance des limites de chaque paradigme lorsqu'il est utilisé de manière isolée et hégémonique. L'échec thérapeutique naît souvent d'un soin partiel qui ne répond qu'à une seule dimension de la souffrance.</p>
                     <div class="space-y-6">
                         <div class="impasse-section impasse-blue">
-                            <h4 class="text-xl font-semibold mb-2">L'impasse du Tout Biologique</h4>
-                            <p>Une approche exclusivement centrée sur la <span class="font-semibold">disease</span>, même avec des traitements pharmacologiquement efficaces, peut échouer si elle ignore l'<span class="font-semibold">illness</span> et la <span class="font-semibold">sickness</span>. Le clinicien risque de ne pas reconnaître la souffrance d'un patient si elle ne correspond pas à un diagnostic clair, ou de pathologiser des réactions de tristesse normales en réponse à des contextes de vie difficiles (Horwitz & Wakefield, 2007). Un patient peut recevoir une prescription techniquement parfaite mais ne pas y adhérer car elle ne fait pas sens pour lui, ou parce que les effets secondaires sur sa qualité de vie (son <span class="font-semibold">illness</span>) sont jugés insupportables. Le traitement de la <span class="font-semibold">disease</span> sans prise en compte de la personne est souvent une victoire thérapeutique sur le papier mais un échec dans la vraie vie.</p>
+                            <details class="impasse">
+                                <summary><h4 class="text-xl font-semibold">L'impasse du Tout Biologique</h4></summary>
+                                <p>Une approche exclusivement centrée sur la <span class="font-semibold">disease</span>, même avec des traitements pharmacologiquement efficaces, peut échouer si elle ignore l'<span class="font-semibold">illness</span> et la <span class="font-semibold">sickness</span>. Le clinicien risque de ne pas reconnaître la souffrance d'un patient si elle ne correspond pas à un diagnostic clair, ou de pathologiser des réactions de tristesse normales en réponse à des contextes de vie difficiles (Horwitz & Wakefield, 2007). Un patient peut recevoir une prescription techniquement parfaite mais ne pas y adhérer car elle ne fait pas sens pour lui, ou parce que les effets secondaires sur sa qualité de vie (son <span class="font-semibold">illness</span>) sont jugés insupportables.</p>
+                            </details>
+                            <p class="essentiel">Le traitement de la <span class="font-semibold">disease</span> sans prise en compte de la personne est souvent une victoire thérapeutique sur le papier mais un échec dans la vraie vie.</p>
                         </div>
                         <div class="impasse-section impasse-green">
-                            <h4 class="text-xl font-semibold mb-2">L'impasse du Tout Psychosocial</h4>
-                            <p>À l'inverse, se concentrer uniquement sur le vécu (<span class="font-semibold">illness</span>) et le bien-être, sans évaluation médicale rigoureuse, constitue un risque majeur de perte de chance. Soulager la souffrance subjective d'un patient est essentiel, mais cela peut masquer une <span class="font-semibold">disease</span> sous-jacente qui nécessite un traitement spécifique. Par exemple, des symptômes dépressifs ou anxieux peuvent être la première manifestation d'une tumeur cérébrale, d'une maladie de la thyroïde ou d'un trouble neurologique (Hollifield, 2011). Attribuer trop vite ces symptômes à des causes purement psychologiques peut retarder un diagnostic vital. L'écoute empathique ne remplace pas l'examen clinique.</p>
+                            <details class="impasse" open>
+                                <summary><h4 class="text-xl font-semibold">L'impasse du Tout Psychosocial</h4></summary>
+                                <p>À l'inverse, se concentrer uniquement sur le vécu (<span class="font-semibold">illness</span>) et le bien-être, sans évaluation médicale rigoureuse, constitue un risque majeur de perte de chance. Soulager la souffrance subjective d'un patient est essentiel, mais cela peut masquer une <span class="font-semibold">disease</span> sous-jacente qui nécessite un traitement spécifique. Par exemple, des symptômes dépressifs ou anxieux peuvent être la première manifestation d'une tumeur cérébrale, d'une maladie de la thyroïde ou d'un trouble neurologique (Hollifield, 2011).</p>
+                            </details>
+                            <p class="essentiel">Attribuer trop vite ces symptômes à des causes purement psychologiques peut retarder un diagnostic vital. L'écoute empathique ne remplace pas l'examen clinique.</p>
                         </div>
                          <div class="impasse-section impasse-yellow">
-                            <h4 class="text-xl font-semibold mb-2">L'impasse du Tout Socio-Culturel</h4>
-                            <p>Une focalisation exclusive sur le sens culturel et la <span class="font-semibold">sickness</span> peut conduire à un relativisme dangereux, où tout se vaut au nom du respect des cultures. Si la compétence culturelle est indispensable, elle ne doit pas servir de prétexte pour ignorer une <span class="font-semibold">disease</span> traitable ou pour justifier des pratiques néfastes. De plus, une vision dépolitisée de la culture risque d'ignorer que certaines "traditions" sont en réalité le fruit de rapports de domination (de genre, de classe) et peuvent être préjudiciables. Le respect du système de croyance du patient a une limite éthique claire : la non-malfaisance et la protection de l'individu (Fassin, 2009).</p>
+                            <details class="impasse" open>
+                                <summary><h4 class="text-xl font-semibold">L'impasse du Tout Socio-Culturel</h4></summary>
+                                <p>Une focalisation exclusive sur le sens culturel et la <span class="font-semibold">sickness</span> peut conduire à un relativisme dangereux, où tout se vaut au nom du respect des cultures. Si la compétence culturelle est indispensable, elle ne doit pas servir de prétexte pour ignorer une <span class="font-semibold">disease</span> traitable ou pour justifier des pratiques néfastes. De plus, une vision dépolitisée de la culture risque d'ignorer que certaines "traditions" sont en réalité le fruit de rapports de domination (de genre, de classe) et peuvent être préjudiciables.</p>
+                            </details>
+                            <p class="essentiel">Le respect du système de croyance du patient a une limite éthique claire : la non-malfaisance et la protection de l'individu (Fassin, 2009).</p>
                         </div>
                         <div class="impasse-section impasse-gray">
                             <h4 class="text-xl font-semibold mb-2">La Dimension Politique du Soin</h4>
@@ -992,12 +1242,11 @@
                         Matrice de Classification des Risques des Pratiques Non Conventionnelles
                     </h3>
                     <div class="overflow-x-auto">
-                        <table class="risk-table">
+                        <table class="risk-table" role="table">
                             <thead>
                                 <tr>
                                     <th>Niveau de Risque</th>
                                     <th>Description</th>
-                                    <th style="width: 3rem;"></th>
                                 </tr>
                             </thead>
                             <tbody id="risk-table-body">
@@ -1101,7 +1350,7 @@
                     <p>La psychiatrie moderne est tiraillée entre le pôle de la science la plus dure (neurobiologie, EBM) et le pôle de l'herméneutique (écoute de la souffrance subjective, compréhension des contextes culturels). Le modèle <span class="font-semibold">Disease</span> / <span class="font-semibold">Illness</span> / <span class="font-semibold">Sickness</span> offre une boussole pour naviguer dans cette complexité.</p>
                     <p>Une approche véritablement intégrative ne consiste pas à choisir entre ces pôles, mais à les tenir ensemble dans une tension créatrice. C'est reconnaître qu'un traitement pharmacologique (<span class="font-semibold">Disease</span>) ne sera jamais pleinement efficace si le patient ne peut lui donner un sens dans son histoire personnelle (<span class="font-semibold">Illness</span>) et si la société continue de le stigmatiser (<span class="font-semibold">Sickness</span>). C'est comprendre que l'écoute empathique la plus sincère atteint ses limites et devient dangereuse si elle ignore une pathologie organique sous-jacente.</p>
                     <div class="key-takeaway">
-                        <p class="font-medium">Le rôle du clinicien BPSCE est celui d'un <strong class="font-semibold">traducteur</strong> et d'un <strong class="font-semibold">médiateur</strong> : traduire le langage de la science en un récit compréhensible pour le patient, et traduire la souffrance du patient, dans son contexte culturel, en des hypothèses cliniques testables. C'est un artisanat qui allie la rigueur de la méthode à lasouplesse de l'écoute.</p>
+                        <p class="font-medium">Le rôle du clinicien BPSCE est celui d'un <strong class="font-semibold">traducteur</strong> et d'un <strong class="font-semibold">médiateur</strong> : traduire le langage de la science en un récit compréhensible pour le patient, et traduire la souffrance du patient, dans son contexte culturel, en des hypothèses cliniques testables. C'est un artisanat qui allie la rigueur de la méthode à la souplesse de l'écoute.</p>
                     </div>
                     <p>En définitive, construire une psychiatrie plus humaine et plus efficace, c'est embrasser le "et" : la neurobiologie <span class="font-bold">et</span> la narration, l'EBM <span class="font-bold">et</span> le soin personnalisé, la compétence technique <span class="font-bold">et</span> la sagesse pratique. C'est dans cet espace exigeant que se situe l'avenir de notre discipline.</p>
                 </div>
@@ -1110,29 +1359,29 @@
 
         <section id="glossaire">
             <div class="container">
-                 <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold">Glossaire</h2>
-                    <p class="mt-2">Définitions des termes clés utilisés dans cette exploration.</p>
-                </div>
+                <details class="repli-section">
+                <summary><h2 class="text-3xl font-bold">Glossaire</h2></summary>
+                <p class="mb-4">Définitions des termes clés utilisés dans cette exploration.</p>
                 <div class="mb-8 max-w-lg mx-auto">
-                    <input type="search" id="glossary-search" placeholder="Rechercher un terme..." class="search-input">
+                    <input type="search" id="glossary-search" placeholder="Rechercher un terme..." aria-label="Rechercher un terme" class="search-input">
                 </div>
                 <div id="glossary-content" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 </div>
+                </details>
             </div>
         </section>
 
         <section id="références">
             <div class="container">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold">Références</h2>
-                    <p class="mt-2">Liste des sources citées dans ce document.</p>
-                </div>
+                <details class="repli-section">
+                <summary><h2 class="text-3xl font-bold">Références</h2></summary>
+                <p class="mb-4">Liste des sources citées dans ce document.</p>
                 <div class="mb-8 max-w-lg mx-auto">
-                     <input type="search" id="ref-search" placeholder="Rechercher une référence..." class="search-input">
+                     <input type="search" id="ref-search" placeholder="Rechercher une référence..." aria-label="Rechercher une référence" class="search-input">
                 </div>
-                <div id="référence-list" class="max-w-4xl mx-auto glass-card-main space-y-4 max-h-96 overflow-y-auto">
+                <div id="référence-list" class="max-w-4xl mx-auto glass-card-main space-y-4">
                 </div>
+                </details>
             </div>
         </section>
 
@@ -1180,10 +1429,10 @@
                     },
                     illness: {
                         title: `Illness : Le Mal Ressenti`,
-                        content: `<p>Ce terme renvoie à l'expérience subjective et personnelle de la maladie. C'est ce que le patient ressent : sa souffrance, ses peurs, son récit. L'<span class="font-semibold">illness</span> est une construction culturelle façonnee par l'histoire et les croyances (Kleinman, 1988).</p>`,
+                        content: `<p>Ce terme renvoie à l'expérience subjective et personnelle de la maladie. C'est ce que le patient ressent : sa souffrance, ses peurs, son récit. L'<span class="font-semibold">illness</span> est une construction culturelle façonnée par l'histoire et les croyances (Kleinman, 1988).</p>`,
                         examples: [
                             { disorder: `Troubles Dépressifs`, text: `Un sentiment écrasant de tristesse et de vide, une perte totale de plaisir (anhédonie), une culpabilité et une inutilité intenses, une fatigue écrasante ('je suis une batterie vide') (American Psychiatric Association, 2022).` },
-                            { disorder: `Troubles Psychotiques`, text: `Une expérience de fragmentation du soi, le sentiment que ses pensées sont volées ou contrôlees, des perceptions vécues comme réelles (hallucinations), une angoisse de persécution (Sass & Parnas, 2003).` },
+                            { disorder: `Troubles Psychotiques`, text: `Une expérience de fragmentation du soi, le sentiment que ses pensées sont volées ou contrôlées, des perceptions vécues comme réelles (hallucinations), une angoisse de persécution (Sass & Parnas, 2003).` },
                             { disorder: `Troubles Anxieux`, text: `Une peur soudaine et terrifiante de mourir ou de devenir fou (attaque de panique), accompagnée de palpitations et d'étouffement. La vie devient une 'peur de la peur' (Barlow, 2002).` }
                         ]
                     },
@@ -1216,8 +1465,8 @@
                         level: `Niveau 3 : Interaction/Toxicité`,
                         color: `orange-500`,
                         description: `Ingestion de substances actives ou manipulations physiques à risque.`,
-                        details: { nuisance: `<strong>Pharmacologique</strong> (interactions), <strong>toxicologique</strong> (toxicité), <strong>mécanique</strong> (lésions).`, examples: `Phytothérapie non contrôlee (millepertuis), régimes extrêmes, manipulations sans diagnostic.`, population: `Patients polymédicamenté, femmes enceintes, enfants.`, recommendation: `<strong>Évaluation au cas par cas</strong>. Investigation de TOUT ce que le patient consomme.` },
-                        case: { title: `Le cas du Millepertuis et des rejets de greffe`, text: `Des cas de rejets aigus de greffes cardiaques et rénales ont été directement attribués à laprise de millepertuis (St. John's Wort) par des patients transplantés. L'herbe a diminué l'efficacité de leur traitement immunosuppresseur (la ciclosporine), menant à une perte quasi fatale de l'organe greffé (Ruschitzka et al., 2000).` }
+                        details: { nuisance: `<strong>Pharmacologique</strong> (interactions), <strong>toxicologique</strong> (toxicité), <strong>mécanique</strong> (lésions).`, examples: `Phytothérapie non contrôlée (millepertuis), régimes extrêmes, manipulations sans diagnostic.`, population: `Patients polymédicamentés, femmes enceintes, enfants.`, recommendation: `<strong>Évaluation au cas par cas</strong>. Investigation de TOUT ce que le patient consomme.` },
+                        case: { title: `Le cas du Millepertuis et des rejets de greffe`, text: `Des cas de rejets aigus de greffes cardiaques et rénales ont été directement attribués à la prise de millepertuis (St. John's Wort) par des patients transplantés. L'herbe a diminué l'efficacité de leur traitement immunosuppresseur (la ciclosporine), menant à une perte quasi fatale de l'organe greffé (Ruschitzka et al., 2000).` }
                     },
                     {
                         level: `Niveau 4 : Inefficacité Coûteuse`,
@@ -1241,7 +1490,7 @@
                     { term: `Alliance Thérapeutique`, définition: `Relation de collaboration entre un patient et un clinicien. Sa qualité est un prédicteur robuste des résultats en psychothérapie (Martin, Garske, & Davis, 2000).` },
                     { term: `Compétence Structurelle`, définition: `Capacité des cliniciens à reconnaître et à répondre à l'influence des structures sociales, politiques et économiques sur la santé. Cela va au-delà de la culture pour inclure les déterminants systémiques de la maladie (Metzl & Hansen, 2014).` },
                     { term: `Culture`, définition: `Ensemble complexe incluant les connaissances, croyances, arts, morale, lois, coutumes et toutes autres capacités et habitudes acquises par l'homme en tant que membre d'une société (Tylor, 1871). Elle façonne l'expérience et l'expression de la détresse psychologique.` },
-                    { term: `Déterminants Sociaux de la Santé`, définition: `Les conditions dans lesquelles les personnes naissent, grandissent, vivent, travaillent et vieillissent, y compris le système de santé. Ces circonstances sont façonnees par la répartition de l'argent, du pouvoir et des ressources aux niveaux mondial, national et local (Marmot, 2005).` },
+                    { term: `Déterminants Sociaux de la Santé`, définition: `Les conditions dans lesquelles les personnes naissent, grandissent, vivent, travaillent et vieillissent, y compris le système de santé. Ces circonstances sont façonnées par la répartition de l'argent, du pouvoir et des ressources aux niveaux mondial, national et local (Marmot, 2005).` },
                     { term: `Humilité Culturelle`, définition: `Processus de toute une vie d'autoréflexion et d'autocritique par lequel l'individu apprend non seulement sur la culture d'un autre, mais commence à examiner ses propres croyances et son identité culturelle (Foronda et al., 2016).` },
                     { term: `Modèle Bio-Psycho-Social (BPS)`, définition: `Cadre théorique postulé par Engel (1977) qui considère que la santé et la maladie résultent de l'interaction dynamique de facteurs biologiques, psychologiques et sociaux.` },
                     { term: `Modèle Bio-Psycho-Social-Culturel et Environnemental (BPSCE)`, définition: `Extension du modèle BPS qui intègre, au-delà des dimensions biologiques, psychologiques et sociales, la culture et l'environnement (bâti, naturel, toxiques, changement climatique) comme dimensions essentielles pour une compréhension complète de la santé mentale. La dimension sociale est conceptualisée selon le modèle écologique de Bronfenbrenner (1979).` },
@@ -1296,7 +1545,7 @@
                     { apa: `Tylor, E. B. (1871). <em>Primitive culture: Researches into the development of mythology, philosophy, religion, art, and custom</em> (Vol. 1). J. Murray.` },
                     { apa: `Wager, T. D., & Atlas, L. Y. (2015). The neuroscience of placebo effects: connecting context, learning and health. <em>Nature Reviews Neuroscience, 16</em>(7), 403-418. https://doi.org/10.1038/nrn3964` },
                     { apa: `Bronfenbrenner, U. (1979). <em>The ecology of human development: Experiments by nature and design</em>. Harvard University Press.` },
-                    { apa: `Patel, V., Saxena, S., Lund, C., Thornicroft, G., Baingana, F., Bolton, P., ... & UnÜtzer, J. (2018). The Lancet Commission on global mental health and sustainable development. <em>The Lancet, 392</em>(10157), 1553-1598. https://doi.org/10.1016/S0140-6736(18)31612-X` },
+                    { apa: `Patel, V., Saxena, S., Lund, C., Thornicroft, G., Baingana, F., Bolton, P., ... & Unützer, J. (2018). The Lancet Commission on global mental health and sustainable development. <em>The Lancet, 392</em>(10157), 1553-1598. https://doi.org/10.1016/S0140-6736(18)31612-X` },
                     { apa: `Berry, H. L., Waite, T. D., Dear, K. B., Capon, A. G., & Murray, V. (2018). The case for systems thinking about climate change and mental health. <em>Nature Climate Change, 8</em>(4), 282-290. https://doi.org/10.1038/s41558-018-0102-4` },
                     { apa: `Evans, G. W. (2003). The built environment and mental health. <em>Journal of Urban Health, 80</em>(4), 536-555. https://doi.org/10.1093/jurban/jtg063` },
                     { apa: `World Health Organization. (2022). <em>Mental health and Climate Change: Policy Brief</em>. WHO.` }
@@ -1306,13 +1555,13 @@
             const createTriptyqueContent = (el, data) => {
                 let examplesHtml = '';
                 if (data.examples && data.examples.length > 0) {
-                    examplesHtml += '<h6 class="font-bold mt-6 mb-2">Exemples en psychiatrie :</h6><ul class="space-y-4">';
+                    examplesHtml += '<h5 class="font-bold mt-6 mb-2 tri-exemples">Exemples en psychiatrie :</h5><ul class="space-y-4">';
                     data.examples.forEach(ex => {
                         examplesHtml += `<li class="border-l-2 pl-4 border-blue-200"><strong class="font-semibold">${ex.disorder}:</strong> <span>${ex.text}</span></li>`;
                     });
                     examplesHtml += '</ul>';
                 }
-                el.innerHTML = `<h5 class="text-2xl font-bold" style="color: var(--color-primary-light);">${data.title}</h5>${data.content}${examplesHtml}`;
+                el.innerHTML = `<h4 class="text-2xl font-bold tri-titre" style="color: var(--color-primary-light);">${data.title}</h4>${data.content}${examplesHtml}`;
             };
 
             const contentDiseaseEl = document.getElementById('content-disease');
@@ -1327,58 +1576,49 @@
             const triptyqueContents = [contentDiseaseEl, contentIllnessEl, contentSicknessEl];
 
             function switchTriptyque(activeBtn, activeContent) {
-                triptyqueBtns.forEach(btn => btn.classList.remove('active'));
+                triptyqueBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.querySelector('button').setAttribute('aria-pressed', 'false');
+                });
                 triptyqueContents.forEach(content => content.classList.add('hidden'));
 
                 activeBtn.classList.add('active');
+                activeBtn.querySelector('button').setAttribute('aria-pressed', 'true');
                 activeContent.classList.remove('hidden');
             }
 
             triptyqueBtns.forEach((btn, index) => {
-                btn.addEventListener('click', () => switchTriptyque(btn, triptyqueContents[index]));
+                btn.querySelector('button').addEventListener('click', () => switchTriptyque(btn, triptyqueContents[index]));
             });
             switchTriptyque(triptyqueBtns[0], triptyqueContents[0]);
 
             const riskTableBody = document.getElementById('risk-table-body');
-            data.risks.forEach((risk, riskIndex) => {
-                const detailsId = `risk-details-${riskIndex}`;
+            // Niveau, description, mécanismes et recommandation restent toujours
+            // visibles ; seule l'étude de cas se replie.
+            data.risks.forEach(risk => {
                 const row = document.createElement('tr');
                 row.className = `risk-row border-${risk.color}`;
-                row.innerHTML = `<td class="font-semibold text-${risk.color}">${risk.level}</td><td>${risk.description}</td><td class="text-center"><button type="button" class="risk-row-toggle" aria-expanded="false" aria-controls="${detailsId}" aria-label="Détail du niveau : ${risk.level}"><span class="arrow-icon" aria-hidden="true">&#9660;</span></button></td>`;
+                row.setAttribute('role', 'row');
+                row.innerHTML = `<td role="cell" data-label="Niveau de Risque" class="risk-level text-${risk.color}">${risk.level}</td><td role="cell" data-label="Description">${risk.description}</td>`;
 
                 let caseHtml = '';
-                if(risk.case) {
+                if (risk.case) {
                     caseHtml = `
-                        <div class="mt-4 pt-4 border-t">
-                           <h6 class="font-bold flex items-center">
-                                <i class="fas fa-file-alt icon-inline" style="color: var(--color-text-dimmed);" aria-hidden="true"></i>
-                                Étude de cas
-                           </h6>
-                           <div class="text-sm mt-2 pl-7">
-                                <p class="font-semibold">${risk.case.title}</p>
-                                <p>${risk.case.text}</p>
-                           </div>
-                        </div>`;
+                        <details class="cas">
+                            <summary>
+                                <h4><i class="fas fa-file-alt icon-inline" aria-hidden="true"></i> Étude de cas</h4>
+                                <span class="cas-titre">${risk.case.title}</span>
+                            </summary>
+                            <p>${risk.case.text}</p>
+                        </details>`;
                 }
 
                 const detailsRow = document.createElement('tr');
-                detailsRow.className = 'details-row';
-                detailsRow.innerHTML = `<td colspan="3" style="padding: 0;"><div class="risk-row-details" id="${detailsId}"><div style="padding: 1.5rem;"><ul class="space-y-2 text-sm"><li><strong>Mécanismes :</strong> ${risk.details.nuisance}</li><li><strong>Exemples :</strong> ${risk.details.examples}</li><li><strong>Populations vulnérables :</strong> ${risk.details.population}</li><li><strong>Recommandation :</strong> ${risk.details.recommendation}</li></ul>${caseHtml}</div></div></td>`;
+                detailsRow.className = `details-row border-${risk.color}`;
+                detailsRow.setAttribute('role', 'row');
+                detailsRow.innerHTML = `<td role="cell" colspan="2"><ul class="risk-points"><li><strong>Mécanismes :</strong> ${risk.details.nuisance}</li><li><strong>Exemples :</strong> ${risk.details.examples}</li><li><strong>Populations vulnérables :</strong> ${risk.details.population}</li><li><strong>Recommandation :</strong> ${risk.details.recommendation}</li></ul>${caseHtml}</td>`;
                 riskTableBody.appendChild(row);
                 riskTableBody.appendChild(detailsRow);
-
-                const riskToggle = row.querySelector('.risk-row-toggle');
-                const toggleRisk = () => {
-                    const isOpen = row.classList.toggle('open');
-                    riskToggle.setAttribute('aria-expanded', isOpen);
-                    riskToggle.querySelector('.arrow-icon').innerHTML = isOpen ? '&#9650;' : '&#9660;';
-                };
-
-                row.addEventListener('click', toggleRisk);
-                riskToggle.addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    toggleRisk();
-                });
             });
 
             const glossaryContent = document.getElementById('glossary-content');
@@ -1386,7 +1626,7 @@
             data.glossary.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'glossary-item';
-                card.innerHTML = `<h5 class="font-bold text-md mb-1">${item.term}</h5><p class="text-sm">${item.définition}</p>`;
+                card.innerHTML = `<h3 class="font-bold mb-1">${item.term}</h3><p class="text-sm">${item.définition}</p>`;
                 glossaryContent.appendChild(card);
             });
 
@@ -1424,22 +1664,83 @@
 
             // Setup sidebar active state on scroll
             setupSidebarActiveState();
+
+            // Ancre présente dans l'adresse à l'arrivée
+            openFromHash();
         });
 
-        // Toggle sidebar on mobile
-        function toggleSidebar() {
-            const isOpen = document.getElementById('sidebar').classList.toggle('open');
-            document.querySelector('.sidebar-toggle').setAttribute('aria-expanded', isOpen);
+        // Ouvre tout ce qui cache la cible d'un lien
+        function reveal(target) {
+            if (!target) return;
+            if (target.matches('section')) {
+                const fold = target.querySelector('details.repli-section');
+                if (fold) fold.open = true;
+            }
+            for (let el = target.closest('details'); el; el = el.parentElement.closest('details')) el.open = true;
+            const panel = target.closest('#triptyque-content > .hidden');
+            if (panel) document.querySelector('#' + panel.id.replace('content-', 'btn-') + ' button').click();
+            if (target.classList.contains('ref-item')) target.style.display = '';
         }
 
-        // Close sidebar when clicking a link on mobile
-        document.querySelectorAll('.sidebar-nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 1024) {
-                    document.getElementById('sidebar').classList.remove('open');
-                    document.querySelector('.sidebar-toggle').setAttribute('aria-expanded', 'false');
-                }
+        function hashTarget(hash) {
+            if (!hash || hash.length < 2) return null;
+            return document.getElementById(decodeURIComponent(hash.slice(1)));
+        }
+
+        function openFromHash() {
+            const target = hashTarget(location.hash);
+            if (!target) return;
+            reveal(target);
+            target.scrollIntoView();
+        }
+
+        window.addEventListener('hashchange', openFromHash);
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href^="#"]');
+            if (link) reveal(hashTarget(link.getAttribute('href')));
+        }, true);
+
+        // Impression : tout ouvrir, puis refermer ce qui l'était
+        let openedForPrint = [];
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('main details:not([open])').forEach(fold => {
+                fold.open = true;
+                openedForPrint.push(fold);
             });
+        });
+        window.addEventListener('afterprint', () => {
+            openedForPrint.forEach(fold => { fold.open = false; });
+            openedForPrint = [];
+        });
+
+        // Sommaire sur petit écran
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.querySelector('.sidebar-toggle');
+
+        function setSidebar(isOpen) {
+            if (isOpen) {
+                const bas = document.querySelector('.navigation-bar').getBoundingClientRect().bottom;
+                sidebar.style.setProperty('--haut', Math.max(bas, 0) + 'px');
+            }
+            sidebar.classList.toggle('open', isOpen);
+            sidebarToggle.setAttribute('aria-expanded', isOpen);
+        }
+
+        function toggleSidebar() {
+            setSidebar(!sidebar.classList.contains('open'));
+        }
+
+        sidebar.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setSidebar(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+                setSidebar(false);
+                sidebarToggle.focus();
+            }
+        });
+        document.addEventListener('click', event => {
+            if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) setSidebar(false);
         });
 
         // Highlight active section in sidebar
@@ -1490,14 +1791,31 @@
                 }
 
                 // Add external link and back-link buttons
-                const doiMatch = text.match(/https:\/\/doi\.org\/[^\s<]+/);
-                let actionsHtml = '<span class="ref-actions">';
+                const doiMatch = text.match(/https:\/\/doi\.org\/([^\s<]+)/);
+                const actions = document.createElement('span');
+                actions.className = 'ref-actions';
+                const addAction = (title, icon) => {
+                    const link = document.createElement('a');
+                    link.className = 'ref-action-btn';
+                    link.title = title;
+                    const i = document.createElement('i');
+                    i.className = `fas ${icon}`;
+                    i.setAttribute('aria-hidden', 'true');
+                    link.append(i);
+                    actions.append(link);
+                    return link;
+                };
                 if (doiMatch) {
-                    actionsHtml += `<a href="${doiMatch[0]}" target="_blank" rel="noopener" class="ref-action-btn" title="Voir l'article"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>`;
+                    const article = addAction("Voir l'article", 'fa-external-link-alt');
+                    article.href = 'https://doi.org/' + encodeURI(doiMatch[1]);
+                    article.target = '_blank';
+                    article.rel = 'noopener';
                 }
-                actionsHtml += `<a href="#" class="ref-action-btn back-to-cite" data-ref="${refId}" title="Retour à la citation"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>`;
-                actionsHtml += '</span>';
-                item.innerHTML = item.innerHTML + actionsHtml;
+                const back = addAction('Retour à la citation', 'fa-arrow-up');
+                back.href = '#';
+                back.classList.add('back-to-cite');
+                back.dataset.ref = refId;
+                item.append(actions);
             });
 
             // Now find and transform inline citations in the document
@@ -1513,6 +1831,7 @@
                     const refId = btn.getAttribute('data-ref');
                     const citeMarker = document.querySelector(`[data-cites-ref="${refId}"]`);
                     if (citeMarker) {
+                        reveal(citeMarker);
                         citeMarker.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
                         citeMarker.classList.add('highlighted');
                         setTimeout(() => citeMarker.classList.remove('highlighted'), 2000);
@@ -1532,7 +1851,7 @@
 
                 const text = node.textContent;
                 // Match citation patterns like (Author, Year) or (Author et al., Year) or (Author & Other, Year)
-                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,\s*[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
+                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
 
                 if (citationRegex.test(text)) {
                     nodesToReplace.push(node);
@@ -1541,7 +1860,7 @@
 
             nodesToReplace.forEach(node => {
                 const text = node.textContent;
-                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,\s*[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
+                const citationRegex = /\(([A-Za-zÀ-ÿ\-']+)(?:\s+(?:et\s+al\.|&\s+[A-Za-zÀ-ÿ\-']+))?(?:,[A-Za-zÀ-ÿ\-'\s&]+)*,?\s*(\d{4})\)/g;
 
                 const fragment = document.createDocumentFragment();
                 let lastIndex = 0;
