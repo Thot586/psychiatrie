@@ -14,7 +14,7 @@ l'auteur ou une licence. Je ne suis pas juriste : chaque ligne est à faire conf
 | PHQ-2 | Dans le domaine public : aucune permission n'est requise pour reproduire, traduire, afficher ou distribuer cet outil. | https://camcops.readthedocs.io/en/latest/tasks/phq9.html | 5 décembre 2026 |  |
 | GAD-7 | Dans le domaine public : aucune permission n'est requise pour reproduire, traduire, afficher ou distribuer cet outil. | https://camcops.readthedocs.io/en/latest/tasks/phq9.html | 5 décembre 2026 |  |
 | AUDIT | © Organisation mondiale de la Santé (2001). Reproduction et traduction libres, hors vente et usage commercial. | https://camcops.readthedocs.io/en/latest/tasks/audit.html | 5 décembre 2026 |  |
-| AUDIT-C | Tiré de l'AUDIT ; disponible dans le domaine public. | https://camcops.readthedocs.io/en/latest/tasks/audit.html | 5 décembre 2026 |  |
+| AUDIT-C | Ses 3 questions viennent de l'AUDIT de l'Organisation mondiale de la Santé. Reproduction et traduction libres, hors vente et usage commercial. | https://www.afro.who.int/sites/default/files/2017-06/english_0.pdf | 25 décembre 2026 |  |
 | CGI | Œuvre du gouvernement fédéral des États-Unis. | https://camcops.readthedocs.io/en/latest/tasks/cgi.html | 5 décembre 2026 | Libellés français : traduction littérale du texte original ; aucune version française publiée n'a été identifiée comme leur source. |
 
 ## Notices, droits lus (20)
