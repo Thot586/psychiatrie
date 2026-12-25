@@ -927,10 +927,10 @@
             const actionPlanContainer = document.getElementById('actionPlan');
             const actionItems = answers
                 .map((ans, index) => ({ ...ans, title: questions[index].title }))
-                .filter(ans => ans.aide === true);
+                .filter(ans => ans.aide === true || ans.priorite === true);
 
             if (actionItems.length === 0) {
-                actionPlanContainer.innerHTML = "<h3><i class='fas fa-star' aria-hidden='true'></i> Plan d'action</h3><p>Aucun besoin d'aide spécifique n'a été identifié. C'est une excellente nouvelle !</p>";
+                actionPlanContainer.innerHTML = "<h3><i class='fas fa-star' aria-hidden='true'></i> Plan d'action</h3><p>Aucun besoin d'aide ni priorité n'est signalé. Les domaines peu satisfaisants restent à reprendre en entretien.</p>";
                 return;
             }
 
@@ -973,6 +973,8 @@
                     maintainAspectRatio: true,
                     scales: {
                         r: {
+                            min: 0,
+                            max: 5,
                             angleLines: {
                                 color: 'rgba(148, 163, 184, 0.3)'
                             },
@@ -987,9 +989,6 @@
                                 color: '#334155'
                             },
                             ticks: {
-                                beginAtZero: true,
-                                min: 0,
-                                max: 5,
                                 stepSize: 1,
                                 backdropColor: 'rgba(255, 255, 255, 0.85)',
                                 color: '#64748b'
