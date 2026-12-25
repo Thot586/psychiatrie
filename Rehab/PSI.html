@@ -392,7 +392,7 @@
                 const domainCard = document.getElementById(`domain_${domainId}`);
 
                 if (scoreElement) {
-                    const score = response.satisfaction || 0;
+                    const score = Math.min(5, Math.max(0, Math.round(Number(response.satisfaction)) || 0));
                     const filledCircles = '<i class="fas fa-star" style="color: #f1c40f;" aria-hidden="true"></i>'.repeat(score);
                     const emptyCircles = '<i class="far fa-star" style="color: var(--color-text-muted);" aria-hidden="true"></i>'.repeat(5 - score);
                     scoreElement.innerHTML = `${filledCircles}${emptyCircles} ${score}/5`;
@@ -458,7 +458,7 @@
                 }
 
                 // Update priority goals list
-                if (response.besoin_aide) {
+                if (response.besoin_aide || response.priorite) {
                     const li = document.createElement('li');
 
                     if (response.priorite) {
@@ -485,7 +485,7 @@
                     document.getElementById('priorityGoals').classList.add('glow-text');
                 }
             } else {
-                priorityGoalsList.innerHTML = '<li style="color: #55efc4; font-weight: bold;"><i class="fas fa-check-circle" aria-hidden="true"></i> Excellente satisfaction générale - Aucun besoin d\'aide identifié !</li>';
+                priorityGoalsList.innerHTML = '<li style="color: var(--color-text-muted);"><i class="fas fa-info-circle" aria-hidden="true"></i> Aucun besoin d\'aide ni priorité n\'est signalé. Les domaines peu satisfaisants restent à reprendre avec la personne.</li>';
             }
         }
 

@@ -66,6 +66,12 @@
         .domain-item {
             cursor: pointer;
         }
+        .celebration {
+            position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 1000;
+            width: max-content; max-width: calc(100vw - 2rem); padding: 1rem 1.5rem; text-align: center;
+            color: #14213d; background: #ffffff; border: 2px solid #14213d; border-radius: 0.75rem;
+        }
+        .celebration p { margin: 0; color: inherit; }
     </style>
 
 <script src="../js/entete.js" defer></script>
@@ -106,7 +112,7 @@
                 <li><strong>Madagascar.</strong> Urgence médicale : appelez le <a href="tel:124">124</a>. Il sert surtout les grandes villes. Sinon, allez à l'hôpital le plus proche. Ce numéro peut changer : vérifiez-le sur place.</li>
             </ul>
         </section>
-        <p style="font-size: 0.875rem; margin-bottom: 1rem;">Vos notes restent dans ce navigateur. Sur un appareil partagé, d'autres personnes peuvent les lire.</p>
+        <p style="font-size: 0.875rem; margin-bottom: 1rem;">Vos notes restent dans ce navigateur. Sur un appareil partagé, d'autres personnes peuvent les lire. Pour les effacer, effacez les données de ce site dans le navigateur.</p>
 
         <!-- Import Section (shown initially) -->
         <div id="importSection" class="dashboard-card">
@@ -369,8 +375,12 @@
 
                 // Extract tasks from objectives
                 if (domain.situation_souhaitee) {
-                    const tasks = extractTasks(domain.situation_souhaitee);
-                    domainProgress[domain.id].tasks = tasks;
+                    // Un nouvel import garde les tâches déjà là : celles qu'on a cochées ou ajoutées ne se perdent pas.
+                    const saved = domainProgress[domain.id];
+                    const known = new Set(saved.tasks.map(t => t.text));
+                    saved.tasks = saved.tasks.concat(extractTasks(domain.situation_souhaitee).filter(t => !known.has(t.text)));
+                    saved.completed = saved.completed.filter(id => saved.tasks.some(t => t.id === id));
+                    saved.progress = saved.tasks.length > 0 ? (saved.completed.length / saved.tasks.length) * 100 : 0;
                 }
             });
 
@@ -892,29 +902,16 @@
             // Create celebration popup
             const celebration = document.createElement('div');
             celebration.className = 'celebration';
-            // role="status" plutot qu'un <h2> : la bulle vit deux secondes,
+            // role="status" plutot qu'un <h2> : la bulle vit quelques secondes,
             // un titre transitoire pollue le plan du document.
             celebration.setAttribute('role', 'status');
             celebration.innerHTML = `
                 <p>${message}</p>
-                <div style="font-size: 4em;"><i class="fas fa-party-horn" aria-hidden="true"></i></div>
             `;
             document.body.appendChild(celebration);
 
-            // Create confetti effect
-            for (let i = 0; i < 20; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + '%';
-                confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
-                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
-                document.body.appendChild(confetti);
-
-                setTimeout(() => confetti.remove(), 3000);
-            }
-
-            // Remove celebration after 2 seconds
-            setTimeout(() => celebration.remove(), 2000);
+            // La bulle reste 4 secondes, le temps de la lire
+            setTimeout(() => celebration.remove(), 4000);
         }
 
         function closeModal() {
@@ -933,8 +930,8 @@
 
         function showCheckIn() {
             const questions = [
-                "Comment vous sentez-vous aujourd'hui ?",
-                "Avez-vous pris vos médicaments ?",
+                "Vous sentez-vous bien aujourd'hui ?",
+                "Avez-vous suivi votre traitement, si vous en avez un ?",
                 "Avez-vous bien dormi ?",
                 "Avez-vous fait une activité qui vous a fait du bien ?"
             ];
@@ -948,12 +945,15 @@
 
             const positiveCount = responses.filter(r => r).length;
 
-            if (positiveCount === questions.length) {
+            if (!responses[0] || positiveCount < questions.length / 2) {
+                // Ce message reste affiché tant que la personne ne le ferme pas.
+                alert("Courage. Parlez-en à un proche ou à un soignant. En cas de danger, appelez un numéro affiché en haut de la page.");
+            } else if (!responses[1]) {
+                alert("Parlez du traitement avec un soignant. Ne l'arrêtez pas sans avis médical.");
+            } else if (positiveCount === questions.length) {
                 showCelebration("Parfait ! Continuez comme ça !");
-            } else if (positiveCount >= questions.length / 2) {
-                showCelebration("Bien joué ! Chaque effort compte !");
             } else {
-                showCelebration("Courage. Si cela ne va pas, parlez-en à un proche ou à un soignant.");
+                showCelebration("Bien joué ! Chaque effort compte !");
             }
 
             // Save check-in
