@@ -1043,6 +1043,12 @@
 
             .page-header { text-align: left; margin-bottom: 10pt; }
             .footer-text p { font-size: 8.5pt; }
+
+            #sous-pression:not(.has-answers),
+            .sous-pression-details > summary, .pression-onglet { display: none !important; }
+            .pression-q { break-inside: avoid; }
+            /* La feuille partagée fixe 280 px : le radar dépassait sur le texte qui suit */
+            #details-axes .chart-container { height: auto !important; }
             .details-panel { min-height: 0 !important; }
 
             /* Panneaux d'onglets : tous imprimés à la suite, chacun sous son
@@ -1096,6 +1102,26 @@
 
         #axis-gauges h3.protoB-title { font-size: 1.15rem; color: var(--brand-teal); margin: 0 0 0.35rem; }
         #axis-gauges .protoB-intro { color: var(--color-text-muted); font-size: 1rem; margin: 0 0 1.5rem; }
+
+        .sous-pression { margin-top: 0.5rem; }
+        .sous-pression > p { font-size: 1rem; margin: 0 0 0.75rem; }
+        .sous-pression-details > summary { min-height: 44px; }
+        body.light-questionnaire .sous-pression-details > summary { font-size: 1rem; }
+        .pression-q { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+        .pression-q legend { font-size: 1rem; font-weight: 600; padding: 0; }
+        .pression-choix { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+        .pression-opt {
+            display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.9rem;
+            border: 1px solid var(--color-border); border-radius: 12px; font-size: 1rem; cursor: pointer;
+        }
+        .pression-rep { position: relative; }
+        .pression-rep input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .pression-resultat p { font-size: 1rem; margin: 0.75rem 0 0; }
+        .pression-resultat ul { list-style: none; padding: 0; margin: 0.25rem 0 0; }
+        .pression-resultat a {
+            display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem;
+            color: var(--brand-teal-dark); text-decoration: underline;
+        }
 
         .explore-binomes { margin-top: 1rem; }
         .explore-binomes > summary::-webkit-details-marker { display: none; }
@@ -1181,6 +1207,15 @@
             .luxe .start-cta { margin-top: 0.5rem; }
             .luxe .science-toggle-btn { margin-top: 0.5rem; }
             .luxe .science-note h3 { color: var(--lx-encre); }
+
+            /* Et sous pression ? */
+            .luxe .sous-pression { margin-top: 2.5rem; }
+            .luxe .sous-pression > p { font-size: 1.0625rem; }
+            .luxe .pression-q { margin-bottom: 1.75rem; }
+            .luxe .pression-q legend { font-family: var(--lx-titre); font-size: 1.1875rem; line-height: 1.3; color: var(--lx-encre); }
+            .luxe .pression-choix { gap: 0.75rem; margin-top: 0.75rem; }
+            .luxe .pression-resultat p { font-size: 1.0625rem; }
+            .luxe .pression-resultat a { color: var(--lx-petrole); font-size: 1.0625rem; }
 
             /* Questionnaire */
             .luxe .quiz-axis-header { gap: 1.5rem; margin: 3rem 0 1.5rem; padding: 0.5rem; border: 0; font-family: var(--lx-titre); font-size: clamp(1.25rem, 3vw, 1.625rem); color: var(--lx-encre); }
@@ -1404,6 +1439,12 @@
                     <h3><i class="fas fa-book" aria-hidden="true"></i> Deux natures de sources</h3>
                     <p>Les descriptions s'appuient sur deux types de références, qui n'ont pas le même statut. D'un côté des <strong>travaux empiriques</strong> (méta-analyses et études publiées : Barrick &amp; Mount, Salgado, Judge et al., Woolley et al., Carter et al., Kepes &amp; McDaniel, Sisk et al.), dont les résultats sont chiffrés et discutables. De l'autre des <strong>modèles issus de la littérature managériale</strong> (Lencioni, Wiseman, Pink, Grant, Sibony, Dweck), qui proposent des cadres de lecture utiles mais n'ont pas été validés de la même façon. Les seconds sont cités comme grilles de réflexion, jamais comme preuves. Aucun de ces travaux n'a étudié cet outil.</p>
                 </div>
+
+                <div class="science-note">
+                    <h3><i class="fas fa-heart-pulse" aria-hidden="true"></i> «&nbsp;Et sous pression&nbsp;?&nbsp;»&nbsp;: d'où viennent ces 6 questions</h3>
+                    <p class="texte-16">La tendance à s'inquiéter et à mal vivre le stress a un lien faible avec la performance au travail (Zell &amp; Lesick, 2022&nbsp;: corrélation de −0,15).</p>
+                    <p class="texte-16">Ces 6 questions n'ont pas été testées. Elles viennent de notre cours «&nbsp;Négociation et leadership&nbsp;». Elles ne mesurent pas cette tendance.</p>
+                </div>
             </div>
         </section>
 
@@ -1469,6 +1510,16 @@
                     <div id="userChart-alt" class="sr-only"></div>
                 </div>
             </details>
+
+            <section id="sous-pression" class="sous-pression" aria-labelledby="sous-pression-titre">
+                <h3 id="sous-pression-titre" class="results-section-title">Et sous pression&nbsp;?</h3>
+                <p>Ces questions ne changent pas votre profil. Elles ne donnent pas de score. Elles proposent des fiches pour commencer.</p>
+                <details class="profiles-details sous-pression-details">
+                    <summary class="lx-touche">Répondre aux 6 phrases</summary>
+                    <div id="pression-questions" class="profiles-details-body"></div>
+                </details>
+                <div id="pression-resultat" class="pression-resultat" aria-live="polite"></div>
+            </section>
 
             <div class="result-actions">
                 <button class="btn-quiz-submit lx-touche lx-touche--pleine result-action-primary" onclick="exportResults()">
@@ -1593,6 +1644,7 @@
                 <p>Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. <em>Psychological Science</em>, <em>29</em>(4), 549-571. https://doi.org/10.1177/0956797617739704</p>
                 <p>Triana, M. C., Kim, K., Byun, S.-Y., Delgado, D. M., & Arthur, W. (2021). The relationship between team deep-level diversity and team performance: A meta-analysis of the main effect, moderators, and mediating mechanisms. <em>Journal of Management Studies</em>, <em>58</em>(8), 2137-2179. https://doi.org/10.1111/joms.12670</p>
                 <p class="texte-16">Wang, Y., Highhouse, S., Lake, C. J., Petersen, N. L., & Rada, T. B. (2017). Meta-analytic investigations of the relation between intuition and analysis. <em>Journal of Behavioral Decision Making</em>, <em>30</em>(1), 15-25. https://doi.org/10.1002/bdm.1903</p>
+                <p class="texte-16">Zell, E., & Lesick, T. L. (2022). Big five personality traits and performance: A quantitative synthesis of 50+ meta-analyses. <em>Journal of Personality</em>, <em>90</em>(4), 559-573. https://doi.org/10.1111/jopy.12683</p>
 
                 <h3>Limites méthodologiques (circularité, effet Barnum)</h3>
                 <p>Cervone, D. (2005). Personality architecture: Within-person structures and processes. <em>Annual Review of Psychology</em>, <em>56</em>, 423-452. https://doi.org/10.1146/annurev.psych.56.091103.070133</p>
@@ -2779,7 +2831,74 @@
             document.body.classList.remove('results-shown');
             refreshStickyVisibility();
             renderQuiz();
+            renderPression();
             document.getElementById('quiz').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        }
+
+        // ===== Et sous pression ? =====
+        // Même logique que « Mon profil » du cours « Négociation et leadership » : poids 0, 1, 2,
+        // une fiche dès 2 points, 3 fiches au plus. Rien n'est gardé : les réponses ne vivent
+        // que dans les cases de la page, et resetQuiz() les efface.
+        const COURS_URL = 'https://thot586.github.io/negociation_et_leadership/';
+        const FICHES_PRESSION = {
+            'stress': 'Le stress : repérer son état, redescendre ou se relancer',
+            'tenir-sous-pression': 'Tenir sous pression',
+            'ecouter-et-verifier': 'Écouter et vérifier',
+            'empathie-et-affirmation': 'Empathie et affirmation de soi',
+            'emotions': 'Les émotions',
+            'posture-de-depart': 'Posture de départ'
+        };
+        const PHRASES_PRESSION = [
+            { texte: 'Avant une discussion difficile, mon cœur bat vite ou ma voix change.', fiche: 'stress' },
+            { texte: 'Après une tension, je mets longtemps à redescendre.', fiche: 'stress' },
+            { texte: 'Sous pression, je dis oui pour que ça s’arrête.', fiche: 'tenir-sous-pression' },
+            { texte: 'Je prépare ma réponse pendant que l’autre parle.', fiche: 'ecouter-et-verifier' },
+            { texte: 'J’ai du mal à dire non, ou à dire ce que je veux.', fiche: 'empathie-et-affirmation' },
+            { texte: 'Ma colère part avant que je la remarque.', fiche: 'emotions' }
+        ];
+        const lienFiche = (id) => `<li><a href="${COURS_URL}#${id}" target="_blank" rel="noopener">Fiche «&nbsp;${FICHES_PRESSION[id]}&nbsp;»</a></li>`;
+
+        function renderPression() {
+            const boite = document.getElementById('pression-questions');
+            boite.innerHTML = PHRASES_PRESSION.map((q, i) => `
+                <fieldset class="pression-q">
+                    <legend>${i + 1}. ${q.texte}</legend>
+                    <div class="pression-choix">
+                        ${['Rarement', 'Parfois', 'Souvent'].map((mot, v) => `<span class="pression-rep"><input type="radio" id="pression-${i}-${v}" name="pression-${i}" value="${v}" autocomplete="off"><label class="pression-opt lx-choix" for="pression-${i}-${v}"><span class="lx-clou" aria-hidden="true"></span>${mot}</label></span>`).join('')}
+                    </div>
+                </fieldset>`).join('');
+            boite.querySelectorAll('input').forEach(input => input.addEventListener('change', updatePression));
+            boite.closest('details').open = false;
+            updatePression();
+        }
+
+        function updatePression() {
+            const poids = {};
+            let repondues = 0;
+            PHRASES_PRESSION.forEach((q, i) => {
+                const choix = document.querySelector(`input[name="pression-${i}"]:checked`);
+                if (choix) repondues++;
+                poids[q.fiche] = (poids[q.fiche] || 0) + (choix ? Number(choix.value) : 0);
+            });
+            const fiches = Object.keys(poids).filter(id => poids[id] >= 2).sort((a, b) => poids[b] - poids[a]).slice(0, 3);
+
+            let html = '';
+            if (repondues) {
+                const titre = fiches.length
+                    ? (repondues === PHRASES_PRESSION.length ? 'Pour commencer&nbsp;:' : 'Pour commencer, d’après vos premières réponses&nbsp;:')
+                    : 'Rien ne ressort en particulier. Un bon début&nbsp;:';
+                html = `<p>${titre}</p>
+                    <ul>${(fiches.length ? fiches : ['posture-de-depart']).map(lienFiche).join('')}</ul>
+                    <p class="pression-onglet">Chaque fiche s’ouvre dans un nouvel onglet.</p>`;
+            }
+            // Réécrit seulement si le texte change : le lecteur d'écran ne répète pas la même annonce
+            const resultat = document.getElementById('pression-resultat');
+            if (resultat.dataset.html !== html) {
+                resultat.innerHTML = html;
+                resultat.dataset.html = html;
+            }
+            // À l'impression, la section ne sort que si au moins une réponse est donnée
+            document.getElementById('sous-pression').classList.toggle('has-answers', repondues > 0);
         }
 
         function openExplorer() {
@@ -3068,6 +3187,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderAccordion();
             renderQuiz();
+            renderPression();
             const axesDetails = document.getElementById('details-axes');
             if (axesDetails) {
                 axesDetails.addEventListener('toggle', () => {
