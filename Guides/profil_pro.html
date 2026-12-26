@@ -37,7 +37,7 @@
         }
         /* Override font family */
         body {
-            font-family: 'Inter', 'Inter Fallback', sans-serif;
+            font-family: 'Atkinson Hyperlegible Next', 'Inter Fallback', sans-serif;
         }
         h1, h2, h3 {
             font-family: 'Lexend', 'Lexend Fallback', sans-serif;
@@ -914,7 +914,7 @@
         .result-headline-text strong { color: var(--brand-teal-dark); font-weight: 800; }
         .result-headline-sub {
             display: block; margin-top: 0.4rem;
-            font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400;
+            font-family: 'Atkinson Hyperlegible Next', sans-serif; font-size: 1rem; font-weight: 400;
             color: var(--color-text-dimmed);
         }
 
@@ -1120,7 +1120,7 @@
             border: 1px solid var(--color-border); border-radius: 12px; font-size: 1rem; cursor: pointer;
         }
         .pression-rep { position: relative; }
-        .pression-rep input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .pression-rep input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
         .pression-resultat p { font-size: 1rem; margin: 0.75rem 0 0; }
         .pression-resultat ul { list-style: none; padding: 0; margin: 0.25rem 0 0; }
         .pression-resultat a {
@@ -1311,6 +1311,15 @@
             .luxe .plan-si .plan-exemple { color: var(--lx-encre-2); }
             .luxe .plan-si p { font-size: 1.0625rem; }
 
+            /* Les 4 axes */
+            .luxe .axis-gauge-row { margin-bottom: 1.75rem; }
+            .luxe .axis-gauge-title { font-family: var(--lx-titre); font-size: 1.3125rem; font-weight: 600; color: var(--lx-encre); }
+            .luxe .axis-gauge-tag { font-family: var(--lx-titre); font-weight: 600; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(15, 90, 94, 0.28); }
+            .luxe .protoB-tendances { border: 0; border-radius: 12px; background: #f3eee1; box-shadow: var(--lx-enfonce); color: var(--lx-encre-2); }
+            .luxe #details-axes > summary { margin-bottom: 1.5rem; }
+            :is(#lx, .luxe) .science-note h3:has(> .fa-compass) { font-size: 1.375rem; color: var(--lx-encre); }
+            .luxe .plan-aide { margin-top: 0.75rem; }
+
             /* Pied */
             .luxe .footer { padding: 2rem 1.25rem 1.5rem; }
             .luxe .footer :is(p, span, .references-relu) { color: var(--lx-papier); font-size: 1.0625rem; }
@@ -1328,6 +1337,8 @@
                 .luxe .top-profile-objet { width: 88px; }
                 .luxe .top-profile-info { flex: 1 0 100%; }
                 .luxe .result-actions-secondary .lx-touche { width: 100%; }
+                .luxe .pression-choix { display: grid; gap: 0.5rem; }
+                .luxe .binome-toggle, .luxe .profile-result .lx-touche { text-wrap: balance; }
             }
         }
     </style>
@@ -2781,12 +2792,12 @@
                         scales: { r: {
                             angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
                             grid: { color: 'rgba(0, 0, 0, 0.1)' },
-                            pointLabels: { font: { size: 11, weight: 600, family: 'Inter' }, color: '#334155' },
+                            pointLabels: { font: { size: 13, weight: 600, family: 'Atkinson Hyperlegible Next' }, color: '#334155' },
                             ticks: { backdropColor: 'rgba(255, 255, 255, 0.85)', color: '#64748b', stepSize: 1 },
                             suggestedMin: 0, suggestedMax: MAX_ITEM
                         }},
                         plugins: {
-                            legend: { position: 'top', labels: { font: { family: 'Inter' }, color: '#334155' } }
+                            legend: { position: 'top', labels: { font: { family: 'Atkinson Hyperlegible Next' }, color: '#334155' } }
                         }
                     }
                 });
@@ -3563,14 +3574,14 @@
                         r: {
                             angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
                             grid: { color: 'rgba(0, 0, 0, 0.1)' },
-                            pointLabels: { font: { size: 12, weight: 600, family: 'Inter' }, color: '#334155' },
+                            pointLabels: { font: { size: 12, weight: 600, family: 'Atkinson Hyperlegible Next' }, color: '#334155' },
                             ticks: { backdropColor: 'rgba(255, 255, 255, 0.85)', color: '#64748b', stepSize: 2 },
                             suggestedMin: 0, suggestedMax: 10
                         }
                     },
                     plugins: {
-                        legend: { position: 'top', labels: { font: { family: 'Inter' }, color: '#334155' } },
-                        tooltip: { bodyFont: { family: 'Inter' }, titleFont: { family: 'Lexend' } }
+                        legend: { position: 'top', labels: { font: { family: 'Atkinson Hyperlegible Next' }, color: '#334155' } },
+                        tooltip: { bodyFont: { family: 'Atkinson Hyperlegible Next' }, titleFont: { family: 'Lexend' } }
                     }
                 }
             });
@@ -3633,7 +3644,7 @@
                 }
 
                 rows += `
-                <div class="axis-gauge-row">
+                <div class="axis-gauge-row lx-carte">
                     <div class="axis-gauge-head">
                         <span class="axis-gauge-num lx-medaillon">${i + 1}</span>
                         <span class="axis-gauge-title">${st.axis.title}</span>
@@ -3648,7 +3659,7 @@
             });
 
             const tendanceHtml = tendances.length
-                ? `<div class="protoB-tendances"><strong>Tendances qui se dégagent :</strong> ${tendances.join(', ')}. <em>Ce sont des illustrations, pas des étiquettes.</em></div>`
+                ? `<div class="protoB-tendances"><strong>Tendances qui se dégagent :</strong> ${tendances.join(', ')}. Ce sont des illustrations, pas des étiquettes.</div>`
                 : `<div class="protoB-tendances">Aucune tendance nette ne se dégage : sur les quatre axes, l'écart entre les 2 côtés est trop petit pour nommer une préférence.</div>`;
 
             document.getElementById('axis-gauges').innerHTML = `
