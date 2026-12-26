@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="RUD - Risque, Urgence, Dangerosité, outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>RUD - Risque, Urgence, Dangerosité</title>
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <style>
@@ -17,15 +22,15 @@
         }
         .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
         .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .option-btn.selected, .answer-btn.selected { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
         .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
+        .score-value { color: var(--cat-readable, var(--cat-light)); }
+        .btn-primary { border-color: var(--cat-main); color: var(--cat-readable, var(--cat-light)); }
         .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
         .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .radio-options input[type="radio"]:checked + label { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
 
         /* ========================================
            RUD-specific styles
@@ -68,8 +73,8 @@
         }
 
         .rud-card {
-            background: #ffffff;
-            border: 2px solid rgba(0, 0, 0, 0.08);
+            background: var(--n-surface, #ffffff);
+            border: 2px solid var(--n-bord, rgba(0, 0, 0, 0.08));
             border-radius: var(--neo-radius, 12px);
             padding: 1.25rem;
             cursor: pointer;
@@ -111,35 +116,35 @@
         /* Level-specific colors */
         .rud-card[data-level="faible"].selected {
             border-color: #22c55e;
-            background: rgba(240, 253, 244, 0.95);
+            background: var(--n-vert-fond, rgba(240, 253, 244, 0.95));
         }
         .rud-card[data-level="faible"].selected::after {
             background: #22c55e;
         }
         .rud-card[data-level="faible"] .rud-card-title {
-            color: #15803d;
+            color: var(--n-vert, #15803d);
         }
 
         .rud-card[data-level="moyen"].selected {
             border-color: #f59e0b;
-            background: rgba(255, 251, 235, 0.95);
+            background: var(--n-ambre-fond, rgba(255, 251, 235, 0.95));
         }
         .rud-card[data-level="moyen"].selected::after {
             background: #f59e0b;
         }
         .rud-card[data-level="moyen"] .rud-card-title {
-            color: #b45309;
+            color: var(--n-ambre, #b45309);
         }
 
         .rud-card[data-level="élevé"].selected {
             border-color: #ef4444;
-            background: rgba(254, 242, 242, 0.95);
+            background: var(--n-rouge-fond, rgba(254, 242, 242, 0.95));
         }
         .rud-card[data-level="élevé"].selected::after {
             background: #ef4444;
         }
         .rud-card[data-level="élevé"] .rud-card-title {
-            color: #b91c1c;
+            color: var(--n-rouge, #b91c1c);
         }
 
         .rud-card-title {
@@ -172,9 +177,9 @@
             left: 0;
             font-weight: 700;
         }
-        .rud-card[data-level="faible"] ul li::before { color: #15803d; }
-        .rud-card[data-level="moyen"] ul li::before { color: #b45309; }
-        .rud-card[data-level="élevé"] ul li::before { color: #b91c1c; }
+        .rud-card[data-level="faible"] ul li::before { color: var(--n-vert, #15803d); }
+        .rud-card[data-level="moyen"] ul li::before { color: var(--n-ambre, #b45309); }
+        .rud-card[data-level="élevé"] ul li::before { color: var(--n-rouge, #b91c1c); }
 
         /* Results badges */
         .rud-result-badges {
@@ -207,19 +212,19 @@
             font-size: 1.35rem;
         }
         .rud-badge.level-faible {
-            background: rgba(240, 253, 244, 0.95);
+            background: var(--n-vert-fond, rgba(240, 253, 244, 0.95));
             border: 2px solid #22c55e;
-            color: #15803d;
+            color: var(--n-vert, #15803d);
         }
         .rud-badge.level-moyen {
-            background: rgba(255, 251, 235, 0.95);
+            background: var(--n-ambre-fond, rgba(255, 251, 235, 0.95));
             border: 2px solid #f59e0b;
-            color: #b45309;
+            color: var(--n-ambre, #b45309);
         }
         .rud-badge.level-élevé {
-            background: rgba(254, 242, 242, 0.95);
+            background: var(--n-rouge-fond, rgba(254, 242, 242, 0.95));
             border: 2px solid #ef4444;
-            color: #b91c1c;
+            color: var(--n-rouge, #b91c1c);
         }
 
         /* Action plan */
@@ -239,7 +244,7 @@
             font-weight: 900;
             position: absolute;
             left: 0;
-            color: var(--cat-main);
+            color: var(--cat-readable, var(--cat-main));
         }
 
         /* Notes textarea */
@@ -247,9 +252,9 @@
             width: 100%;
             min-height: 120px;
             padding: 1rem;
-            border: 1px solid rgba(0, 0, 0, 0.12);
+            border: 1px solid var(--n-bord, rgba(0, 0, 0, 0.12));
             border-radius: var(--neo-radius, 12px);
-            background: #ffffff;
+            background: var(--n-surface, #ffffff);
             color: var(--color-text-primary);
             font-family: var(--font-family);
             font-size: 0.95rem;
@@ -283,12 +288,12 @@
             font-size: 0.85rem;
             font-weight: 600;
             background: rgba(0, 0, 0, 0.03);
-            border: 1px solid rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--n-bord, rgba(0, 0, 0, 0.08));
         }
         .rud-progress-item.completed {
             background: rgba(34, 197, 94, 0.1);
             border-color: rgba(34, 197, 94, 0.3);
-            color: #15803d;
+            color: var(--n-vert, #15803d);
         }
         .rud-progress-item .check-icon {
             display: none;
@@ -300,19 +305,19 @@
 
 <script src="../js/entete.js" defer></script>
 </head>
-<body class="light-questionnaire">
+<body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-    <nav class="navigation-bar">
+    <nav class="navigation-bar lx-bande lx-bande--haut">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
-            <button onclick="history.back()" class="btn-back" title="Retour">
+            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i> Retour
             </button>
         </div>
         <span class="nav-title">RUD</span>
-        <span class="badge badge-cat-crise">Crise</span>
+        <span class="badge badge-cat-crise lx-plaque">Crise</span>
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
@@ -358,15 +363,15 @@
         </section>
 
         <!-- Controles -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <div class="control-buttons">
                 <button class="btn-danger" onclick="showEmergencyResources()">
                     <i class="fas fa-phone-alt" aria-hidden="true"></i> Aide immédiate
                 </button>
-                <button class="btn-primary" onclick="importData()">
+                <button class="btn-primary lx-touche" onclick="importData()">
                     <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
-                <button class="btn-secondary" onclick="resetForm()">
+                <button class="btn-secondary lx-touche" onclick="resetForm()">
                     <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
@@ -374,7 +379,7 @@
         </section>
 
         <!-- Progression -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <h3 style="text-align: center; margin-bottom: 0.75rem;"><i class="fas fa-tasks" aria-hidden="true"></i> Progression de l'évaluation</h3>
             <div class="rud-progress">
                 <div class="rud-progress-item" id="progress-risque">
@@ -395,7 +400,7 @@
         <!-- ========================================
              Section 1 : RISQUE
              ======================================== -->
-        <section class="glass-card" id="section-risque">
+        <section class="glass-card lx-carte" id="section-risque">
             <div class="rud-section-header">
                 <div class="section-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
                     <i class="fas fa-shield-alt" aria-hidden="true"></i>
@@ -409,7 +414,7 @@
             <div class="rud-cards-grid" role="radiogroup" aria-labelledby="rud-group-risque">
                 <!-- Faible -->
                 <div class="rud-card" data-level="faible" data-value="1" data-dimension="risque" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-risque-faible-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-risque-faible-title"><i class="fas fa-check-circle" style="color: #15803d;" aria-hidden="true"></i> Faible</div>
+                    <div class="rud-card-title" id="rud-risque-faible-title"><i class="fas fa-check-circle" style="color: var(--n-vert, #15803d);" aria-hidden="true"></i> Faible</div>
                     <ul>
                         <li>Pas d'antécédent de tentative de suicide</li>
                         <li>Peu de facteurs de risque identifiés</li>
@@ -421,7 +426,7 @@
 
                 <!-- Moyen -->
                 <div class="rud-card" data-level="moyen" data-value="2" data-dimension="risque" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-risque-moyen-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-risque-moyen-title"><i class="fas fa-exclamation-circle" style="color: #b45309;" aria-hidden="true"></i> Moyen</div>
+                    <div class="rud-card-title" id="rud-risque-moyen-title"><i class="fas fa-exclamation-circle" style="color: var(--n-ambre, #b45309);" aria-hidden="true"></i> Moyen</div>
                     <ul>
                         <li>Antécédent(s) de tentative(s) de suicide</li>
                         <li>Plusieurs facteurs de risque (troubles psychiatriques, isolement, pertes récentes)</li>
@@ -433,7 +438,7 @@
 
                 <!-- Eleve -->
                 <div class="rud-card" data-level="élevé" data-value="3" data-dimension="risque" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-risque-eleve-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-risque-eleve-title"><i class="fas fa-times-circle" style="color: #b91c1c;" aria-hidden="true"></i> Élevé</div>
+                    <div class="rud-card-title" id="rud-risque-eleve-title"><i class="fas fa-times-circle" style="color: var(--n-rouge, #b91c1c);" aria-hidden="true"></i> Élevé</div>
                     <ul>
                         <li>Antécédents de tentatives répétées ou récentes</li>
                         <li>Nombreux facteurs de risque cumulés</li>
@@ -449,7 +454,7 @@
         <!-- ========================================
              Section 2 : URGENCE
              ======================================== -->
-        <section class="glass-card" id="section-urgence">
+        <section class="glass-card lx-carte" id="section-urgence">
             <div class="rud-section-header">
                 <div class="section-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
                     <i class="fas fa-clock" aria-hidden="true"></i>
@@ -463,7 +468,7 @@
             <div class="rud-cards-grid" role="radiogroup" aria-labelledby="rud-group-urgence">
                 <!-- Faible -->
                 <div class="rud-card" data-level="faible" data-value="1" data-dimension="urgence" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-urgence-faible-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-urgence-faible-title"><i class="fas fa-check-circle" style="color: #15803d;" aria-hidden="true"></i> Faible</div>
+                    <div class="rud-card-title" id="rud-urgence-faible-title"><i class="fas fa-check-circle" style="color: var(--n-vert, #15803d);" aria-hidden="true"></i> Faible</div>
                     <ul>
                         <li>Idéation suicidaire sans scénario précis</li>
                         <li>Le patient cherche des solutions à ses problèmes</li>
@@ -475,7 +480,7 @@
 
                 <!-- Moyen -->
                 <div class="rud-card" data-level="moyen" data-value="2" data-dimension="urgence" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-urgence-moyen-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-urgence-moyen-title"><i class="fas fa-exclamation-circle" style="color: #b45309;" aria-hidden="true"></i> Moyen</div>
+                    <div class="rud-card-title" id="rud-urgence-moyen-title"><i class="fas fa-exclamation-circle" style="color: var(--n-ambre, #b45309);" aria-hidden="true"></i> Moyen</div>
                     <ul>
                         <li>Intention suicidaire claire</li>
                         <li>Scénario envisagé, mais exécution repoussée</li>
@@ -488,7 +493,7 @@
 
                 <!-- Eleve -->
                 <div class="rud-card" data-level="élevé" data-value="3" data-dimension="urgence" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-urgence-eleve-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-urgence-eleve-title"><i class="fas fa-times-circle" style="color: #b91c1c;" aria-hidden="true"></i> Élevé</div>
+                    <div class="rud-card-title" id="rud-urgence-eleve-title"><i class="fas fa-times-circle" style="color: var(--n-rouge, #b91c1c);" aria-hidden="true"></i> Élevé</div>
                     <ul>
                         <li>Planification claire et précise (quand, où, comment)</li>
                         <li>Accès aux moyens envisagés</li>
@@ -506,7 +511,7 @@
         <!-- ========================================
              Section 3 : DANGEROSITE
              ======================================== -->
-        <section class="glass-card" id="section-dangerosite">
+        <section class="glass-card lx-carte" id="section-dangerosite">
             <div class="rud-section-header">
                 <div class="section-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
                     <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
@@ -520,7 +525,7 @@
             <div class="rud-cards-grid" role="radiogroup" aria-labelledby="rud-group-dangerosite">
                 <!-- Faible -->
                 <div class="rud-card" data-level="faible" data-value="1" data-dimension="dangerosite" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-dangerosite-faible-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-dangerosite-faible-title"><i class="fas fa-check-circle" style="color: #15803d;" aria-hidden="true"></i> Faible</div>
+                    <div class="rud-card-title" id="rud-dangerosite-faible-title"><i class="fas fa-check-circle" style="color: var(--n-vert, #15803d);" aria-hidden="true"></i> Faible</div>
                     <ul>
                         <li>Pas de moyen identifié</li>
                         <li>Pas d'accès à un moyen létal</li>
@@ -530,7 +535,7 @@
 
                 <!-- Moyen -->
                 <div class="rud-card" data-level="moyen" data-value="2" data-dimension="dangerosite" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-dangerosite-moyen-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-dangerosite-moyen-title"><i class="fas fa-exclamation-circle" style="color: #b45309;" aria-hidden="true"></i> Moyen</div>
+                    <div class="rud-card-title" id="rud-dangerosite-moyen-title"><i class="fas fa-exclamation-circle" style="color: var(--n-ambre, #b45309);" aria-hidden="true"></i> Moyen</div>
                     <ul>
                         <li>Moyen identifié mais pas immédiatement accessible</li>
                         <li>Accès possible mais non garanti</li>
@@ -540,7 +545,7 @@
 
                 <!-- Eleve -->
                 <div class="rud-card" data-level="élevé" data-value="3" data-dimension="dangerosite" role="radio" aria-checked="false" tabindex="0" aria-labelledby="rud-dangerosite-eleve-title" onclick="selectLevel(this)">
-                    <div class="rud-card-title" id="rud-dangerosite-eleve-title"><i class="fas fa-times-circle" style="color: #b91c1c;" aria-hidden="true"></i> Élevé</div>
+                    <div class="rud-card-title" id="rud-dangerosite-eleve-title"><i class="fas fa-times-circle" style="color: var(--n-rouge, #b91c1c);" aria-hidden="true"></i> Élevé</div>
                     <ul>
                         <li>Moyen identifié et immédiatement accessible</li>
                         <li>Moyen hautement létal (arme à feu, pendaison, chute de hauteur, médication stockée)</li>
@@ -551,8 +556,8 @@
         </section>
 
         <!-- Bouton calculer -->
-        <section class="glass-card" id="calculate-section" style="text-align: center;">
-            <button class="btn-primary" onclick="calculateResults()" id="btnCalculate" disabled>
+        <section class="glass-card lx-carte" id="calculate-section" style="text-align: center;">
+            <button class="btn-primary lx-touche" onclick="calculateResults()" id="btnCalculate" disabled>
                 <i class="fas fa-chart-pie" aria-hidden="true"></i> Voir les résultats
             </button>
             <p id="calculate-hint" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--color-text-muted);">
@@ -563,7 +568,7 @@
         <!-- ========================================
              Résultats
              ======================================== -->
-        <section id="results" class="glass-card results-section" style="display: none;">
+        <section id="results" class="glass-card results-section lx-carte" style="display: none;">
             <h2 id="resultsTitle" tabindex="-1" style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Résultats de l'évaluation</h2>
             <p id="resultSummary" class="sr-only" aria-live="polite"></p>
 
@@ -574,20 +579,20 @@
             <div id="globalInterpretation" class="interpretation"></div>
 
             <!-- Plan d'action -->
-            <div class="info-box" style="margin-top: 1.5rem;">
+            <div class="info-box lx-creux" style="margin-top: 1.5rem;">
                 <h3><i class="fas fa-tasks" aria-hidden="true"></i> Plan d'action recommandé</h3>
                 <ul id="actionPlan" class="action-plan-list"></ul>
             </div>
 
             <!-- Notes cliniques -->
-            <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
+            <div class="glass-card lx-carte" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
                 <h3><i class="fas fa-pen-alt" aria-hidden="true"></i> Notes cliniques</h3>
                 <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">Ajoutez vos observations cliniques complémentaires.</p>
-                <textarea class="notes-textarea" id="clinicalNotes" placeholder="Saisissez vos notes cliniques ici..."></textarea>
+                <textarea class="notes-textarea lx-champ" id="clinicalNotes" placeholder="Saisissez vos notes cliniques ici..."></textarea>
             </div>
 
             <!-- Export -->
-            <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
+            <div class="glass-card lx-carte" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
                 <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
@@ -596,10 +601,10 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()">
+                    <button class="btn-primary lx-touche" onclick="exportData()">
                         <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
-                    <button class="btn-print" onclick="printResults()">
+                    <button class="btn-print lx-touche" onclick="printResults()">
                         <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
@@ -632,7 +637,7 @@
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer lx-bande lx-bande--bas">
         <p><strong>RUD - Risque, Urgence, Dangerosité</strong></p>
         <p style="margin: 0.5rem 0;">Modèle tripartite d'évaluation du potentiel suicidaire (conférence de consensus, 2000 ; Séguin, 2004)</p>
         <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre</p>
