@@ -5,20 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Analyse des Effets Contextuels en Médecine et Psychiatrie : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Analyse des Effets Contextuels en Médecine et Psychiatrie</title>
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <script src="../vendor/chartjs/chart.umd.min.js"></script>
     <style>
         /* Override primary color to teal : scoped to body, not :root */
-        body.light-questionnaire {
-            --color-primary: #14b8a6;
-            --color-primary-dark: #0d9488;
-            --color-primary-light: #2dd4bf;
+        body.light-questionnaire, body.light-questionnaire .fond-clair {
+            --color-primary: var(--n-sarcelle, #14b8a6);
+            --color-primary-dark: var(--n-sarcelle, #0d9488);
+            --color-primary-light: var(--n-sarcelle, #2dd4bf);
             --color-primary-glow: rgba(20, 184, 166, 0.15);
             --color-border-active: rgba(20, 184, 166, 0.3);
         }
 
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: var(--police-texte); }
 
         .chart-container {
             position: relative;
@@ -69,7 +74,7 @@
         }
 
         .interactive-diagram-button.active {
-            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            background: linear-gradient(135deg, var(--lx-petrole-clair), var(--lx-petrole-fonce));
             color: white;
             border-color: var(--color-primary);
             box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
@@ -663,7 +668,7 @@
             left: 10px;
             top: 70px;
             z-index: 101;
-            background: var(--color-primary);
+            background: var(--lx-petrole-clair);
             border: none;
             border-radius: var(--radius-md);
             padding: 0.5rem 0.75rem;
@@ -746,7 +751,7 @@
         }
 
         .ref-action-btn:hover {
-            background: var(--color-primary);
+            background: var(--lx-petrole-clair);
             color: white;
         }
 
@@ -768,7 +773,7 @@
         }
 
         .ref-link:hover {
-            background: var(--color-primary);
+            background: var(--lx-petrole-clair);
             color: white;
             transform: scale(1.1);
         }
@@ -829,10 +834,10 @@
         }
 
         /* Contraste mode clair (AA) */
-        body.light-questionnaire { --color-primary-light: #0f766e; } /* teal lisible en texte sur fond clair (titres, tableaux, citations) */
+        body.light-questionnaire, body.light-questionnaire .fond-clair { --color-primary-light: var(--n-sarcelle, #0f766e); } /* teal lisible en texte sur fond clair (titres, tableaux, citations) */
         #sidebar a { color: #cbd5e1; }                               /* sidebar sombre : liens en texte clair */
         #sidebar a:hover, #sidebar a.active { color: #ffffff; }
-        #sidebar a i { color: #5eead4; }                             /* icônes teal claires sur fond sombre */
+        #sidebar a i { color: var(--n-sarcelle, #5eead4); }                             /* icônes teal claires sur fond sombre */
         .interactive-diagram-button.active { background: linear-gradient(135deg, #0d9488, #115e59); }
 
         /* ===== Lecture, sur tous les écrans ===== */
@@ -842,8 +847,8 @@
         body.light-questionnaire :is(main, .footer), body.light-questionnaire :is(main, .footer) * { text-align: left !important; }
         body.light-questionnaire .page-header h1::after { margin-left: 0; }
         body.light-questionnaire .sidebar-nav a { font-size: 1rem; min-height: 44px; }
-        body.light-questionnaire .culture-card .culture-card-title { color: #0f766e; }
-        body.light-questionnaire .green-box span { color: #15803d; }
+        body.light-questionnaire .culture-card .culture-card-title { color: var(--n-sarcelle, #0f766e); }
+        body.light-questionnaire .green-box span { color: var(--n-vert, #15803d); }
         body.light-questionnaire .interactive-diagram-button { min-height: 44px; font-size: 1rem !important; }
         body.light-questionnaire .navigation-bar :is(.btn-secondary, .btn-back, .nav-title) { font-size: 1rem !important; }
         body.light-questionnaire .interactive-diagram-button.active { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; }
@@ -883,10 +888,10 @@
         section > :is(.mb-16, .mb-12):last-child { margin-bottom: 0; }
         .region-titre { margin: 2rem 0 0.75rem; }
         .region-grille { gap: 1rem; }
-        .a-retenir { margin: 0; padding: 1.25rem 1.5rem 1.25rem 2.5rem; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: var(--radius-md); }
+        .a-retenir { margin: 0; padding: 1.25rem 1.5rem 1.25rem 2.5rem; background: var(--n-sarcelle-fond, #f0fdfa); border: 1px solid #99f6e4; border-radius: var(--radius-md); }
         .a-retenir li + li { margin-top: 0.75rem; }
         .suite { margin-top: 1.25rem; }
-        body.light-questionnaire :is(.a-retenir, .suite) a { color: #0f766e; text-decoration: underline; }
+        body.light-questionnaire :is(.a-retenir, .suite) a { color: var(--n-sarcelle, #0f766e); text-decoration: underline; }
 
         /* Sur papier l'adresse s'écrit après le lien : sans largeur fixe, elle ne chevauche plus la référence suivante */
         @media print {
@@ -961,9 +966,9 @@
             .dark-table, .dark-table tbody, .dark-table tr, .dark-table td { display: block; width: 100%; }
             .dark-table { background: transparent; overflow: visible; }
             .dark-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-            body.light-questionnaire .dark-table tr { border: 1px solid #cbd5e1; border-radius: var(--radius-md); background: #fff; padding: 0.75rem; margin-bottom: 0.75rem; }
+            body.light-questionnaire .dark-table tr { border: 1px solid var(--n-filet, #cbd5e1); border-radius: var(--radius-md); background: var(--n-surface, #fff); padding: 0.75rem; margin-bottom: 0.75rem; }
             body.light-questionnaire .dark-table td { padding: 0.25rem 0; border: 0; }
-            .dark-table td::before { content: attr(data-label); display: block; font-style: normal; font-weight: 700; font-size: 1rem; color: #334155; }
+            .dark-table td::before { content: attr(data-label); display: block; font-style: normal; font-weight: 700; font-size: 1rem; color: var(--n-encre2, #334155); }
 
             .navigation-bar .btn-secondary { flex: none; margin-left: auto; min-width: 44px; justify-content: center; }
             .navigation-bar .libelle-imprimer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -976,20 +981,20 @@
     </style>
 <script src="../js/entete.js" defer></script>
 </head>
-<body class="light-questionnaire">
+<body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
-    <nav class="navigation-bar">
+    <nav class="navigation-bar lx-bande lx-bande--haut">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
-            <button type="button" class="sidebar-toggle" onclick="toggleSidebar()" title="Sommaire" aria-label="Sommaire" aria-expanded="false" aria-controls="sidebar">
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
+            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+            <button type="button" class="sidebar-toggle lx-touche lx-touche--sombre" onclick="toggleSidebar()" title="Sommaire" aria-label="Sommaire" aria-expanded="false" aria-controls="sidebar">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
         <span class="nav-title">Effets Contextuels</span>
-        <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem;">
+        <button onclick="window.print()" class="btn-secondary lx-touche lx-touche--sombre" style="padding: 0.5rem 1rem;">
             <i class="fas fa-print" aria-hidden="true"></i> <span class="libelle-imprimer">Imprimer</span>
         </button>
     </nav>
@@ -1082,7 +1087,7 @@
                 </div>
 
                 <div class="grid-2 gap-8">
-                    <div class="chart-card">
+                    <div class="chart-card fond-clair">
                         <details class="repli"><summary><h3>La Pharmacie Interne du Cerveau</h3></summary>
                         <div class="flex-center flex-wrap gap-2 mb-6">
                             <button type="button" aria-pressed="true" data-mechanism-group="neuro" data-mechanism="opioid" class="interactive-diagram-button active">Opioïdes</button>
@@ -1094,7 +1099,7 @@
                             <p style="color: var(--color-text-muted);">Activé par les attentes de soulagement de la douleur. Le cerveau libère ses propres "morphines" (endorphines), ce qui contribue à l'analgésie placebo. La naloxone bloque une partie de cet effet, selon la façon dont il est provoqué (Amanzio & Benedetti, 1999).</p>
                         </div></details>
                     </div>
-                    <div class="chart-card">
+                    <div class="chart-card fond-clair">
                         <details class="repli"><summary><h3>Les Engrenages de l'Esprit</h3></summary>
                         <div class="flex-center flex-wrap gap-2 mb-6">
                             <button type="button" aria-pressed="true" data-mechanism-group="psycho" data-mechanism="expectations" class="interactive-diagram-button active">Attentes</button>
@@ -1113,16 +1118,16 @@
             <section id="mesures">
                 <h2 class="section-title">Ce que Mesurent les Essais</h2>
                 <div class="grid-2 gap-8">
-                    <div class="chart-card">
+                    <div class="chart-card fond-clair">
                         <h3 id="graphe-psy-titre">Réponse sous Placebo dans la Dépression</h3>
-                        <div class="chart-container">
+                        <div class="chart-container fond-clair">
                             <canvas id="placeboChart" role="img" aria-labelledby="graphe-psy-titre graphe-psy-note"></canvas>
                         </div>
                         <p class="chart-note" id="graphe-psy-note">Dans les essais sur les antidépresseurs chez l'adulte, environ <strong>35 à 40%</strong> des personnes sous placebo voient leurs symptômes diminuer d'au moins moitié (Furukawa et al., 2016). Ce chiffre inclut l'évolution naturelle. En moyenne, l'antidépresseur fait mieux que le placebo, mais l'écart est modeste et varie d'une personne à l'autre (Stone et al., 2022).</p>
                     </div>
-                    <div class="chart-card">
+                    <div class="chart-card fond-clair">
                         <h3 id="graphe-med-titre">Placebo et Douleur dans l'Arthrose</h3>
-                        <div class="chart-container">
+                        <div class="chart-container fond-clair">
                             <canvas id="contextChart" role="img" aria-labelledby="graphe-med-titre graphe-med-note"></canvas>
                         </div>
                         <p class="chart-note" id="graphe-med-note">Dans l'arthrose, la douleur diminue aussi sous placebo : en moyenne, cette amélioration atteint <strong>75%</strong> de celle obtenue avec le traitement (Zou et al., 2016). Elle inclut l'évolution naturelle : elle ne mesure pas le seul effet du contexte (Saueressig et al., 2024).</p>
@@ -1139,9 +1144,9 @@
                         <h3 class="mb-4"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Primauté du Biomédical : Situations Non Négociables</h3>
                         <p class="mb-4">Dans certaines situations, l'approche biomédicale est prioritaire et vitale. Tenter de la remplacer par une approche uniquement contextuelle serait une faute professionnelle grave.</p>
                         <ul style="list-style: disc; padding-left: 1.5rem;">
-                            <li class="mb-2"><strong style="color: #b91c1c;">Urgences vitales :</strong> Infarctus du myocarde, AVC, traumatisme grave, intoxication aiguë. La rapidité et la technicité du soin priment (par ex., thrombolyse, chirurgie).</li>
-                            <li class="mb-2"><strong style="color: #b91c1c;">Maladies infectieuses à potentiel épidémique :</strong> Les antibiotiques pour les infections bactériennes sévères et la vaccination contre les maladies à potentiel épidémique (ex: rougeole) sont indispensables. La vaccination protège aussi des personnes non vaccinées, par l'immunité de groupe (Fine et al., 2011).</li>
-                            <li><strong style="color: #b91c1c;">Troubles psychiatriques aigus avec perte de jugement :</strong> Dans une phase aiguë de psychose avec perte de contact avec la réalité ou risque imminent pour le patient ou autrui, un traitement médicamenteux rapide est en général nécessaire, avec une évaluation de la sécurité. Les antipsychotiques réduisent les symptômes en phase aiguë (Leucht et al., 2013). <a href="#recommandations-psychose">Durée du traitement selon les recommandations</a></li>
+                            <li class="mb-2"><strong style="color: var(--n-rouge, #b91c1c);">Urgences vitales :</strong> Infarctus du myocarde, AVC, traumatisme grave, intoxication aiguë. La rapidité et la technicité du soin priment (par ex., thrombolyse, chirurgie).</li>
+                            <li class="mb-2"><strong style="color: var(--n-rouge, #b91c1c);">Maladies infectieuses à potentiel épidémique :</strong> Les antibiotiques pour les infections bactériennes sévères et la vaccination contre les maladies à potentiel épidémique (ex: rougeole) sont indispensables. La vaccination protège aussi des personnes non vaccinées, par l'immunité de groupe (Fine et al., 2011).</li>
+                            <li><strong style="color: var(--n-rouge, #b91c1c);">Troubles psychiatriques aigus avec perte de jugement :</strong> Dans une phase aiguë de psychose avec perte de contact avec la réalité ou risque imminent pour le patient ou autrui, un traitement médicamenteux rapide est en général nécessaire, avec une évaluation de la sécurité. Les antipsychotiques réduisent les symptômes en phase aiguë (Leucht et al., 2013). <a href="#recommandations-psychose">Durée du traitement selon les recommandations</a></li>
                         </ul>
                     </div>
 
@@ -1290,7 +1295,7 @@
                         </ul>
                     </div>
                     <div class="practice-card red-border">
-                        <h3 style="color: #b91c1c;"><i class="fas fa-times-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>À Éviter : La Culture en "Check-list"</h3>
+                        <h3 style="color: var(--n-rouge, #b91c1c);"><i class="fas fa-times-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>À Éviter : La Culture en "Check-list"</h3>
                         <p class="subtitle">Une "check-list" de faits sur une culture.</p>
                         <ul>
                             <li><span class="icon red">&times;</span><span>Risque de stéréotypes et de simplification abusive.</span></li>
@@ -1319,7 +1324,7 @@
                     <p style="color: var(--color-text-muted);">La dernière question porte sur la relation avec le soignant. Dans la plupart des études, patients et cliniciens disent que cet entretien améliore la relation (Aggarwal et al., 2020). Il aide à comprendre et ne suffit pas à poser un diagnostic. <a href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures" target="_blank" rel="noopener">Les questions, en anglais (APA)</a></p>
                 </div>
                 <div class="mt-16 max-w-5xl">
-                    <h3 class="section-subtitle"><i class="fas fa-ban" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Les Lignes Rouges Éthiques</h3>
+                    <h3 class="section-subtitle"><i class="fas fa-ban" style="color: var(--n-rouge, #b91c1c); margin-right: 0.5rem;" aria-hidden="true"></i>Les Lignes Rouges Éthiques</h3>
                     <div class="grid-4 gap-4">
                         <div class="ethical-box text-center">
                             <p>Ne jamais abandonner la rigueur scientifique.</p>
@@ -1363,7 +1368,7 @@
                 <div class="grid-5 gap-8">
                     <details class="repli">
                         <summary><h3 style="color: var(--color-text-secondary); margin-bottom: 1rem;"><i class="fas fa-book" style="color: var(--color-primary-light); margin-right: 0.5rem;" aria-hidden="true"></i>Glossaire</h3></summary>
-                        <input type="text" id="glossary-search" placeholder="Rechercher un terme..." aria-label="Rechercher un terme" class="input mb-4">
+                        <input type="text" id="glossary-search" placeholder="Rechercher un terme..." aria-label="Rechercher un terme" class="input mb-4 lx-champ">
                         <div id="glossary-list" style="max-height: calc(60vh / var(--z, 1)); overflow-y: auto; padding-right: 0.5rem;">
                             <!-- Le glossaire sera insere ici par JS -->
                         </div>
@@ -1387,14 +1392,14 @@
                     <h3 id="modal-title" style="font-size: var(--font-size-2xl); color: var(--color-primary-light);"></h3>
                     <button type="button" id="modal-close" aria-label="Fermer" style="font-size: 2rem; color: var(--color-text-dimmed); background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
                 </div>
-                <p id="modal-region" style="font-size: var(--font-size-sm); font-weight: 600; color: #b45309; margin-bottom: 1rem;"></p>
+                <p id="modal-region" style="font-size: var(--font-size-sm); font-weight: 600; color: var(--n-ambre, #b45309); margin-bottom: 1rem;"></p>
                 <div id="modal-content" class="prose" style="color: var(--color-text-muted);"></div>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer lx-bande lx-bande--bas">
         <div class="footer-logos">
             <a href="https://www.ch-le-vinatier.fr" target="_blank" rel="noopener noreferrer">
                 <img src="../images/logos/vinatier.png" alt="Logo Centre Hospitalier Le Vinatier" style="height: 60px;">
