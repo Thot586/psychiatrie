@@ -78,6 +78,19 @@
             margin-bottom: 1.25rem;
         }
 
+        /* Objets 3D : le fond ivoire fait partie de l'image, d'où les coins ronds */
+        .objet { display: block; height: auto; border-radius: 12px; }
+        .start-axes {
+            list-style: none; margin: 0 0 1.5rem; padding: 0;
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+        }
+        .start-axes img { width: 100%; }
+        .start-axes span {
+            display: block; margin-top: 0.5rem; text-align: center;
+            font-size: 0.9rem; line-height: 1.35; color: var(--color-text-primary);
+        }
+        @media (min-width: 900px) { .start-axes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
         .start-facts {
             list-style: none;
             display: flex;
@@ -268,7 +281,7 @@
             font-size: 1rem; font-weight: 600;
         }
         .quiz-axis-header:first-child { margin-top: 0; }
-        .quiz-axis-header i { font-size: 1.1rem; }
+        .quiz-axis-image { width: clamp(120px, 24vw, 220px); flex-shrink: 0; }
         fieldset.quiz-question { margin: 0; margin-bottom: 2rem; }
         /* Situation : plateau légèrement creusé dans la feuille ; les deux pôles
            sont posés dessus. Une situation remplie prend un filet teal. */
@@ -432,7 +445,7 @@
         }
         .btn-quiz-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
         .profile-result { background: var(--surface-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; box-shadow: var(--neo-raised); text-align: center; }
-        .profile-result .result-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+        .binome-objet { width: min(200px, 60%); margin: 0 auto 0.75rem; }
         .profile-result .result-title { font-size: 1.5rem; color: var(--brand-teal); font-family: 'Lexend', sans-serif; margin: 0; overflow-wrap: anywhere; }
         .profile-result .result-summary { color: var(--color-text-muted); font-style: italic; margin: 0.5rem 0; }
         .profile-result .result-match { font-size: 0.85rem; color: var(--color-text-dimmed); }
@@ -477,7 +490,8 @@
         /* Rang 2 : aplat clair et texte foncé, le blanc sur teal clair ne passait pas AA */
         .top-profile-card[data-rank="2"] .rank-badge { background: #ccfbf1; color: var(--brand-teal-dark); }
         .top-profile-card[data-rank="3"] .rank-badge { background: #e2e8f0; color: #475569; }
-        .top-profile-icon { font-size: 2rem; flex-shrink: 0; }
+        .top-profile-objet { width: 96px; flex-shrink: 0; }
+        @media (max-width: 480px) { .top-profile-objet { width: 64px; } .top-profile-header { gap: 0.6rem; } }
         .top-profile-info { flex: 1; min-width: 0; }
         .top-profile-title {
             font-size: 1.15rem; font-weight: 700; color: var(--brand-teal);
@@ -579,6 +593,10 @@
             margin-bottom: 1.25rem;
             text-align: center;
         }
+
+        .accordion-objets { display: flex; flex-direction: column; gap: 0.35rem; flex-shrink: 0; margin-right: 0.85rem; }
+        .accordion-objets .objet { width: 56px; border-radius: 8px; }
+        .accordion-texte { flex: 1; min-width: 0; }
 
         .accordion-vs {
             font-size: 0.75em;
@@ -688,11 +706,6 @@
             padding: 4rem 0;
         }
 
-        .details-placeholder .icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
         .details-placeholder h3 {
             font-size: 1.25rem;
             color: var(--color-text-muted);
@@ -777,10 +790,7 @@
             margin-bottom: 1rem;
         }
 
-        .profile-icon {
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-        }
+        .profile-objet { width: min(260px, 100%); margin: 0 auto 0.75rem; }
 
         .profile-title {
             font-size: 1.5rem;
@@ -1350,7 +1360,6 @@
         #axis-gauges h3.protoB-title { font-size: 1.15rem; color: var(--brand-teal); margin: 0 0 0.35rem; }
         #axis-gauges .protoB-intro { color: var(--color-text-muted); font-size: 0.88rem; margin: 0 0 1.5rem; }
 
-        #binome-head .result-icon { font-size: 2.5rem; }
         .explore-binomes { margin-top: 1rem; }
         body.light-questionnaire .explore-binomes > summary {
             cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem;
@@ -1368,6 +1377,7 @@
             border: 1px solid var(--color-border); background: #fff; color: #475569;
             display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.15s ease;
         }
+        .binome-chip-objet { width: 40px; border-radius: 50%; flex-shrink: 0; }
         .binome-chip:hover { border-color: var(--brand-teal-2); color: var(--brand-teal); }
         .binome-chip.chip-active { background: linear-gradient(145deg, var(--brand-teal-mid), var(--brand-teal-dark)); color: #fff; border-color: transparent; }
         .axis-gauge-row {
@@ -1469,6 +1479,25 @@
         <section id="intro" class="intro-card start-card">
             <h2>Comprendre votre façon de fonctionner au travail</h2>
             <p class="start-lead">Des situations concrètes, et à l'arrivée un <strong>langage commun</strong> pour parler de vos différences d'approche avec vos collègues. Il n'y a ni bon ni mauvais profil.</p>
+
+            <ul class="start-axes" aria-label="Les 4 axes de l'outil">
+                <li>
+                    <img class="objet" src="../images/schemas/axe-action.webp" alt="Une table à dessin avec le plan d'une maison, reliée à une boussole ouverte." width="960" height="706" decoding="async">
+                    <span>Prévoir le plan, ou ajuster en chemin</span>
+                </li>
+                <li>
+                    <img class="objet" src="../images/schemas/axe-information.webp" alt="Une loupe posée sur des feuilles, reliée à un tableau où des fils vont vers plusieurs idées." width="960" height="706" decoding="async">
+                    <span>Regarder en détail, ou ouvrir des pistes</span>
+                </li>
+                <li>
+                    <img class="objet" src="../images/schemas/axe-autres.webp" alt="Une cible avec des flèches, reliée à une table ronde et ses 6 chaises." width="960" height="706" decoding="async">
+                    <span>Penser au but, ou au groupe</span>
+                </li>
+                <li>
+                    <img class="objet" src="../images/schemas/axe-nouveaute.webp" alt="Une lunette pour voir au loin, reliée à une ancre et sa chaîne." width="960" height="706" decoding="async">
+                    <span>Chercher du nouveau, ou garder ce qui tient</span>
+                </li>
+            </ul>
 
             <ul class="start-facts">
                 <li><i class="fas fa-clock" aria-hidden="true"></i> 5 à 8 minutes</li>
@@ -1657,7 +1686,6 @@
 
                 <section id="details" class="details-panel">
                      <div id="details-placeholder" class="details-placeholder">
-                        <span class="icon"><i class="fas fa-compass" aria-hidden="true"></i></span>
                         <h3>Choisissez une paire à comparer</h3>
                         <p>Sélectionnez l'une des paires proposées pour découvrir les deux profils qui la composent, leurs forces et leurs limites.</p>
                     </div>
@@ -1806,18 +1834,24 @@
         // Défilement : respecte prefers-reduced-motion (voir js/app.js)
         const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
+        // Objets 3D : dépôt fenohasina-pieces, un objet par profil et une image par axe.
+        // alt vide : le nom du profil ou de l'axe est toujours écrit à côté.
+        // Sous 100 px, la vignette montre l'objet sans son socle entier.
+        const objetSrc = (profile, cote) => `../images/schemas/${profile.objet}${cote <= 100 ? '-vignette' : ''}.webp`;
+        const objetImg = (profile, classe, cote) => `<img class="objet ${classe}" src="${objetSrc(profile, cote)}" alt="" width="${cote}" height="${cote}" loading="lazy" decoding="async">`;
+
         const profilsData = {
             // Ordre d'affichage : du plus concret au plus abstrait (les identifiants axeN restent
             // ceux d'origine, seul l'ordre de présentation change).
             axes: [
-                { id: 'axe2', title: "Processus d'Action", description: "Planifier ou ajuster en chemin.", profiles: ['architecte', 'navigateur'] },
-                { id: 'axe1', title: "Traitement de l'Information", description: "Recueillir et traiter l'information.", profiles: ['plongeur', 'explorateur'] },
-                { id: 'axe3', title: "Rapport aux Autres", description: "Prioriser la tâche ou le collectif.", profiles: ['pilote', 'catalyseur'] },
-                { id: 'axe4', title: "Rapport à la Nouveauté", description: "Aller vers le changement ou la continuité.", profiles: ['pionnier', 'stabilisateur'] }
+                { id: 'axe2', image: 'axe-action', title: "Processus d'Action", description: "Planifier ou ajuster en chemin.", profiles: ['architecte', 'navigateur'] },
+                { id: 'axe1', image: 'axe-information', title: "Traitement de l'Information", description: "Recueillir et traiter l'information.", profiles: ['plongeur', 'explorateur'] },
+                { id: 'axe3', image: 'axe-autres', title: "Rapport aux Autres", description: "Prioriser la tâche ou le collectif.", profiles: ['pilote', 'catalyseur'] },
+                { id: 'axe4', image: 'axe-nouveaute', title: "Rapport à la Nouveauté", description: "Aller vers le changement ou la continuité.", profiles: ['pionnier', 'stabilisateur'] }
             ],
             profiles: {
                 plongeur: {
-                    title: "Plongeur·euse Analytique", summary: "Apporte rigueur et précision pour réduire les risques.", icon: '🔬', chartData: [9, 2, 8, 3, 7, 4, 3, 8],
+                    title: "Plongeur·euse Analytique", summary: "Apporte rigueur et précision pour réduire les risques.", objet: 'loupe', chartData: [9, 2, 8, 3, 7, 4, 3, 8],
                     exemple: "En réunion, c'est celui qui demande « Quelles sont les données ? » avant de se prononcer.",
                     details: {
                         fonctionnement: "Aborde les problèmes par la logique et les données, dans un registre proche de la pensée convergente décrite par Guilford (1967) : décomposer, vérifier, puis retenir la solution la mieux étayée.",
@@ -1833,7 +1867,7 @@
                     }
                 },
                 explorateur: {
-                    title: "Explorateur·rice Divergent·e", summary: "Génère des options et stimule l'innovation.", icon: '💡', chartData: [2, 9, 3, 8, 4, 6, 8, 2],
+                    title: "Explorateur·rice Divergent·e", summary: "Génère des options et stimule l'innovation.", objet: 'pistes', chartData: [2, 9, 3, 8, 4, 6, 8, 2],
                     exemple: "C'est celui qui lance « Et si on faisait complètement autrement ? » quand l'équipe tourne en rond.",
                     details: {
                         fonctionnement: "Produit des options variées plutôt qu'une réponse unique, ce que Guilford (1967) appelle la pensée divergente : beaucoup d'idées, de natures différentes, dont certaines inattendues. À l'aise avec l'ambiguïté et les approches non conventionnelles.",
@@ -1849,7 +1883,7 @@
                     }
                 },
                 architecte: {
-                    title: "Architecte Méthodique", summary: "Transforme les stratégies en plans d'action concrets.", icon: '🏗️', chartData: [8, 3, 9, 2, 9, 5, 2, 9],
+                    title: "Architecte Méthodique", summary: "Transforme les stratégies en plans d'action concrets.", objet: 'planche', chartData: [8, 3, 9, 2, 9, 5, 2, 9],
                     exemple: "C'est celui qui dit « Attendez, il nous faut un rétroplanning avant de commencer. »",
                     details: {
                         fonctionnement: "Registre que la psychologie de la personnalité associe à une haute Conscienciosité (Costa & McCrae, 1992) : organisation, fiabilité, planification, souci du détail. Parmi les cinq grands facteurs, c'est celui dont le lien avec la performance professionnelle est le plus régulier d'un métier à l'autre (Barrick & Mount, 1991).",
@@ -1865,7 +1899,7 @@
                     }
                 },
                 navigateur: {
-                    title: "Navigateur·rice Intuitif·ive", summary: "Prend des décisions rapides dans l'incertitude.", icon: '🧭', chartData: [3, 7, 2, 9, 5, 8, 7, 3],
+                    title: "Navigateur·rice Intuitif·ive", summary: "Prend des décisions rapides dans l'incertitude.", objet: 'boussole', chartData: [3, 7, 2, 9, 5, 8, 7, 3],
                     exemple: "C'est celui qui sent que « quelque chose cloche » dans le projet avant que les indicateurs ne le montrent.",
                     details: {
                         fonctionnement: "Décide vite à partir d'une impression d'ensemble, mécanisme que la recherche décrit comme une reconnaissance de configurations déjà rencontrées. Ce mode est souvent rattaché au « Système 1 » de Kahneman (2011), étant entendu que cette opposition entre deux systèmes est une simplification pédagogique : intuition et analyse opèrent conjointement.",
@@ -1881,7 +1915,7 @@
                     }
                 },
                 pilote: {
-                    title: "Pilote Orienté·e Tâche", summary: "Maintient le focus sur les objectifs et les résultats.", icon: '🎯', chartData: [7, 4, 8, 6, 9, 2, 4, 7],
+                    title: "Pilote Orienté·e Tâche", summary: "Maintient le focus sur les objectifs et les résultats.", objet: 'cible', chartData: [7, 4, 8, 6, 9, 2, 4, 7],
                     exemple: "C'est celui qui recentre : « OK, mais concrètement, qui fait quoi pour vendredi ? »",
                     details: {
                         fonctionnement: "Orienté vers l'atteinte des objectifs, le respect des échéances et la clarté des responsabilités. Blake & Mouton (1964) désignent cette orientation comme un style centré sur la tâche, par opposition à un style centré sur les personnes.",
@@ -1897,7 +1931,7 @@
                     }
                 },
                 catalyseur: {
-                    title: "Catalyseur·rice Social·e", summary: "Construit la confiance et facilite la communication.", icon: '❤️‍🔥', chartData: [4, 6, 3, 5, 2, 9, 6, 5],
+                    title: "Catalyseur·rice Social·e", summary: "Construit la confiance et facilite la communication.", objet: 'tablee', chartData: [4, 6, 3, 5, 2, 9, 6, 5],
                     exemple: "C'est celui qui remarque que Marie n'a pas parlé depuis 20 minutes et lui donne la parole.",
                     details: {
                         fonctionnement: "Attention portée à la qualité des relations et à la circulation de la parole. Le modèle des cinq grands facteurs de personnalité rattache ce registre à l'Agréabilité. Contrairement à la conscienciosité, ce facteur ne prédit pas la performance individuelle de façon régulière d'un métier à l'autre (Salgado, 1997).",
@@ -1913,7 +1947,7 @@
                     }
                 },
                 pionnier: {
-                    title: "Pionnier·ère Adaptatif·ive", summary: "Agit comme un agent du changement et explore de nouvelles opportunités.", icon: '🚀', chartData: [3, 8, 4, 7, 5, 6, 9, 2],
+                    title: "Pionnier·ère Adaptatif·ive", summary: "Agit comme un agent du changement et explore de nouvelles opportunités.", objet: 'lunette', chartData: [3, 8, 4, 7, 5, 6, 9, 2],
                     exemple: "C'est celui qui propose de tester un nouvel outil alors que l'ancien n'est pas encore maîtrisé.",
                     details: {
                         fonctionnement: "Registre associé à une haute Ouverture à l'Expérience, l'un des cinq grands facteurs de personnalité (Costa & McCrae, 1992) : curiosité, attrait pour la nouveauté, aisance dans les situations peu balisées. La lecture de ce style dépend beaucoup du contexte, puisque le même comportement peut être interprété comme une prise d'initiative ou comme de l'instabilité selon le milieu (Hofstede, 2001).",
@@ -1929,7 +1963,7 @@
                     }
                 },
                 stabilisateur: {
-                    title: "Stabilisateur·rice Prudent·e", summary: "Assure la qualité, la fiabilité et la continuité.", icon: '⚓', chartData: [7, 2, 7, 3, 6, 4, 2, 9],
+                    title: "Stabilisateur·rice Prudent·e", summary: "Assure la qualité, la fiabilité et la continuité.", objet: 'ancre', chartData: [7, 2, 7, 3, 6, 4, 2, 9],
                     exemple: "C'est celui qui rappelle : « La dernière fois qu'on a changé de méthode, on a perdu 3 semaines. »",
                     details: {
                         fonctionnement: "Améliore le système existant plutôt que de le reconfigurer, ce que Kirton (2003) appelle un style adaptatif. Il ne s'agit pas d'un manque d'idées : la production créative est réelle, mais orientée vers le perfectionnement du cadre en place. Préférence pour les méthodes éprouvées et les environnements prévisibles.",
@@ -2023,10 +2057,10 @@
 
         // Même ordre que profilsData.axes
         const axisHeaders = [
-            { icon: 'fa-cogs', title: "Processus d'Action", color: '#2563eb' },
-            { icon: 'fa-microscope', title: "Traitement de l'Information", color: '#0f766e' },
-            { icon: 'fa-users', title: "Rapport aux Autres", color: '#7c3aed' },
-            { icon: 'fa-seedling', title: "Rapport à la Nouveauté", color: '#c2410c' }
+            { title: "Processus d'Action", color: '#2563eb' },
+            { title: "Traitement de l'Information", color: '#0f766e' },
+            { title: "Rapport aux Autres", color: '#7c3aed' },
+            { title: "Rapport à la Nouveauté", color: '#c2410c' }
         ];
 
         // Échelle à 6 échelons. Preston & Colman (2000) montrent que les échelles à
@@ -2252,7 +2286,8 @@
         function axisHeaderHtml(axisIndex) {
             const ah = axisHeaders[axisIndex];
             return `<div class="quiz-axis-header" style="color: ${ah.color}; border-color: ${ah.color};">
-                <i class="fas ${ah.icon}" aria-hidden="true"></i> Axe ${axisIndex + 1} sur 4 : ${ah.title}
+                <img class="objet quiz-axis-image" src="../images/schemas/${profilsData.axes[axisIndex].image}.webp" alt="" width="960" height="706" loading="lazy" decoding="async">
+                <span>Axe ${axisIndex + 1} sur 4 : ${ah.title}</span>
             </div>`;
         }
 
@@ -2753,7 +2788,7 @@
                 <div class="top-profile-card${tied ? ' is-tied' : ''}" data-rank="${rank}">
                     <div class="top-profile-header">
                         ${badge}
-                        <span class="top-profile-icon" aria-hidden="true">${profile.icon}</span>
+                        ${objetImg(profile, 'top-profile-objet', 96)}
                         <div class="top-profile-info">
                             <h3 class="top-profile-title" aria-label="${spokenTitle(profile.title)}">${profile.title}</h3>
                             <div class="concordance-row">
@@ -3017,7 +3052,16 @@
             restorePrintProfile();
         }
 
-        function exportResults() {
+        // Une image qui manque ne bloque pas l'export : le nom du profil suffit.
+        // Page ouverte depuis un fichier : le navigateur refuse d'exporter une image dessinée, on s'en passe.
+        const chargeObjet = (profile) => location.protocol === 'file:' ? Promise.resolve(null) : new Promise(resolve => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = () => resolve(null);
+            image.src = objetSrc(profile, 52);
+        });
+
+        async function exportResults() {
             if (!currentTopRanked) return;
             const axesDetails = document.getElementById('details-axes');
             if (axesDetails && !axesDetails.open) {
@@ -3029,6 +3073,8 @@
             const topAxis = profilsData.axes.find(a => a.profiles.includes(top3[0].id));
             const complementaryId = topAxis.profiles.find(p => p !== top3[0].id);
             const complementary = profilsData.profiles[complementaryId];
+
+            const objets = await Promise.all([...top3.map(e => profilsData.profiles[e.id]), complementary].map(chargeObjet));
 
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
@@ -3086,7 +3132,8 @@
                 // Icône et titre
                 ctx.fillStyle = '#1e293b';
                 ctx.font = 'bold 16px sans-serif';
-                ctx.fillText(profile.icon + '  ' + profile.title, 140, y);
+                if (objets[idx]) ctx.drawImage(objets[idx], 40, y - 18, 52, 52);
+                ctx.fillText(profile.title, 140, y);
 
                 // Barre de score, sur l'échelle native 0 à 5
                 const barX = 480, barW = 150;
@@ -3108,7 +3155,7 @@
                 ctx.font = 'italic 12px sans-serif';
                 ctx.textAlign = 'left';
                 nextY = wrapText(ctx, '\u00AB ' + profile.summary + ' \u00BB', 140, y + 18, 520, 16);
-                nextY += 8;
+                nextY += 24;
             });
 
             // Separator
@@ -3148,7 +3195,8 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#fb923c';
             ctx.font = 'bold 16px sans-serif';
-            ctx.fillText(complementary.icon + '  Binôme complémentaire : ' + complementary.title, 400, nextY);
+            ctx.fillText('Binôme complémentaire : ' + complementary.title, 400, nextY);
+            if (objets[3]) ctx.drawImage(objets[3], 40, nextY - 18, 52, 52);
             nextY += 22;
             ctx.fillStyle = '#64748b';
             ctx.font = 'italic 14px sans-serif';
@@ -3233,8 +3281,9 @@
                 const [p1, p2] = axe.profiles.map(id => profilsData.profiles[id]);
                 accordionItem.innerHTML = `
                     <div id="header-${axe.id}" class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="axis-details-container">
-                        <div>
-                            <h3><span aria-hidden="true">${p1.icon}</span> ${p1.title} <span class="accordion-vs">contre</span> <span aria-hidden="true">${p2.icon}</span> ${p2.title}</h3>
+                        <span class="accordion-objets">${objetImg(p1, '', 56)}${objetImg(p2, '', 56)}</span>
+                        <div class="accordion-texte">
+                            <h3>${p1.title} <span class="accordion-vs">contre</span> ${p2.title}</h3>
                             <p>${axe.title} : ${axe.description.toLowerCase()}</p>
                         </div>
                         <span class="icon" aria-hidden="true">+</span>
@@ -3323,7 +3372,7 @@
             return `
                 <div id="profile-card-${profileId}" class="profile-card">
                     <div class="profile-header">
-                        <span class="profile-icon" aria-hidden="true">${profile.icon}</span>
+                        ${objetImg(profile, 'profile-objet', 480)}
                         <h3 class="profile-title" aria-label="${spokenTitle(profile.title)}">${profile.title}</h3>
                         <p class="profile-summary">"${profile.summary}"</p>
                         ${profile.exemple ? `<p class="profile-exemple"><em>${profile.exemple}</em></p>` : ''}
@@ -3549,8 +3598,8 @@
                 ? `Le profil opposé au vôtre sur l'axe « ${axis.title} », donc un contrepoint direct.`
                 : `Un autre profil avec lequel composer, une combinaison à explorer.`;
             document.getElementById('binome-head').innerHTML = `
-                <div class="result-icon" aria-hidden="true">${other.icon}</div>
-                <h3 class="result-title" aria-label="Profil complémentaire : ${spokenTitle(other.title)}">Profil complémentaire : ${other.title}</h3>
+                ${objetImg(other, 'binome-objet', 480)}
+                <h3 class="result-title" aria-label="Profil complémentaire : ${spokenTitle(other.title)}">Profil complémentaire&nbsp;: ${other.title}</h3>
                 <p class="result-summary">"${other.summary}"</p>
                 <p class="result-match">${match} C'est une idée de discussion : il n'est pas prouvé que ce duo travaille mieux qu'un autre.</p>`;
         }
@@ -3572,7 +3621,7 @@
                 `<div class="result-tab-content" id="binome-panel-${t.key}" role="tabpanel" aria-labelledby="btab-${t.key}" data-binome-tab="${t.key}" data-print-label="${t.label}" tabindex="0"${i === 0 ? '' : ' hidden'}></div>`
             ).join('');
             const chipsHtml = Object.keys(profilsData.profiles).filter(id => id !== binomeSelf).map(id =>
-                `<button type="button" class="binome-chip${id === otherId ? ' chip-active' : ''}" data-other="${id}" onclick="selectBinome('${id}')"><span aria-hidden="true">${profilsData.profiles[id].icon}</span> ${profilsData.profiles[id].title}</button>`
+                `<button type="button" class="binome-chip${id === otherId ? ' chip-active' : ''}" data-other="${id}" onclick="selectBinome('${id}')">${objetImg(profilsData.profiles[id], 'binome-chip-objet', 40)} ${profilsData.profiles[id].title}</button>`
             ).join('');
             document.getElementById('complementary-profile').innerHTML = `
                 <div id="binome-head"></div>
