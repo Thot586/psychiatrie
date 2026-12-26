@@ -7,6 +7,50 @@
   <title>Boîte à Outils de Recherche</title>
   <link rel="stylesheet" href="../css/styles.css">
   <style>
+    .section + .section { margin-top: 3rem; }
+    .parcours-intro { color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+    .parcours {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: etape;
+    }
+    .parcours li { counter-increment: etape; display: flex; }
+    .parcours a {
+        flex: 1;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.9rem;
+        row-gap: 0.25rem;
+        align-content: start;
+        padding: 1.1rem 1.25rem;
+        background: rgba(15, 118, 110, 0.16);
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        border-radius: var(--radius-lg);
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        transition: border-color var(--transition-normal), background-color var(--transition-normal);
+    }
+    .parcours a::before {
+        content: counter(etape);
+        grid-row: span 2;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: #5eead4;
+        color: #0f172a;
+        font-weight: 700;
+    }
+    .parcours a:hover { border-color: #5eead4; background: rgba(15, 118, 110, 0.3); }
+    .parcours a:focus-visible { outline: 3px solid #5eead4; outline-offset: 3px; }
+    .parcours strong { color: var(--color-text-primary); line-height: 2rem; }
+    .parcours span { grid-column: 2; font-size: var(--font-size-sm); }
+    .portal-card .card-description p { margin: 0; }
     .portal-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -105,7 +149,7 @@
 
     .feature-highlights {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
         gap: 1rem;
         margin-top: 1.5rem;
     }
@@ -150,20 +194,31 @@
     <header class="page-header">
       <h1 class="page-title">Boîte à Outils de Recherche</h1>
       <p class="subtitle">
-        Apprenez à formuler des questions de recherche pertinentes et testez vos hypothèses avec nos outils interactifs.
+        Formuler une question de recherche, la tester, puis chercher les articles.
       </p>
     </header>
 
-    <!-- Introduction -->
-    <div class="alert alert-info">
-      <div class="alert-icon">
-        <i class="fas fa-lightbulb" aria-hidden="true"></i>
-      </div>
-      <div class="alert-content">
-        <h2>Pourquoi une bonne question de recherche ?</h2>
-        <p>Une question de recherche bien formulée est la clé d'une étude réussie. Elle guide votre méthodologie, clarifie vos objectifs et facilite l'interprétation des résultats. Découvrez nos outils pour maîtriser cet art essentiel.</p>
-      </div>
-    </div>
+    <!-- Parcours -->
+    <section class="section" aria-labelledby="parcours-titre">
+      <h2 id="parcours-titre" class="section-badge" style="background: #0f766e;">
+        <i class="fas fa-route" aria-hidden="true"></i>Parcours recommandé
+      </h2>
+      <p class="parcours-intro">Une question précise guide la suite de l'étude : la méthode, les critères d'inclusion et la lecture des résultats.</p>
+      <ol class="parcours">
+        <li>
+          <a href="Guide_Question_Recherche.html"><strong>Suivre le guide</strong>
+          <span>5 étapes pour choisir un cadre et formuler votre question.</span></a>
+        </li>
+        <li>
+          <a href="Testeur_Question.html"><strong>Tester votre question</strong>
+          <span>Une analyse automatique repère les éléments qui manquent.</span></a>
+        </li>
+        <li>
+          <a href="#ressources"><strong>Chercher les articles</strong>
+          <span>Les bases de données et les guides de méthode.</span></a>
+        </li>
+      </ol>
+    </section>
 
     <!-- Section Outils Principaux -->
     <section class="section">
@@ -178,7 +233,7 @@
           <h3>Guide Question de Recherche</h3>
           <p class="card-subtitle">Parcours pédagogique en 5 étapes</p>
           <div class="card-description">
-            <p>Apprenez à formuler des questions de recherche selon les cadres PICO, SPIDER, PECO et SPICE. Exercices pratiques, quiz et exemples commentés.</p>
+            <p>Apprenez à formuler des questions de recherche selon 5 cadres : PICO, PECO, SPIDER, SPICE et PICo. Exercices pratiques, quiz et exemples commentés.</p>
           </div>
           <span class="btn-action btn-sky">
             Commencer le guide &rarr;
@@ -209,7 +264,7 @@
       <div class="feature-highlights">
         <div class="feature-item">
           <i class="fas fa-sitemap" aria-hidden="true"></i>
-          <span><strong>Arbre de décision</strong> pour choisir le bon cadre (PICO, SPIDER, PECO...)</span>
+          <span><strong>Arbre de décision</strong> pour choisir le bon cadre parmi les 5</span>
         </div>
         <div class="feature-item">
           <i class="fas fa-layer-group" aria-hidden="true"></i>
@@ -229,13 +284,13 @@
         </div>
         <div class="feature-item">
           <i class="fas fa-balance-scale" aria-hidden="true"></i>
-          <span><strong>Tableau comparatif</strong> PICO vs SPIDER vs PECO</span>
+          <span><strong>Tableau comparatif</strong> des 5 cadres, élément par élément</span>
         </div>
       </div>
     </section>
 
     <!-- Section Ressources Externes -->
-    <section class="section">
+    <section class="section" id="ressources">
       <h2 class="section-badge" style="background: #6d28d9;">
         <i class="fas fa-external-link-alt" aria-hidden="true"></i>Ressources Externes
       </h2>
@@ -252,7 +307,7 @@
               <span>PubMed - Littérature biomédicale</span>
             </a>
             <a href="https://www.cochranelibrary.com/" target="_blank" rel="noopener" class="resource-link">
-              <i class="fas fa-book-médical" aria-hidden="true"></i>
+              <i class="fas fa-book-medical" aria-hidden="true"></i>
               <span>Cochrane Library - Revues systématiques</span>
             </a>
             <a href="https://www.crd.york.ac.uk/prospero/" target="_blank" rel="noopener" class="resource-link">
@@ -293,19 +348,6 @@
 
       </div>
     </section>
-
-    <!-- Conseil -->
-    <div class="alert alert-success" style="margin-top: 2rem;">
-      <div class="alert-icon">
-        <i class="fas fa-route" aria-hidden="true"></i>
-      </div>
-      <div class="alert-content">
-        <h2>Parcours Recommandé</h2>
-        <p><strong>1.</strong> Commencez par le <em>Guide pédagogique</em> pour comprendre les cadres PICO et SPIDER.<br>
-        <strong>2.</strong> Utilisez le <em>Testeur de Question</em> pour analyser et affiner votre question.<br>
-        <strong>3.</strong> Consultez les <em>Ressources externes</em> pour lancer votre recherche bibliographique.</p>
-      </div>
-    </div>
 
   </main>
 

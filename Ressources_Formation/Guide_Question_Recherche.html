@@ -63,9 +63,9 @@
             justify-content: center;
             font-size: var(--font-size-xs);
             font-weight: 700;
-            color: #0f172a;
+            color: #fff;
         }
-        .step-btn.active .step-number { background: var(--color-primary-light); color: #0f172a; }
+        .step-btn.active .step-number { background: var(--color-primary-light); color: #fff; }
 
         /* Content sections */
         .step-content { display: none; animation: fadeIn 0.5s ease-in-out; }
@@ -322,6 +322,37 @@
             .step-nav { flex-direction: column; align-items: stretch; }
             .step-btn { justify-content: center; }
         }
+        /* Les 5 cadres côte à côte : tableau, puis une carte par cadre sur téléphone */
+        .cadres { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--color-border); }
+        .cadres h3 { margin-bottom: 0.5rem; }
+        .cadres > p { color: var(--color-text-muted); margin-bottom: 1.25rem; }
+        .cadres table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .cadres thead th { padding: 0 0.4rem 0.6rem; text-align: left; font-size: 0.8125rem; font-weight: 600; color: #475569; vertical-align: bottom; }
+        .cadres thead th:first-child { width: 23%; padding-left: 0; }
+        .cadres tbody tr { border-top: 1px solid #cbd5e1; }
+        .cadres tbody th { padding: 0.9rem 0.75rem 0.9rem 0; text-align: left; vertical-align: top; }
+        .cadres td { padding: 0.9rem 0.4rem; vertical-align: top; }
+        .cadres-nom { display: block; font-size: 1.05rem; font-weight: 700; color: #1e293b; }
+        .cadres-usage { display: block; margin-top: 0.15rem; font-size: 0.8125rem; font-weight: 400; line-height: 1.4; color: #475569; }
+        .cadres-piece { display: block; font-size: 0.8125rem; line-height: 1.35; color: #334155; overflow-wrap: break-word; }
+        .cadres-piece + .cadres-piece { margin-top: 0.6rem; }
+        .cadres-piece b { display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: 0.3rem; border-radius: 0.5rem; background: #115e59; font-size: 0.9375rem; }
+        body .cadres .cadres-piece b { color: #fff !important; }
+        .cadres-vide { color: #64748b; font-size: 1.25rem; }
+        .cadres-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        @media (max-width: 760px) {
+            .cadres table, .cadres tbody { display: block; }
+            .cadres thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .cadres tbody tr { display: block; margin-bottom: 0.9rem; padding: 1rem; border: 1px solid #cbd5e1; border-radius: var(--radius-lg); background: #fff; }
+            .cadres tbody th { display: block; padding: 0 0 0.6rem; }
+            .cadres td { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; gap: 0.5rem; padding: 0.35rem 0; }
+            .cadres td::before { content: attr(data-label); font-size: 0.8125rem; color: #475569; }
+            .cadres-aide { display: none; }
+            .cadres td.cadres-vide { display: none; }
+            .cadres-piece { display: flex; align-items: center; gap: 0.6rem; grid-column: 2; }
+            .cadres-piece + .cadres-piece { margin-top: 0; }
+            .cadres-piece b { flex: none; margin: 0; }
+        }
     </style>
 <script src="../js/entete.js" defer></script>
 </head>
@@ -491,6 +522,67 @@
                     </div>
 
                     <button onclick="resetTree()" class="btn-secondary" style="margin-top: 1rem;"><i class="fas fa-redo" style="margin-right: 0.5rem;" aria-hidden="true"></i>Recommencer</button>
+
+                    <!-- Les 5 cadres comparés -->
+                    <div class="cadres">
+                        <h3 id="cadres-titre">Les 5 cadres côte à côte</h3>
+                        <p>Chaque lettre désigne un élément à préciser dans la question. <span class="cadres-aide">Un point : le cadre ne demande pas cet élément.</span></p>
+                        <table role="table" aria-labelledby="cadres-titre">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th role="columnheader" scope="col">Cadre</th>
+                                    <th role="columnheader" scope="col">Qui</th><th role="columnheader" scope="col">Quoi</th><th role="columnheader" scope="col">Comparé à quoi</th><th role="columnheader" scope="col">Ce qu'on observe</th><th role="columnheader" scope="col">Où</th><th role="columnheader" scope="col">Type d'études</th>
+                                </tr>
+                            </thead>
+                            <tbody role="rowgroup">
+                                <tr role="row">
+                                    <th role="rowheader" scope="row"><span class="cadres-nom">PICO</span><span class="cadres-usage">Une intervention est-elle efficace ?</span></th>
+                                    <td role="cell" data-label="Qui"><span class="cadres-piece"><b>P</b> Population</span></td>
+                                    <td role="cell" data-label="Quoi"><span class="cadres-piece"><b>I</b> Intervention</span></td>
+                                    <td role="cell" data-label="Comparé à quoi"><span class="cadres-piece"><b>C</b> Comparison</span></td>
+                                    <td role="cell" data-label="Ce qu'on observe"><span class="cadres-piece"><b>O</b> Outcome</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Où"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Type d'études"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                </tr>
+                                <tr role="row">
+                                    <th role="rowheader" scope="row"><span class="cadres-nom">PECO</span><span class="cadres-usage">Une exposition augmente-t-elle un risque ?</span></th>
+                                    <td role="cell" data-label="Qui"><span class="cadres-piece"><b>P</b> Population</span></td>
+                                    <td role="cell" data-label="Quoi"><span class="cadres-piece"><b>E</b> Exposition</span></td>
+                                    <td role="cell" data-label="Comparé à quoi"><span class="cadres-piece"><b>C</b> Comparison</span></td>
+                                    <td role="cell" data-label="Ce qu'on observe"><span class="cadres-piece"><b>O</b> Outcome</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Où"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Type d'études"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                </tr>
+                                <tr role="row">
+                                    <th role="rowheader" scope="row"><span class="cadres-nom">SPIDER</span><span class="cadres-usage">Que vivent les personnes, dans quelles études ?</span></th>
+                                    <td role="cell" data-label="Qui"><span class="cadres-piece"><b>S</b> Sample</span></td>
+                                    <td role="cell" data-label="Quoi"><span class="cadres-piece"><b>PI</b> Phenomenon of Interest</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Comparé à quoi"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                    <td role="cell" data-label="Ce qu'on observe"><span class="cadres-piece"><b>E</b> Evaluation</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Où"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                    <td role="cell" data-label="Type d'études"><span class="cadres-piece"><b>D</b> Design</span><span class="cadres-piece"><b>R</b> Research type</span></td>
+                                </tr>
+                                <tr role="row">
+                                    <th role="rowheader" scope="row"><span class="cadres-nom">SPICE</span><span class="cadres-usage">Un service convient-il à ceux qui l'utilisent ?</span></th>
+                                    <td role="cell" data-label="Qui"><span class="cadres-piece"><b>P</b> Perspective</span></td>
+                                    <td role="cell" data-label="Quoi"><span class="cadres-piece"><b>I</b> Intervention</span></td>
+                                    <td role="cell" data-label="Comparé à quoi"><span class="cadres-piece"><b>C</b> Comparison</span></td>
+                                    <td role="cell" data-label="Ce qu'on observe"><span class="cadres-piece"><b>E</b> Evaluation</span></td>
+                                    <td role="cell" data-label="Où"><span class="cadres-piece"><b>S</b> Setting</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Type d'études"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                </tr>
+                                <tr role="row">
+                                    <th role="rowheader" scope="row"><span class="cadres-nom">PICo</span><span class="cadres-usage">Comment un phénomène est-il vécu dans un contexte ?</span></th>
+                                    <td role="cell" data-label="Qui"><span class="cadres-piece"><b>P</b> Population</span></td>
+                                    <td role="cell" data-label="Quoi"><span class="cadres-piece"><b>I</b> Phenomenon of Interest</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Comparé à quoi"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Ce qu'on observe"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                    <td role="cell" data-label="Où"><span class="cadres-piece"><b>Co</b> Context</span></td>
+                                    <td role="cell" class="cadres-vide" data-label="Type d'études"><span aria-hidden="true">·</span><span class="cadres-lu">sans objet</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
                     <div style="display: flex; justify-content: space-between; margin-top: 2rem; flex-wrap: wrap; gap: 1rem;">
                         <button class="btn-secondary" onclick="goToStep(1)">
