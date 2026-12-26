@@ -1049,6 +1049,11 @@
             .pression-q { break-inside: avoid; }
             /* La feuille partagée fixe 280 px : le radar dépassait sur le texte qui suit */
             #details-axes .chart-container { height: auto !important; }
+
+            /* Plan « si…, alors… » : seuls les champs remplis sortent, en texte */
+            .plan-champ:not(.rempli), .plan-champ textarea,
+            .plan-si .plan-exemple, .plan-si .plan-aide { display: none !important; }
+            .plan-champ.rempli .plan-impression { display: block !important; overflow-wrap: anywhere; white-space: pre-wrap; }
             .details-panel { min-height: 0 !important; }
 
             /* Panneaux d'onglets : tous imprimés à la suite, chacun sous son
@@ -1122,6 +1127,17 @@
             display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem;
             color: var(--brand-teal-dark); text-decoration: underline;
         }
+
+        .plan-si { margin: 0 0 1.25rem; }
+        .plan-si p { font-size: 1rem; }
+        .plan-champ label { display: block; font-size: 1rem; font-weight: 600; margin-top: 0.85rem; }
+        .plan-si .plan-exemple { color: var(--color-text-dimmed); margin: 0.15rem 0 0.4rem; }
+        .plan-champ textarea {
+            display: block; width: 100%; box-sizing: border-box; min-height: 88px; resize: vertical;
+            font: inherit; font-size: 1rem; padding: 0.6rem 0.75rem;
+            color: var(--color-text-primary); background: #fff; border: 1px solid #64748b; border-radius: 12px;
+        }
+        .plan-si .plan-impression { display: none; }
 
         .explore-binomes { margin-top: 1rem; }
         .explore-binomes > summary::-webkit-details-marker { display: none; }
@@ -1289,6 +1305,12 @@
 
             body.luxe.light-questionnaire :is(.explorer-details, .explorer-details[open], .profiles-details, .profiles-details[open]) > summary.lx-touche { color: var(--lx-petrole) !important; background: linear-gradient(180deg, #fffefb 0%, #f7f1e3 100%) !important; }
 
+            /* Plan « si…, alors… » */
+            .luxe .plan-si { margin: 0 0 2rem; }
+            .luxe .plan-champ label { font-family: var(--lx-titre); font-size: 1.1875rem; margin-top: 1.25rem; color: var(--lx-encre); }
+            .luxe .plan-si .plan-exemple { color: var(--lx-encre-2); }
+            .luxe .plan-si p { font-size: 1.0625rem; }
+
             /* Pied */
             .luxe .footer { padding: 2rem 1.25rem 1.5rem; }
             .luxe .footer :is(p, span, .references-relu) { color: var(--lx-papier); font-size: 1.0625rem; }
@@ -1440,7 +1462,7 @@
                     <p>Les descriptions s'appuient sur deux types de références, qui n'ont pas le même statut. D'un côté des <strong>travaux empiriques</strong> (méta-analyses et études publiées : Barrick &amp; Mount, Salgado, Judge et al., Woolley et al., Carter et al., Kepes &amp; McDaniel, Sisk et al.), dont les résultats sont chiffrés et discutables. De l'autre des <strong>modèles issus de la littérature managériale</strong> (Lencioni, Wiseman, Pink, Grant, Sibony, Dweck), qui proposent des cadres de lecture utiles mais n'ont pas été validés de la même façon. Les seconds sont cités comme grilles de réflexion, jamais comme preuves. Aucun de ces travaux n'a étudié cet outil.</p>
                 </div>
 
-                <div class="science-note">
+                <div class="science-note lx-creux">
                     <h3><i class="fas fa-heart-pulse" aria-hidden="true"></i> «&nbsp;Et sous pression&nbsp;?&nbsp;»&nbsp;: d'où viennent ces 6 questions</h3>
                     <p class="texte-16">La tendance à s'inquiéter et à mal vivre le stress a un lien faible avec la performance au travail (Zell &amp; Lesick, 2022&nbsp;: corrélation de −0,15).</p>
                     <p class="texte-16">Ces 6 questions n'ont pas été testées. Elles viennent de notre cours «&nbsp;Négociation et leadership&nbsp;». Elles ne mesurent pas cette tendance.</p>
@@ -1540,10 +1562,27 @@
 
             <div class="science-note lx-creux" style="margin-top: 1.5rem;">
                 <h3><i class="fas fa-compass" aria-hidden="true"></i> Et maintenant ?</h3>
-                <p><strong>1.</strong> Partagez ce résultat avec un collègue et comparez vos réponses. L'intérêt n'est pas le classement, mais la conversation qu'il permet d'avoir.</p>
-                <p><strong>2.</strong> Repérez dans votre équipe qui fonctionne autrement que vous. Dans une étude de Woolley et al. (2010), la réussite d'un groupe dépendait peu du niveau intellectuel de ses membres. La façon d'échanger comptait aussi. Ce résultat est discuté (Bates & Gupta, 2017 ; Credé & Howardson, 2017).</p>
-                <p><strong>3.</strong> Lors de votre prochaine réunion, observez à quel moment vous fonctionnez dans votre mode habituel, et à quel moment la situation appellerait plutôt l'autre mode.</p>
-                <p><strong>4.</strong> Rappelez-vous : ce profil est un <strong>point de départ pour le dialogue</strong>, pas une étiquette. Les comportements changent selon le contexte (Fleeson & Jayawickreme, 2015).</p>
+                <div class="plan-si">
+                    <p><strong>1.</strong> Préparez une action, avec un plan «&nbsp;si…, alors…&nbsp;».</p>
+                    <div class="plan-champ">
+                        <label for="plan-quand">Si cette situation arrive&nbsp;:</label>
+                        <p id="plan-quand-exemple" class="plan-exemple"></p>
+                        <textarea class="lx-champ" id="plan-quand" rows="3" maxlength="160" autocomplete="off" aria-describedby="plan-quand-exemple"></textarea>
+                        <p class="plan-impression" aria-hidden="true"></p>
+                    </div>
+                    <div class="plan-champ">
+                        <label for="plan-alors">Alors je fais ceci&nbsp;:</label>
+                        <p id="plan-alors-exemple" class="plan-exemple"></p>
+                        <textarea class="lx-champ" id="plan-alors" rows="3" maxlength="160" autocomplete="off" aria-describedby="plan-alors-exemple"></textarea>
+                        <p class="plan-impression" aria-hidden="true"></p>
+                    </div>
+                    <p class="plan-aide">Rien n'est envoyé ni gardé. Ce que vous écrivez est ajouté à l'impression et à l'image exportée.</p>
+                    <p>Ces plans «&nbsp;si…, alors…&nbsp;» aident à passer à l'action (Sheeran, Listrom &amp; Gollwitzer, 2024&nbsp;: 642 tests, effets petits à moyens, d de 0,27 à 0,66&nbsp;; d mesure la taille de l'effet).</p>
+                </div>
+                <p><strong>2.</strong> Partagez ce résultat avec un collègue et comparez vos réponses. L'intérêt n'est pas le classement, mais la conversation qu'il permet d'avoir.</p>
+                <p><strong>3.</strong> Repérez dans votre équipe qui fonctionne autrement que vous. Dans une étude de Woolley et al. (2010), la réussite d'un groupe dépendait peu du niveau intellectuel de ses membres. La façon d'échanger comptait aussi. Ce résultat est discuté (Bates & Gupta, 2017 ; Credé & Howardson, 2017).</p>
+                <p><strong>4.</strong> Lors de votre prochaine réunion, observez à quel moment vous fonctionnez dans votre mode habituel, et à quel moment la situation appellerait plutôt l'autre mode.</p>
+                <p><strong>5.</strong> Rappelez-vous : ce profil est un <strong>point de départ pour le dialogue</strong>, pas une étiquette. Les comportements changent selon le contexte (Fleeson & Jayawickreme, 2015).</p>
             </div>
         </section>
 
@@ -1641,6 +1680,7 @@
                 <p>Morgeson, F. P., Campion, M. A., Dipboye, R. L., Hollenbeck, J. R., Murphy, K., & Schmitt, N. (2007). Reconsidering the use of personality tests in personnel selection contexts. <em>Personnel Psychology</em>, <em>60</em>(3), 683-729. https://doi.org/10.1111/j.1744-6570.2007.00089.x</p>
                 <p>Peeters, M. A. G., van Tuijl, H. F. J. M., Rutte, C. G., & Reymen, I. M. M. J. (2006). Personality and team performance: A meta-analysis. <em>European Journal of Personality</em>, <em>20</em>(5), 377-396. https://doi.org/10.1002/per.588</p>
                 <p>Salgado, J. F. (1997). The five factor model of personality and job performance in the European Community. <em>Journal of Applied Psychology</em>, <em>82</em>(1), 30-43. https://doi.org/10.1037/0021-9010.82.1.30</p>
+                <p class="texte-16">Sheeran, P., Listrom, O., & Gollwitzer, P. M. (2024). The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests. <em>European Review of Social Psychology</em>. https://doi.org/10.1080/10463283.2024.2334563</p>
                 <p>Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. <em>Psychological Science</em>, <em>29</em>(4), 549-571. https://doi.org/10.1177/0956797617739704</p>
                 <p>Triana, M. C., Kim, K., Byun, S.-Y., Delgado, D. M., & Arthur, W. (2021). The relationship between team deep-level diversity and team performance: A meta-analysis of the main effect, moderators, and mediating mechanisms. <em>Journal of Management Studies</em>, <em>58</em>(8), 2137-2179. https://doi.org/10.1111/joms.12670</p>
                 <p class="texte-16">Wang, Y., Highhouse, S., Lake, C. J., Petersen, N. L., & Rada, T. B. (2017). Meta-analytic investigations of the relation between intuition and analysis. <em>Journal of Behavioral Decision Making</em>, <em>30</em>(1), 15-25. https://doi.org/10.1002/bdm.1903</p>
@@ -2708,6 +2748,9 @@
                 <p style="font-size: 1rem; color: var(--color-text-dimmed); ">Rappel : ce résultat est exploratoire. Il ne doit pas servir à recruter, évaluer ou classer quelqu'un. Il reflète vos réponses à un instant donné, pas un trait stable. Les profils sont des archétypes simplificateurs, votre fonctionnement réel est plus nuancé et dépend du contexte (Fleeson & Jayawickreme, 2015). Chaque score repose sur 4 situations seulement : c'est peu, et deux passations à quelques semaines d'intervalle pourraient donner des chiffres différents.</p>
             `;
 
+            // Exemple du profil le plus proche, seulement si un profil se dégage
+            majExemplesPlan(differentiated && bestSubset.length === 1 ? ranked[0].id : null);
+
             binomeSelf = top3[0].id;
             renderBinomeShell(complementaryId);
 
@@ -2832,6 +2875,7 @@
             refreshStickyVisibility();
             renderQuiz();
             renderPression();
+            resetPlan();
             document.getElementById('quiz').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
         }
 
@@ -2899,6 +2943,46 @@
             }
             // À l'impression, la section ne sort que si au moins une réponse est donnée
             document.getElementById('sous-pression').classList.toggle('has-answers', repondues > 0);
+        }
+
+        // ===== Mon plan « si…, alors… » =====
+        // Un exemple par profil. Ce que la personne écrit reste dans la page : ni gardé, ni envoyé.
+        const EXEMPLES_PLAN = {
+            general: ['on me coupe la parole en réunion.', 'je dis : « Je finis ma phrase. »'],
+            plongeur: ['je veux relire un dossier une 3e fois.', 'je l’envoie, avec les points qui restent à vérifier.'],
+            explorateur: ['une nouvelle idée me vient pendant une réunion.', 'je la note et je finis le point en cours.'],
+            architecte: ['un imprévu casse mon plan.', 'je choisis la prochaine action avant de refaire le plan.'],
+            navigateur: ['je sens tout de suite la réponse à un choix qui engage.', 'je vérifie un fait avant de décider.'],
+            pilote: ['la réunion prend du retard.', 'je demande quel point ne peut pas attendre, puis s’il manque un avis.'],
+            catalyseur: ['le groupe évite un désaccord.', 'je le nomme et je demande l’avis de chacun.'],
+            pionnier: ['je veux changer une méthode qui marche.', 'je demande à 2 collègues ce qu’il faut garder.'],
+            stabilisateur: ['on propose un changement et je pense « non ».', 'je demande d’abord ce qu’il doit améliorer.']
+        };
+        const CHAMPS_PLAN = [['plan-quand', 'Si cette situation arrive\u00a0:'], ['plan-alors', 'Alors je fais ceci\u00a0:']];
+
+        function majExemplesPlan(profilId) {
+            const exemples = EXEMPLES_PLAN[profilId] || EXEMPLES_PLAN.general;
+            CHAMPS_PLAN.forEach(([id], i) => {
+                document.getElementById(`${id}-exemple`).textContent =
+                    `Exemple\u00a0: ${exemples[i].replace(/ :/g, '\u00a0:').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}`;
+            });
+        }
+
+        // Recopie pour l'impression : une zone de saisie coupe le texte long sur papier.
+        // textContent : le texte de la personne n'est jamais lu comme du code.
+        function majPlan(champ) {
+            const boite = champ.closest('.plan-champ');
+            boite.querySelector('.plan-impression').textContent = champ.value.trim();
+            boite.classList.toggle('rempli', champ.value.trim() !== '');
+        }
+
+        function resetPlan() {
+            CHAMPS_PLAN.forEach(([id]) => {
+                const champ = document.getElementById(id);
+                champ.value = '';
+                majPlan(champ);
+            });
+            majExemplesPlan();
         }
 
         function openExplorer() {
@@ -2995,6 +3079,25 @@
             restorePrintProfile();
         }
 
+        // Découpe un texte libre pour le canvas, y compris un mot plus large que la ligne
+        function coupeLignes(ctx, texte, largeur) {
+            const lignes = [];
+            let ligne = '';
+            for (let mot of texte.split(' ')) {
+                if (ligne && ctx.measureText(`${ligne} ${mot}`).width > largeur) { lignes.push(ligne); ligne = ''; }
+                while (ctx.measureText(mot).width > largeur) {
+                    const lettres = Array.from(mot);
+                    let n = lettres.length - 1;
+                    while (n > 1 && ctx.measureText(lettres.slice(0, n).join('')).width > largeur) n--;
+                    lignes.push(lettres.slice(0, n).join(''));
+                    mot = lettres.slice(n).join('');
+                }
+                ligne = ligne ? `${ligne} ${mot}` : mot;
+            }
+            if (ligne) lignes.push(ligne);
+            return lignes;
+        }
+
         // Une image qui manque ne bloque pas l'export : le nom du profil suffit.
         // Page ouverte depuis un fichier : le navigateur refuse d'exporter une image dessinée, on s'en passe.
         const chargeObjet = (profile) => location.protocol === 'file:' ? Promise.resolve(null) : new Promise(resolve => {
@@ -3021,15 +3124,25 @@
 
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
+            // Le plan « si…, alors… » n'entre dans l'image que s'il est rempli ; elle s'allonge d'autant
+            ctx.font = '16px Jost, sans-serif';
+            const plan = CHAMPS_PLAN
+                .map(([id, titre]) => [titre, document.getElementById(id).value.replace(/\s+/g, ' ').trim()])
+                .filter(([, texte]) => texte)
+                .map(([titre, texte]) => [titre, coupeLignes(ctx, texte, 600)]);
+            const hauteurPlan = plan.length
+                ? 40 + plan.reduce((h, [, lignes]) => h + (lignes.length + 1) * 22 + 6, 0)
+                : 0;
+
             canvas.width = 800;
-            canvas.height = 1100;
+            canvas.height = 1100 + hauteurPlan;
 
             // Fond blanc avec bordure subtile
             ctx.fillStyle = '#fffefb';
-            ctx.fillRect(0, 0, 800, 1100);
+            ctx.fillRect(0, 0, 800, canvas.height);
             ctx.strokeStyle = '#e2d9c4';
             ctx.lineWidth = 2;
-            ctx.strokeRect(1, 1, 798, 1098);
+            ctx.strokeRect(1, 1, 798, canvas.height - 2);
 
             // Bande de couleur en haut
             ctx.fillStyle = '#0f5a5e';
@@ -3146,6 +3259,25 @@
             ctx.fillText('\u00AB ' + complementary.summary + ' \u00BB', 400, nextY);
             nextY += 30;
 
+            if (plan.length) {
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0f5a5e';
+                ctx.font = 'bold 18px Jost, sans-serif';
+                ctx.fillText('Mon plan', 100, nextY);
+                nextY += 28;
+                plan.forEach(([titre, lignes]) => {
+                    ctx.fillStyle = '#141818';
+                    ctx.font = 'bold 16px Jost, sans-serif';
+                    ctx.fillText(titre, 100, nextY);
+                    nextY += 22;
+                    ctx.font = '16px Jost, sans-serif';
+                    lignes.forEach(ligne => { ctx.fillText(ligne, 100, nextY); nextY += 22; });
+                    nextY += 6;
+                });
+                nextY += 12;
+                ctx.textAlign = 'center';
+            }
+
             // Footer
             ctx.fillStyle = '#4a4f4f';
             ctx.font = '11px Jost, sans-serif';
@@ -3188,6 +3320,8 @@
             renderAccordion();
             renderQuiz();
             renderPression();
+            CHAMPS_PLAN.forEach(([id]) => document.getElementById(id).addEventListener('input', (e) => majPlan(e.target)));
+            resetPlan();
             const axesDetails = document.getElementById('details-axes');
             if (axesDetails) {
                 axesDetails.addEventListener('toggle', () => {
