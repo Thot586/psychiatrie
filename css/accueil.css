@@ -50,8 +50,8 @@
 .rubriques {
     flex: 1 0 auto;
     display: grid;
-    /* Au moins la largeur du mot le plus long : à 320 px, la colonne qui le porte s'élargit. */
-    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    /* Des colonnes égales, même quand un nom est long : minmax(0, 1fr), jamais 1fr seul ni min-content. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 1fr;
     gap: var(--ec-ecart-grille);
     margin: 0;
@@ -59,18 +59,14 @@
     list-style: none;
 }
 .rubriques > li { display: grid; }
-/* 14 rubriques : la dernière rangée reste pleine. */
+/* 14 rubriques : en 4 colonnes, les 2 dernières se centrent, à la même largeur que les autres. */
 @container ec-choix (min-width: 46rem) {
-    .rubriques { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
-    .rubriques > li:nth-child(n+13) { grid-column: span 2; }
-}
-@container ec-choix (min-width: 64rem) {
-    .rubriques { grid-template-columns: repeat(5, minmax(min-content, 1fr)); }
-    .rubriques > li:nth-child(13) { grid-column: auto; }
+    .rubriques { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rubriques > li:nth-child(13) { grid-column-start: 2; }
 }
 @container ec-choix (min-width: 74rem) {
-    .rubriques { grid-template-columns: repeat(7, minmax(min-content, 1fr)); }
-    .rubriques > li:nth-child(n+13) { grid-column: auto; }
+    .rubriques { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .rubriques > li:nth-child(13) { grid-column-start: auto; }
 }
 
 /* Niveau 0, sur un écran étroit : en colonne. */
@@ -102,7 +98,7 @@
     color: var(--encre-2);
     font-size: 1rem;
     line-height: 1.4;
-    /* La phrase se coupe : la largeur de la colonne vient des noms seuls. */
+    /* Un mot trop long pour sa colonne se coupe. */
     overflow-wrap: anywhere;
     hyphens: auto;
 }
@@ -123,7 +119,7 @@
 .accueil[data-serre="0"] {
     .category-card {
         display: grid;
-        grid-template-columns: auto minmax(min-content, 1fr);
+        grid-template-columns: auto minmax(0, 1fr);
         align-content: start;
         align-items: center;
         gap: 0.6rem 0.75rem;
@@ -132,7 +128,7 @@
     }
     :is(.category-description, .category-count) { grid-column: 1 / -1; }
 }
-/* En 7 colonnes étroites, le pictogramme passe au-dessus du nom : toutes les colonnes ont la même largeur. */
+/* En 7 colonnes étroites, le pictogramme passe au-dessus du nom. */
 @container ec-choix (min-width: 74rem) {
     .accueil[data-serre="0"] {
         .category-card { display: flex; align-items: flex-start; justify-content: flex-start; gap: 0.4rem; padding: 0.75rem; }
@@ -173,11 +169,13 @@
     .category-card { justify-content: center; text-align: center; }
     .category-icon { display: none; }
 }
+@container ec-choix (max-width: 24rem) {
+    :is(#lx, .luxe) .category-card .category-title { font-size: 1rem; }
+}
 /* Trop étroit pour un pictogramme à côté du mot le plus long. */
-@container ec-choix (max-width: 22rem) {
+@container ec-choix (max-width: 21rem) {
     .accueil[data-serre="2"] .category-card { justify-content: center; text-align: center; }
     .accueil[data-serre="2"] .category-icon { display: none; }
-    :is(#lx, .luxe) .category-card .category-title { font-size: 1rem; }
 }
 
 /* La page ouverte : la touche reste enfoncée, un trait de laiton dessous. */
