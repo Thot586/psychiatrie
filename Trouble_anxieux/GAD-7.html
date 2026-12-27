@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="GAD-7 - Évaluation de l'Anxiété : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>GAD-7 - Évaluation de l'Anxiété</title>
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <style>
@@ -17,32 +22,32 @@
         }
         .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
         .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .option-btn.selected, .answer-btn.selected { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
         .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
+        .score-value { color: var(--cat-readable, var(--cat-light)); }
+        .btn-primary { border-color: var(--cat-main); color: var(--cat-readable, var(--cat-light)); }
         .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
         .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .radio-options input[type="radio"]:checked + label { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
     </style>
 
 <script src="../js/entete.js" defer></script>
 </head>
-<body class="light-questionnaire">
+<body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-    <nav class="navigation-bar">
+    <nav class="navigation-bar lx-bande lx-bande--haut">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
-            <button onclick="history.back()" class="btn-back" title="Retour">
+            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">GAD-7</span>
-        <span class="badge badge-cat-anxiété">Anxiété</span>
+        <span class="badge badge-cat-anxiété lx-plaque">Anxiété</span>
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
@@ -75,12 +80,12 @@
         </section>
 
         <!-- Contrôles -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <div class="control-buttons">
-                <button class="btn-primary" onclick="importData()">
+                <button class="btn-primary lx-touche" onclick="importData()">
                     <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
-                <button class="btn-secondary" onclick="resetForm()">
+                <button class="btn-secondary lx-touche" onclick="resetForm()">
                     <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
@@ -88,21 +93,21 @@
         </section>
 
         <!-- Questions -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Au cours des 2 dernières semaines...</h2>
             <p style="margin-bottom: 1.5rem; color: var(--color-text-muted);">Selon quelle fréquence avez-vous été gêné(e) par les problèmes suivants ?</p>
             <div id="questions"></div>
         </section>
 
         <!-- Impact fonctionnel -->
-        <section id="functionalImpact" class="glass-card" style="display: none;">
+        <section id="functionalImpact" class="glass-card lx-carte" style="display: none;">
             <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Impact fonctionnel</h3>
             <p style="margin: 15px 0;" id="difficultyQuestion">À quel point ce(s) problème(s) a-t-il (ont-ils) rendu votre travail, vos tâches à la maison ou votre capacité à vous entendre avec les autres difficile(s) ?</p>
             <div class="options-grid" id="difficultyOptions" role="radiogroup" aria-labelledby="difficultyQuestion"></div>
         </section>
 
         <!-- Résultats -->
-        <section id="results" aria-live="polite" class="glass-card results-section" style="display: none;">
+        <section id="results" aria-live="polite" class="glass-card results-section lx-carte" style="display: none;">
             <h2 style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-chart-pie" aria-hidden="true"></i> Résultats de votre évaluation</h2>
 
             <div class="score-display">
@@ -114,7 +119,7 @@
 
             <div id="interpretationBox" class="interpretation"></div>
 
-            <button class="btn-primary" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
+            <button class="btn-primary lx-touche" onclick="toggleDetails()" style="width: 100%; margin-top: 1rem;">
                 <i class="fas fa-list-ul" aria-hidden="true"></i> Voir les points à vérifier
                 <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
@@ -122,7 +127,7 @@
             <div id="detailsContent" class="details-content" style="display: none;"></div>
 
             <!-- Export -->
-            <div class="glass-card" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
+            <div class="glass-card lx-carte" style="margin-top: 2rem; background: rgba(255,255,255,0.05);">
                 <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
@@ -131,10 +136,10 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()">
+                    <button class="btn-primary lx-touche" onclick="exportData()">
                         <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
-                    <button class="btn-print" onclick="printResults()">
+                    <button class="btn-print lx-touche" onclick="printResults()">
                         <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
@@ -142,7 +147,7 @@
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer lx-bande lx-bande--bas">
         <p><strong>GAD-7 - Generalized Anxiety Disorder 7-item scale</strong></p>
         <p style="margin: 0.5rem 0;">
             <strong>Auteurs originaux :</strong> Robert L. Spitzer, Kurt Kroenke, Janet B.W. Williams et Bernd Löwe (2006)

@@ -9,6 +9,11 @@
     <!-- Font Awesome pour les icônes -->
 
     <!-- Styles partagés -->
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <style>
@@ -21,22 +26,22 @@
         }
         .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
         .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .option-btn.selected, .answer-btn.selected { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
         .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
+        .score-value { color: var(--cat-readable, var(--cat-light)); }
+        .btn-primary { border-color: var(--cat-main); color: var(--cat-readable, var(--cat-light)); }
         .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
         .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .radio-options input[type="radio"]:checked + label { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
         /* Résumé annoncé aux lecteurs d'écran, en attendant .sr-only dans la feuille partagée. */
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         /* Tableau CGI-E : 4 colonnes alignées et case choisie visible. */
         .matrix-header, .matrix-row { display: grid; grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)); gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; }
         .matrix-header span { font-size: 0.75rem; font-weight: 600; text-align: center; hyphens: auto; }
         .matrix-row-label { font-size: 0.85rem; }
-        .cgi-matrix .matrix-btn { min-width: 0; min-height: 44px; padding: 0.5rem 0; white-space: nowrap; border: 2px solid rgba(var(--cat-rgb), 0.3); border-radius: 8px; background: #fff; color: #1f2937; font-weight: 700; cursor: pointer; }
+        .cgi-matrix .matrix-btn { min-width: 0; min-height: 44px; padding: 0.5rem 0; white-space: nowrap; border: 2px solid rgba(var(--cat-rgb), 0.3); border-radius: 8px; background: var(--n-surface, #fff); color: var(--n-encre, #1f2937); font-weight: 700; cursor: pointer; }
         .cgi-matrix .matrix-btn.selected { border-color: var(--cat-main); background: var(--cat-main); color: #fff; }
         @media (max-width: 640px) {
             .matrix-header, .matrix-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -52,26 +57,26 @@
 
 <script src="../js/entete.js" defer></script>
 </head>
-<body class="light-questionnaire">
+<body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation -->
-    <nav class="navigation-bar">
+    <nav class="navigation-bar lx-bande lx-bande--haut">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil">
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil">
                 <i class="fas fa-home" aria-hidden="true"></i>
             </a>
-            <button onclick="history.back()" class="btn-back" title="Retour">
+            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span>
             </button>
         </div>
         <span class="nav-title">CGI</span>
-        <span class="badge badge-cat-psychose">Psychose</span>
+        <span class="badge badge-cat-psychose lx-plaque">Psychose</span>
     </nav>
 
     <main id="main-content" class="container" tabindex="-1">
         <!-- En-tête -->
-        <header class="glass-card" style="text-align: center; margin-bottom: 1.5rem;">
+        <header class="glass-card lx-carte" style="text-align: center; margin-bottom: 1.5rem;">
             <span class="hetero-badge">
                 <i class="fas fa-user-md" aria-hidden="true"></i> HÉTÉRO-ÉVALUATION
             </span>
@@ -80,7 +85,7 @@
         </header>
 
         <!-- Informations -->
-        <section class="info-box">
+        <section class="info-box lx-creux">
             <h2><i class="fas fa-info-circle" aria-hidden="true"></i> À propos de cette échelle</h2>
             <p>Le CGI (Clinical Global Impression) est une échelle d'<strong>hétéro-évaluation</strong> clinique rapide permettant au clinicien d'évaluer :</p>
             <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
@@ -92,7 +97,7 @@
         </section>
 
         <!-- Avertissement -->
-        <section class="warning-box">
+        <section class="warning-box lx-creux">
             <h2><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Avertissements importants</h2>
             <ul style="margin: 0; padding-left: 1.5rem;">
                 <li>Cette échelle est destinée aux <strong>professionnels de santé</strong></li>
@@ -103,12 +108,12 @@
         </section>
 
         <!-- Contrôles -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <div class="control-buttons">
-                <button class="btn-secondary" onclick="importData()">
+                <button class="btn-secondary lx-touche" onclick="importData()">
                     <i class="fas fa-file-import" aria-hidden="true"></i> Importer
                 </button>
-                <button class="btn-secondary" onclick="resetForm()">
+                <button class="btn-secondary lx-touche" onclick="resetForm()">
                     <i class="fas fa-redo" aria-hidden="true"></i> Réinitialiser
                 </button>
             </div>
@@ -116,12 +121,12 @@
         </section>
 
         <!-- CGI-S -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <div class="question-card">
                 <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
                     <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">1</span>
                     <div>
-                        <h2 style="margin: 0; color: #6d28d9;">CGI-S - Sévérité de la maladie</h2>
+                        <h2 style="margin: 0; color: var(--n-violet, #6d28d9);">CGI-S - Sévérité de la maladie</h2>
                         <p class="question-text" id="cgiS-text" style="margin-top: 0.5rem;">Compte tenu de votre expérience clinique totale avec ce type de patient, quel est le niveau de sévérité actuel de la maladie mentale du patient ?</p>
                     </div>
                 </div>
@@ -130,12 +135,12 @@
         </section>
 
         <!-- CGI-I -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <div class="question-card">
                 <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
                     <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">2</span>
                     <div>
-                        <h2 style="margin: 0; color: #6d28d9;">CGI-I - Amélioration globale</h2>
+                        <h2 style="margin: 0; color: var(--n-violet, #6d28d9);">CGI-I - Amélioration globale</h2>
                         <p class="question-text" id="cgiI-text" style="margin-top: 0.5rem;">Par rapport à l'état du patient au début du traitement, comment évaluez-vous le changement actuel ?</p>
                     </div>
                 </div>
@@ -144,17 +149,17 @@
         </section>
 
         <!-- CGI-E -->
-        <section class="glass-card">
+        <section class="glass-card lx-carte">
             <div class="question-card">
                 <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem;">
                     <span class="question-number" aria-hidden="true" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">3</span>
                     <div>
-                        <h2 style="margin: 0; color: #6d28d9;">CGI-E - Index d'efficacité thérapeutique</h2>
+                        <h2 style="margin: 0; color: var(--n-violet, #6d28d9);">CGI-E - Index d'efficacité thérapeutique</h2>
                         <p class="question-text" style="margin-top: 0.5rem;">Comment évaluez-vous le rapport efficacité/effets indésirables du traitement ?</p>
                     </div>
                 </div>
 
-                <div class="info-box" style="margin-bottom: 1rem;">
+                <div class="info-box lx-creux" style="margin-bottom: 1rem;">
                     <p><strong>Instructions :</strong> Sélectionnez la case correspondant à la combinaison effet thérapeutique / effets indésirables.</p>
                 </div>
 
@@ -200,15 +205,15 @@
 
             <div class="interpretation-grid" id="interpretations"></div>
 
-            <button type="button" id="toggleDetailsBtn" class="btn-primary w-full" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" style="margin-top: 1.5rem; background: linear-gradient(135deg, #6d28d9, #9333ea);">
+            <button type="button" id="toggleDetailsBtn" class="btn-primary w-full lx-touche" onclick="toggleDetails()" aria-expanded="false" aria-controls="detailsContent" style="margin-top: 1.5rem; background: linear-gradient(135deg, #6d28d9, #9333ea);">
                 <i class="fas fa-list" aria-hidden="true"></i> Voir les détails d'interprétation
                 <span id="toggleIcon"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
             </button>
 
-            <div id="detailsContent" class="glass-card" style="display: none; margin-top: 1rem;"></div>
+            <div id="detailsContent" class="glass-card lx-carte" style="display: none; margin-top: 1rem;"></div>
 
             <!-- Export -->
-            <div class="glass-card" style="margin-top: 2rem;">
+            <div class="glass-card lx-carte" style="margin-top: 2rem;">
                 <h3><i class="fas fa-download" aria-hidden="true"></i> Exporter les résultats</h3>
                 <div class="consent-box">
                     <label>
@@ -217,10 +222,10 @@
                     </label>
                 </div>
                 <div class="export-buttons">
-                    <button class="btn-primary" onclick="exportData()" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">
+                    <button class="btn-primary lx-touche" onclick="exportData()" style="background: linear-gradient(135deg, #6d28d9, #9333ea);">
                         <i class="fas fa-file-export" aria-hidden="true"></i> Exporter en JSON
                     </button>
-                    <button class="btn-print" onclick="printResults()">
+                    <button class="btn-print lx-touche" onclick="printResults()">
                         <i class="fas fa-print" aria-hidden="true"></i> Imprimer
                     </button>
                 </div>
@@ -229,7 +234,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer lx-bande lx-bande--bas">
         <p><strong>CGI - Clinical Global Impression</strong></p>
         <p>Auteur original : William Guy (1976), NIMH</p>
         <p>Adaptation numérique : Dr FENOHASINA | Psychiatre</p>

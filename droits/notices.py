@@ -13,8 +13,11 @@ import html
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from poser_relief import pose  # noqa: E402 (le relief du socle, posé sur chaque notice écrite)
 MARK = '<!-- notice-droits : page écrite par droits/notices.py à partir de droits/registre.json -->'
 CARD_NOTE = "Non reproduit ici : il faut l'autorisation de l'auteur ou une licence."
 MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
@@ -99,7 +102,7 @@ def where(entry):
 def notice(entry):
     old = read(entry['page'])
     title = plain(re.search(r'<title>(.*?)</title>', old, re.S).group(1).strip())
-    nav = plain(re.search(r'[ \t]*<nav class="navigation-bar">.*?</nav>', old, re.S).group(0))
+    nav = plain(re.search(r'[ \t]*<nav class="navigation-bar[^"]*">.*?</nav>', old, re.S).group(0))
     tint = re.search(r':root\s*\{[^}]*--cat-main[^}]*\}', old)
     style = f"    <style>\n        {tint.group(0)}\n    </style>\n" if tint else ''
     name = html.escape(entry['nom'], quote=False)
@@ -240,7 +243,7 @@ def main():
     entries = json.load(open(os.path.join(ROOT, 'droits', 'registre.json'), encoding='utf-8'))
     notices = {e['page']: e for e in entries if e['statut'] == 'notice'}
     for entry in notices.values():
-        write(entry['page'], notice(entry))
+        write(entry['page'], pose(entry['page'], notice(entry)))
     mark_cards(notices)
     for entry in entries:
         if entry['statut'] == 'reproduit':

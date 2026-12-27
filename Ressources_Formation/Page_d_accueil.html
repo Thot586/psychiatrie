@@ -5,15 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="description" content="Boîte à Outils de Recherche : outil clinique interactif pour la psychiatrie et la santé mentale.">
   <title>Boîte à Outils de Recherche</title>
+  <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+  <link rel="stylesheet" href="../vendor/socle/jetons.css">
+  <link rel="stylesheet" href="../vendor/socle/base.css">
+  <link rel="stylesheet" href="../vendor/socle/luxe.css">
+  <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
   <link rel="stylesheet" href="../css/styles.css">
   <style>
+    .section + .section { margin-top: 3rem; }
+    .parcours-intro { color: var(--color-text-secondary); margin-bottom: 1.25rem; }
+    .parcours {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: etape;
+    }
+    .parcours li { counter-increment: etape; display: flex; }
+    .parcours a {
+        flex: 1;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.9rem;
+        row-gap: 0.25rem;
+        align-content: start;
+        padding: 1.1rem 1.25rem;
+        background: rgba(15, 118, 110, 0.16);
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        border-radius: var(--radius-lg);
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        transition: border-color var(--transition-normal), background-color var(--transition-normal);
+    }
+    .parcours a::before {
+        content: counter(etape);
+        grid-row: span 2;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: #5eead4;
+        color: #0f172a;
+        font-weight: 700;
+    }
+    .parcours a:hover { border-color: #5eead4; background: rgba(15, 118, 110, 0.3); }
+    .parcours a:focus-visible { outline: 3px solid #5eead4; outline-offset: 3px; }
+    .parcours strong { color: var(--color-text-primary); line-height: 2rem; }
+    .parcours span { grid-column: 2; font-size: var(--font-size-sm); }
+    .portal-card .card-description p { margin: 0; }
     .portal-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 1.5rem;
     }
     .portal-card {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+        background: linear-gradient(145deg, var(--s-surface), var(--s-surface));
         border: 1px solid var(--color-border);
         border-radius: var(--radius-xl);
         padding: 1.5rem;
@@ -40,7 +89,7 @@
         color: white;
     }
     .portal-card .card-description {
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--lx-fond-encart);
         padding: 1rem;
         border-radius: var(--radius-md);
         margin: 1rem 0;
@@ -84,7 +133,7 @@
         align-items: center;
         gap: 0.75rem;
         padding: 0.75rem 1rem;
-        background: rgba(30, 41, 59, 0.5);
+        background: var(--s-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
         color: var(--color-text-secondary);
@@ -93,7 +142,7 @@
         font-size: var(--font-size-sm);
     }
     .resource-link:hover {
-        background: rgba(30, 41, 59, 0.8);
+        background: var(--s-surface);
         border-color: var(--color-border-hover);
         color: var(--color-text-primary);
     }
@@ -105,7 +154,7 @@
 
     .feature-highlights {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
         gap: 1rem;
         margin-top: 1.5rem;
     }
@@ -119,7 +168,7 @@
         border: 1px solid rgba(14, 165, 233, 0.2);
     }
     .feature-item i {
-        color: #0ea5e9;
+        color: var(--s-cyan);
         font-size: 1.25rem;
         margin-top: 0.1rem;
     }
@@ -130,18 +179,18 @@
   </style>
 <script src="../js/entete.js" defer></script>
 </head>
-<body>
+<body class="luxe">
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
 
   <!-- Navigation -->
-  <nav class="navigation-bar">
+  <nav class="navigation-bar lx-bande lx-bande--haut">
     <div class="nav-buttons">
-      <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-      <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+      <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
+      <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
     </div>
     <span class="nav-title">Boîte à Outils de Recherche</span>
-    <span class="badge badge-cat-recherche">Recherche</span>
+    <span class="badge badge-cat-recherche lx-plaque">Recherche</span>
   </nav>
 
   <main id="main-content" class="container" tabindex="-1">
@@ -150,20 +199,31 @@
     <header class="page-header">
       <h1 class="page-title">Boîte à Outils de Recherche</h1>
       <p class="subtitle">
-        Apprenez à formuler des questions de recherche pertinentes et testez vos hypothèses avec nos outils interactifs.
+        Formuler une question de recherche, la tester, puis chercher les articles.
       </p>
     </header>
 
-    <!-- Introduction -->
-    <div class="alert alert-info">
-      <div class="alert-icon">
-        <i class="fas fa-lightbulb" aria-hidden="true"></i>
-      </div>
-      <div class="alert-content">
-        <h2>Pourquoi une bonne question de recherche ?</h2>
-        <p>Une question de recherche bien formulée est la clé d'une étude réussie. Elle guide votre méthodologie, clarifie vos objectifs et facilite l'interprétation des résultats. Découvrez nos outils pour maîtriser cet art essentiel.</p>
-      </div>
-    </div>
+    <!-- Parcours -->
+    <section class="section" aria-labelledby="parcours-titre">
+      <h2 id="parcours-titre" class="section-badge" style="background: #0f766e;">
+        <i class="fas fa-route" aria-hidden="true"></i>Parcours recommandé
+      </h2>
+      <p class="parcours-intro">Une question précise guide la suite de l'étude : la méthode, les critères d'inclusion et la lecture des résultats.</p>
+      <ol class="parcours">
+        <li>
+          <a href="Guide_Question_Recherche.html"><strong>Suivre le guide</strong>
+          <span>5 étapes pour choisir un cadre et formuler votre question.</span></a>
+        </li>
+        <li>
+          <a href="Testeur_Question.html"><strong>Tester votre question</strong>
+          <span>Une analyse automatique repère les éléments qui manquent.</span></a>
+        </li>
+        <li>
+          <a href="#ressources"><strong>Chercher les articles</strong>
+          <span>Les bases de données et les guides de méthode.</span></a>
+        </li>
+      </ol>
+    </section>
 
     <!-- Section Outils Principaux -->
     <section class="section">
@@ -173,27 +233,27 @@
       <div class="portal-grid">
 
         <!-- Card Guide Pedagogique -->
-        <a href="Guide_Question_Recherche.html" class="portal-card">
-          <span class="card-icon"><i class="fas fa-book-open" style="color: #0ea5e9;" aria-hidden="true"></i></span>
+        <a href="Guide_Question_Recherche.html" class="portal-card lx-carte lx-carte--touche">
+          <span class="card-icon"><i class="fas fa-book-open" style="color: var(--s-cyan);" aria-hidden="true"></i></span>
           <h3>Guide Question de Recherche</h3>
           <p class="card-subtitle">Parcours pédagogique en 5 étapes</p>
           <div class="card-description">
-            <p>Apprenez à formuler des questions de recherche selon les cadres PICO, SPIDER, PECO et SPICE. Exercices pratiques, quiz et exemples commentés.</p>
+            <p>Apprenez à formuler des questions de recherche selon 5 cadres : PICO, PECO, SPIDER, SPICE et PICo. Exercices pratiques, quiz et exemples commentés.</p>
           </div>
-          <span class="btn-action btn-sky">
+          <span class="btn-action btn-sky lx-touche">
             Commencer le guide &rarr;
           </span>
         </a>
 
         <!-- Card Testeur de Question -->
-        <a href="Testeur_Question.html" class="portal-card">
-          <span class="card-icon"><i class="fas fa-flask" style="color: #10b981;" aria-hidden="true"></i></span>
+        <a href="Testeur_Question.html" class="portal-card lx-carte lx-carte--touche">
+          <span class="card-icon"><i class="fas fa-flask" style="color: var(--s-vert);" aria-hidden="true"></i></span>
           <h3>Testeur de Question</h3>
           <p class="card-subtitle">Analysez et améliorez votre question</p>
           <div class="card-description">
-            <p>Entrez votre question de recherche et obtenez une analyse automatique : détection des composantes PICO/SPIDER, score de qualité et suggestions d'amélioration.</p>
+            <p>Entrez votre question de recherche et obtenez une analyse automatique : détection des composantes PICO/SPIDER, score indicatif fondé sur les mots employés et suggestions d'amélioration.</p>
           </div>
-          <span class="btn-action btn-emerald">
+          <span class="btn-action btn-emerald lx-touche">
             Tester ma question &rarr;
           </span>
         </a>
@@ -209,7 +269,7 @@
       <div class="feature-highlights">
         <div class="feature-item">
           <i class="fas fa-sitemap" aria-hidden="true"></i>
-          <span><strong>Arbre de décision</strong> pour choisir le bon cadre (PICO, SPIDER, PECO...)</span>
+          <span><strong>Arbre de décision</strong> pour choisir le bon cadre parmi les 5</span>
         </div>
         <div class="feature-item">
           <i class="fas fa-layer-group" aria-hidden="true"></i>
@@ -229,21 +289,21 @@
         </div>
         <div class="feature-item">
           <i class="fas fa-balance-scale" aria-hidden="true"></i>
-          <span><strong>Tableau comparatif</strong> PICO vs SPIDER vs PECO</span>
+          <span><strong>Tableau comparatif</strong> des 5 cadres, élément par élément</span>
         </div>
       </div>
     </section>
 
     <!-- Section Ressources Externes -->
-    <section class="section">
+    <section class="section" id="ressources">
       <h2 class="section-badge" style="background: #6d28d9;">
         <i class="fas fa-external-link-alt" aria-hidden="true"></i>Ressources Externes
       </h2>
       <div class="portal-grid">
 
         <!-- Card Bases de Donnees -->
-        <div class="portal-card" style="cursor: default;">
-          <span class="card-icon"><i class="fas fa-database" style="color: #8b5cf6;" aria-hidden="true"></i></span>
+        <div class="portal-card lx-carte lx-carte--touche" style="cursor: default;">
+          <span class="card-icon"><i class="fas fa-database" style="color: var(--s-violet);" aria-hidden="true"></i></span>
           <h3>Bases de Données</h3>
           <p class="card-subtitle">Où chercher vos articles</p>
           <div class="resources-list" style="margin-top: 1rem;">
@@ -252,7 +312,7 @@
               <span>PubMed - Littérature biomédicale</span>
             </a>
             <a href="https://www.cochranelibrary.com/" target="_blank" rel="noopener" class="resource-link">
-              <i class="fas fa-book-médical" aria-hidden="true"></i>
+              <i class="fas fa-book-medical" aria-hidden="true"></i>
               <span>Cochrane Library - Revues systématiques</span>
             </a>
             <a href="https://www.crd.york.ac.uk/prospero/" target="_blank" rel="noopener" class="resource-link">
@@ -267,8 +327,8 @@
         </div>
 
         <!-- Card Methodologie -->
-        <div class="portal-card" style="cursor: default;">
-          <span class="card-icon"><i class="fas fa-graduation-cap" style="color: #a855f7;" aria-hidden="true"></i></span>
+        <div class="portal-card lx-carte lx-carte--touche" style="cursor: default;">
+          <span class="card-icon"><i class="fas fa-graduation-cap" style="color: var(--s-violet);" aria-hidden="true"></i></span>
           <h3>Méthodologie</h3>
           <p class="card-subtitle">Guides et standards</p>
           <div class="resources-list" style="margin-top: 1rem;">
@@ -294,23 +354,10 @@
       </div>
     </section>
 
-    <!-- Conseil -->
-    <div class="alert alert-success" style="margin-top: 2rem;">
-      <div class="alert-icon">
-        <i class="fas fa-route" aria-hidden="true"></i>
-      </div>
-      <div class="alert-content">
-        <h2>Parcours Recommandé</h2>
-        <p><strong>1.</strong> Commencez par le <em>Guide pédagogique</em> pour comprendre les cadres PICO et SPIDER.<br>
-        <strong>2.</strong> Utilisez le <em>Testeur de Question</em> pour analyser et affiner votre question.<br>
-        <strong>3.</strong> Consultez les <em>Ressources externes</em> pour lancer votre recherche bibliographique.</p>
-      </div>
-    </div>
-
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="footer lx-bande lx-bande--bas">
     <p>Dr. FENOHASINA T.J. Félicien (Psychiatre)</p>
     <p>&copy; 2025 - Centre Ressource de Réhabilitation</p>
     <p class="license">Licence CC BY-NC-SA 4.0</p>

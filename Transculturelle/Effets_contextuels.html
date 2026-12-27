@@ -5,20 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Analyse des Effets Contextuels en Médecine et Psychiatrie : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Analyse des Effets Contextuels en Médecine et Psychiatrie</title>
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <script src="../vendor/chartjs/chart.umd.min.js"></script>
     <style>
         /* Override primary color to teal : scoped to body, not :root */
-        body.light-questionnaire {
-            --color-primary: #14b8a6;
-            --color-primary-dark: #0d9488;
-            --color-primary-light: #2dd4bf;
+        body.light-questionnaire, body.light-questionnaire .fond-clair {
+            --color-primary: var(--n-sarcelle, #14b8a6);
+            --color-primary-dark: var(--n-sarcelle, #0d9488);
+            --color-primary-light: var(--n-sarcelle, #2dd4bf);
             --color-primary-glow: rgba(20, 184, 166, 0.15);
             --color-border-active: rgba(20, 184, 166, 0.3);
         }
 
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: var(--police-texte); }
 
         .chart-container {
             position: relative;
@@ -69,7 +74,7 @@
         }
 
         .interactive-diagram-button.active {
-            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            background: linear-gradient(135deg, var(--lx-petrole-clair), var(--lx-petrole-fonce));
             color: white;
             border-color: var(--color-primary);
             box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
@@ -151,18 +156,7 @@
             font-weight: 600;
         }
 
-        .culture-card .click-hint {
-            display: block;
-            margin-top: 0.75rem;
-            font-size: 0.75rem;
-            color: var(--color-text-dimmed);
-            font-style: italic;
-            transition: color 0.3s ease;
-        }
 
-        .culture-card:hover .click-hint {
-            color: var(--color-primary-light);
-        }
 
         /* Glossary Entry */
         .glossary-entry {
@@ -238,6 +232,11 @@
             padding: 1rem;
         }
 
+        .dimension-objet { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto 0.75rem; border-radius: var(--radius-md); }
+        @media screen and (max-width: 47.99em) {
+            .amber-box:has(.dimension-objet) { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; align-items: start; }
+            .dimension-objet { grid-row: 1 / span 2; margin: 0; }
+        }
         .amber-box h4 {
             color: var(--accent-amber);
         }
@@ -669,7 +668,7 @@
             left: 10px;
             top: 70px;
             z-index: 101;
-            background: var(--color-primary);
+            background: var(--lx-petrole-clair);
             border: none;
             border-radius: var(--radius-md);
             padding: 0.5rem 0.75rem;
@@ -752,7 +751,7 @@
         }
 
         .ref-action-btn:hover {
-            background: var(--color-primary);
+            background: var(--lx-petrole-clair);
             color: white;
         }
 
@@ -774,7 +773,7 @@
         }
 
         .ref-link:hover {
-            background: var(--color-primary);
+            background: var(--lx-petrole-clair);
             color: white;
             transform: scale(1.1);
         }
@@ -817,7 +816,6 @@
             }
 
             /* Invite au clic des fiches culturelles : sans objet sur papier */
-            .culture-card .click-hint { display: none !important; }
 
             /* Sections calees sur le defilement : 4 rem en haut et en bas font
                2,8 cm de blanc a chaque changement de section sur A4 */
@@ -836,10 +834,10 @@
         }
 
         /* Contraste mode clair (AA) */
-        body.light-questionnaire { --color-primary-light: #0f766e; } /* teal lisible en texte sur fond clair (titres, tableaux, citations) */
+        body.light-questionnaire, body.light-questionnaire .fond-clair { --color-primary-light: var(--n-sarcelle, #0f766e); } /* teal lisible en texte sur fond clair (titres, tableaux, citations) */
         #sidebar a { color: #cbd5e1; }                               /* sidebar sombre : liens en texte clair */
         #sidebar a:hover, #sidebar a.active { color: #ffffff; }
-        #sidebar a i { color: #5eead4; }                             /* icônes teal claires sur fond sombre */
+        #sidebar a i { color: var(--n-sarcelle, #5eead4); }                             /* icônes teal claires sur fond sombre */
         .interactive-diagram-button.active { background: linear-gradient(135deg, #0d9488, #115e59); }
 
         /* ===== Lecture, sur tous les écrans ===== */
@@ -849,9 +847,8 @@
         body.light-questionnaire :is(main, .footer), body.light-questionnaire :is(main, .footer) * { text-align: left !important; }
         body.light-questionnaire .page-header h1::after { margin-left: 0; }
         body.light-questionnaire .sidebar-nav a { font-size: 1rem; min-height: 44px; }
-        body.light-questionnaire .culture-card .click-hint { font-size: 1rem; }
-        body.light-questionnaire .culture-card .culture-card-title { color: #0f766e; }
-        body.light-questionnaire .green-box span { color: #15803d; }
+        body.light-questionnaire .culture-card .culture-card-title { color: var(--n-sarcelle, #0f766e); }
+        body.light-questionnaire .green-box span { color: var(--n-vert, #15803d); }
         body.light-questionnaire .interactive-diagram-button { min-height: 44px; font-size: 1rem !important; }
         body.light-questionnaire .navigation-bar :is(.btn-secondary, .btn-back, .nav-title) { font-size: 1rem !important; }
         body.light-questionnaire .interactive-diagram-button.active { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; }
@@ -886,6 +883,15 @@
         details.repli[open] > summary::after { transform: rotate(225deg); }
         details.repli[open] > summary { margin-bottom: 0.75rem !important; }
         details.repli > summary:focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+
+        body.light-questionnaire details.content-card h3 { font-size: 1.125rem; }
+        section > :is(.mb-16, .mb-12):last-child { margin-bottom: 0; }
+        .region-titre { margin: 2rem 0 0.75rem; }
+        .region-grille { gap: 1rem; }
+        .a-retenir { margin: 0; padding: 1.25rem 1.5rem 1.25rem 2.5rem; background: var(--n-sarcelle-fond, #f0fdfa); border: 1px solid #99f6e4; border-radius: var(--radius-md); }
+        .a-retenir li + li { margin-top: 0.75rem; }
+        .suite { margin-top: 1.25rem; }
+        body.light-questionnaire :is(.a-retenir, .suite) a { color: var(--n-sarcelle, #0f766e); text-decoration: underline; }
 
         /* Sur papier l'adresse s'écrit après le lien : sans largeur fixe, elle ne chevauche plus la référence suivante */
         @media print {
@@ -945,10 +951,11 @@
             body.light-questionnaire .chart-card .chart-note { margin-bottom: 0; }
             body.light-questionnaire .mechanism-text { min-height: 0; padding: 0.75rem; }
 
-            body.light-questionnaire #culture-grid { gap: 0.5rem; }
+            .region-titre { margin-top: 1.25rem; }
+            body.light-questionnaire .region-grille { gap: 0.5rem; }
+            .a-retenir { padding: 0.875rem 0.875rem 0.875rem 1.75rem; }
             body.light-questionnaire .culture-card { padding: 0.75rem 2rem 0.75rem 0.875rem; }
             body.light-questionnaire .culture-card .culture-card-title { font-size: 1.1875rem; margin-bottom: 0.15rem; padding-right: 0; }
-            body.light-questionnaire .culture-card .click-hint { margin-top: 0.15rem; }
 
             body.light-questionnaire #glossary-list, body.light-questionnaire .références-list { max-height: none !important; overflow: visible !important; }
             body.light-questionnaire #glossary-list { padding-right: 0 !important; }
@@ -959,9 +966,9 @@
             .dark-table, .dark-table tbody, .dark-table tr, .dark-table td { display: block; width: 100%; }
             .dark-table { background: transparent; overflow: visible; }
             .dark-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-            body.light-questionnaire .dark-table tr { border: 1px solid #cbd5e1; border-radius: var(--radius-md); background: #fff; padding: 0.75rem; margin-bottom: 0.75rem; }
+            body.light-questionnaire .dark-table tr { border: 1px solid var(--n-filet, #cbd5e1); border-radius: var(--radius-md); background: var(--n-surface, #fff); padding: 0.75rem; margin-bottom: 0.75rem; }
             body.light-questionnaire .dark-table td { padding: 0.25rem 0; border: 0; }
-            .dark-table td::before { content: attr(data-label); display: block; font-style: normal; font-weight: 700; font-size: 1rem; color: #334155; }
+            .dark-table td::before { content: attr(data-label); display: block; font-style: normal; font-weight: 700; font-size: 1rem; color: var(--n-encre2, #334155); }
 
             .navigation-bar .btn-secondary { flex: none; margin-left: auto; min-width: 44px; justify-content: center; }
             .navigation-bar .libelle-imprimer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -974,20 +981,20 @@
     </style>
 <script src="../js/entete.js" defer></script>
 </head>
-<body class="light-questionnaire">
+<body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
-    <nav class="navigation-bar">
+    <nav class="navigation-bar lx-bande lx-bande--haut">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
-            <button type="button" class="sidebar-toggle" onclick="toggleSidebar()" title="Sommaire" aria-label="Sommaire" aria-expanded="false" aria-controls="sidebar">
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
+            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+            <button type="button" class="sidebar-toggle lx-touche lx-touche--sombre" onclick="toggleSidebar()" title="Sommaire" aria-label="Sommaire" aria-expanded="false" aria-controls="sidebar">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
         <span class="nav-title">Effets Contextuels</span>
-        <button onclick="window.print()" class="btn-secondary" style="padding: 0.5rem 1rem;">
+        <button onclick="window.print()" class="btn-secondary lx-touche lx-touche--sombre" style="padding: 0.5rem 1rem;">
             <i class="fas fa-print" aria-hidden="true"></i> <span class="libelle-imprimer">Imprimer</span>
         </button>
     </nav>
@@ -995,9 +1002,13 @@
     <nav class="sidebar-nav" id="sidebar" aria-label="Sommaire de la page">
         <ul>
             <li><a href="#introduction"><i class="fas fa-book-open" aria-hidden="true"></i> Introduction</a></li>
+            <li><a href="#definitions"><i class="fas fa-spell-check" aria-hidden="true"></i> Définitions</a></li>
             <li><a href="#mechanisms"><i class="fas fa-cogs" aria-hidden="true"></i> Mécanismes</a></li>
+            <li><a href="#mesures"><i class="fas fa-chart-pie" aria-hidden="true"></i> Mesures</a></li>
+            <li><a href="#limites"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Lignes rouges</a></li>
             <li><a href="#culture"><i class="fas fa-globe-africa" aria-hidden="true"></i> Dimension Culturelle</a></li>
             <li><a href="#practice"><i class="fas fa-stethoscope" aria-hidden="true"></i> Pratique Clinique</a></li>
+            <li><a href="#a-retenir"><i class="fas fa-flag-checkered" aria-hidden="true"></i> À retenir</a></li>
             <li><a href="#resources"><i class="fas fa-bookmark" aria-hidden="true"></i> Ressources</a></li>
         </ul>
     </nav>
@@ -1022,20 +1033,24 @@
                     </div>
                 </div>
 
+            </section>
+
+            <!-- Section Définitions -->
+            <section id="definitions">
                 <div class="max-w-5xl mb-16">
-                    <h3 class="section-subtitle">Définitions Fondamentales</h3>
+                    <h2 class="section-title">Définitions Fondamentales</h2>
                     <div class="grid-2 mb-6">
                         <details class="content-card repli">
-                            <summary><h4>Effet Placebo vs. Réponse Placebo</h4></summary>
+                            <summary><h3>Effet Placebo vs. Réponse Placebo</h3></summary>
                             <p>L'<strong>effet placebo</strong> est le changement psychobiologique réel attribuable aux attentes et à l'apprentissage (Colloca & Barsky, 2020). La <strong>réponse placebo</strong> est le changement global observé, qui inclut l'effet placebo mais aussi l'évolution naturelle de la maladie et d'autres facteurs non spécifiques (Saueressig et al., 2024).</p>
                         </details>
                         <details class="content-card repli">
-                            <summary><h4>Effet Nocebo</h4></summary>
+                            <summary><h3>Effet Nocebo</h3></summary>
                             <p>C'est le phénomène inverse : une conséquence négative (ex: douleur accrue) déclenchée par des attentes péjoratives concernant un traitement, même inerte (Colloca & Barsky, 2020).</p>
                         </details>
                     </div>
                     <details class="content-card repli">
-                        <summary><h4>Effets Contextuels</h4></summary>
+                        <summary><h3>Effets Contextuels</h3></summary>
                         <p>Terme large englobant tous les facteurs du soin au-delà de l'intervention spécifique : la chaleur du soignant, la réputation de l'hôpital, le rituel de soin. L'effet placebo est une composante des effets contextuels (Di Blasi et al., 2001; Kaptchuk et al., 2008).</p>
                     </details>
                 </div>
@@ -1044,37 +1059,84 @@
                     <h3 class="section-subtitle">Les Trois Dimensions de la Maladie</h3>
                     <div class="grid-3">
                         <div class="amber-box text-center">
+                            <img class="dimension-objet" src="../images/schemas/microscope.webp" alt="" width="240" height="240" loading="lazy">
                             <h4>Disease</h4>
                             <p>L'anomalie biologique. La perspective du médecin (Eisenberg, 1977).</p>
                         </div>
                         <div class="amber-box text-center">
+                            <img class="dimension-objet" src="../images/schemas/carnet.webp" alt="" width="240" height="240" loading="lazy">
                             <h4>Illness</h4>
                             <p>L'expérience subjective, vécue. La perspective du patient (Eisenberg, 1977).</p>
                         </div>
                         <div class="amber-box text-center">
+                            <img class="dimension-objet" src="../images/schemas/tablee.webp" alt="" width="240" height="240" loading="lazy">
                             <h4>Sickness</h4>
                             <p>Le rôle social de la personne malade. La perspective de la société (Young, 1982).</p>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="grid-2 gap-8 mb-16">
-                    <div class="chart-card">
+            <!-- Section Mécanismes -->
+            <section id="mechanisms">
+                <div class="text-center max-w-4xl mb-16">
+                    <h2 class="section-title">La Biologie de la Croyance</h2>
+                    <p style="color: var(--color-text-muted); line-height: 1.7;">
+                        Les effets contextuels ne sont pas imaginaires ; ils déclenchent des cascades neurobiologiques et psychologiques réelles et mesurables. Cette section détaille comment les attentes et le conditionnement se traduisent en changements concrets dans l'organisme, via des mécanismes neurobiologiques et psychologiques distincts.
+                    </p>
+                </div>
+
+                <div class="grid-2 gap-8">
+                    <div class="chart-card fond-clair">
+                        <details class="repli"><summary><h3>La Pharmacie Interne du Cerveau</h3></summary>
+                        <div class="flex-center flex-wrap gap-2 mb-6">
+                            <button type="button" aria-pressed="true" data-mechanism-group="neuro" data-mechanism="opioid" class="interactive-diagram-button active">Opioïdes</button>
+                            <button type="button" aria-pressed="false" data-mechanism-group="neuro" data-mechanism="dopamine" class="interactive-diagram-button">Dopamine</button>
+                            <button type="button" aria-pressed="false" data-mechanism-group="neuro" data-mechanism="pni" class="interactive-diagram-button">PNI</button>
+                        </div>
+                        <div id="neuro-text" class="mechanism-text">
+                            <h4>Le système opioïdergique :</h4>
+                            <p style="color: var(--color-text-muted);">Activé par les attentes de soulagement de la douleur. Le cerveau libère ses propres "morphines" (endorphines), ce qui contribue à l'analgésie placebo. La naloxone bloque une partie de cet effet, selon la façon dont il est provoqué (Amanzio & Benedetti, 1999).</p>
+                        </div></details>
+                    </div>
+                    <div class="chart-card fond-clair">
+                        <details class="repli"><summary><h3>Les Engrenages de l'Esprit</h3></summary>
+                        <div class="flex-center flex-wrap gap-2 mb-6">
+                            <button type="button" aria-pressed="true" data-mechanism-group="psycho" data-mechanism="expectations" class="interactive-diagram-button active">Attentes</button>
+                            <button type="button" aria-pressed="false" data-mechanism-group="psycho" data-mechanism="conditioning" class="interactive-diagram-button">Conditionnement</button>
+                            <button type="button" aria-pressed="false" data-mechanism-group="psycho" data-mechanism="meaning" class="interactive-diagram-button">Construction de sens</button>
+                        </div>
+                        <div id="psycho-text" class="mechanism-text">
+                            <h4>Les attentes et la suggestion :</h4>
+                            <p style="color: var(--color-text-muted);">Un mécanisme majeur. Les informations verbales et non-verbales créent des attentes (Kirsch, 1985), qui modulent les circuits cérébraux de la douleur et de la récompense (Wager & Atlas, 2015).</p>
+                        </div></details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Mesures -->
+            <section id="mesures">
+                <h2 class="section-title">Ce que Mesurent les Essais</h2>
+                <div class="grid-2 gap-8">
+                    <div class="chart-card fond-clair">
                         <h3 id="graphe-psy-titre">Réponse sous Placebo dans la Dépression</h3>
-                        <div class="chart-container">
+                        <div class="chart-container fond-clair">
                             <canvas id="placeboChart" role="img" aria-labelledby="graphe-psy-titre graphe-psy-note"></canvas>
                         </div>
                         <p class="chart-note" id="graphe-psy-note">Dans les essais sur les antidépresseurs chez l'adulte, environ <strong>35 à 40%</strong> des personnes sous placebo voient leurs symptômes diminuer d'au moins moitié (Furukawa et al., 2016). Ce chiffre inclut l'évolution naturelle. En moyenne, l'antidépresseur fait mieux que le placebo, mais l'écart est modeste et varie d'une personne à l'autre (Stone et al., 2022).</p>
                     </div>
-                    <div class="chart-card">
+                    <div class="chart-card fond-clair">
                         <h3 id="graphe-med-titre">Placebo et Douleur dans l'Arthrose</h3>
-                        <div class="chart-container">
+                        <div class="chart-container fond-clair">
                             <canvas id="contextChart" role="img" aria-labelledby="graphe-med-titre graphe-med-note"></canvas>
                         </div>
                         <p class="chart-note" id="graphe-med-note">Dans l'arthrose, la douleur diminue aussi sous placebo : en moyenne, cette amélioration atteint <strong>75%</strong> de celle obtenue avec le traitement (Zou et al., 2016). Elle inclut l'évolution naturelle : elle ne mesure pas le seul effet du contexte (Saueressig et al., 2024).</p>
                     </div>
                 </div>
+            </section>
 
+            <!-- Section Limites -->
+            <section id="limites">
                 <div class="max-w-5xl">
                     <h2 class="section-title mb-8">Nuances & Lignes Rouges : Articuler Biomédical et Contextuel</h2>
 
@@ -1082,9 +1144,9 @@
                         <h3 class="mb-4"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;" aria-hidden="true"></i>Primauté du Biomédical : Situations Non Négociables</h3>
                         <p class="mb-4">Dans certaines situations, l'approche biomédicale est prioritaire et vitale. Tenter de la remplacer par une approche uniquement contextuelle serait une faute professionnelle grave.</p>
                         <ul style="list-style: disc; padding-left: 1.5rem;">
-                            <li class="mb-2"><strong style="color: #b91c1c;">Urgences vitales :</strong> Infarctus du myocarde, AVC, traumatisme grave, intoxication aiguë. La rapidité et la technicité du soin priment (par ex., thrombolyse, chirurgie).</li>
-                            <li class="mb-2"><strong style="color: #b91c1c;">Maladies infectieuses à potentiel épidémique :</strong> Les antibiotiques pour les infections bactériennes sévères et la vaccination contre les maladies à potentiel épidémique (ex: rougeole) sont indispensables. La vaccination protège aussi des personnes non vaccinées, par l'immunité de groupe (Fine et al., 2011).</li>
-                            <li><strong style="color: #b91c1c;">Troubles psychiatriques aigus avec perte de jugement :</strong> Dans une phase aiguë de psychose avec perte de contact avec la réalité ou risque imminent pour le patient ou autrui, un traitement médicamenteux rapide est en général nécessaire, avec une évaluation de la sécurité. Les antipsychotiques réduisent les symptômes en phase aiguë (Leucht et al., 2013).</li>
+                            <li class="mb-2"><strong style="color: var(--n-rouge, #b91c1c);">Urgences vitales :</strong> Infarctus du myocarde, AVC, traumatisme grave, intoxication aiguë. La rapidité et la technicité du soin priment (par ex., thrombolyse, chirurgie).</li>
+                            <li class="mb-2"><strong style="color: var(--n-rouge, #b91c1c);">Maladies infectieuses à potentiel épidémique :</strong> Les antibiotiques pour les infections bactériennes sévères et la vaccination contre les maladies à potentiel épidémique (ex: rougeole) sont indispensables. La vaccination protège aussi des personnes non vaccinées, par l'immunité de groupe (Fine et al., 2011).</li>
+                            <li><strong style="color: var(--n-rouge, #b91c1c);">Troubles psychiatriques aigus avec perte de jugement :</strong> Dans une phase aiguë de psychose avec perte de contact avec la réalité ou risque imminent pour le patient ou autrui, un traitement médicamenteux rapide est en général nécessaire, avec une évaluation de la sécurité. Les antipsychotiques réduisent les symptômes en phase aiguë (Leucht et al., 2013). <a href="#recommandations-psychose">Durée du traitement selon les recommandations</a></li>
                         </ul>
                     </div>
 
@@ -1145,42 +1207,59 @@
                             </table>
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <!-- Section Mécanismes -->
-            <section id="mechanisms">
-                <div class="text-center max-w-4xl mb-16">
-                    <h2 class="section-title">La Biologie de la Croyance</h2>
-                    <p style="color: var(--color-text-muted); line-height: 1.7;">
-                        Les effets contextuels ne sont pas imaginaires ; ils déclenchent des cascades neurobiologiques et psychologiques réelles et mesurables. Cette section détaille comment les attentes et le conditionnement se traduisent en changements concrets dans l'organisme, via des mécanismes neurobiologiques et psychologiques distincts.
-                    </p>
-                </div>
-
-                <div class="grid-2 gap-8">
-                    <div class="chart-card">
-                        <details class="repli"><summary><h3>La Pharmacie Interne du Cerveau</h3></summary>
-                        <div class="flex-center flex-wrap gap-2 mb-6">
-                            <button type="button" aria-pressed="true" data-mechanism-group="neuro" data-mechanism="opioid" class="interactive-diagram-button active">Opioïdes</button>
-                            <button type="button" aria-pressed="false" data-mechanism-group="neuro" data-mechanism="dopamine" class="interactive-diagram-button">Dopamine</button>
-                            <button type="button" aria-pressed="false" data-mechanism-group="neuro" data-mechanism="pni" class="interactive-diagram-button">PNI</button>
+                    <div class="stone-box mt-6" id="recommandations-psychose">
+                        <h3 style="color: var(--color-primary-light); margin-bottom: 1rem;">Premier Épisode Psychotique : ce que Disent les Recommandations</h3>
+                        <p class="mb-4" style="color: var(--color-text-muted);">Recommandations consultées le 26 décembre 2026. Elles sont appelées à changer. La HAS prépare une recommandation sur le premier épisode psychotique, prévue en 2027 (Haute Autorité de santé, 2025).</p>
+                        <div style="overflow-x: auto;">
+                            <table class="dark-table" role="table">
+                                <thead role="rowgroup">
+                                    <tr role="row">
+                                        <th role="columnheader" scope="col">Recommandation</th>
+                                        <th role="columnheader" scope="col">Pour qui</th>
+                                        <th role="columnheader" scope="col">Durée du traitement après la rémission</th>
+                                        <th role="columnheader" scope="col">Arrêt et suivi</th>
+                                    </tr>
+                                </thead>
+                                <tbody role="rowgroup">
+                                    <tr role="row">
+                                        <td role="cell" data-label="Recommandation" style="color: var(--color-primary-light); font-weight: 500;">Fédération Française de Psychiatrie (2003), conférence de consensus</td>
+                                        <td role="cell" data-label="Pour qui">Tout épisode délirant aigu, bouffée délirante comprise.</td>
+                                        <td role="cell" data-label="Durée du traitement après la rémission">1 à 2 ans au minimum.</td>
+                                        <td role="cell" data-label="Arrêt et suivi">Réévaluation régulière. L'arrêt n'est pas détaillé.</td>
+                                    </tr>
+                                    <tr role="row">
+                                        <td role="cell" data-label="Recommandation" style="color: var(--color-primary-light); font-weight: 500;">Haute Autorité de santé (2007), guide de l'affection de longue durée</td>
+                                        <td role="cell" data-label="Pour qui">Schizophrénie, épisode unique. La bouffée délirante n'est pas citée.</td>
+                                        <td role="cell" data-label="Durée du traitement après la rémission">Au moins 2 ans. Au moins 5 ans s'il y a d'autres épisodes.</td>
+                                        <td role="cell" data-label="Arrêt et suivi">Arrêt progressif, avec un suivi régulier.</td>
+                                    </tr>
+                                    <tr role="row">
+                                        <td role="cell" data-label="Recommandation" style="color: var(--color-primary-light); font-weight: 500;">NICE (2014), Royaume-Uni</td>
+                                        <td role="cell" data-label="Pour qui">Psychose et schizophrénie de l'adulte. L'épisode bref n'a pas de recommandation propre.</td>
+                                        <td role="cell" data-label="Durée du traitement après la rémission">Aucune durée fixée. Prévenir la personne : le risque de rechute est élevé si elle arrête dans les 1 à 2 ans.</td>
+                                        <td role="cell" data-label="Arrêt et suivi">Arrêt progressif, puis surveillance pendant au moins 2 ans.</td>
+                                    </tr>
+                                    <tr role="row">
+                                        <td role="cell" data-label="Recommandation" style="color: var(--color-primary-light); font-weight: 500;">OMS (2023)</td>
+                                        <td role="cell" data-label="Pour qui">Premier épisode psychotique de l'adulte, schizophrénie comprise.</td>
+                                        <td role="cell" data-label="Durée du traitement après la rémission">7 à 12 mois au minimum, en tenant compte de l'efficacité, des effets indésirables et des préférences de la personne.</td>
+                                        <td role="cell" data-label="Arrêt et suivi">Baisse lente et progressive de la dose.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div id="neuro-text" class="mechanism-text">
-                            <h4>Le système opioïdergique :</h4>
-                            <p style="color: var(--color-text-muted);">Activé par les attentes de soulagement de la douleur. Le cerveau libère ses propres "morphines" (endorphines), ce qui contribue à l'analgésie placebo. La naloxone bloque une partie de cet effet, selon la façon dont il est provoqué (Amanzio & Benedetti, 1999).</p>
-                        </div></details>
-                    </div>
-                    <div class="chart-card">
-                        <details class="repli"><summary><h3>Les Engrenages de l'Esprit</h3></summary>
-                        <div class="flex-center flex-wrap gap-2 mb-6">
-                            <button type="button" aria-pressed="true" data-mechanism-group="psycho" data-mechanism="expectations" class="interactive-diagram-button active">Attentes</button>
-                            <button type="button" aria-pressed="false" data-mechanism-group="psycho" data-mechanism="conditioning" class="interactive-diagram-button">Conditionnement</button>
-                            <button type="button" aria-pressed="false" data-mechanism-group="psycho" data-mechanism="meaning" class="interactive-diagram-button">Construction de sens</button>
-                        </div>
-                        <div id="psycho-text" class="mechanism-text">
-                            <h4>Les attentes et la suggestion :</h4>
-                            <p style="color: var(--color-text-muted);">Un mécanisme majeur. Les informations verbales et non-verbales créent des attentes (Kirsch, 1985), qui modulent les circuits cérébraux de la douleur et de la récompense (Wager & Atlas, 2015).</p>
-                        </div></details>
+                        <h4 style="color: var(--color-text-primary); margin: 1.5rem 0 0.5rem;">Les points de désaccord</h4>
+                        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--color-text-muted);">
+                            <li class="mb-2"><strong>La durée :</strong> la HAS recommande au moins 2 ans, l'OMS au moins 7 à 12 mois. NICE ne fixe pas de durée.</li>
+                            <li class="mb-2"><strong>La bouffée délirante :</strong> seul le texte français de 2003 la vise directement. Les autres parlent de premier épisode psychotique ou de schizophrénie.</li>
+                            <li class="mb-2"><strong>Le choix du médicament :</strong> la HAS place les antipsychotiques de deuxième génération en premier. NICE demande de choisir avec la personne, selon les effets indésirables.</li>
+                        </ul>
+                        <h4 style="color: var(--color-text-primary); margin: 1.5rem 0 0.5rem;">Les points d'accord</h4>
+                        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--color-text-muted);">
+                            <li class="mb-2">La HAS, NICE et l'OMS demandent un arrêt progressif.</li>
+                            <li class="mb-2">Le médicament s'accompagne d'un soutien psychologique et familial. NICE propose une intervention familiale et une TCC individuelle. La HAS propose la psychoéducation et des entretiens avec la famille.</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -1193,9 +1272,8 @@
                         La maladie est une expérience universelle, mais la manière de la vivre et de lui donner un sens est profondément culturelle. Chaque société développe ses propres "idiomes de détresse". Les présentations suivantes illustrent comment différentes cultures conçoivent et répondent à la souffrance psychique.
                     </p>
                 </div>
-                <div id="culture-grid" class="grid-3 gap-6">
-                    <!-- Les cartes culturelles seront inserees ici par JS -->
-                </div>
+                <!-- Les fiches, groupées par région, sont insérées ici par JS -->
+                <div id="culture-grid"></div>
             </section>
 
             <!-- Section Pratique -->
@@ -1217,7 +1295,7 @@
                         </ul>
                     </div>
                     <div class="practice-card red-border">
-                        <h3 style="color: #b91c1c;"><i class="fas fa-times-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>À Éviter : La Culture en "Check-list"</h3>
+                        <h3 style="color: var(--n-rouge, #b91c1c);"><i class="fas fa-times-circle" style="margin-right: 0.5rem;" aria-hidden="true"></i>À Éviter : La Culture en "Check-list"</h3>
                         <p class="subtitle">Une "check-list" de faits sur une culture.</p>
                         <ul>
                             <li><span class="icon red">&times;</span><span>Risque de stéréotypes et de simplification abusive.</span></li>
@@ -1235,9 +1313,18 @@
                         <li>"Quelles sont vos plus grandes craintes concernant cette maladie ?"</li>
                         <li>"Quel type de traitement pensez-vous devoir recevoir ?"</li>
                     </ul>
+                    <h4 style="color: var(--color-text-primary); margin: 1.5rem 0 0.5rem;">L'Entretien de Formulation Culturelle</h4>
+                    <p style="color: var(--color-text-muted); margin-bottom: 1rem;">Le DSM-5 propose un entretien de 16 questions, gardé dans le DSM-5-TR (American Psychiatric Association, 2022). Il explore 4 domaines :</p>
+                    <ul style="list-style: disc; padding-left: 1.5rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+                        <li>La façon dont la personne définit son problème.</li>
+                        <li>Les causes qu'elle y voit, son contexte, ses soutiens et la place de son identité culturelle.</li>
+                        <li>Ce qu'elle a déjà fait pour y faire face, les aides cherchées et les obstacles rencontrés.</li>
+                        <li>L'aide qu'elle souhaite maintenant.</li>
+                    </ul>
+                    <p style="color: var(--color-text-muted);">La dernière question porte sur la relation avec le soignant. Dans la plupart des études, patients et cliniciens disent que cet entretien améliore la relation (Aggarwal et al., 2020). Il aide à comprendre et ne suffit pas à poser un diagnostic. <a href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures" target="_blank" rel="noopener">Les questions, en anglais (APA)</a></p>
                 </div>
                 <div class="mt-16 max-w-5xl">
-                    <h3 class="section-subtitle"><i class="fas fa-ban" style="color: #b91c1c; margin-right: 0.5rem;" aria-hidden="true"></i>Les Lignes Rouges Éthiques</h3>
+                    <h3 class="section-subtitle"><i class="fas fa-ban" style="color: var(--n-rouge, #b91c1c); margin-right: 0.5rem;" aria-hidden="true"></i>Les Lignes Rouges Éthiques</h3>
                     <div class="grid-4 gap-4">
                         <div class="ethical-box text-center">
                             <p>Ne jamais abandonner la rigueur scientifique.</p>
@@ -1255,6 +1342,21 @@
                 </div>
             </section>
 
+            <!-- Section À retenir -->
+            <section id="a-retenir">
+                <div class="max-w-5xl">
+                    <h2 class="section-title">À Retenir</h2>
+                    <ul class="a-retenir">
+                        <li>La relation, les attentes, le cadre et les rituels sont des composantes actives du soin.</li>
+                        <li>L'effet placebo n'est qu'une partie de la réponse placebo, qui inclut aussi l'évolution naturelle de la maladie. <a href="#definitions">Définitions</a></li>
+                        <li>Les effets contextuels complètent le traitement biomédical. Ils ne le remplacent pas, surtout dans l'urgence. <a href="#limites">Lignes rouges</a></li>
+                        <li>Le patient est l'expert de sa propre expérience et de sa culture : des questions ouvertes aident à la connaître. <a href="#practice">Pratique clinique</a></li>
+                        <li>Mobiliser le contexte n'autorise ni la tromperie, ni la manipulation, ni les pratiques nuisibles.</li>
+                    </ul>
+                    <p class="suite"><a href="Psychiatrie_integrative.html">L'autre partie du cours : Psychiatrie Intégrative</a></p>
+                </div>
+            </section>
+
             <!-- Section Ressources -->
             <section id="resources">
                 <div class="text-center max-w-4xl mb-12">
@@ -1266,7 +1368,7 @@
                 <div class="grid-5 gap-8">
                     <details class="repli">
                         <summary><h3 style="color: var(--color-text-secondary); margin-bottom: 1rem;"><i class="fas fa-book" style="color: var(--color-primary-light); margin-right: 0.5rem;" aria-hidden="true"></i>Glossaire</h3></summary>
-                        <input type="text" id="glossary-search" placeholder="Rechercher un terme..." aria-label="Rechercher un terme" class="input mb-4">
+                        <input type="text" id="glossary-search" placeholder="Rechercher un terme..." aria-label="Rechercher un terme" class="input mb-4 lx-champ">
                         <div id="glossary-list" style="max-height: calc(60vh / var(--z, 1)); overflow-y: auto; padding-right: 0.5rem;">
                             <!-- Le glossaire sera insere ici par JS -->
                         </div>
@@ -1290,14 +1392,14 @@
                     <h3 id="modal-title" style="font-size: var(--font-size-2xl); color: var(--color-primary-light);"></h3>
                     <button type="button" id="modal-close" aria-label="Fermer" style="font-size: 2rem; color: var(--color-text-dimmed); background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
                 </div>
-                <p id="modal-region" style="font-size: var(--font-size-sm); font-weight: 600; color: #b45309; margin-bottom: 1rem;"></p>
+                <p id="modal-region" style="font-size: var(--font-size-sm); font-weight: 600; color: var(--n-ambre, #b45309); margin-bottom: 1rem;"></p>
                 <div id="modal-content" class="prose" style="color: var(--color-text-muted);"></div>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer lx-bande lx-bande--bas">
         <div class="footer-logos">
             <a href="https://www.ch-le-vinatier.fr" target="_blank" rel="noopener noreferrer">
                 <img src="../images/logos/vinatier.png" alt="Logo Centre Hospitalier Le Vinatier" style="height: 60px;">
@@ -1314,7 +1416,7 @@
         <p>GAUDELUS Baptiste (Infirmier en Pratique Avancée).</p>
         <p style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem;">
             <img src="../images/icons/cc-by-nc-sa.png" alt="Icône Creative Commons BY-NC-SA" style="height: 20px;">
-            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">Licence CC BY-NC-SA 4.0</a> - Dernière mise à jour : 25 décembre 2026.
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">Licence CC BY-NC-SA 4.0</a> - Dernière mise à jour : 26 décembre 2026.
         </p>
     </footer>
 
@@ -1395,14 +1497,14 @@
                     position: 'bottom',
                     labels: {
                         boxWidth: 16,
-                        font: { size: 16, family: 'Inter' },
+                        font: { size: 16 },
                         color: '#475569',
                         padding: 15
                     }
                 },
                 tooltip: {
-                    bodyFont: { family: 'Inter', size: 16 },
-                    titleFont: { family: 'Inter', size: 16 },
+                    bodyFont: { size: 16 },
+                    titleFont: { size: 16 },
                     backgroundColor: 'rgba(15, 23, 42, 0.9)',
                     borderColor: 'rgba(255, 255, 255, 0.1)',
                     borderWidth: 1,
@@ -1491,7 +1593,7 @@
             },
             {
                 id: 'bouffee', title: 'Bouffée Délirante', region: 'Afrique de l\'Ouest, Caraïbes, France',
-                content: `<p><strong>Manifestations :</strong> Épisode psychotique bref et intense avec début brutal, symptômes polymorphes (hallucinations, délire), évolution souvent favorable, mais les rechutes sont fréquentes : après un épisode psychotique bref, environ 1 personne sur 2 rechute à 3 ans ou plus (Fusar-Poli et al., 2016).</p><p><strong>Statut :</strong> <span style="color: #b91c1c;">Pathologique</span></p><p><strong>Risques & Limites :</strong> Hospitalisation souvent nécessaire. Diagnostic différentiel avec schizophrénie débutante.</p><p><strong>Implications Cliniques :</strong> Traitement antipsychotique, dont la durée se décide au cas par cas. Suivi prolongé pour repérer une récidive ou une évolution vers une schizophrénie.</p>`
+                content: `<p><strong>Manifestations :</strong> Épisode psychotique bref et intense avec début brutal, symptômes polymorphes (hallucinations, délire), évolution souvent favorable, mais les rechutes sont fréquentes : après un épisode psychotique bref, environ 1 personne sur 2 rechute à 3 ans ou plus (Fusar-Poli et al., 2016).</p><p><strong>Statut :</strong> <span style="color: #b91c1c;">Pathologique</span></p><p><strong>Risques & Limites :</strong> Hospitalisation souvent nécessaire. Diagnostic différentiel avec schizophrénie débutante.</p><p><strong>Implications Cliniques :</strong> Traitement antipsychotique. La conférence de consensus française recommande de traiter tout épisode délirant aigu pendant au moins 1 à 2 ans après la rémission (Fédération Française de Psychiatrie, 2003). Pour un premier épisode psychotique, l'OMS recommande au moins 7 à 12 mois (OMS, 2023). L'arrêt est progressif. <a href="#recommandations-psychose">Comparer les recommandations</a>. Suivi prolongé pour repérer une récidive ou une évolution vers une schizophrénie.</p>`
             },
             {
                 id: 'tromba', title: 'Tromba', region: 'Madagascar (Sakalava)',
@@ -1499,7 +1601,7 @@
             },
             {
                 id: 'ambalavelona', title: 'Ambalavelona', region: 'Madagascar (origine attribuée aux Sihanaka)',
-                content: `<p><strong>Manifestations :</strong> Crises soudaines de cris, de tremblements et de comportements inhabituels, attribuées à un ensorcellement. Le nom signifie « enfermé vivant ». Selon les personnes, on y voit un sort, une possession, l'œuvre du diable ou un trouble psychiatrique (Norge, 2024).</p><p><strong>Statut :</strong> <span style="color: #b91c1c;">Vécu comme une affliction</span> - Connotation négative</p><p><strong>Distinction avec le Tromba :</strong> Contrairement au Tromba (valorisé, ritualisé), l'Ambalavelona est vécu comme un mal qui demande une intervention.</p><p><strong>Risques & Limites :</strong> Souffrance de la personne, peur et rumeurs dans l'entourage. Risque de manquer un trouble médical ou psychiatrique.</p><p><strong>Implications Cliniques :</strong> Évaluer la sécurité et les causes médicales et psychiatriques. Travailler avec la famille et, si la personne le souhaite, avec les guérisseurs traditionnels.</p>`
+                content: `<p><strong>Manifestations :</strong> Crises soudaines de cris, de tremblements et de comportements inhabituels, attribuées à un ensorcellement. Le nom signifie « enfermé vivant ». Selon les personnes, on y voit un sort, une possession, l'œuvre du diable ou un trouble psychiatrique (Norge, 2024).</p><p><strong>Statut :</strong> <span style="color: #b91c1c;">Encore mal élucidé</span>. Vécu comme une affliction, avec une connotation négative. Aucune étude ethnographique approfondie n'était disponible en 2024 (Norge, 2024).</p><p><strong>Contexte social et politique :</strong> L'Ambalavelona semble apparaître surtout quand la société traverse une transition, notamment autour de l'indépendance de 1960 (Norge, 2024). Une hypothèse est qu'il exprime un mal-être collectif dans ces moments durs. Elle n'est pas démontrée. Un travail sur un phénomène voisin va dans ce sens : dans le nord-ouest, des élèves adolescentes venues seules en ville pour étudier étaient possédées par des esprits njarinintsy, et ces crises exprimaient les contradictions de leur vie (Sharp, 1990).</p><p><strong>Distinction avec le Tromba :</strong> Contrairement au Tromba (valorisé, ritualisé), l'Ambalavelona est vécu comme un mal qui demande une intervention.</p><p><strong>Risques & Limites :</strong> Souffrance de la personne, peur et rumeurs dans l'entourage. Risque de manquer un trouble médical ou psychiatrique.</p><p><strong>Implications Cliniques :</strong> Évaluer la sécurité et les causes médicales et psychiatriques. Travailler avec la famille et, si la personne le souhaite, avec les guérisseurs traditionnels.</p>`
             },
             {
                 id: 'windigo', title: 'Windigo', region: 'Premières Nations (Amérique du Nord)',
@@ -1523,6 +1625,14 @@
         ];
 
         const referencesData = [
+            'Aggarwal, N. K., Jarvis, G. E., Gómez-Carrillo, A., Kirmayer, L. J., & Lewis-Fernández, R. (2020). The Cultural Formulation Interview since DSM-5: Prospects for training, research, and clinical practice. <em>Transcultural Psychiatry, 57</em>(4), 496-514. <a href="https://doi.org/10.1177/1363461520940481" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
+            'American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders (5th ed., text rev.)</em>. American Psychiatric Publishing.',
+            'Fédération Française de Psychiatrie. (2003). <em>Schizophrénies débutantes : diagnostic et modalités thérapeutiques</em>. Conférence de consensus, 23 et 24 janvier 2003, méthode de l\'ANAES. <a href="http://psydoc-fr.broca.inserm.fr/conf&amp;rm/conf/confschizo2/recommlongues.htm" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
+            'Haute Autorité de santé. (2007). <em>Guide médecin, affection de longue durée n° 23 : schizophrénies</em>. Juin 2007. <a href="http://www.cercle-d-excellence-psy.org/fileadmin/cep_files/ANAES2007_guide_ald23_schizophr_juin_07" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
+            'Haute Autorité de santé. (2025). <em>Repérage et prise en charge des personnes présentant un premier épisode psychotique ou un risque d\'évolution vers une psychose : note de cadrage</em>. Juillet 2025. <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-07/note_cadrage_hrp_pep.pdf" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
+            'National Institute for Health and Care Excellence. (2014). <em>Psychosis and schizophrenia in adults: prevention and management (CG178)</em>. Recommandations 1.3.4.1, 1.3.5.1 et 1.4.6.3 à 1.4.6.5. <a href="https://www.nice.org.uk/guidance/cg178/chapter/recommendations" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
+            'Sharp, L. A. (1990). Possessed and dispossessed youth: spirit possession of school children in northwest Madagascar. <em>Culture, Medicine and Psychiatry, 14</em>(3), 339-364. <a href="https://doi.org/10.1007/BF00117560" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
+            'World Health Organization. (2023). <em>Mental Health Gap Action Programme (mhGAP) guideline for mental, neurological and substance use disorders</em> (3e éd.). Durée du traitement antipsychotique après un premier épisode. <a href="https://iris.who.int/handle/10665/374250" target="_blank" class="ref-link" title="Voir la source"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
             'Bighelli, I., Rodolico, A., García-Mieres, H., et al. (2021). Psychosocial and psychological interventions for relapse prevention in schizophrenia: a systematic review and network meta-analysis. <em>The Lancet Psychiatry, 8</em>(11), 969-980. <a href="https://doi.org/10.1016/S2215-0366(21)00243-1" target="_blank" class="ref-link" title="Voir l\'article"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
             'Dick, L. (1995). Pibloktoq (Arctic hysteria): A construction of European-Inuit relations? <em>Arctic Anthropology</em>.',
             'Fusar-Poli, P., Cappucciati, M., Bonoldi, I., et al. (2016). Prognosis of brief psychotic episodes: a meta-analysis. <em>JAMA Psychiatry, 73</em>(3), 211-220. <a href="https://doi.org/10.1001/jamapsychiatry.2015.2313" target="_blank" class="ref-link" title="Voir l\'article"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>',
@@ -1570,6 +1680,7 @@
         ];
 
         // --- INITIALIZATION ---
+        Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
         if (document.getElementById('placeboChart')) {
             new Chart(document.getElementById('placeboChart'), { type: 'doughnut', data: placeboData, options: chartOptions });
         }
@@ -1581,15 +1692,31 @@
         document.fonts.ready.then(() => Object.values(Chart.instances).forEach(c => c.resize()));
 
         const cultureGrid = document.getElementById('culture-grid');
-        culturalData.forEach(item => {
-            const card = document.createElement('button');
-            card.type = 'button';
-            card.className = 'culture-card';
-            card.setAttribute('aria-haspopup', 'dialog');
-            card.setAttribute('aria-expanded', 'false');
-            card.innerHTML = `<span class="culture-card-title">${item.title}</span><span class="region">${item.region}</span><span class="click-hint"><i class="fas fa-mouse-pointer" aria-hidden="true"></i> Cliquez pour en savoir plus</span>`;
-            card.addEventListener('click', () => openCultureModal(item, card));
-            cultureGrid.appendChild(card);
+        const regions = [
+            ['Afrique', ['zar', 'kufungisisa', 'brainfag', 'bouffee']],
+            ['Madagascar', ['tromba', 'ambalavelona']],
+            ['Asie de l\'Est', ['taijin', 'harmonie', 'hikikomori', 'hwabyung', 'shenjing']],
+            ['Asie du Sud et du Sud-Est', ['amok', 'koro', 'latah', 'dhat']],
+            ['Amériques et Arctique', ['susto', 'ataque', 'nervios', 'pibloktoq', 'windigo']],
+        ];
+        regions.forEach(([nom, ids]) => {
+            const titre = document.createElement('h3');
+            titre.className = 'section-subtitle region-titre';
+            titre.textContent = nom;
+            const grille = document.createElement('div');
+            grille.className = 'grid-3 region-grille';
+            ids.forEach(id => {
+                const item = culturalData.find(c => c.id === id);
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'culture-card';
+                card.setAttribute('aria-haspopup', 'dialog');
+                card.setAttribute('aria-expanded', 'false');
+                card.innerHTML = `<span class="culture-card-title">${item.title}</span><span class="region">${item.region}</span>`;
+                card.addEventListener('click', () => openCultureModal(item, card));
+                grille.appendChild(card);
+            });
+            cultureGrid.append(titre, grille);
         });
 
         const glossaryList = document.getElementById('glossary-list');
@@ -1609,50 +1736,21 @@
         renderGlossary(glossaryData);
 
         const referencesList = document.getElementById('références-list');
-        const citationMap = new Map(); // Map to store author -> ref id
-
-        referencesData.sort().forEach((ref, index) => {
-            const refId = `ref-${index}`;
+        // Chaque référence : le nom du premier auteur et l'année, tels qu'ils sont cités dans le texte
+        const citations = [];
+        referencesData.sort((a, b) => a.localeCompare(b, 'fr')).forEach((ref, index) => {
             const p = document.createElement('p');
             p.className = 'ref-item';
-            p.id = refId;
-
-            // Extract author nâme(s) and year for citation mapping
-            const authorMatch = ref.match(/^([^(]+)\s*\((\d{4})/);
-            if (authorMatch) {
-                const authorKey = authorMatch[1].trim().replace(/,\s*&.*$/, '').replace(/,.*$/, '').split(',')[0].trim();
-                const year = authorMatch[2];
-                const citationKey = `${authorKey}, ${year}`;
-                citationMap.set(citationKey, refId);
-
-                // Also add variations
-                if (ref.includes(' & ')) {
-                    const fullAuthors = authorMatch[1].trim();
-                    citationMap.set(`${fullAuthors.replace(/,\s*$/, '')}, ${year}`, refId);
-                }
-                if (ref.includes(' et al')) {
-                    citationMap.set(`${authorKey} et al., ${year}`, refId);
-                    citationMap.set(`${authorKey} et al, ${year}`, refId);
-                }
-            }
-
-            // Extract DOI or URL for external link
-            let externalUrl = '';
-            const doiMatch = ref.match(/doi[:\s]*([^\s<]+)/i);
-            if (doiMatch) {
-                externalUrl = `https://doi.org/${doiMatch[1]}`;
-            }
-
-            p.innerHTML = `${ref}
-                <span class="ref-actions">
-                    ${externalUrl ? `<a href="${externalUrl}" target="_blank" class="ref-action-btn" title="Voir l'article"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>` : ''}
-                </span>`;
-
+            p.id = `ref-${index}`;
+            p.innerHTML = ref;
             referencesList.appendChild(p);
+            const nom = p.textContent.match(/^[^,.(]+/)[0].trim();
+            const année = p.textContent.match(/\((\d{4})\)/)[1];
+            citations.push({ nom, année, id: p.id });
+            if (nom === 'World Health Organization') citations.push({ nom: 'WHO', année, id: p.id }, { nom: 'OMS', année, id: p.id });
+            if (nom === 'National Institute for Health and Care Excellence') citations.push({ nom: 'NICE', année, id: p.id });
         });
-
-        // Setup citation links after références are rendered
-        setupCitationLinks(citationMap);
+        lierCitations(document.getElementById('main-content'));
         suivreAncre();
 
         // --- EVENT LISTENERS ---
@@ -1707,9 +1805,24 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && modal.classList.contains('modal-active')) closeCultureModal();
         });
-        // La tabulation reste dans la fenêtre : son seul contrôle est « Fermer »
+        // La tabulation reste dans la fenêtre : « Fermer » et les renvois aux références
         modal.addEventListener('keydown', (e) => {
-            if (e.key === 'Tab') { e.preventDefault(); modalClose.focus(); }
+            if (e.key !== 'Tab') return;
+            const cibles = [...modal.querySelectorAll('button, a[href]')];
+            const rang = cibles.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+            e.preventDefault();
+            cibles[(rang + cibles.length) % cibles.length].focus();
+        });
+        // Un renvoi vers une partie de la page ferme la fenêtre, puis y mène
+        modal.addEventListener('click', (e) => {
+            const lien = e.target.closest('a[href^="#"]:not(.cite-link)');
+            if (!lien) return;
+            e.preventDefault();
+            closeCultureModal();
+            const partie = document.querySelector(lien.getAttribute('href'));
+            partie.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+            partie.tabIndex = -1;
+            partie.focus({ preventScroll: true });
         });
         let modalTrigger = null;
 
@@ -1727,6 +1840,7 @@
             const content = mechanismsContent[group][mechanismKey];
             const textElement = document.getElementById(`${group}-text`);
             textElement.innerHTML = `<h4>${content.title}</h4><p style="color: var(--color-text-muted);">${content.text}</p>`;
+            lierCitations(textElement);
         }
 
         function handleGlossarySearch(e) {
@@ -1744,6 +1858,7 @@
             document.getElementById('modal-title').textContent = item.title;
             document.getElementById('modal-region').textContent = item.region;
             document.getElementById('modal-content').innerHTML = item.content;
+            lierCitations(document.getElementById('modal-content'));
             modal.style.display = 'flex';
             modal.classList.add('modal-active');
             document.body.style.overflow = 'hidden';
@@ -1763,96 +1878,44 @@
             }
         }
 
-        // Citation link system
-        function setupCitationLinks(citationMap) {
-            // Find all content sections to transform citations
-            const contentSections = document.querySelectorAll('.content-section, .page-header, .content-card, .mechanism-text, .teal-highlight, .stone-box, .red-box');
-
-            contentSections.forEach(section => {
-                transformCitationsInElement(section, citationMap);
-            });
-        }
-
-        function transformCitationsInElement(élément, citationMap) {
-            const walker = document.createTreeWalker(élément, NodeFilter.SHOW_TEXT, null, false);
-            const nodesToReplace = [];
-
-            while (walker.nextNode()) {
-                const node = walker.currentNode;
-                // Pattern: (Author, Year) or (Author et al., Year)
-                const citationPattern = /\(([A-Za-zÀ-ÿ\-]+(?:\s*(?:&|et al\.?|,)\s*[A-Za-zÀ-ÿ\-]+)*),?\s*(\d{4})\)/g;
-
-                if (citationPattern.test(node.textContent)) {
-                    nodesToReplace.push(node);
-                }
+        // « (Nom et al., 2016) », « (Nom, 2001; Autre, 2008) » ou « Nom et al. (2013) » mènent à la référence
+        function lierCitations(zone) {
+            const échappe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const noms = [...new Set(citations.map(c => c.nom))].sort((a, b) => b.length - a.length).map(échappe).join('|');
+            const motif = new RegExp(`(${noms})(?: et al\\.?|(?:, | & |, & )[A-ZÀ-Ý][\\wÀ-ÿ-]+)*,? \\(?(\\d{4})`, 'g');
+            const marche = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+            const textes = [];
+            while (marche.nextNode()) {
+                if (!marche.currentNode.parentNode.closest('a, script, #références-list, #glossary-list')) textes.push(marche.currentNode);
             }
-
-            nodesToReplace.forEach(node => {
-                const parent = node.parentNode;
-                if (!parent || parent.classList?.contains('cite-link') || parent.tagName === 'A') return;
-
-                const citationPattern = /\(([A-Za-zÀ-ÿ\-]+(?:\s*(?:&|et al\.?|,)\s*[A-Za-zÀ-ÿ\-]+)*),?\s*(\d{4})\)/g;
-                const text = node.textContent;
-                const fragment = document.createDocumentFragment();
-                let lastIndex = 0;
-                let match;
-
-                citationPattern.lastIndex = 0;
-                while ((match = citationPattern.exec(text)) !== null) {
-                    // Add text before match
-                    if (match.index > lastIndex) {
-                        fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-                    }
-
-                    const author = match[1].trim();
-                    const year = match[2];
-                    const citationKey = `${author}, ${year}`;
-
-                    // Try to find the référence
-                    let refId = citationMap.get(citationKey);
-
-                    // Try variations if not found
-                    if (!refId) {
-                        const firstAuthor = author.split(/\s*(?:&|,|et al)/)[0].trim();
-                        refId = citationMap.get(`${firstAuthor}, ${year}`);
-                    }
-                    if (!refId) {
-                        refId = citationMap.get(`${author} et al., ${year}`);
-                    }
-
-                    if (refId) {
-                        const link = document.createElement('a');
-                        link.href = `#${refId}`;
-                        link.className = 'cite-link';
-                        link.textContent = match[0];
-                        link.addEventListener('click', (e) => {
-                            e.preventDefault();
-                            const refElement = document.getElementById(refId);
-                            if (refElement) {
-                                ouvrirVers(refElement);
-                                // Scroll directly to référence
-                                refElement.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
-                                refElement.tabIndex = -1;
-                                refElement.focus({ preventScroll: true });
-                                refElement.classList.add('highlighted');
-                                setTimeout(() => refElement.classList.remove('highlighted'), 2000);
-                            }
-                        });
-                        fragment.appendChild(link);
-                    } else {
-                        fragment.appendChild(document.createTextNode(match[0]));
-                    }
-
-                    lastIndex = match.index + match[0].length;
+            textes.forEach(noeud => {
+                const texte = noeud.textContent;
+                const morceaux = document.createDocumentFragment();
+                let fin = 0;
+                for (const m of texte.matchAll(motif)) {
+                    const trouvée = citations.find(c => c.nom === m[1] && c.année === m[2]);
+                    if (!trouvée) continue;
+                    const lien = document.createElement('a');
+                    lien.href = `#${trouvée.id}`;
+                    lien.className = 'cite-link';
+                    lien.textContent = m[0];
+                    lien.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (modal.classList.contains('modal-active')) closeCultureModal();
+                        const réf = document.getElementById(trouvée.id);
+                        ouvrirVers(réf);
+                        réf.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+                        réf.tabIndex = -1;
+                        réf.focus({ preventScroll: true });
+                        réf.classList.add('highlighted');
+                        setTimeout(() => réf.classList.remove('highlighted'), 2000);
+                    });
+                    morceaux.append(texte.slice(fin, m.index), lien);
+                    fin = m.index + m[0].length;
                 }
-
-                // Add remaining text
-                if (lastIndex < text.length) {
-                    fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
-                }
-
-                if (fragment.childNodes.length > 0) {
-                    parent.replaceChild(fragment, node);
+                if (fin) {
+                    morceaux.append(texte.slice(fin));
+                    noeud.replaceWith(morceaux);
                 }
             });
         }

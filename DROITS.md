@@ -59,7 +59,7 @@ Chaque outil de cette liste peut revenir si la lecture de ses droits l'autorise.
 | SFS | Social Functioning Scale | Birchwood M et collègues (1990) |  |
 | STORI | Stages of Recovery Instrument | Retta Andresen, Peter Caputi, Lindsay Oades (2006) ; traduction française de P. Galay et J. Favrod |  |
 | CAT-Q | Camouflaging Autistic Traits Questionnaire | Hull L, Mandy W, Lai MC et collègues (2019) |  |
-| DIVA-5 | Diagnostic Interview for ADHD in Adults | J.J.S. Kooij et M.H. Francken (2019) | DIVA Foundation, La Haye |
+| DIVA-5 | Diagnostic Interview for ADHD in Adults | J.J.S. Kooij, M.H. Francken et T.I. Bron (2019) | DIVA Foundation, La Haye |
 | RAADS-R | Ritvo Autism Asperger Diagnostic Scale-Revised | Ritvo RA, Ritvo ER, Guthrie D et collègues (2011) |  |
 | WURS-25 | Wender Utah Rating Scale | Ward MF, Wender PH, Reimherr FW (1993) |  |
 | BAI | Beck Anxiety Inventory | Aaron T. Beck et collègues (1988) |  |

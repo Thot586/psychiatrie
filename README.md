@@ -1,3 +1,5 @@
+> Depuis décembre 2026, le site suit le relief du socle commun (copie dans `vendor/socle/`, posée par `poser_relief.py`) : la description ci-dessous, verre translucide et thème sombre seul, est celle de l'ancien gabarit.
+
 # 🎨 Dark Theme Template
 
 Un template de design moderne avec **glassmorphism**, **effets de glow**, et une palette **sky/slate** cohérente.

@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Mon PSI - Mon Guide Personnel : outil clinique interactif pour la psychiatrie et la santé mentale.">
     <title>Mon PSI - Mon Guide Personnel</title>
+    <link rel="stylesheet" href="../vendor/socle/polices/polices.css">
+    <link rel="stylesheet" href="../vendor/socle/jetons.css">
+    <link rel="stylesheet" href="../vendor/socle/base.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe.css">
+    <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <style>
@@ -17,15 +22,15 @@
         }
         .question-number { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); }
         .question-card.answered { box-shadow: var(--neo-pressed), 0 0 20px rgba(var(--cat-rgb), 0.15); }
-        .option-btn.selected, .answer-btn.selected { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .option-btn.selected, .answer-btn.selected { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
         .score-circle { border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 30px rgba(var(--cat-rgb), 0.2); }
-        .score-value { color: var(--cat-light); }
-        .btn-primary { border-color: var(--cat-main); color: var(--cat-light); }
+        .score-value { color: var(--cat-readable, var(--cat-light)); }
+        .btn-primary { border-color: var(--cat-main); color: var(--cat-readable, var(--cat-light)); }
         .btn-primary:hover { background: linear-gradient(135deg, var(--cat-main), var(--cat-dark)); color: #fff; }
         .progress-fill { background: linear-gradient(90deg, var(--cat-main), var(--cat-light)); box-shadow: 0 0 8px rgba(var(--cat-rgb), 0.4); }
         .likert-options input[type="radio"]:checked + label,
         .binary-options input[type="radio"]:checked + label,
-        .radio-options input[type="radio"]:checked + label { color: var(--cat-light); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
+        .radio-options input[type="radio"]:checked + label { color: var(--cat-readable, var(--cat-light)); border-color: var(--cat-main); box-shadow: var(--neo-pressed), 0 0 15px rgba(var(--cat-rgb), 0.2); background: var(--neo-bg); }
 
         /* La boite de dialogue s'appuyait sur une classe .modal definie nulle
            part : le panneau restait affiche en bas de page et closeModal()
@@ -66,22 +71,28 @@
         .domain-item {
             cursor: pointer;
         }
+        .celebration {
+            position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 1000;
+            width: max-content; max-width: calc(100vw - 2rem); padding: 1rem 1.5rem; text-align: center;
+            color: var(--n-encre, #14213d); background: var(--n-surface, #ffffff); border: 2px solid var(--n-bord, #14213d); border-radius: 0.75rem;
+        }
+        .celebration p { margin: 0; color: inherit; }
     </style>
 
 <script src="../js/entete.js" defer></script>
 </head>
-<body class="light-questionnaire">
+<body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <div class="container app-container">
         <!-- Navigation Bar -->
-        <nav class="navigation-bar">
+        <nav class="navigation-bar lx-bande lx-bande--haut">
             <div class="nav-buttons">
-                <a href="../index.html" class="btn-home" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-                <button onclick="history.back()" class="btn-back" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+                <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
+                <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
             </div>
             <span class="nav-title">Mon PSI</span>
-            <span class="badge badge-cat-rehab">Rehab</span>
+            <span class="badge badge-cat-rehab lx-plaque">Rehab</span>
         </nav>
 
         <main id="main-content" tabindex="-1">
@@ -100,13 +111,13 @@
         </div>
 
         <section class="danger-box" aria-labelledby="urgences-titre" style="margin-bottom: 1.5rem;">
-            <h2 id="urgences-titre" style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #991b1b;">Besoin d'aide maintenant ?</h2>
+            <h2 id="urgences-titre" style="font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--n-rouge, #991b1b);">Besoin d'aide maintenant ?</h2>
             <ul style="margin: 0; padding-left: 1.2rem;">
                 <li><strong>France.</strong> Pour des idées de suicide, appelez le <a href="tel:3114">3114</a>. En cas de danger, appelez le <a href="tel:15">15</a> ou le <a href="tel:112">112</a>.</li>
                 <li><strong>Madagascar.</strong> Urgence médicale : appelez le <a href="tel:124">124</a>. Il sert surtout les grandes villes. Sinon, allez à l'hôpital le plus proche. Ce numéro peut changer : vérifiez-le sur place.</li>
             </ul>
         </section>
-        <p style="font-size: 0.875rem; margin-bottom: 1rem;">Vos notes restent dans ce navigateur. Sur un appareil partagé, d'autres personnes peuvent les lire.</p>
+        <p style="font-size: 0.875rem; margin-bottom: 1rem;">Vos notes restent dans ce navigateur. Sur un appareil partagé, d'autres personnes peuvent les lire. Pour les effacer, effacez les données de ce site dans le navigateur.</p>
 
         <!-- Import Section (shown initially) -->
         <div id="importSection" class="dashboard-card">
@@ -115,7 +126,7 @@
                 <h2>Bienvenue dans votre espace personnel</h2>
                 <p>Importez votre Plan de Suivi Individualisé pour commencer</p>
                 <div class="action-buttons" style="justify-content: center; margin-top: 30px;">
-                    <button class="btn btn-primary" onclick="importPSI()">
+                    <button class="btn btn-primary lx-touche" onclick="importPSI()">
                         <i class="fas fa-file-import" aria-hidden="true"></i> Importer mon PSI
                     </button>
                 </div>
@@ -132,7 +143,7 @@
                     <div class="dashboard-card">
                         <div class="card-header">
                             <h2 class="card-title"><i class="fas fa-chart-pie" aria-hidden="true"></i> Vue d'ensemble</h2>
-                            <button class="btn btn-secondary" onclick="showAllDomains()">
+                            <button class="btn btn-secondary lx-touche" onclick="showAllDomains()">
                                 Voir tout
                             </button>
                         </div>
@@ -164,12 +175,12 @@
                         </div>
                         <div id="journalEntries"></div>
                         <div class="add-note-area">
-                            <textarea id="newNote" class="note-input" placeholder="Comment vous sentez-vous aujourd'hui ? Notez vos progrès, vos pensées..."></textarea>
+                            <textarea id="newNote" class="note-input lx-champ" placeholder="Comment vous sentez-vous aujourd'hui ? Notez vos progrès, vos pensées..."></textarea>
                             <div class="action-buttons">
-                                <button class="btn btn-primary" onclick="addJournalEntry()">
+                                <button class="btn btn-primary lx-touche" onclick="addJournalEntry()">
                                     <i class="fas fa-pen" aria-hidden="true"></i> Ajouter une note
                                 </button>
-                                <button class="btn btn-secondary" onclick="addVoiceNote()">
+                                <button class="btn btn-secondary lx-touche" onclick="addVoiceNote()">
                                     <i class="fas fa-microphone" aria-hidden="true"></i> Note vocale
                                 </button>
                             </div>
@@ -180,7 +191,7 @@
                 <!-- Right Sidebar -->
                 <div class="sidebar">
                     <!-- Mood Tracker -->
-                    <div class="mood-tracker">
+                    <div class="mood-tracker fond-clair">
                         <h3 class="card-title" id="moodTitle"><i class="fas fa-comment-dots" aria-hidden="true"></i> Mon humeur aujourd'hui</h3>
                         <div class="mood-selector" role="radiogroup" aria-labelledby="moodTitle">
                             <button type="button" class="mood-option" role="radio" aria-checked="false" aria-label="Humeur 1 sur 5" data-mood="1" onclick="selectMood(1)">😔</button>
@@ -202,13 +213,13 @@
                     <div class="dashboard-card">
                         <h3 class="card-title"><i class="fas fa-bolt" aria-hidden="true"></i> Actions rapides</h3>
                         <div class="action-buttons" style="flex-direction: column;">
-                            <button class="btn btn-success" onclick="showCheckIn()">
+                            <button class="btn btn-success lx-touche" onclick="showCheckIn()">
                                 <i class="fas fa-check-circle" aria-hidden="true"></i> Point du jour
                             </button>
-                            <button class="btn btn-secondary" onclick="exportProgress()">
+                            <button class="btn btn-secondary lx-touche" onclick="exportProgress()">
                                 <i class="fas fa-chart-bar" aria-hidden="true"></i> Exporter mon suivi
                             </button>
-                            <button class="btn btn-secondary" onclick="showHelp()">
+                            <button class="btn btn-secondary lx-touche" onclick="showHelp()">
                                 <i class="fas fa-lightbulb" aria-hidden="true"></i> Conseils & Aide
                             </button>
                         </div>
@@ -229,7 +240,7 @@
         </div>
         </main>
 
-        <footer class="footer">
+        <footer class="footer lx-bande lx-bande--bas">
             <p><strong>Adaptation numérique :</strong> Dr FENOHASINA | Psychiatre - FFI</p>
             <small>2025 - Tous droits réservés</small>
         </footer>
@@ -369,8 +380,12 @@
 
                 // Extract tasks from objectives
                 if (domain.situation_souhaitee) {
-                    const tasks = extractTasks(domain.situation_souhaitee);
-                    domainProgress[domain.id].tasks = tasks;
+                    // Un nouvel import garde les tâches déjà là : celles qu'on a cochées ou ajoutées ne se perdent pas.
+                    const saved = domainProgress[domain.id];
+                    const known = new Set(saved.tasks.map(t => t.text));
+                    saved.tasks = saved.tasks.concat(extractTasks(domain.situation_souhaitee).filter(t => !known.has(t.text)));
+                    saved.completed = saved.completed.filter(id => saved.tasks.some(t => t.id === id));
+                    saved.progress = saved.tasks.length > 0 ? (saved.completed.length / saved.tasks.length) * 100 : 0;
                 }
             });
 
@@ -892,29 +907,16 @@
             // Create celebration popup
             const celebration = document.createElement('div');
             celebration.className = 'celebration';
-            // role="status" plutot qu'un <h2> : la bulle vit deux secondes,
+            // role="status" plutot qu'un <h2> : la bulle vit quelques secondes,
             // un titre transitoire pollue le plan du document.
             celebration.setAttribute('role', 'status');
             celebration.innerHTML = `
                 <p>${message}</p>
-                <div style="font-size: 4em;"><i class="fas fa-party-horn" aria-hidden="true"></i></div>
             `;
             document.body.appendChild(celebration);
 
-            // Create confetti effect
-            for (let i = 0; i < 20; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + '%';
-                confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
-                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
-                document.body.appendChild(confetti);
-
-                setTimeout(() => confetti.remove(), 3000);
-            }
-
-            // Remove celebration after 2 seconds
-            setTimeout(() => celebration.remove(), 2000);
+            // La bulle reste 4 secondes, le temps de la lire
+            setTimeout(() => celebration.remove(), 4000);
         }
 
         function closeModal() {
@@ -933,8 +935,8 @@
 
         function showCheckIn() {
             const questions = [
-                "Comment vous sentez-vous aujourd'hui ?",
-                "Avez-vous pris vos médicaments ?",
+                "Vous sentez-vous bien aujourd'hui ?",
+                "Avez-vous suivi votre traitement, si vous en avez un ?",
                 "Avez-vous bien dormi ?",
                 "Avez-vous fait une activité qui vous a fait du bien ?"
             ];
@@ -948,12 +950,15 @@
 
             const positiveCount = responses.filter(r => r).length;
 
-            if (positiveCount === questions.length) {
+            if (!responses[0] || positiveCount < questions.length / 2) {
+                // Ce message reste affiché tant que la personne ne le ferme pas.
+                alert("Courage. Parlez-en à un proche ou à un soignant. En cas de danger, appelez un numéro affiché en haut de la page.");
+            } else if (!responses[1]) {
+                alert("Parlez du traitement avec un soignant. Ne l'arrêtez pas sans avis médical.");
+            } else if (positiveCount === questions.length) {
                 showCelebration("Parfait ! Continuez comme ça !");
-            } else if (positiveCount >= questions.length / 2) {
-                showCelebration("Bien joué ! Chaque effort compte !");
             } else {
-                showCelebration("Courage. Si cela ne va pas, parlez-en à un proche ou à un soignant.");
+                showCelebration("Bien joué ! Chaque effort compte !");
             }
 
             // Save check-in
