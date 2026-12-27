@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <link rel="stylesheet" href="../vendor/socle/barre.css">
+    <link rel="stylesheet" href="../vendor/socle/naviguer.css">
 
     <style>
         /* Override primary color to blue : scoped to body, not :root */
@@ -1024,8 +1025,19 @@
             }
             .intégrative-card:hover { transform: none; }
         }
-    </style>
+            /* Sommaire : la tête ne sert que là où il s'ouvre par-dessus la page. Il est sur le fond sombre de la barre. */
+        @media screen and (max-width: 1024px) {
+            body #sidebar { padding-top: 0; width: min(19rem, 90vw); --fenetre-fond: var(--lx-fond-bande); }
+            body #sidebar .fenetre-tete { gap: var(--pas-2); padding: 0.5rem; }
+            body #sidebar .fenetre-tete h2 { flex: 1 1 auto; margin: 0; font-size: 1.125rem; color: var(--lx-encre-bande); }
+            body #sidebar .fenetre-dit { margin-inline: 0.5rem; color: var(--lx-encre-bande); }
+        }
+        @media screen and (min-width: 1025px), print {
+            .sidebar-nav :is(.sommaire-tete, .fenetre-dit) { display: none; }
+        }
+</style>
 <script type="module" src="../vendor/socle/barre.js"></script>
+    <script type="module" src="../vendor/socle/naviguer.js"></script>
 </head>
 
 <body class="light-questionnaire luxe">
@@ -1034,8 +1046,8 @@
 
     <nav class="navigation-bar lx-bande lx-bande--haut barre-fixe">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span class="libelle-barre">Retour</span></button>
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre barre-accueil" title="Accueil"><span>Accueil</span></a>
+            <a href="Page_d_accueil.html" class="btn-back lx-touche lx-touche--sombre barre-retour" title="Retour"><span>Retour</span></a>
         </div>
         <span class="nav-title">Psychiatrie Intégrative</span>
         <button onclick="window.print()" class="btn-secondary lx-touche lx-touche--sombre" style="padding: 0.5rem 1rem;">
@@ -1047,6 +1059,12 @@
     </nav>
 
     <nav class="sidebar-nav" id="sidebar" aria-label="Sommaire">
+        <div class="fenetre-tete sommaire-tete">
+            <h2>Sommaire</h2>
+            <button type="button" class="fenetre-info lx-touche lx-touche--sombre lx-touche--petite" aria-expanded="false" aria-controls="sommaire-dit"><span>Qu’est-ce que c’est ?</span></button>
+            <button type="button" class="fenetre-fermer lx-touche lx-touche--sombre lx-touche--petite" onclick="fermeSommaire()">Fermer</button>
+        </div>
+        <p class="fenetre-dit" id="sommaire-dit" hidden>Le sommaire mène aux parties de cette page. Touchez un titre pour y aller.</p>
         <ul>
             <li><a href="#introduction"><i class="fas fa-book-open" aria-hidden="true"></i> Introduction</a></li>
             <li><a href="#modèle"><i class="fas fa-project-diagram" aria-hidden="true"></i> Modèle BPSCE</a></li>
@@ -1792,13 +1810,30 @@
         const sidebar = document.getElementById('sidebar');
         const sidebarToggle = document.querySelector('.sidebar-toggle');
 
+        // Le geste « retour » du téléphone et Échap ferment la fenêtre (vendor/socle/naviguer.js).
+        let quandOnFerme = () => () => {};
+        let arreteVeille = () => {};
+        import('../vendor/socle/naviguer.js').then(m => { quandOnFerme = m.quandOnFerme; });
+
+        function fermeSommaire() {
+            setSidebar(false);
+            sidebarToggle.focus();
+        }
+
         function setSidebar(isOpen) {
+            const etait = sidebar.classList.contains('open');
             if (isOpen) {
                 const bas = document.querySelector('.navigation-bar').getBoundingClientRect().bottom;
                 sidebar.style.setProperty('--haut', Math.max(bas, 0) + 'px');
             }
             sidebar.classList.toggle('open', isOpen);
             sidebarToggle.setAttribute('aria-expanded', isOpen);
+            if (isOpen === etait) return;
+            if (isOpen) arreteVeille = quandOnFerme(fermeSommaire);
+            else {
+                arreteVeille();
+                sidebar.dispatchEvent(new Event('close'));
+            }
         }
 
         function toggleSidebar() {
@@ -1810,12 +1845,14 @@
         });
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && sidebar.classList.contains('open')) {
-                setSidebar(false);
-                sidebarToggle.focus();
+                fermeSommaire();
             }
         });
         document.addEventListener('click', event => {
-            if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) setSidebar(false);
+            if (sidebar.contains(event.target) || sidebarToggle.contains(event.target) || !sidebar.classList.contains('open')) return;
+            // Appui à côté : le curseur revient à la touche du sommaire, sauf si l'appui vise autre chose.
+            if (event.target.closest('a, button, input, select, textarea, summary')) setSidebar(false);
+            else fermeSommaire();
         });
 
         // Highlight active section in sidebar

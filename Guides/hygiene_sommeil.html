@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <link rel="stylesheet" href="../vendor/socle/barre.css">
+    <link rel="stylesheet" href="../vendor/socle/naviguer.css">
     <script src="../vendor/canvas-confetti/confetti.browser.min.js"></script>
     <style>
         .guide-section { margin-bottom: 2rem; }
@@ -161,19 +162,26 @@
             z-index: 200;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease-in-out;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0s linear 0.3s;
         }
         #successModal.visible {
             opacity: 1;
             pointer-events: auto;
+            visibility: visible;
+            transition: opacity 0.3s ease-in-out;
         }
         #modalContent {
             background: linear-gradient(145deg, var(--color-bg-dark-secondary), var(--color-bg-dark));
             border: 1px solid var(--color-border);
             border-radius: var(--radius-xl);
-            padding: 2rem;
+            padding: 0 2rem 2rem;
+            --fenetre-fond: var(--color-bg-dark-secondary);
             text-align: center;
             max-width: 24rem;
+            width: 100%;
+            max-height: calc(100dvh / var(--z, 1) - 2rem);
+            overflow-y: auto;
             transform: scale(0.95);
             opacity: 0;
             transition: transform 0.3s ease-out, opacity 0.3s ease-in-out;
@@ -182,6 +190,8 @@
             transform: scale(1);
             opacity: 1;
         }
+        #modalContent .fenetre-tete { padding-top: 1rem; margin-bottom: 0.75rem; text-align: left; }
+        #modalContent .fenetre-tete h3 { margin: 0; font-size: 1.5rem; color: var(--color-text-primary); }
         .success-icon-wrapper {
             width: 4rem;
             height: 4rem;
@@ -218,6 +228,7 @@
         }
     </style>
 <script type="module" src="../vendor/socle/barre.js"></script>
+    <script type="module" src="../vendor/socle/naviguer.js"></script>
 </head>
 <body class="light-questionnaire luxe">
 
@@ -226,8 +237,8 @@
     <!-- Navigation Bar -->
     <nav class="navigation-bar lx-bande lx-bande--haut barre-fixe">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre barre-accueil" title="Accueil"><span>Accueil</span></a>
+            <a href="Page_d_accueil.html" class="btn-back lx-touche lx-touche--sombre barre-retour" title="Retour"><span>Retour</span></a>
         </div>
         <span class="nav-title">Guide d'Hygiène du Sommeil</span>
         <span class="badge badge-guides lx-plaque">Guides</span>
@@ -333,14 +344,17 @@
     </div>
 
     <!-- Success Modal -->
-    <div id="successModal">
+    <div id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
         <div id="modalContent">
+            <div class="fenetre-tete">
+                <h3 id="successTitle">Félicitations !</h3>
+                <button type="button" id="successFermer" class="fenetre-fermer lx-touche lx-touche--petite">Fermer</button>
+            </div>
             <div class="success-icon-wrapper">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                 </svg>
             </div>
-            <h3 style="font-size: 1.5rem; color: var(--color-text-primary); margin-bottom: 0.5rem;">Félicitations !</h3>
             <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Vous avez complété votre liste. C'est un grand pas vers de meilleures nuits.</p>
             <button id="closeModal" class="btn-primary lx-touche">Continuer</button>
         </div>
@@ -377,14 +391,39 @@
                 });
             }
 
+            const successFermer = document.getElementById('successFermer');
+            let avant = null;
+            // Le geste « retour » du téléphone et Échap ferment la fenêtre (vendor/socle/naviguer.js).
+            let quandOnFerme = () => () => {};
+            let arreteVeille = () => {};
+            import('../vendor/socle/naviguer.js').then(m => { quandOnFerme = m.quandOnFerme; });
+
             function showSuccessModal() {
+                avant = document.activeElement;
                 successModal.classList.add('visible');
+                successFermer.focus();
+                arreteVeille = quandOnFerme(hideSuccessModal);
                 triggerConfetti();
             }
 
             function hideSuccessModal() {
+                if (!successModal.classList.contains('visible')) return;
                 successModal.classList.remove('visible');
+                arreteVeille();
+                if (avant && avant.isConnected) avant.focus();
             }
+
+            successFermer.addEventListener('click', hideSuccessModal);
+            successModal.addEventListener('click', (e) => { if (e.target === successModal) hideSuccessModal(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') hideSuccessModal();
+            });
+            // La tabulation reste dans la fenêtre.
+            successModal.addEventListener('keydown', (e) => {
+                if (e.key !== 'Tab') return;
+                e.preventDefault();
+                (document.activeElement === successFermer ? closeModal : successFermer).focus();
+            });
 
             function updateProgressBar() {
                 const percentage = (checkedCount / checklistItems.length) * 100;

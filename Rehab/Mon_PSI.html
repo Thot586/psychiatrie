@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <link rel="stylesheet" href="../vendor/socle/barre.css">
+    <link rel="stylesheet" href="../vendor/socle/naviguer.css">
     <style>
         :root {
             --cat-main: #06b6d4;
@@ -45,6 +46,12 @@
             background: rgba(15, 23, 42, 0.6);
             overflow-y: auto;
         }
+        #domainModal .modal-content { padding-top: 0; --fenetre-fond: var(--s-surface); width: 100%; max-width: 40rem; }
+        #domainModal .modal-header { padding-top: 1rem; }
+        /* Au clavier, la ligne visée ne se cache pas sous la tête. */
+        #domainModal .modal-content { scroll-padding-top: 9rem; }
+        /* La fenêtre passe devant la barre fixe : sinon la barre cache « Fermer ». */
+        .app-container:has(#domainModal.active) { z-index: auto; }
         .modal.active {
             display: flex;
             align-items: flex-start;
@@ -81,6 +88,7 @@
     </style>
 
 <script type="module" src="../vendor/socle/barre.js"></script>
+    <script type="module" src="../vendor/socle/naviguer.js"></script>
 </head>
 <body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
@@ -88,8 +96,8 @@
         <!-- Navigation Bar -->
         <nav class="navigation-bar lx-bande lx-bande--haut barre-fixe">
             <div class="nav-buttons">
-                <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-                <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+                <a href="../index.html" class="btn-home lx-touche lx-touche--sombre barre-accueil" title="Accueil"><span>Accueil</span></a>
+                <a href="Page_d_accueil.html" class="btn-back lx-touche lx-touche--sombre barre-retour" title="Retour"><span>Retour</span></a>
             </div>
             <span class="nav-title">Mon PSI</span>
             <span class="badge badge-cat-rehab lx-plaque">Rehab</span>
@@ -232,10 +240,12 @@
         <!-- Domain Détail Modal -->
         <div id="domainModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header fenetre-tete">
                     <h2 id="modalTitle" tabindex="-1">Détails du domaine</h2>
-                    <button class="close-btn" onclick="closeModal()" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
+                    <button type="button" class="fenetre-info lx-touche lx-touche--petite" aria-expanded="false" aria-controls="domainDit"><span>Qu’est-ce que c’est ?</span></button>
+                    <button type="button" class="fenetre-fermer lx-touche lx-touche--petite" onclick="closeModal()">Fermer</button>
                 </div>
+                <p class="fenetre-dit" id="domainDit" hidden>Ici, vous voyez un domaine de votre projet. Cochez une tâche quand elle est faite.</p>
                 <div id="modalBody"></div>
             </div>
         </div>
@@ -257,6 +267,11 @@
         let streakDays = 0;
         let domainProgress = {};
         let lastFocusBeforeModal = null;
+        let domaineOuvert = null;
+        // Le geste « retour » du téléphone et Échap ferment la fenêtre (vendor/socle/naviguer.js).
+        let quandOnFerme = () => () => {};
+        let arreteVeille = () => {};
+        import('../vendor/socle/naviguer.js').then(m => { quandOnFerme = m.quandOnFerme; });
 
         function esc(v) {
             return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -554,6 +569,7 @@
                 domainItem.className = `domain-item ${progressPercent === 100 ? 'completed' : ''} ${domain.parsedDeadlines && domain.parsedDeadlines.length > 0 ? 'active' : ''}`;
                 // role/tabindex plutot qu'un <button> : la carte contient du
                 // contenu de flux, interdit dans un bouton.
+                domainItem.dataset.domaine = domain.id;
                 domainItem.setAttribute('role', 'button');
                 domainItem.setAttribute('tabindex', '0');
                 domainItem.onclick = () => showDomainDetails(domain);
@@ -726,7 +742,9 @@
             modal.classList.add('active');
             if (!wasOpen) {
                 lastFocusBeforeModal = document.activeElement;
+                domaineOuvert = domain.id;
                 modalTitle.focus();
+                arreteVeille = quandOnFerme(closeModal);
             }
         }
 
@@ -921,12 +939,24 @@
         }
 
         function closeModal() {
-            document.getElementById('domainModal').classList.remove('active');
+            const modal = document.getElementById('domainModal');
+            if (!modal.classList.contains('active')) return;
+            modal.classList.remove('active');
+            arreteVeille();
+            // Referme « i » pour la prochaine ouverture.
+            modal.dispatchEvent(new Event('close'));
             if (lastFocusBeforeModal) {
-                lastFocusBeforeModal.focus();
+                // La liste est réécrite après une tâche cochée : on retrouve la carte du même domaine.
+                const carte = lastFocusBeforeModal.isConnected ? lastFocusBeforeModal
+                    : document.querySelector(`[data-domaine="${CSS.escape(domaineOuvert)}"]`);
+                carte?.focus();
                 lastFocusBeforeModal = null;
             }
         }
+
+        document.getElementById('domainModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape' && document.getElementById('domainModal').classList.contains('active')) {

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <link rel="stylesheet" href="../vendor/socle/barre.css">
+    <link rel="stylesheet" href="../vendor/socle/naviguer.css">
     <script src="../vendor/chartjs/chart.umd.min.js"></script>
     <style>
         /* Override primary color to teal : scoped to body, not :root */
@@ -962,7 +963,7 @@
             body.light-questionnaire #glossary-list, body.light-questionnaire .références-list { max-height: none !important; overflow: visible !important; }
             body.light-questionnaire #glossary-list { padding-right: 0 !important; }
             body.light-questionnaire .ref-item { padding: 0.5rem 0; }
-            body.light-questionnaire #culture-modal > div > div { padding: 1rem !important; }
+            body.light-questionnaire #culture-modal > div > div { padding: 0 1rem 1rem !important; }
 
             /* Tableau en cartes, l'en-tête écrit devant chaque cellule */
             .dark-table, .dark-table tbody, .dark-table tr, .dark-table td { display: block; width: 100%; }
@@ -980,8 +981,19 @@
             body { scroll-behavior: auto; }
             .culture-card:hover { transform: none; }
         }
-    </style>
+            /* Sommaire : la tête ne sert que là où il s'ouvre par-dessus la page. Il est sur le fond sombre de la barre. */
+        @media screen and (max-width: 1024px) {
+            body #sidebar { padding-top: 0; width: min(19rem, 90vw); --fenetre-fond: var(--lx-fond-bande); }
+            body #sidebar .fenetre-tete { gap: var(--pas-2); padding: 0.5rem; }
+            body #sidebar .fenetre-tete h2 { flex: 1 1 auto; margin: 0; font-size: 1.125rem; color: var(--lx-encre-bande); }
+            body #sidebar .fenetre-dit { margin-inline: 0.5rem; color: var(--lx-encre-bande); }
+        }
+        @media screen and (min-width: 1025px), print {
+            .sidebar-nav :is(.sommaire-tete, .fenetre-dit) { display: none; }
+        }
+</style>
 <script type="module" src="../vendor/socle/barre.js"></script>
+    <script type="module" src="../vendor/socle/naviguer.js"></script>
 </head>
 <body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
@@ -989,8 +1001,8 @@
     <!-- Navigation Bar -->
     <nav class="navigation-bar lx-bande lx-bande--haut barre-fixe">
         <div class="nav-buttons">
-            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
-            <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>
+            <a href="../index.html" class="btn-home lx-touche lx-touche--sombre barre-accueil" title="Accueil"><span>Accueil</span></a>
+            <a href="Page_d_accueil.html" class="btn-back lx-touche lx-touche--sombre barre-retour" title="Retour"><span>Retour</span></a>
             <button type="button" class="sidebar-toggle lx-touche lx-touche--sombre" onclick="toggleSidebar()" title="Sommaire" aria-label="Sommaire" aria-expanded="false" aria-controls="sidebar">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
@@ -1002,6 +1014,12 @@
     </nav>
 
     <nav class="sidebar-nav" id="sidebar" aria-label="Sommaire de la page">
+        <div class="fenetre-tete sommaire-tete">
+            <h2>Sommaire</h2>
+            <button type="button" class="fenetre-info lx-touche lx-touche--sombre lx-touche--petite" aria-expanded="false" aria-controls="sommaire-dit"><span>Qu’est-ce que c’est ?</span></button>
+            <button type="button" class="fenetre-fermer lx-touche lx-touche--sombre lx-touche--petite" onclick="fermeSommaire()">Fermer</button>
+        </div>
+        <p class="fenetre-dit" id="sommaire-dit" hidden>Le sommaire mène aux parties de cette page. Touchez un titre pour y aller.</p>
         <ul>
             <li><a href="#introduction"><i class="fas fa-book-open" aria-hidden="true"></i> Introduction</a></li>
             <li><a href="#definitions"><i class="fas fa-spell-check" aria-hidden="true"></i> Définitions</a></li>
@@ -1389,11 +1407,13 @@
     <!-- Modale pour la culture -->
     <div id="culture-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal fixed inset-0 bg-black bg-opacity-70 items-center justify-center p-4 hidden z-50" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 1000;">
         <div class="modal-content-body" id="modal-content-wrapper" style="background: linear-gradient(145deg, var(--color-bg-dark-secondary), var(--color-bg-dark)); border: 1px solid var(--color-border); border-radius: var(--radius-xl); width: 100%; max-width: 42rem; max-height: calc(90vh / var(--z, 1)); overflow-y: auto;">
-            <div style="padding: 1.5rem 2rem;">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div style="padding: 0 2rem 1.5rem;">
+                <div class="fenetre-tete">
                     <h3 id="modal-title" style="font-size: var(--font-size-2xl); color: var(--color-primary-light);"></h3>
-                    <button type="button" id="modal-close" aria-label="Fermer" style="font-size: 2rem; color: var(--color-text-dimmed); background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
+                    <button type="button" class="fenetre-info lx-touche lx-touche--petite" aria-expanded="false" aria-controls="modal-dit"><span>Qu’est-ce que c’est ?</span></button>
+                    <button type="button" id="modal-close" class="fenetre-fermer lx-touche lx-touche--petite">Fermer</button>
                 </div>
+                <p class="fenetre-dit" id="modal-dit" hidden>Voici un exemple propre à une culture. Touchez le nom d’un auteur pour aller à sa référence.</p>
                 <p id="modal-region" style="font-size: var(--font-size-sm); font-weight: 600; color: var(--n-ambre, #b45309); margin-bottom: 1rem;"></p>
                 <div id="modal-content" class="prose" style="color: var(--color-text-muted);"></div>
             </div>
@@ -1427,21 +1447,40 @@
     const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
     // Sidebar toggle function
+    // Le geste « retour » du téléphone et Échap ferment la fenêtre (vendor/socle/naviguer.js).
+    let quandOnFerme = () => () => {};
+    let arreteVeille = () => {};
+    import('../vendor/socle/naviguer.js').then(m => { quandOnFerme = m.quandOnFerme; });
+
     function toggleSidebar(force) {
         const sidebar = document.getElementById('sidebar');
+        const etait = sidebar.classList.contains('open');
         const isOpen = sidebar.classList.toggle('open', force);
         document.querySelector('.sidebar-toggle').setAttribute('aria-expanded', isOpen);
+        if (isOpen === etait) return;
+        if (isOpen) arreteVeille = quandOnFerme(fermeSommaire);
+        else {
+            arreteVeille();
+            sidebar.dispatchEvent(new Event('close'));
+        }
+    }
+
+    function fermeSommaire() {
+        toggleSidebar(false);
+        document.querySelector('.sidebar-toggle').focus();
     }
 
     // Sommaire ouvert : Échap ou un appui à côté le referme
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && document.getElementById('sidebar').classList.contains('open')) {
-            toggleSidebar(false);
-            document.querySelector('.sidebar-toggle').focus();
+            fermeSommaire();
         }
     });
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('#sidebar, .sidebar-toggle')) toggleSidebar(false);
+        if (e.target.closest('#sidebar, .sidebar-toggle') || !document.getElementById('sidebar').classList.contains('open')) return;
+        // Appui à côté : le curseur revient à la touche du sommaire, sauf si l'appui vise autre chose.
+        if (e.target.closest('a, button, input, select, textarea, summary')) toggleSidebar(false);
+        else fermeSommaire();
     });
 
     // Ouvre les <details> qui contiennent la cible d'un lien
@@ -1827,6 +1866,7 @@
             partie.focus({ preventScroll: true });
         });
         let modalTrigger = null;
+        let arreteVeilleFiche = () => {};
 
         // --- HANDLER FUNCTIONS ---
         function handleMechanismClick(e) {
@@ -1867,11 +1907,15 @@
             // Sans ce deplacement, le focus reste sur la carte situee derriere
             // la modale et la tabulation continue dans la page masquee.
             modalClose.focus();
+            arreteVeilleFiche = quandOnFerme(closeCultureModal);
         }
 
         function closeCultureModal() {
             modal.style.display = 'none';
             modal.classList.remove('modal-active');
+            arreteVeilleFiche();
+            // Referme « i » pour la prochaine ouverture.
+            modal.dispatchEvent(new Event('close'));
             document.body.style.overflow = 'auto';
             if (modalTrigger) {
                 modalTrigger.setAttribute('aria-expanded', 'false');
