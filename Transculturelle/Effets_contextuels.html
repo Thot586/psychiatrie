@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
+    <link rel="stylesheet" href="../vendor/socle/barre.css">
     <script src="../vendor/chartjs/chart.umd.min.js"></script>
     <style>
         /* Override primary color to teal : scoped to body, not :root */
@@ -603,9 +604,9 @@
         .sidebar-nav {
             position: fixed;
             left: 0;
-            top: 60px;
+            top: var(--barre-haut);
             width: 220px;
-            height: calc((100vh / var(--z, 1)) - 60px);
+            height: calc((100vh / var(--z, 1)) - var(--barre-haut));
             background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
             border-right: 1px solid var(--color-border);
             padding: 1rem 0;
@@ -912,8 +913,9 @@
                 display: inline-flex; align-items: center; justify-content: center; flex: none;
                 position: static; width: 44px; height: 44px; padding: 0; background: #0f766e;
             }
+            /* Le volet commence sous la barre : sa touche reste visible. */
             .sidebar-nav {
-                top: 0; bottom: 0; height: auto; padding-top: 5rem; z-index: 99; visibility: hidden;
+                top: max(var(--barre-haut), 3.5rem); bottom: 0; height: auto; padding-top: 1rem; z-index: 99; visibility: hidden;
                 transition: transform 0.3s ease, visibility 0.3s;
             }
             .sidebar-nav.open { visibility: visible; }
@@ -979,13 +981,13 @@
             .culture-card:hover { transform: none; }
         }
     </style>
-<script src="../js/entete.js" defer></script>
+<script type="module" src="../vendor/socle/barre.js"></script>
 </head>
 <body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
     <!-- Navigation Bar -->
-    <nav class="navigation-bar lx-bande lx-bande--haut">
+    <nav class="navigation-bar lx-bande lx-bande--haut barre-fixe">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
             <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>

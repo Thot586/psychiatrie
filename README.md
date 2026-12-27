@@ -124,7 +124,8 @@ Personnalisez facilement les couleurs dans `css/styles.css` :
 - **Hauteurs** : `--elev-1` (posé), `--elev-2` (soulevé), `--elev-3` (flottant) et `--elev-pressed` (choix fait, enfoncé). Chacune associe un liseré de lumière, une ombre de contact nette et une ombre d'ambiance large ; les pages claires en ont leur version dans `questionnaire-light.css`. Les anciens jetons `--neo-*` pointent sur ces hauteurs.
 - **Grain** : une tuile très légère (`images/textures/grain.png`, régénérée par `python3 make_grain.py`) sur le fond seulement, papier en clair, craie en sombre ; elle évite aussi les paliers dans les grands dégradés. Les cartes restent lisses. Retirée en contraste renforcé et à l'impression.
 - **Quadrillage** : limité au haut de la page, il s'efface vers le bas.
-- **Barre de navigation** : une seule ligne sur téléphone, titre sur deux lignes au plus.
+- **Barre de navigation** : une seule rangée, qui reste en haut de l'écran quand on descend (`vendor/socle/barre.css` et `barre.js`, posés par `poser_relief.py`). Un titre trop long est coupé par des points. Un bandeau collé se cale dessous avec `var(--barre-haut)`.
+- **Accueil** : les 14 rubriques tiennent sur le premier écran (`css/accueil.css`, `vendor/socle/ecran.js`).
 - **Du très petit écran à l'écran géant** : aucune page ne déborde à 280, 320 ou 375 px (colonnes de grille en `minmax(min(100%, …), 1fr)`, médias et champs bornés à leur colonne, mots longs coupés). Sur un écran 4K ou plus réglé à 100 %, l'interface entière est agrandie (`zoom`, facteur `--z`) ; les hauteurs en `vh` s'écrivent `calc(100vh / var(--z, 1))` pour rester dans l'écran.
 
 ## 📝 License
