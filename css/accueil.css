@@ -1,0 +1,216 @@
+/* L'accueil : les 14 rubriques sur un écran. vendor/socle/ecran.js essaie les présentations dans l'ordre
+   (data-serre, de 0 à 3) et garde la première qui tient :
+   0 : pictogramme, nom, phrase, nombre. 1 : le nom sous le pictogramme. 2 : le nom à côté. 3 : le nom seul. */
+
+.accueil {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 92rem;
+    --ec-premier-haut: 44rem;  /* Sur un grand écran, une carte ne s'étire pas dans le vide. */
+    margin-inline: auto;
+    padding: clamp(0.5rem, 1.8svh, 1.5rem) clamp(0.5rem, 2vw, 1.5rem);
+    gap: clamp(0.5rem, 1.8svh, 1.25rem);
+}
+.accueil-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+}
+:is(#lx, .luxe) .accueil-tete h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
+    line-height: 1.2;
+    color: var(--encre);
+    text-wrap: balance;
+}
+.accueil-avis {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 4px solid var(--lx-laiton-vif);
+    color: var(--encre);
+    font-size: 1rem;
+    line-height: 1.35;
+    hyphens: manual;
+}
+.accueil-avis i { color: var(--s-ambre); }
+/* La cible fait 44 px sans écarter les lignes. */
+.accueil-avis a {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+    color: var(--lx-petrole);
+}
+
+.rubriques {
+    flex: 1 0 auto;
+    display: grid;
+    /* Des colonnes égales, même quand un nom est long : minmax(0, 1fr), jamais 1fr seul ni min-content. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--ec-ecart-grille);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.rubriques > li { display: grid; }
+/* 14 rubriques : en 4 colonnes, les 2 dernières se centrent, à la même largeur que les autres. */
+@container ec-choix (min-width: 46rem) {
+    .rubriques { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rubriques > li:nth-child(13) { grid-column-start: 2; }
+}
+@container ec-choix (min-width: 74rem) {
+    .rubriques { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .rubriques > li:nth-child(13) { grid-column-start: auto; }
+}
+
+/* Niveau 0, sur un écran étroit : en colonne. */
+.category-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-block-size: 2.75rem;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+}
+:is(#lx, .luxe) .category-card .category-title {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--encre);
+    overflow-wrap: break-word;
+    hyphens: manual;
+    text-wrap: balance;
+}
+.category-description,
+.category-count {
+    margin: 0;
+    color: var(--encre-2);
+    font-size: 1rem;
+    line-height: 1.4;
+    /* Un mot trop long pour sa colonne se coupe. */
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+.category-count { color: var(--encre-3); font-weight: 600; hyphens: manual; }
+.category-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: var(--lx-rayon-niche);
+    color: #fff;
+    font-size: 1.3rem;
+    box-shadow: var(--lx-ombre-plaque);
+}
+
+/* Niveau 0 : le pictogramme à côté du nom, la phrase et le nombre dessous. */
+.accueil[data-serre="0"] {
+    .category-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-content: start;
+        align-items: center;
+        gap: 0.6rem 0.75rem;
+        padding: 1rem;
+        text-align: start;
+    }
+    :is(.category-description, .category-count) { grid-column: 1 / -1; }
+}
+/* En 7 colonnes étroites, le pictogramme passe au-dessus du nom. */
+@container ec-choix (min-width: 74rem) {
+    .accueil[data-serre="0"] {
+        .category-card { display: flex; align-items: flex-start; justify-content: flex-start; gap: 0.4rem; padding: 0.75rem; }
+        .category-icon { inline-size: 2.5rem; block-size: 2.5rem; font-size: 1.1rem; }
+        .category-count { margin-block-start: auto; }
+        :is(.category-description, .category-count) { line-height: 1.3; }
+    }
+}
+/* Si aucune présentation ne tient (texte très agrandi), le niveau 0 revient : une carte par rangée se lit mieux. */
+@container ec-choix (max-width: 30rem) {
+    .accueil[data-serre="0"] {
+        .rubriques { grid-template-columns: minmax(0, 1fr); }
+        .category-card { display: flex; }
+        :is(#lx, .luxe) & .category-title { max-inline-size: 100%; overflow-wrap: anywhere; hyphens: auto; }
+    }
+}
+
+/* Une phrase retirée d'une carte reste lue à voix haute. */
+.accueil:is([data-serre="1"], [data-serre="2"], [data-serre="3"]) :is(.category-description, .category-count) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.accueil:is([data-serre="2"], [data-serre="3"]) {
+    --ec-ecart-grille: 0.375rem;
+    gap: 0.375rem;
+    padding-block: 0.375rem;
+
+    :is(#lx, .luxe) & .accueil-tete h1 { font-size: 1.25rem; }
+    /* Les pictogrammes s'alignent d'une carte à l'autre. */
+    .category-card { flex-direction: row; justify-content: flex-start; gap: 0.5rem; padding: 0.2rem 0.4rem; text-align: start; }
+    .category-icon { inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--lx-rayon-petit); font-size: 0.875rem; }
+}
+/* Sans pictogramme, les noms se centrent. */
+.accueil[data-serre="3"] {
+    .category-card { justify-content: center; text-align: center; }
+    .category-icon { display: none; }
+}
+@container ec-choix (max-width: 24rem) {
+    :is(#lx, .luxe) .category-card .category-title { font-size: 1rem; }
+}
+/* Trop étroit pour un pictogramme à côté du mot le plus long. */
+@container ec-choix (max-width: 21rem) {
+    .accueil[data-serre="2"] .category-card { justify-content: center; text-align: center; }
+    .accueil[data-serre="2"] .category-icon { display: none; }
+}
+
+/* La page ouverte : la touche reste enfoncée, un trait de laiton dessous. */
+:is(#lx, .luxe) .navigation-bar .lx-touche[aria-current="page"] {
+    transform: translateY(var(--lx-course-petite));
+    box-shadow: var(--lx-ombre-sombre-appui), inset 0 -4px 0 var(--lx-laiton-clair);
+}
+
+.accueil-suite {
+    box-sizing: border-box;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: 2rem 1rem 0;
+    color: var(--encre-2);
+}
+.accueil-suite .warning-box { margin-block: 1.5rem 0; }
+:is(#lx, .luxe) .accueil-suite h2 { margin: 0 0 0.5rem; font-size: var(--font-size-lg); }
+.accueil-suite ul { margin: 0; padding-inline-start: 1.5rem; }
+
+/* Les couleurs des rubriques : la tuile du pictogramme. */
+.cat-tnd .category-icon { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.cat-psychose .category-icon { background: linear-gradient(135deg, #6d28d9, #5b21b6); }
+.cat-humeur .category-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.cat-rehab .category-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+.cat-trauma .category-icon { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.cat-crise .category-icon { background: linear-gradient(135deg, #5b7fa6, #3e6b99); }
+.cat-anxiété .category-icon { background: linear-gradient(135deg, #10b981, #059669); }
+.cat-enfant .category-icon { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+.cat-personnalité .category-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.cat-clinique .category-icon { background: linear-gradient(135deg, #c2410c, #9a3412); }
+.cat-substance .category-icon { background: linear-gradient(135deg, #ec4899, #db2777); }
+.cat-transculturelle .category-icon { background: linear-gradient(135deg, #be185d, #9d174d); }
+.cat-guides .category-icon { background: linear-gradient(135deg, #64748b, #475569); }
+.cat-ressources .category-icon { background: linear-gradient(135deg, #475569, #334155); }
+
+@media print {
+    .accueil .category-card :is(.category-description, .category-count) { position: static; width: auto; height: auto; clip-path: none; }
+}

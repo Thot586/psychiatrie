@@ -547,23 +547,35 @@ summary:focus-visible,
 /* ========================================
    Navigation Bar
    ======================================== */
+/* Une rangée de 56 px, qui reste en haut (vendor/socle/barre.css). */
 .navigation-bar {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.5rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    box-sizing: border-box;
+    padding: 0.375rem 1rem;
 }
+
+.navigation-bar .nav-buttons { display: flex; flex: none; gap: 0.5rem; }
 
 .navigation-bar h1,
 .navigation-bar .nav-title {
     font-size: var(--font-size-xl);
     margin: 0;
     flex: 1;
+    min-width: 0;
     font-weight: 600;
     font-family: var(--police-titre);
+}
+
+/* Le titre trop long est coupé par des points : le h1 de la page le redit. */
+@media screen {
+    .navigation-bar .nav-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 /* ========================================
@@ -807,8 +819,8 @@ summary:focus-visible,
 .progress-container {
     margin-bottom: 1.5rem;
     position: sticky;
-    top: 60px;
-    z-index: 50;
+    inset-block-start: var(--barre-haut);
+    z-index: calc(var(--barre-rang) - 1);
     background: var(--lx-papier);
     padding: 0.5rem 0;
     border-radius: var(--radius-md);
@@ -886,18 +898,10 @@ summary:focus-visible,
    Responsive Design
    ======================================== */
 @media (max-width: 768px) {
-    .navigation-bar {
-        flex-wrap: wrap;
-        padding: 1rem;
-    }
+    .navigation-bar { padding-inline: 0.75rem; }
 
     .navigation-bar h1,
-    .navigation-bar .nav-title {
-        font-size: var(--font-size-lg);
-        width: 100%;
-        order: 2;
-        margin-top: 0.5rem;
-    }
+    .navigation-bar .nav-title { font-size: var(--font-size-lg); }
 
     .container {
         padding: 1rem;
@@ -1253,20 +1257,6 @@ button:disabled,
 }
 
 /* ========================================
-   Ancrage sous la barre collante
-   .navigation-bar est sticky : environ 77 px, davantage sous 768 px où elle
-   passe en flex-wrap. Aucune déclaration scroll-padding n'existait, le haut
-   des résultats passait sous la barre.
-   ======================================== */
-html {
-    scroll-padding-top: 5.5rem;
-}
-
-@media (max-width: 768px) {
-    html { scroll-padding-top: 8rem; }
-}
-
-/* ========================================
    Boutons d'option construits sur un label
    min-height et min-width ne s'appliquent pas à un élément inline non
    remplacé : chevauchement mesuré entre options sur IES-R et PCL-5.
@@ -1364,7 +1354,18 @@ label.answer-btn {
     /* Bandeau posé directement dans <body>, hors conteneur : rien à compenser */
     body > .sticky-header {
         margin: 0;
+        position: static;  /* Un titre et « Imprimer » : ils défilent, le texte garde la place. */
     }
+    /* Cas cliniques : la progression passe sous la barre, les numéros des étapes restent. */
+    body .sticky-header:has(> .progress-container) { inset-block-start: calc(var(--barre-haut) - 3.75rem); }
+    body .sticky-header > .progress-container { position: static; }
+}
+
+/* Fenêtre basse (téléphone couché, page agrandie) : un bandeau collé sous la barre
+   prendrait l'écran, il défile avec la page. */
+@media screen and (max-height: 30rem) {
+    body .sticky-header,
+    body .spa-nav { position: static; }
 }
 
 /* ========================================
@@ -1515,10 +1516,10 @@ textarea {
     }
 }
 @media (max-width: 360px) {
-    .navigation-bar { gap: 0.4rem; padding: 0.5rem 0.6rem; }
+    .navigation-bar { gap: 0.4rem; padding-inline: 0.5rem; }
     .navigation-bar .nav-buttons { gap: 0.3rem; }
     .navigation-bar h1,
-    .navigation-bar .nav-title { font-size: 0.92rem; }
+    .navigation-bar .nav-title { font-size: 1rem; }
 }
 
 @media (min-width: 2800px) and (min-height: 1500px) {
@@ -1543,8 +1544,7 @@ textarea {
    À l'écran seulement : l'impression garde ses règles, plus bas.
    ========================================================================== */
 @media screen {
-    /* La barre du haut se retire quand on descend : la bande du socle fait le
-       reste. */
+    /* La barre du haut : la bande du socle, des touches de 44 px. */
     :is(#lx, .luxe) .navigation-bar .nav-title,
     :is(#lx, .luxe) .navigation-bar h1 {
         color: var(--lx-encre-bande);
@@ -1555,7 +1555,7 @@ textarea {
         flex: none;
         padding-inline: 0.75rem;
     }
-    :is(#lx, .luxe) .header-glow.lx-bande :is(h1, p) { color: var(--lx-encre-bande); }
+    :is(#lx, .luxe) .navigation-bar .lx-touche { min-height: var(--lx-hauteur-petite); margin-block: 0; }
 
     :is(#lx, .luxe) .lx-touche { text-wrap: balance; max-width: 100%; }
     :is(#lx, .luxe) .lx-touche--petite.btn-test { margin-bottom: 8px; }
@@ -1749,17 +1749,9 @@ textarea {
 /* ==========================================================================
    REPÉRAGE
    --------------------------------------------------------------------------
-   1. La barre de navigation se retire quand on descend et revient dès qu'on
-      remonte (js/entete.js, html[data-entete]).
-   2. Un trait de feutre sous le titre de la page, tracé de gauche à droite.
-   3. Les chiffres des pastilles rondes se centrent sur la ligne.
+   1. Un trait de feutre sous le titre de la page, tracé de gauche à droite.
+   2. Les chiffres des pastilles rondes se centrent sur la ligne.
    ========================================================================== */
-.navigation-bar {
-    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
-}
-html[data-entete="cachee"] .navigation-bar {
-    transform: translateY(calc(-100% - 8px));
-}
 
 .page-title::after,
 main > header > h1::after,
@@ -1785,7 +1777,6 @@ main > header > h1::after,
     main > header > h1::after,
     .container > header > h1::after,
     .header-glow h1::after { animation: none; }
-    .navigation-bar { transition: none; }
 }
 @media (prefers-contrast: more) {
     .page-title::after,
@@ -1795,8 +1786,7 @@ main > header > h1::after,
 }
 
 .question-number,
-.step-btn .step-number,
-.category-count {
+.step-btn .step-number {
     line-height: 1;
     font-variant-numeric: lining-nums tabular-nums;
 }
@@ -1859,7 +1849,7 @@ main > header > h1::after,
     :is(#lx, .luxe) .sticky-header .step-btn { padding-inline: 0.85rem; }
 }
 @media screen and (min-width: 1025px) {
-    :is(#lx, .luxe) .sidebar-nav { top: 66px; height: calc(100vh / var(--z, 1) - 66px); }
+    :is(#lx, .luxe) .sidebar-nav { top: var(--barre-haut); height: calc(100vh / var(--z, 1) - var(--barre-haut)); }
 }
 /* Sur téléphone, la barre du haut garde la place pour son titre. */
 @media screen and (max-width: 480px) {
@@ -1870,7 +1860,7 @@ main > header > h1::after,
    les pages se donnent ; les légendes des schémas et la page profil_pro restent comme elles sont. */
 @media screen {
   :is(#lx, .luxe) :is(.substance-card li, .rud-card ul li, .rud-section-header p, .interaction-table td,
-    .protocol-table td, .refs ol, .références-container p, .référence-item, p.category-description,
+    .protocol-table td, .refs ol, .références-container p, .référence-item,
     .info-card li, .cope .strat__body p, .cope .strat__def, .cope .family-head p, .cope .classif-note,
     .portal-card .card-description p, .portal-card .card-subtitle, .portal-card .card-droits, .section-desc,
     .resource-card p, .fiche-orientation p, .prev-steps li, .vignette-description p, .alert-protocol p,
@@ -1891,7 +1881,7 @@ main > header > h1::after,
    sinon les conflits de spécificité égale.
    ========================================================================== */
 @media print {
-    .navigation-bar { transform: none !important; box-shadow: none !important; }
+    .navigation-bar { box-shadow: none !important; }
     .page-title::after, main > header > h1::after, .container > header > h1::after, .header-glow h1::after { display: none !important; }
 
     /* ----------------------------------------------------------------------

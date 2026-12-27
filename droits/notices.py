@@ -120,7 +120,7 @@ def notice(entry):
     <title>{title}</title>
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
-{style}<script src="../js/entete.js" defer></script>
+{style}<script type="module" src="../vendor/socle/barre.js"></script>
 </head>
 <body class="light-questionnaire">
     {MARK}

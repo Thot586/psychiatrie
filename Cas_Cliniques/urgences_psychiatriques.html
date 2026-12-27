@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../vendor/socle/luxe-nuit.css">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/questionnaire-light.css">
+    <link rel="stylesheet" href="../vendor/socle/barre.css">
     <style>
         :root {
             --cat-main: #ef4444;
@@ -24,8 +25,8 @@
         /* Conteneur sticky pour progression et navigation */
         .sticky-header {
             position: sticky;
-            top: 0;
-            z-index: 100;
+            inset-block-start: var(--barre-haut);
+            z-index: calc(var(--barre-rang) - 1);
             background: rgba(15, 23, 42, 0.98);
             backdrop-filter: blur(10px);
             margin: 0 -1.5rem;
@@ -387,6 +388,8 @@
 
         @media (max-width: 768px) {
             .step-nav { flex-direction: column; align-items: stretch; }
+            /* Les 5 étapes empilées prendraient la moitié de l'écran : le bandeau défile avec la page. */
+            body .sticky-header { position: static; }
             .step-btn { justify-content: center; }
             .case-tabs { flex-direction: column; }
             .comparison-table { font-size: var(--font-size-xs); }
@@ -448,12 +451,12 @@
         body.light-questionnaire .accordion-content-inner p,
         body.light-questionnaire .action-list li { color: var(--n-encre2, #475569); }
     </style>
-<script src="../js/entete.js" defer></script>
+<script type="module" src="../vendor/socle/barre.js"></script>
 </head>
 <body class="light-questionnaire luxe">
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-    <nav class="navigation-bar lx-bande lx-bande--haut">
+    <nav class="navigation-bar lx-bande lx-bande--haut barre-fixe">
         <div class="nav-buttons">
             <a href="../index.html" class="btn-home lx-touche lx-touche--sombre" aria-label="Accueil" title="Accueil"><i class="fas fa-home" aria-hidden="true"></i></a>
             <button onclick="history.back()" class="btn-back lx-touche lx-touche--sombre" title="Retour"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Retour</span></button>

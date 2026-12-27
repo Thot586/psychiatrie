@@ -3,8 +3,8 @@
     python3 poser_relief.py
 
 Pour chaque page : les feuilles du socle dans <head>, <body class="luxe">, les classes lx-* sur les pièces écrites
-en HTML, et les couleurs écrites dans la page remplacées par des variables qui suivent le thème. Les textes et les
-blocs <script> ne sont pas touchés. Le script peut être relancé : il ne change rien à une page déjà posée.
+en HTML, et les couleurs écrites dans la page remplacées par des variables qui suivent le thème. La barre de
+navigation devient la barre fixe du socle. Les textes et le contenu des blocs <script> ne sont pas touchés. Le script peut être relancé : il ne change rien à une page déjà posée.
 droits/notices.py l'applique aux pages qu'il écrit.
 """
 
@@ -14,7 +14,8 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-HORS = {'Design_System/index.html'}  # maquette React autonome, sans feuille du site
+# Une maquette React autonome, sans feuille du site, et une page de renvoi, sans barre.
+HORS = {'Design_System/index.html', 'Enfant_ado/Guide_pour_parents_courageux.html'}
 SOCLE = ['polices/polices.css', 'jetons.css', 'base.css', 'luxe.css', 'luxe-nuit.css']
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr',
         'path', 'circle', 'rect', 'line', 'polygon', 'polyline', 'ellipse', 'stop', 'use'}
@@ -34,13 +35,11 @@ def classes_voulues(tag, classes, attrs, dans_nav, page):
     c = set(classes)
     ajout = []
     if 'navigation-bar' in c:
-        return ['lx-bande', 'lx-bande--haut']
+        return ['lx-bande', 'lx-bande--haut', 'barre-fixe']
     if c & {'btn-home', 'btn-back'} or (dans_nav and tag in ('a', 'button')):
         return ['lx-touche', 'lx-touche--sombre']
     if tag == 'footer' or 'footer' in c:
         return ['lx-bande', 'lx-bande--bas'] if tag == 'footer' else []
-    if 'header-glow' in c and tag == 'header' and page == 'index.html':
-        ajout += ['lx-bande', 'lx-bande--haut']
     if 'badge' in c and not c & {'badge-psy', 'badge-pat', 'badge-ctx'}:  # les voix d'un dialogue gardent leur couleur
         ajout.append('lx-plaque')
     deja = any(x.startswith('lx-touche') for x in c)
@@ -313,6 +312,37 @@ def pose_les_feuilles(page, texte):
                   lambda m: liens(m[1]) + '\n' + m[1] + m[2], texte, count=1, flags=re.M)
 
 
+# La barre est la première chose de <body> : rangée dans un bloc, elle s'en irait avec lui.
+BARRE_DANS_UN_BLOC = re.compile(
+    r'([ \t]*<div\b[^>]*>[ \t]*\n(?:\s*?\n)?)((?:[ \t]*<!--[^\n]*-->[ \t]*\n)?[ \t]*<nav class="navigation-bar.*?</nav>[ \t]*\n)',
+    re.S)
+
+
+def pose_la_barre(page, texte):
+    """La barre reste en haut de l'écran ; l'accueil tient en plus sur un écran."""
+    if 'navigation-bar' not in texte:
+        return texte
+    prefixe = '../' * page.count('/')
+    feuilles = ['barre.css'] + (['ecran.css'] if page == 'index.html' else [])
+    modules = ['barre.js'] + (['ecran.js'] if page == 'index.html' else [])
+
+    def module(f):
+        return f'<script type="module" src="{prefixe}vendor/socle/{f}"></script>'
+
+    texte = BARRE_DANS_UN_BLOC.sub(r'\2\1', texte)
+    # L'ancien programme cachait la barre quand on descendait.
+    texte = re.sub(r'<script src="[^"]*js/entete\.js" defer></script>', module('barre.js'), texte)
+    for f in feuilles:
+        if f'vendor/socle/{f}' not in texte:
+            fin = list(re.finditer(r'^([ \t]*)<link rel="stylesheet"[^>]*>', texte, re.M))[-1]
+            lien = f'\n{fin[1]}<link rel="stylesheet" href="{prefixe}vendor/socle/{f}">'
+            texte = texte[:fin.end()] + lien + texte[fin.end():]
+    for f in modules:
+        if module(f) not in texte:
+            texte = texte.replace('</head>', f'    {module(f)}\n</head>', 1)
+    return texte
+
+
 def pose(page, texte):
     """Renvoie la page posée. `page` est son chemin depuis la racine du site."""
     texte = pose_les_feuilles(page, texte)
@@ -375,7 +405,7 @@ def pose(page, texte):
             dernier = m.end('attrs')
     morceaux.append(texte[dernier:])
     texte = ''.join(morceaux)
-    return re.sub('\x00(\\d+)\x00', lambda m: gardes[int(m[1])], texte)
+    return pose_la_barre(page, re.sub('\x00(\\d+)\x00', lambda m: gardes[int(m[1])], texte))
 
 
 def garde_style(css, sombre, gardes):
