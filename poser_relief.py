@@ -323,8 +323,9 @@ def pose_la_barre(page, texte):
     if 'navigation-bar' not in texte:
         return texte
     prefixe = '../' * page.count('/')
-    feuilles = ['barre.css'] + (['ecran.css'] if page == 'index.html' else [])
-    modules = ['barre.js'] + (['ecran.js'] if page == 'index.html' else [])
+    # naviguer.* : la maison, le retour et la tête des fenêtres. Il vient après barre.*.
+    feuilles = ['barre.css', 'naviguer.css'] + (['ecran.css'] if page == 'index.html' else [])
+    modules = ['barre.js', 'naviguer.js'] + (['ecran.js'] if page == 'index.html' else [])
 
     def module(f):
         return f'<script type="module" src="{prefixe}vendor/socle/{f}"></script>'
