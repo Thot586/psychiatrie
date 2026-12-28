@@ -31,6 +31,7 @@
 
         /* Step Navigation */
         .step-nav {
+            container-type: inline-size;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -42,6 +43,7 @@
         .step-btn {
             display: flex;
             align-items: center;
+            max-inline-size: 100%;
             gap: 0.5rem;
             padding: 0.75rem 1.25rem;
             background: var(--surface-table);
@@ -51,6 +53,10 @@
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s ease;
+        }
+        .step-btn > span:last-child { min-inline-size: 0; overflow-wrap: anywhere; }
+        @container (max-width: 10rem) {
+            .step-btn { flex-direction: column; padding-inline: var(--pas-3); }
         }
         .step-btn:hover {
             border-color: var(--color-primary);
@@ -76,6 +82,7 @@
         .step-btn.active .step-number { background: var(--lx-petrole-clair); color: #fff; }
 
         /* Content sections */
+        .step-panels { container-type: inline-size; }
         .step-content { display: none; animation: fadeIn 0.5s ease-in-out; }
         .step-content.active { display: block; }
         @media print {
@@ -332,7 +339,7 @@
         }
 
         @media (max-width: 768px) {
-            .workshop-container { grid-template-columns: 1fr; }
+            .workshop-container { grid-template-columns: minmax(0, 1fr); }
             .step-nav { flex-direction: column; align-items: stretch; }
             .step-btn { justify-content: center; }
         }
@@ -366,6 +373,27 @@
             .cadres-piece { display: flex; align-items: center; gap: 0.6rem; grid-column: 2; }
             .cadres-piece + .cadres-piece { margin-top: 0; }
             .cadres-piece b { flex: none; margin: 0; }
+        }
+        /* Sous ce seuil, les cartes laissent le texte agrandi occuper toute leur largeur. */
+        @container (max-width: 14rem) {
+            .step-content :is(.glass-card, .guide-card, .workshop-card, .example-card, .cadres tbody tr) {
+                padding-inline: var(--pas-3);
+            }
+            .cadres td { grid-template-columns: minmax(0, 1fr); }
+            .cadres-piece { grid-column: 1; flex-wrap: wrap; }
+            .framework-tabs { flex-direction: column; gap: var(--pas-2); }
+            .framework-tab-button, .accordion-button {
+                min-inline-size: 0;
+                padding-inline: var(--pas-3);
+                overflow-wrap: anywhere;
+            }
+            .accordion-arrow { flex: none; }
+            .draggable-item { max-inline-size: 100%; }
+            .draggable-item, .checklist-item label { min-inline-size: 0; overflow-wrap: anywhere; }
+            .checklist-item { padding-inline: var(--pas-3); gap: var(--pas-3); }
+            .checklist-item input[type="checkbox"] { flex: none; margin-inline-end: 0; }
+            .comparison-table { table-layout: fixed; overflow-wrap: anywhere; }
+            .comparison-table :is(th, td) { padding-inline: var(--pas-1); }
         }
     </style>
 <script type="module" src="../vendor/socle/barre.js"></script>
