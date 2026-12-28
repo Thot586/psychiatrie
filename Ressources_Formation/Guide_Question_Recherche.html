@@ -1094,9 +1094,9 @@
         <p class="license">Licence CC BY-NC-SA 4.0</p>
     </footer>
 
+<script src="../js/etapes.js"></script>
 <script>
 // Defilement : respecte prefers-reduced-motion (voir js/app.js)
-const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Quiz data
@@ -1124,29 +1124,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    window.goToStep = function(stepNum) {
-        const id = `step-${stepNum}`;
-        const titre = document.getElementById(`${id}-title`);
-        if (!titre) return;
-        afficherEtape(id);
-        if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
-        titre.focus({ preventScroll: true });
-        titre.scrollIntoView({ behavior: scrollBehavior() });
-    };
-
-    function suivreEtape() {
-        const cible = document.getElementById(location.hash.slice(1));
-        const etape = cible?.closest('.step-content');
-        if (etape) {
-            afficherEtape(etape.id);
-            cible.scrollIntoView();
-        } else if (!location.hash) {
-            afficherEtape('step-1');
-        }
-    }
-
-    window.addEventListener('hashchange', suivreEtape);
-    suivreEtape();
+    installerEtapes(numero => afficherEtape(`step-${numero}`));
 
     stepBtns.forEach(btn => {
         btn.addEventListener('click', () => goToStep(btn.dataset.step));

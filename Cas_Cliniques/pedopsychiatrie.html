@@ -2003,14 +2003,12 @@
         <p class="license">Licence CC BY-NC-SA 4.0</p>
     </footer>
 
-    <script>
+    <script src="../js/etapes.js"></script>
+<script>
         // Défilement : respecte prefers-reduced-motion (voir js/app.js).
         // Publié sur window plutôt que déclaré en const : cette page charge aussi
         // js/app.js, et deux déclarations lexicales du même nom dans deux scripts
         // classiques feraient échouer le second au chargement.
-        window.scrollBehavior = window.scrollBehavior || function () {
-            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-        };
 
         // ==================== NAVIGATION ====================
         const stepBtns = document.querySelectorAll('.step-btn');
@@ -2021,7 +2019,7 @@
 
         const progressBar = document.querySelector('.sticky-header .progress-bar');
 
-        window.goToStep = function(stepNum) {
+        function afficherEtape(stepNum) {
             stepBtns.forEach(btn => {
                 const isCurrent = btn.dataset.step == stepNum;
                 btn.classList.toggle('active', isCurrent);
@@ -2031,7 +2029,6 @@
                     btn.removeAttribute('aria-current');
                 }
             });
-            let heading = null;
             stepContents.forEach(content => {
                 const isActive = content.id === `step-${stepNum}`;
                 content.classList.toggle('active', isActive);
@@ -2039,7 +2036,6 @@
                     content.classList.remove('fade-in');
                     void content.offsetWidth;
                     content.classList.add('fade-in');
-                    heading = content.querySelector('h2');
                 }
             });
             progressFill.style.width = (stepNum * 20) + '%';
@@ -2048,16 +2044,7 @@
 
             // Mettre à jour l'affichage du cas actuel dans la nouvelle étape
             updateCaseDisplay();
-
-            // Déplacer le focus sur le titre de l'étape affichée, un simple
-            // défilement laisserait le lecteur d'écran sur l'étape précédente.
-            if (heading) {
-                heading.focus();
-                heading.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-            } else {
-                window.scrollTo({ top: 0, behavior: scrollBehavior() });
-            }
-        };
+        }
 
         // ==================== SÉLECTION DES CAS ====================
         const caseTabs = document.querySelectorAll('.case-tab');
@@ -2226,6 +2213,7 @@
         // Initialisation
         document.addEventListener('DOMContentLoaded', function() {
             updateCaseDisplay();
+            installerEtapes(afficherEtape);
         });
     </script>
 </body>
