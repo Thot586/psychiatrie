@@ -1092,9 +1092,9 @@
         </p>
     </footer>
 
+<script src="../js/etapes.js"></script>
 <script>
 // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Quiz data
@@ -1126,8 +1126,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const stepContents = document.querySelectorAll('.step-content');
     const progressFill = document.getElementById('progressFill');
 
-    window.goToStep = function(stepNum) {
-        let activeContent = null;
+    function afficherEtape(stepNum) {
         stepBtns.forEach(btn => {
             const isCurrent = btn.dataset.step == stepNum;
             btn.classList.toggle('active', isCurrent);
@@ -1141,7 +1140,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const isActive = content.id === `step-${stepNum}`;
             content.classList.toggle('active', isActive);
             if (isActive) {
-                activeContent = content;
                 content.classList.remove('fade-in');
                 void content.offsetWidth;
                 content.classList.add('fade-in');
@@ -1150,10 +1148,7 @@ document.addEventListener('DOMContentLoaded', function() {
         progressFill.style.width = (stepNum * 20) + '%';
         document.getElementById('progressBar').setAttribute('aria-valuenow', stepNum);
         updateCaseDisplay();
-        window.scrollTo({ top: 0, behavior: scrollBehavior() });
-        const stepTitle = activeContent && activeContent.querySelector('h2');
-        if (stepTitle) stepTitle.focus();
-    };
+    }
 
     stepBtns.forEach(btn => {
         btn.addEventListener('click', () => goToStep(btn.dataset.step));
@@ -1266,6 +1261,7 @@ document.addEventListener('DOMContentLoaded', function() {
             checklistResult.style.display = 'block';
         });
     });
+    installerEtapes(afficherEtape);
 });
 </script>
 

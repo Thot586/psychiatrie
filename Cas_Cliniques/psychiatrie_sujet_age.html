@@ -1118,9 +1118,9 @@
         <p class="license">Licence CC BY-NC-SA 4.0</p>
     </footer>
 
+<script src="../js/etapes.js"></script>
 <script>
 // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 document.addEventListener('DOMContentLoaded', function() {
     const quizAnswers = {
@@ -1146,7 +1146,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressFill = document.getElementById('progressFill');
     const progressBar = progressFill ? progressFill.closest('.progress-bar') : null;
 
-    window.goToStep = function(stepNum) {
+    function afficherEtape(stepNum) {
         stepBtns.forEach(btn => {
             const isCurrent = btn.dataset.step == stepNum;
             btn.classList.toggle('active', isCurrent);
@@ -1156,7 +1156,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 btn.removeAttribute('aria-current');
             }
         });
-        let activeHeading = null;
         stepContents.forEach(content => {
             const isActive = content.id === `step-${stepNum}`;
             content.classList.toggle('active', isActive);
@@ -1164,18 +1163,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 content.classList.remove('fade-in');
                 void content.offsetWidth;
                 content.classList.add('fade-in');
-                activeHeading = content.querySelector('h2');
             }
         });
         progressFill.style.width = (stepNum * 20) + '%';
         if (progressBar) progressBar.setAttribute('aria-valuenow', stepNum);
         updateCaseDisplay();
-        window.scrollTo({ top: 0, behavior: scrollBehavior() });
-        if (activeHeading) {
-            activeHeading.setAttribute('tabindex', '-1');
-            activeHeading.focus({ preventScroll: true });
-        }
-    };
+    }
 
     stepBtns.forEach(btn => {
         btn.addEventListener('click', () => goToStep(btn.dataset.step));
@@ -1286,6 +1279,7 @@ document.addEventListener('DOMContentLoaded', function() {
             checklistResult.style.display = 'block';
         });
     });
+    installerEtapes(afficherEtape);
 });
 </script>
 

@@ -1183,9 +1183,9 @@
         <p class="license">Licence CC BY-NC-SA 4.0</p>
     </footer>
 
+<script src="../js/etapes.js"></script>
 <script>
 // Défilement : respecte prefers-reduced-motion (voir js/app.js)
-const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 document.addEventListener('DOMContentLoaded', function() {
     const quizAnswers = {
@@ -1212,8 +1212,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressFill = document.getElementById('progressFill');
     const progressBar = progressFill.closest('.progress-bar');
 
-    window.goToStep = function(stepNum) {
-        let activeHeading = null;
+    function afficherEtape(stepNum) {
         stepBtns.forEach(btn => {
             const isCurrent = btn.dataset.step == stepNum;
             btn.classList.toggle('active', isCurrent);
@@ -1230,15 +1229,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 content.classList.remove('fade-in');
                 void content.offsetWidth;
                 content.classList.add('fade-in');
-                activeHeading = content.querySelector('h2');
             }
         });
         progressFill.style.width = (stepNum * 20) + '%';
         progressBar.setAttribute('aria-valuenow', stepNum);
         updateCaseDisplay();
-        window.scrollTo({ top: 0, behavior: scrollBehavior() });
-        if (activeHeading) activeHeading.focus();
-    };
+    }
 
     stepBtns.forEach(btn => {
         btn.addEventListener('click', () => goToStep(btn.dataset.step));
@@ -1352,6 +1348,7 @@ document.addEventListener('DOMContentLoaded', function() {
             checklistResult.style.display = 'block';
         });
     });
+    installerEtapes(afficherEtape);
 });
 </script>
 
