@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../css/questionnaire-light.css">
     <link rel="stylesheet" href="../vendor/socle/barre.css">
     <link rel="stylesheet" href="../vendor/socle/naviguer.css">
+    <link rel="stylesheet" href="../css/parcours-cours.css">
     <style>
         /* Contraste mode clair (AA) : tokens sky/teal lisibles en texte sur fond clair */
         body.light-questionnaire, body.light-questionnaire .fond-clair { --color-primary: var(--n-sarcelle, #115e59); --color-primary-light: var(--n-bleu, #0369a1); --color-primary-dark: var(--n-sarcelle, #115e59); --accent-teal: var(--n-sarcelle, #115e59); }
@@ -77,6 +78,12 @@
         /* Content sections */
         .step-content { display: none; animation: fadeIn 0.5s ease-in-out; }
         .step-content.active { display: block; }
+        @media print {
+            .step-nav { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .step-content { animation: none; }
+        }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Accordion */
@@ -379,11 +386,16 @@
     <main id="main-content" class="container" tabindex="-1">
         <header class="page-header">
             <h1 class="page-title">Guide Question de Recherche</h1>
-            <p class="subtitle">Parcours pédagogique en 5 étapes pour maîtriser la formulation de questions de recherche selon les cadres PICO, SPIDER et autres.</p>
+
+            <div class="cours-depart">
+                <p>Dans une bibliothèque fictive, C. veut savoir si un courriel de rappel réduit les réservations de salle non honorées. Sa première question est «&nbsp;Le rappel est-il utile&nbsp;?&nbsp;»</p>
+                <p><strong>Choisir un cadre à partir du but de l’étude. Formuler une comparaison et un résultat mesurable, ou préciser l’expérience à explorer.</strong></p>
+                <p class="cours-liens"><a href="#application-recherche">Atelier des réservations de salle</a></p>
+            </div>
         </header>
 
         <!-- Step Navigation -->
-        <nav class="step-nav">
+        <nav class="step-nav" id="plan-recherche" aria-label="Plan du guide" tabindex="-1">
             <button class="step-btn active" data-step="1" aria-current="step">
                 <span class="step-number">1</span>
                 <span>Fondamentaux</span>
@@ -768,6 +780,26 @@
             <section id="step-4" class="step-content">
                 <div class="glass-card lx-carte">
                     <h2 id="step-4-title" tabindex="-1"><i class="fas fa-hammer" style="color: var(--color-primary); margin-right: 0.5rem;" aria-hidden="true"></i>Étape 4 : S'exercer</h2>
+
+                    <section class="cours-application lx-creux" id="application-recherche" aria-labelledby="titre-application-recherche">
+                        <h3 id="titre-application-recherche">Deux questions sur les réservations de salle</h3>
+                        <p>Dans une bibliothèque fictive, l’équipe peut comparer les réservations d’étudiants avec un courriel de rappel à celles qui reçoivent la confirmation habituelle seule. La confirmation est envoyée dans les deux groupes. Le nombre de réservations peut différer d’un groupe à l’autre.</p>
+                        <ol class="cours-questions">
+                            <li>Formuler une question sur l’effet du rappel. Quel cadre choisir et quel résultat comparer&nbsp;?</li>
+                            <li>La bibliothèque veut aussi savoir pourquoi des étudiants renoncent à venir. Elle prévoit de les interroger. Comment reformuler la question et quel cadre choisir&nbsp;?</li>
+                        </ol>
+                        <details>
+                            <summary><span>Voir les propositions expliquées</span></summary>
+                            <p><strong>PICO.</strong> «&nbsp;Chez les étudiants qui réservent une salle, un rappel par courriel en plus de la confirmation habituelle diminue-t-il la proportion de réservations non honorées, par rapport à la confirmation seule&nbsp;?&nbsp;» La proportion rapporte les absences au nombre de réservations dans chaque groupe (Richardson et al., 1995).</p>
+                            <p><strong>SPIDER.</strong> «&nbsp;Comment les étudiants qui n’ont pas honoré leur réservation décrivent-ils, en entretien, les raisons pour lesquelles ils ne sont pas venus&nbsp;?&nbsp;» Les entretiens portent ici sur leur expérience. Le sujet reste le même et le but de l’étude change (Cooke et al., 2012).</p>
+                            <p class="cours-liens">
+                                <a href="#source-pico">Référence du cadre PICO</a>
+                                <a href="#source-spider">Référence du cadre SPIDER</a>
+                            </p>
+                        </details>
+                        <p class="cours-liens"><a href="#plan-recherche">Revenir au plan du guide</a></p>
+                    </section>
+
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Passez de la théorie à la pratique. Utilisez nos constructeurs pour formuler pas à pas vos propres questions.</p>
 
                     <div class="workshop-container">
@@ -1028,6 +1060,9 @@
                         </div>
                     </div>
 
+                    <p class="cours-depart">Pour reprendre votre propre question, nommez le résultat à comparer ou l’expérience à comprendre. Relisez-la ensuite en indiquant qui sera étudié et ce que vous pourrez observer.</p>
+                    <p class="cours-liens"><a href="#plan-recherche">Revenir au plan du guide</a></p>
+
                     <div style="display: flex; justify-content: flex-start; margin-top: 2rem;">
                         <button class="btn-secondary lx-touche" onclick="goToStep(4)">
                             <i class="fas fa-arrow-left" style="margin-right: 0.5rem;" aria-hidden="true"></i> Étape précédente
@@ -1039,8 +1074,8 @@
         <section class="glass-card lx-carte" id="sources" style="overflow-wrap: anywhere; margin-top: 2rem;">
             <h2><i class="fas fa-book" aria-hidden="true"></i> Sources</h2>
             <ul style="padding-left: 1.5rem; color: var(--color-text-muted); font-size: var(--font-size-sm);">
-                <li>PICO : Richardson WS et al. The well-built clinical question. ACP J Club, 1995. <a href="https://doi.org/10.7326/acpjc-1995-123-3-a12" rel="noopener">DOI 10.7326/acpjc-1995-123-3-a12</a></li>
-                <li>SPIDER : Cooke A, Smith D, Booth A. Beyond PICO. Qual Health Res, 2012. <a href="https://doi.org/10.1177/1049732312452938" rel="noopener">DOI 10.1177/1049732312452938</a></li>
+                <li id="source-pico">PICO : Richardson WS et al. The well-built clinical question. ACP J Club, 1995. <a href="https://doi.org/10.7326/acpjc-1995-123-3-a12" rel="noopener">DOI 10.7326/acpjc-1995-123-3-a12</a></li>
+                <li id="source-spider">SPIDER : Cooke A, Smith D, Booth A. Beyond PICO. Qual Health Res, 2012. <a href="https://doi.org/10.1177/1049732312452938" rel="noopener">DOI 10.1177/1049732312452938</a></li>
                 <li>PICO, PICOS et SPIDER comparés : Methley AM et al. BMC Health Serv Res, 2014. <a href="https://doi.org/10.1186/s12913-014-0579-0" rel="noopener">DOI 10.1186/s12913-014-0579-0</a></li>
                 <li>PECO : Morgan RL et al. Identifying the PECO. Environ Int, 2018. <a href="https://doi.org/10.1016/j.envint.2018.07.015" rel="noopener">DOI 10.1016/j.envint.2018.07.015</a></li>
                 <li>SPICE : Booth A. Clear and present questions. Library Hi Tech, 2006. <a href="https://doi.org/10.1108/07378830610692127" rel="noopener">DOI 10.1108/07378830610692127</a></li>
@@ -1049,6 +1084,7 @@
                 <li>PROSPERO : Booth A et al. The nuts and bolts of PROSPERO. Syst Rev, 2012. <a href="https://doi.org/10.1186/2046-4053-1-2" rel="noopener">DOI 10.1186/2046-4053-1-2</a></li>
             </ul>
             <p>Relu le 25 décembre 2026.</p>
+            <p class="cours-liens"><a href="#application-recherche">Reprendre l’atelier des réservations</a></p>
         </section>
     </main>
 
@@ -1073,9 +1109,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const stepBtns = document.querySelectorAll('.step-btn');
     const stepContents = document.querySelectorAll('.step-content');
 
-    window.goToStep = function(stepNum) {
+    function afficherEtape(id) {
         stepBtns.forEach(btn => {
-            const estActif = btn.dataset.step == stepNum;
+            const estActif = `step-${btn.dataset.step}` === id;
             btn.classList.toggle('active', estActif);
             if (estActif) {
                 btn.setAttribute('aria-current', 'step');
@@ -1084,12 +1120,33 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         stepContents.forEach(content => {
-            content.classList.toggle('active', content.id === `step-${stepNum}`);
+            content.classList.toggle('active', content.id === id);
         });
-        window.scrollTo({ top: 0, behavior: scrollBehavior() });
-        const titre = document.getElementById(`step-${stepNum}-title`);
-        if (titre) titre.focus();
+    }
+
+    window.goToStep = function(stepNum) {
+        const id = `step-${stepNum}`;
+        const titre = document.getElementById(`${id}-title`);
+        if (!titre) return;
+        afficherEtape(id);
+        if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+        titre.focus({ preventScroll: true });
+        titre.scrollIntoView({ behavior: scrollBehavior() });
     };
+
+    function suivreEtape() {
+        const cible = document.getElementById(location.hash.slice(1));
+        const etape = cible?.closest('.step-content');
+        if (etape) {
+            afficherEtape(etape.id);
+            cible.scrollIntoView();
+        } else if (!location.hash) {
+            afficherEtape('step-1');
+        }
+    }
+
+    window.addEventListener('hashchange', suivreEtape);
+    suivreEtape();
 
     stepBtns.forEach(btn => {
         btn.addEventListener('click', () => goToStep(btn.dataset.step));
