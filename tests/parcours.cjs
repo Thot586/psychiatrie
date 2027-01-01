@@ -77,9 +77,11 @@ async function verifier(browser, { path, plan, cas, source }) {
         await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
         await commande.press('Enter');
         await page.emulateMedia({ media: 'print' });
+        await réponse.waitFor({ state: 'visible', timeout: 2000 });
         assert.equal(await réponse.isVisible(), true, path + ' · correction imprimable');
         if (recherche) assert.equal(await page.locator('.step-content:visible').count(), 5);
         await page.emulateMedia({ media: 'screen' });
+        await réponse.waitFor({ state: 'hidden', timeout: 2000 });
         assert.equal(await réponse.isVisible(), false, path + ' · volet remis en place');
 
         if (recherche) {
